@@ -28,7 +28,7 @@
 // DEFINES
 // ****************************************************************************
 #define CONSOLE_PORT (CN59_A3_uart)
-#define MAX_BUFFER_SIZE (128)
+#define MAX_BUFFER_SIZE (256)
 
 extern SemaphoreHandle_t xSohSem;
 
