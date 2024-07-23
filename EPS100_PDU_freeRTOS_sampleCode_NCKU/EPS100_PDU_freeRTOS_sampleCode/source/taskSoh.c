@@ -36,7 +36,7 @@ void taskSoh(void *pvParameters)
         if(xQueueReceive( sohQueue, &sohByte, ( TickType_t ) portMAX_DELAY ) == pdTRUE) {
             if ( xSohSem != NULL) {
                 if ( xSemaphoreTake( xSohSem, ( TickType_t )100 == pdTRUE)) {
-                    EUSCI_A_UART_transmitData(EUSCI_A3_BASE, 0xFF);
+                    //EUSCI_A_UART_transmitData(EUSCI_A3_BASE, 0xFF);
                     getAllAdcData();
                     xSemaphoreGive( xSohSem);
                 }

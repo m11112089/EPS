@@ -46,7 +46,7 @@ const char liscotech[] =
     "   \\ \\___\\\\ \\_\\ /\\____\\\\ \\___\\\\ \\_____\\  \\ \\_\\  \\ \\____\\\\ \\____\\\\ \\_\\ \\_\\ \n" //6
     "    \\/___/ \\/_/ \\/____/ \\/___/ \\/_____/   \\/_/   \\/____/ \\/____/ \\/_/\\/_/ \n"
     "BOOT " __DATE__ " " __TIME__ "\n"
-    "\nWelcome to Liscotech EPS-PDU Console v0.1.\n\n";
+    "\nWelcome to Liscotech EPS-PDU Console v0.2.\n\n";
 
 SemaphoreHandle_t xSohSem = NULL;
 
