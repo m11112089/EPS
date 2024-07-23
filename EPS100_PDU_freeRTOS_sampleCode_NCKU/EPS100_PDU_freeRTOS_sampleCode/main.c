@@ -1,0 +1,121 @@
+//*****************************************************************************
+// List of Includes
+//*****************************************************************************
+//  # Scheduler include files. #  //
+#include "FreeRTOS.h"
+#include "task.h"
+#include "semphr.h"
+#include "EventGroupsDemo.h"
+#include "TaskNotify.h"
+#include "ParTest.h" /* LEDs - a historic name for "Parallel Port". */
+
+//  # TI includes. #  //
+#include "driverlib.h"
+
+//  # Lisco includes. #  //
+#include <freeRtosFunctions.h>
+#include <msp430_uart.h>
+#include <sysSetup.h>
+#include <taskSoh.h>
+#include <taskParse.h>
+
+// ****************************************************************************
+// List of Variables
+// ****************************************************************************
+/* The heap is allocated here so the "persistent" qualifier can be used.  This
+requires configAPPLICATION_ALLOCATED_HEAP to be set to 1 in FreeRTOSConfig.h.
+See http://www.freertos.org/a00111.html for more information. */
+#ifdef __ICC430__
+	__persistent 					/* IAR version. */
+#else
+	#pragma PERSISTENT( ucHeap ) 	/* CCS version. */
+#endif
+uint8_t ucHeap[ configTOTAL_HEAP_SIZE ] = { 0 };
+
+/* Used for maintaining a 32-bit run time stats counter from a 16-bit timer. */
+volatile uint32_t ulRunTimeCounterOverflows = 0;
+
+#pragma PERSISTENT( liscotech )
+const char liscotech[] =
+    "\n"
+    " __     __   _____   ____   ______   _______  _____   _____   __  __ \n" //1
+    "/\\ \\   /\\ \\ /\\  __\\ /\\  _\\ /\\  __ \\ /\\__  __\\/\\  __\\ /\\  __\\ /\\ \\/\\ \\ \n" //2
+    "\\ \\ \\  \\ \\ \\\\ \\ \\_/_\\ \\ \\/ \\ \\ \\ \\ \\\\/_/\\ \\_/\\ \\ \\_/_\\ \\ \\_/ \\ \\ \\_\\ \\\n" //3
+    " \\ \\ \\  \\ \\ \\\\ \\___ \\\\ \\ \\  \\ \\ \\ \\ \\  \\ \\ \\  \\ \\  __\\\\ \\ \\   \\ \\  __ \\ \n" //4
+    "  \\ \\ \\__\\ \\ \\\\/___\\ \\\\ \\ \\__\\ \\ \\_\\ \\  \\ \\ \\  \\ \\ \\_/_\\ \\ \\___\\ \\ \\ \\ \\ \n" //5
+    "   \\ \\___\\\\ \\_\\ /\\____\\\\ \\___\\\\ \\_____\\  \\ \\_\\  \\ \\____\\\\ \\____\\\\ \\_\\ \\_\\ \n" //6
+    "    \\/___/ \\/_/ \\/____/ \\/___/ \\/_____/   \\/_/   \\/____/ \\/____/ \\/_/\\/_/ \n"
+    "BOOT " __DATE__ " " __TIME__ "\n"
+    "\nWelcome to Liscotech EPS-PDU Console v0.1.\n\n";
+
+SemaphoreHandle_t xSohSem = NULL;
+
+// ****************************************************************************
+// List of Functions
+// ****************************************************************************
+void taskInit(void *param);
+
+// ****************************************************************************
+// main function
+// ****************************************************************************
+int main( void )
+{
+    //  # Configure the hardware #  //
+    sysSetup();
+
+    //  # Get all adc measurements #  //
+    xTaskCreate(taskInit,
+                "taskInit",
+                50,
+                0,
+                tskIDLE_PRIORITY,
+                NULL);
+
+    //  # Start Scheduler #  //
+    vTaskStartScheduler();
+
+	return 0;
+}
+
+// ****************************************************************************
+// Task Init
+// @brief Peform system initialization
+// @param none
+// @return none
+// ****************************************************************************
+void taskInit(void *param)
+{
+    //  # Print welcome message #  //
+    printk(liscotech);
+
+    //  # Cross-Task communications variables #  //
+    xSohSem = xSemaphoreCreateBinary();
+    xSemaphoreGive(xSohSem);
+
+    //  # Create Tasks #  //
+    /*xTaskCreate(taskCmdCheck,
+                "taskCheck",
+                configMINIMAL_STACK_SIZE,
+                0,
+                tskIDLE_PRIORITY+3,
+                NULL);*/
+
+    //  # Create Tasks #  //
+    xTaskCreate(taskSoh,
+                "taskSoh",
+                configMINIMAL_STACK_SIZE,
+                0,
+                tskIDLE_PRIORITY+3,
+                NULL);
+
+    //  # Create Tasks #  //
+    xTaskCreate(taskParse,
+                "taskParse",
+                configMINIMAL_STACK_SIZE,
+                0,
+                tskIDLE_PRIORITY+3,
+                NULL);
+
+    //  # Delete itself #  //
+    vTaskDelete(0);
+}
