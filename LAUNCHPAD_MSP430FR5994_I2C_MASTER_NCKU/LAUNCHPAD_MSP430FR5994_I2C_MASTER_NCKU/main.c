@@ -46,7 +46,7 @@
 
 uint8_t byte;
 uint8_t index;
-uint8_t MasterType0[2] = {0xFF, 0xFF};
+uint8_t MasterType0[2] = {0x00, 0x00};
 uint8_t SlaveTypeE0 [0x9D] = {0x00};
 uint8_t SlaveTypeE1 [0x4C] = {0x00};
 uint8_t SlaveTypeE2 [0x24] = {0x00};

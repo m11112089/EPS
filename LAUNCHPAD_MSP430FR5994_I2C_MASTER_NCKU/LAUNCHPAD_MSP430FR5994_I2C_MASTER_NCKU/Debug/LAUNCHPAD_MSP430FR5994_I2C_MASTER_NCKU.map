@@ -1,7 +1,7 @@
 ******************************************************************************
                   MSP430 Linker PC v20.2.0                     
 ******************************************************************************
->> Linked Mon May 27 17:00:48 2024
+>> Linked Fri Jul  5 17:31:30 2024
 
 OUTPUT FILE NAME:   <LAUNCHPAD_MSP430FR5994_I2C_MASTER_NCKU.out>
 ENTRY POINT SYMBOL: "_c_int00_noargs_mpu"  address: 00004246
@@ -20,7 +20,7 @@ MEMORY CONFIGURATION
   RAM                   00001c00   00001000  000003c0  00000c40  RWIX
   LEARAM                00002c00   00000ec8  00000000  00000ec8  RWIX
   LEASTACK              00003ac8   00000138  00000000  00000138  RWIX
-  FRAM                  00004000   0000bf80  000002c8  0000bcb8  RWIX
+  FRAM                  00004000   0000bf80  000002c6  0000bcba  RWIX
   JTAGSIGNATURE         0000ff80   00000004  00000004  00000000  RWIX  ffff 
   BSLSIGNATURE          0000ff84   00000004  00000004  00000000  RWIX  ffff 
   IPESIGNATURE          0000ff88   00000008  00000008  00000000  RWIX  ffff 
@@ -121,12 +121,12 @@ section   page    origin      length       input sections
 
 .binit     0    00004000    00000000     
 
-.cinit     0    0000429a    0000002e     
+.cinit     0    0000429a    0000002c     
                   0000429a    0000000c     (__TI_handler_table)
-                  000042a6    0000000b     (.cinit..data.load) [load image, compression = lzss]
-                  000042b1    00000001     --HOLE-- [fill = 0]
-                  000042b2    00000006     (.cinit..bss.load) [load image, compression = zero_init]
-                  000042b8    00000010     (__TI_cinit_table)
+                  000042a6    00000009     (.cinit..data.load) [load image, compression = lzss]
+                  000042af    00000001     --HOLE-- [fill = 0]
+                  000042b0    00000006     (.cinit..bss.load) [load image, compression = zero_init]
+                  000042b6    00000010     (__TI_cinit_table)
 
 .init_array 
 *          0    00004000    00000000     UNINITIALIZED
@@ -379,16 +379,16 @@ MODULE SUMMARY
        Total:                       328    72        0      
                                                             
        Stack:                       0      0         160    
-       Linker Generated:            0      45        0      
+       Linker Generated:            0      43        0      
     +--+----------------------------+------+---------+---------+
-       Grand Total:                 2016   165       957    
+       Grand Total:                 2016   163       957    
 
 
 LINKER GENERATED COPY TABLES
 
-__TI_cinit_table @ 000042b8 records: 2, size/record: 8, table size: 16
-	.data: load addr=000042a6, load size=0000000b bytes, run addr=00001c00, run size=0000031e bytes, compression=lzss
-	.bss: load addr=000042b2, load size=00000006 bytes, run addr=00001f1e, run size=00000002 bytes, compression=zero_init
+__TI_cinit_table @ 000042b6 records: 2, size/record: 8, table size: 16
+	.data: load addr=000042a6, load size=00000009 bytes, run addr=00001c00, run size=0000031e bytes, compression=lzss
+	.bss: load addr=000042b0, load size=00000006 bytes, run addr=00001f1e, run size=00000002 bytes, compression=zero_init
 
 
 LINKER GENERATED HANDLER TABLE
@@ -1927,8 +1927,8 @@ address   name
 0000015c  WDTCTL_L                                  
 00002c00  __STACK_END                               
 000000a0  __STACK_SIZE                              
-000042b8  __TI_CINIT_Base                           
-000042c8  __TI_CINIT_Limit                          
+000042b6  __TI_CINIT_Base                           
+000042c6  __TI_CINIT_Limit                          
 0000429a  __TI_Handler_Table_Base                   
 000042a6  __TI_Handler_Table_Limit                  
 00004266  __TI_ISR_TRAP                             
@@ -3538,8 +3538,8 @@ address   name
 00004266  __TI_ISR_TRAP                             
 0000429a  __TI_Handler_Table_Base                   
 000042a6  __TI_Handler_Table_Limit                  
-000042b8  __TI_CINIT_Base                           
-000042c8  __TI_CINIT_Limit                          
+000042b6  __TI_CINIT_Base                           
+000042c6  __TI_CINIT_Limit                          
 0000a501  mpu_ctl0_value                            
 0000ffb4  __TI_int18                                
 0000ffb6  __TI_int19                                

@@ -30,7 +30,8 @@ typedef enum {
 } byteControl_t;
 
 typedef enum {
-    RST =                       0xA1,
+    SW_RST =                    0xA1,
+    HW_RST =                    0xA2,
     CLEAR_HK =                  0xB0,
     RESTORE_DEFAULT_CONFIG =    0xB1,
     SET_BAT_HEATER =            0xC1,
