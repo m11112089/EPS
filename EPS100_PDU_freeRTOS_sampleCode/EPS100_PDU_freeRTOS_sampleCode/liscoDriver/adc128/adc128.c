@@ -55,7 +55,7 @@ void adc128Init
             //  @ channel#6 .:. 12V SW1 Current
             //  @ channel#7 .:. 12V SW2 Current
             //  @ channel#8 .:. PCBA Temperature
-            I2C_Master_WriteReg(ADC128_0_ADDR, ADV_CONFIG_REG, adc128_mode0, sizeof(adc128_mode0));
+            I2C_Master_WriteReg(ADC128_0_ADDR, ADV_CONFIG_REG, adc128_mode1, sizeof(adc128_mode1));
             I2C_Master_WriteReg(ADC128_0_ADDR, CONVERSION_RATE_REG, measurement_mode, sizeof(measurement_mode));
             I2C_Master_WriteReg(ADC128_0_ADDR, CONFIG_REG, startADC, sizeof(startADC));
             break;

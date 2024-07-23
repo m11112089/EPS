@@ -34,7 +34,7 @@ functionality in an interrupt. */
 /* Lisco includes. */
 #include <sysSetup.h>
 #include <freeRtosFunctions.h>
-#include <interfaceUart.h>
+#include <msp430_uart.h>
 #include <taskCheck.h>
 
 // ****************************************************************************
@@ -80,6 +80,8 @@ int main( void )
     //  # Configure the hardware #  //
     sysSetup();
 
+    //  # Get all adc measurements #  //
+
     xTaskCreate(taskInit,
                 "taskInit",
                 50,
@@ -89,14 +91,6 @@ int main( void )
 
     //  # Start Scheduler #  //
     vTaskStartScheduler();
-
-    //__bis_SR_register(LPM0_bits | GIE);     // Enter LPM0 w/ interrupts
-    //__no_operation();
-
-    /*while(1) {
-        wait_ms(1000);
-        getAllAdcData();
-    };*/
 
     return 0;
 }

@@ -1,0 +1,105 @@
+/*
+ * sysSetup.c
+ *
+ *  Created on: Oct 17, 2023
+ *      Author: bensh
+ */
+
+// ****************************************************************************
+// List of Includes
+// ****************************************************************************
+#include <sysSetup.h>
+
+// ****************************************************************************
+// See sysSetup.h for details of how to use this function.
+// ****************************************************************************
+void sysSetup( void )
+{
+    //  # Stop Watchdog timer. #  //
+    WDTCTL = WDTPW | WDTHOLD;
+
+    //  # Clock Initialization :: SMCLK = 16MHz #  //
+    initClockTo16MHz(); // Initialize MPS430 Clock
+
+    //  # Set unused pins #  //
+    setUnusedPins();
+
+    //  # Enable MPPT channels #  //
+    mpptEnable(MPPT_X_AXIS, ENABLE_MPPT);
+    mpptEnable(MPPT_Y_AXIS, ENABLE_MPPT);
+    mpptEnable(MPPT_Z_AXIS, ENABLE_MPPT);
+
+    //  # Enable input channels #  //
+    powerInputSwitch(INPUT_X_AXIS, ENABLE_INPUT);
+    powerInputSwitch(INPUT_Y_AXIS, ENABLE_INPUT);
+    powerInputSwitch(INPUT_Z_AXIS, ENABLE_INPUT);
+
+    //  # Enable output channels #  //
+    powerOutputSwitch(CN4_TO_PDU, ENABLE_OUTPUT);
+    powerOutputSwitch(CN3_TO_EXT_DEVICE, DISABLE_OUTPUT);
+
+    //  # Power Path Select #  //
+    powerPathSelect(SWITCH_TO_BATTERIES);
+
+    //  # Disable the GPIO power-on default high-impedance mode. #  //
+    PM5CTL0 &= ~LOCKLPM5;
+
+    //  # UART Initialization #  //
+    uartInit(CN48_A3_uart,
+             BAUDRATE_9600,
+             NO_PARITY,
+             ONE_STOP_BIT);  // Debug
+
+    /*uartInit(CN19_A1_uart,
+             BAUDRATE_9600,
+             NO_PARITY,
+             ONE_STOP_BIT);  // ------
+
+    uartInit(CN47_A2_uart,
+             BAUDRATE_9600,
+             NO_PARITY,
+             ONE_STOP_BIT);  // ------*/
+
+    //  # I2C Initialization #  //
+    i2cInit(ADC_B0_I2C,
+            I2C_BAUDRATE_100KHZ,
+            MASTER_MODE);
+
+    //  # ADC Initialization #  //
+    adc12Init();
+    adc128Init(adc128_0);
+}
+
+// ****************************************************************************
+// See sysSetup.h for details of how to use this function.
+// ****************************************************************************
+void setUnusedPins
+(
+    void
+)
+{
+    //  Some of pins of the MCU will not be used.
+    GPIO_setAsOutputPin( GPIO_PORT_P2, GPIO_PIN7 );
+    GPIO_setAsOutputPin( GPIO_PORT_P4, GPIO_PIN6 | GPIO_PIN7 );
+    GPIO_setAsOutputPin( GPIO_PORT_P5, GPIO_PIN2 | GPIO_PIN3 | GPIO_PIN6 | GPIO_PIN7 );
+    GPIO_setAsOutputPin( GPIO_PORT_P7, GPIO_PIN2 | GPIO_PIN3 | GPIO_PIN7 );
+    GPIO_setAsOutputPin( GPIO_PORT_P8, GPIO_PIN0 | GPIO_PIN1 | GPIO_PIN2 | GPIO_PIN3 );
+
+    GPIO_setOutputLowOnPin( GPIO_PORT_P2, GPIO_PIN7 );
+    GPIO_setOutputLowOnPin( GPIO_PORT_P4, GPIO_PIN6 | GPIO_PIN7 );
+    GPIO_setOutputLowOnPin( GPIO_PORT_P5, GPIO_PIN2 | GPIO_PIN3 | GPIO_PIN6 | GPIO_PIN7 );
+    GPIO_setOutputLowOnPin( GPIO_PORT_P7, GPIO_PIN2 | GPIO_PIN3 | GPIO_PIN7 );
+    GPIO_setOutputLowOnPin( GPIO_PORT_P8, GPIO_PIN0 | GPIO_PIN1 | GPIO_PIN2 | GPIO_PIN3 );
+
+    //  SPI Interface of this board is optional.
+    GPIO_setOutputLowOnPin( GPIO_PORT_P6, GPIO_PIN4 | GPIO_PIN5 | GPIO_PIN6 | GPIO_PIN7 );
+    GPIO_setAsOutputPin( GPIO_PORT_P6, GPIO_PIN4 | GPIO_PIN5 | GPIO_PIN6 | GPIO_PIN7 );
+
+    //  UART1 Interface of this board is optional.
+    GPIO_setOutputLowOnPin( GPIO_PORT_P2, GPIO_PIN5 | GPIO_PIN6 );
+    GPIO_setAsOutputPin( GPIO_PORT_P2, GPIO_PIN5 | GPIO_PIN6 );
+
+    //  UART2 Interface of this board is optional.
+    GPIO_setOutputLowOnPin( GPIO_PORT_P5, GPIO_PIN4 | GPIO_PIN5 );
+    GPIO_setAsOutputPin( GPIO_PORT_P5, GPIO_PIN4 | GPIO_PIN5 );
+}

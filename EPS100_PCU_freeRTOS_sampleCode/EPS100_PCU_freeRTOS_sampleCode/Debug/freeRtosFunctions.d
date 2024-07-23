@@ -2,7 +2,7 @@
 
 freeRtosFunctions.obj: ../freeRtosFunctions.c
 freeRtosFunctions.obj: C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/freeRtosFunctions.h
-freeRtosFunctions.obj: C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/global.h
+freeRtosFunctions.obj: C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/source/global.h
 freeRtosFunctions.obj: C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/tiDriver/driverlib.h
 freeRtosFunctions.obj: C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/tiDriver/inc/hw_memmap.h
 freeRtosFunctions.obj: C:/ti/ccs1000/ccs/ccs_base/msp430/include/msp430.h
@@ -74,13 +74,13 @@ freeRtosFunctions.obj: C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_
 freeRtosFunctions.obj: C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/include/queue.h
 freeRtosFunctions.obj: C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/include/task.h
 freeRtosFunctions.obj: C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/include/list.h
-freeRtosFunctions.obj: C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/pcuUart.h
-freeRtosFunctions.obj: C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/interfaceUart.h
-freeRtosFunctions.obj: C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/global.h
+freeRtosFunctions.obj: C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/source/pcuUart.h
+freeRtosFunctions.obj: C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/liscoDriver/msp430_uart.h
+freeRtosFunctions.obj: C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/source/global.h
 
 ../freeRtosFunctions.c: 
 C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/freeRtosFunctions.h: 
-C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/global.h: 
+C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/source/global.h: 
 C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/tiDriver/driverlib.h: 
 C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/tiDriver/inc/hw_memmap.h: 
 C:/ti/ccs1000/ccs/ccs_base/msp430/include/msp430.h: 
@@ -152,6 +152,6 @@ C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/inc
 C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/include/queue.h: 
 C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/include/task.h: 
 C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/include/list.h: 
-C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/pcuUart.h: 
-C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/interfaceUart.h: 
-C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/global.h: 
+C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/source/pcuUart.h: 
+C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/liscoDriver/msp430_uart.h: 
+C:/Users/bensh/EPS100_PCU_freeRTOS_sampleCode/EPS100_PCU_freeRTOS_sampleCode/source/global.h: 

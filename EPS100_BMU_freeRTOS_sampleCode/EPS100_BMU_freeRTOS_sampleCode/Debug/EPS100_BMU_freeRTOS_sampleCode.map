@@ -1,10 +1,10 @@
 ******************************************************************************
                   MSP430 Linker PC v20.2.0                     
 ******************************************************************************
->> Linked Fri Jan  5 13:33:20 2024
+>> Linked Thu Mar 28 10:17:15 2024
 
 OUTPUT FILE NAME:   <EPS100_BMU_freeRTOS_sampleCode.out>
-ENTRY POINT SYMBOL: "_c_int00_noargs_mpu"  address: 0000459e
+ENTRY POINT SYMBOL: "_c_int00_noargs_mpu"  address: 00004bda
 
 
 MEMORY CONFIGURATION
@@ -17,10 +17,10 @@ MEMORY CONFIGURATION
   INFOC                 00001880   00000080  00000000  00000080  RWIX
   INFOB                 00001900   00000080  00000000  00000080  RWIX
   INFOA                 00001980   00000080  00000000  00000080  RWIX
-  RAM                   00001c00   00001000  000009ba  00000646  RWIX
+  RAM                   00001c00   00001000  00000add  00000523  RWIX
   LEARAM                00002c00   00000ec8  00000000  00000ec8  RWIX
   LEASTACK              00003ac8   00000138  00000000  00000138  RWIX
-  FRAM                  00004000   0000bf80  00000688  0000b8f8  RWIX
+  FRAM                  00004000   0000bf80  00000cbc  0000b2c4  RWIX
   JTAGSIGNATURE         0000ff80   00000004  00000004  00000000  RWIX  ffff 
   BSLSIGNATURE          0000ff84   00000004  00000004  00000000  RWIX  ffff 
   IPESIGNATURE          0000ff88   00000008  00000008  00000000  RWIX  ffff 
@@ -80,7 +80,7 @@ MEMORY CONFIGURATION
   INT53                 0000fffa   00000002  00000002  00000000  RWIX
   INT54                 0000fffc   00000002  00000002  00000000  RWIX
   RESET                 0000fffe   00000002  00000002  00000000  RWIX
-  FRAM2                 00010000   00033ff8  000031f8  00030e00  RWIX
+  FRAM2                 00010000   00033ff8  00004a9a  0002f55e  RWIX
 
 
 SECTION ALLOCATION MAP
@@ -89,51 +89,58 @@ SECTION ALLOCATION MAP
 section   page    origin      length       input sections
 --------  ----  ----------  ----------   ----------------
 .TI.persistent 
-*          0    00004000    0000017c     
-                  00004000    00000080     interfaceI2c.obj (.TI.persistent:ReceiveBuf)
-                  00004080    00000080     interfaceI2c.obj (.TI.persistent:TransmitBuf)
-                  00004100    00000040     taskCheck.obj (.TI.persistent:packetBuffer)
-                  00004140    0000001d     sendTelecmd.obj (.TI.persistent:digitalHkDataPckt)
-                  0000415d    0000001a     sendTelecmd.obj (.TI.persistent:analogHkDataPckt)
-                  00004177    00000005     taskCheck.obj (.TI.persistent)
+*          0    00004000    000004a8     
+                  00004000    000003e4     adc.obj (.TI.persistent:RT_table)
+                  000043e4    00000041     sendTelecmd.obj (.TI.persistent:analogHkDataPckt)
+                  00004425    00000040     taskCheck.obj (.TI.persistent:packetBuffer)
+                  00004465    00000025     sendTelecmd.obj (.TI.persistent:digitalHkDataPckt)
+                  0000448a    00000015     sendTelecmd.obj (.TI.persistent:bmuConfig)
+                  0000449f    00000005     taskCheck.obj (.TI.persistent)
+                  000044a4    00000002     adc.obj (.TI.persistent:adcValue)
+                  000044a6    00000002     adc.obj (.TI.persistent:receiverBuffer)
 
 .binit     0    00004000    00000000     
 
-.cio       0    0000417c    00000000     UNINITIALIZED
+.cio       0    000044a8    00000000     UNINITIALIZED
 
-.sysmem    0    0000417c    00000000     UNINITIALIZED
+.sysmem    0    000044a8    000000a0     
+                  000044a8    00000008     rts430x_lc_rd_eabi.lib : memory.c.obj (.sysmem) [fill = 0]
+                  000044b0    00000098     --HOLE-- [fill = 0]
 
 .ipestruct 
-*          0    00004400    00000000     UNINITIALIZED
+*          0    00004800    00000000     UNINITIALIZED
 
-.ipe       0    00004400    00000000     UNINITIALIZED
+.ipe       0    00004800    00000000     UNINITIALIZED
 
 .ipe_const 
-*          0    00004400    00000000     UNINITIALIZED
+*          0    00004800    00000000     UNINITIALIZED
 
 .ipe:_isr 
-*          0    00004400    00000000     UNINITIALIZED
+*          0    00004800    00000000     UNINITIALIZED
 
-.cinit     0    0000465c    0000002c     
-                  0000465c    0000000c     (__TI_handler_table)
-                  00004668    0000000a     (.cinit..data.load) [load image, compression = lzss]
-                  00004672    00000006     (.cinit..bss.load) [load image, compression = zero_init]
-                  00004678    00000010     (__TI_cinit_table)
+.cinit     0    00004c8e    0000002e     
+                  00004c8e    0000000c     (.cinit..data.load) [load image, compression = lzss]
+                  00004c9a    0000000c     (__TI_handler_table)
+                  00004ca6    00000006     (.cinit..bss.load) [load image, compression = zero_init]
+                  00004cac    00000010     (__TI_cinit_table)
 
 .init_array 
 *          0    00004000    00000000     UNINITIALIZED
 
 .text:_isr 
-*          0    00004400    000001e0     
-                  00004400    000000f8     interfaceI2c.obj (.text:_isr:USCI_B0_ISR)
-                  000044f8    0000006a     serial.obj (.text:_isr:prvUSCI_A0_ISR)
-                  00004562    0000003c     taskCheck.obj (.text:_isr:USCI_A3_ISR)
-                  0000459e    00000020     rts430x_lc_rd_eabi.lib : boot.c.obj (.text:_isr:_c_int00_noargs_mpu)
-                  000045be    00000010     port.obj (.text:_isr:vTickISREntry)
-                  000045ce    0000000a     adc12.obj (.text:_isr:ADC12_ISR)
-                  000045d8    00000008     rts430x_lc_rd_eabi.lib : isr_trap.asm.obj (.text:_isr:__TI_ISR_TRAP)
+*          0    00004800    0000041c     
+                  00004800    000000f8     msp430_i2c.obj (.text:_isr:USCI_B0_ISR)
+                  000048f8    000000f8     msp430_i2c.obj (.text:_isr:USCI_B1_ISR)
+                  000049f0    000000f8     msp430_i2c.obj (.text:_isr:USCI_B2_ISR)
+                  00004ae8    0000006a     serial.obj (.text:_isr:prvUSCI_A0_ISR)
+                  00004b52    0000004c     main.obj (.text:_isr:Timer0_B0_ISR)
+                  00004b9e    0000003c     taskCheck.obj (.text:_isr:USCI_A3_ISR)
+                  00004bda    00000020     rts430x_lc_rd_eabi.lib : boot.c.obj (.text:_isr:_c_int00_noargs_mpu)
+                  00004bfa    00000010     port.obj (.text:_isr:vTickISREntry)
+                  00004c0a    0000000a     msp430_adc12.obj (.text:_isr:ADC12_ISR)
+                  00004c14    00000008     rts430x_lc_rd_eabi.lib : isr_trap.asm.obj (.text:_isr:__TI_ISR_TRAP)
 
-.bss       0    00001c00    000008ca     UNINITIALIZED
+.bss       0    00001c00    000008dc     UNINITIALIZED
                   00001c00    000007d0     heap_4.obj (.bss:ucHeap)
                   000023d0    0000005a     tasks.obj (.bss:pxReadyTasksLists)
                   0000242a    00000012     timers.obj (.bss:xActiveTimerList1)
@@ -143,19 +150,30 @@ section   page    origin      length       input sections
                   00002472    00000012     tasks.obj (.bss:xPendingReadyList)
                   00002484    00000012     tasks.obj (.bss:xSuspendedTaskList)
                   00002496    00000012     tasks.obj (.bss:xTasksWaitingTermination)
-                  000024a8    00000008     serial.obj (.bss)
-                  000024b0    00000008     tasks.obj (.bss)
-                  000024b8    00000008     timers.obj (.bss)
-                  000024c0    00000006     heap_4.obj (.bss:xStart)
-                  000024c6    00000004     (.common:obcUartQueue)
+                  000024a8    00000012     (.common:DAStatus2_Data)
+                  000024ba    00000008     serial.obj (.bss)
+                  000024c2    00000008     tasks.obj (.bss)
+                  000024ca    00000008     timers.obj (.bss)
+                  000024d2    00000006     heap_4.obj (.bss:xStart)
+                  000024d8    00000004     (.common:obcUartQueue)
 
-.data      0    000024ca    00000050     UNINITIALIZED
-                  000024ca    0000002c     tasks.obj (.data)
-                  000024f6    0000000c     timers.obj (.data)
-                  00002502    0000000a     heap_4.obj (.data)
-                  0000250c    00000008     interfaceI2c.obj (.data)
-                  00002514    00000004     main.obj (.data)
-                  00002518    00000002     port.obj (.data)
+.data      0    000024dc    00000161     UNINITIALIZED
+                  000024dc    00000080     msp430_i2c.obj (.data:ReceiveBuf)
+                  0000255c    00000080     msp430_i2c.obj (.data:TransmitBuf)
+                  000025dc    0000002c     tasks.obj (.data)
+                  00002608    0000000c     timers.obj (.data)
+                  00002614    0000000a     heap_4.obj (.data)
+                  0000261e    00000008     msp430_i2c.obj (.data)
+                  00002626    00000006     main.obj (.data)
+                  0000262c    00000002     bq40z50.obj (.data:Cell1Voltage)
+                  0000262e    00000002     bq40z50.obj (.data:Cell2Voltage)
+                  00002630    00000002     bq40z50.obj (.data:Cell3Voltage)
+                  00002632    00000002     bq40z50.obj (.data:Cell4Voltage)
+                  00002634    00000002     bq40z50.obj (.data:CycleCount)
+                  00002636    00000002     bq40z50.obj (.data:pack_current)
+                  00002638    00000002     bq40z50.obj (.data:pack_voltage)
+                  0000263a    00000002     port.obj (.data)
+                  0000263c    00000001     bq40z50.obj (.data:relative_SOC)
 
 .stack     0    00002b60    000000a0     UNINITIALIZED
                   00002b60    00000004     rts430x_lc_rd_eabi.lib : boot.c.obj (.stack)
@@ -183,10 +201,10 @@ EUSCI_B3   0    0000ffba    00000002
                   0000ffba    00000002     rts430x_lc_rd_eabi.lib : int21.asm.obj (.int21)
 
 EUSCI_B2   0    0000ffbc    00000002     
-                  0000ffbc    00000002     rts430x_lc_rd_eabi.lib : int22.asm.obj (.int22)
+                  0000ffbc    00000002     msp430_i2c.obj (.int22)
 
 EUSCI_B1   0    0000ffbe    00000002     
-                  0000ffbe    00000002     rts430x_lc_rd_eabi.lib : int23.asm.obj (.int23)
+                  0000ffbe    00000002     msp430_i2c.obj (.int23)
 
 EUSCI_A3   0    0000ffc0    00000002     
                   0000ffc0    00000002     taskCheck.obj (.int24)
@@ -265,10 +283,10 @@ TIMER0_A0
                   0000ffea    00000002     port.obj (.int45)
 
 ADC12_B    0    0000ffec    00000002     
-                  0000ffec    00000002     adc12.obj (.int46)
+                  0000ffec    00000002     msp430_adc12.obj (.int46)
 
 EUSCI_B0   0    0000ffee    00000002     
-                  0000ffee    00000002     interfaceI2c.obj (.int47)
+                  0000ffee    00000002     msp430_i2c.obj (.int47)
 
 EUSCI_A0   0    0000fff0    00000002     
                   0000fff0    00000002     serial.obj (.int48)
@@ -282,7 +300,7 @@ TIMER0_B1
 
 TIMER0_B0 
 *          0    0000fff6    00000002     
-                  0000fff6    00000002     rts430x_lc_rd_eabi.lib : int51.asm.obj (.int51)
+                  0000fff6    00000002     main.obj (.int51)
 
 COMP_E     0    0000fff8    00000002     
                   0000fff8    00000002     rts430x_lc_rd_eabi.lib : int52.asm.obj (.int52)
@@ -296,151 +314,184 @@ SYSNMI     0    0000fffc    00000002
 .reset     0    0000fffe    00000002     
                   0000fffe    00000002     rts430x_lc_rd_eabi.lib : boot.c.obj (.reset)
 
-.const     0    000045e0    0000007c     
-                  000045e0    00000032     tasks.obj (.const:.string)
-                  00004612    0000001c     gpio.obj (.const:GPIO_PORT_TO_BASE)
-                  0000462e    00000014     main.obj (.const:.string)
-                  00004642    00000010     interfaceUart.obj (.const:$P$T0$1)
-                  00004652    00000008     timers.obj (.const:.string)
-                  0000465a    00000002     tasks.obj (.const)
+.const     0    00004c1c    00000072     
+                  00004c1c    00000032     tasks.obj (.const:.string)
+                  00004c4e    0000001c     gpio.obj (.const:GPIO_PORT_TO_BASE)
+                  00004c6a    00000010     msp430_uart.obj (.const:$P$T0$1)
+                  00004c7a    0000000a     main.obj (.const:.string)
+                  00004c84    00000008     timers.obj (.const:.string)
+                  00004c8c    00000002     tasks.obj (.const)
 
-.text      0    00010000    000031f8     
-                  00010000    0000022a     adc.obj (.text:adc12Read)
-                  0001022a    000001d8     tasks.obj (.text:xTaskIncrementTick)
-                  00010402    0000018c     tasks.obj (.text:xTaskResumeAll)
-                  0001058e    00000182     queue.obj (.text:xQueueReceive)
-                  00010710    00000162     interfaceUart.obj (.text:uartInit)
-                  00010872    0000015a     timers.obj (.text:prvProcessReceivedCommands)
-                  000109cc    0000014c     tasks.obj (.text:xTaskRemoveFromEventList)
-                  00010b18    00000132     tasks.obj (.text:vTaskSwitchContext)
-                  00010c4a    0000012c     interfaceI2c.obj (.text:i2cInit)
-                  00010d76    00000114     batCharger.obj (.text:initBatCharger)
-                  00010e8a    00000106     adc12.obj (.text:configPinAsAdc)
-                  00010f90    000000e4     heap_4.obj (.text:pvPortMalloc)
-                  00011074    000000e2     tasks.obj (.text:prvAddNewTaskToReadyList)
-                  00011156    000000da     tasks.obj (.text:prvInitialiseNewTask)
-                  00011230    000000d6     queue.obj (.text:xQueueGenericReset)
-                  00011306    000000d0     tasks.obj (.text:xTaskPriorityDisinherit)
-                  000113d6    000000c4     tasks.obj (.text:prvAddCurrentTaskToDelayedList)
-                  0001149a    000000b8     taskCheck.obj (.text:cmdUartChecker)
-                  00011552    000000a6     portext.obj (.text)
-                  000115f8    000000a4     tasks.obj (.text:vTaskDelete)
-                  0001169c    000000a4     tasks.obj (.text:xTaskCheckForTimeOut)
-                  00011740    000000a0     queue.obj (.text:prvUnlockQueue)
-                  000117e0    0000009c     queue.obj (.text:xQueueGenericSendFromISR)
-                  0001187c    0000009a     eusci_a_uart.obj (.text:EUSCI_A_UART_init)
-                  00011916    0000009a     queue.obj (.text:prvCopyDataToQueue)
-                  000119b0    00000098     adc12.obj (.text:adc12Init)
-                  00011a48    00000096     adc.obj (.text:getAllAdcData)
-                  00011ade    00000092     heap_4.obj (.text:prvHeapInit)
-                  00011b70    00000088     tasks.obj (.text:xTaskCreate)
-                  00011bf8    00000086     queue.obj (.text:xQueueReceiveFromISR)
-                  00011c7e    0000007e     interfaceUart.obj (.text:uartTransmitData)
-                  00011cfc    0000007c     adc12.obj (.text:adc12ChannelReference)
-                  00011d78    0000007a     timers.obj (.text:prvInsertTimerInActiveList)
-                  00011df2    0000007a     timers.obj (.text:prvProcessTimerOrBlockTask)
-                  00011e6c    00000076     rts430x_lc_rd_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss:__TI_decompress_lzss)
-                  00011ee2    00000072     gpio.obj (.text:GPIO_setAsPeripheralModuleFunctionInputPin)
-                  00011f54    00000070     taskCheck.obj (.text:exeCmd)
-                  00011fc4    00000070     queue.obj (.text:xQueueGenericCreate)
-                  00012034    0000006e     bq25798.obj (.text:setChargerControl0Param)
-                  000120a2    0000006e     bq25798.obj (.text:setMinVsys)
-                  00012110    0000006c     tasks.obj (.text:vTaskPlaceOnEventListRestricted)
-                  0001217c    00000066     heap_4.obj (.text:prvInsertBlockIntoFreeList)
-                  000121e2    00000066     tasks.obj (.text:vTaskStartScheduler)
-                  00012248    00000064     bq25798.obj (.text:setAdcEnable0stat)
-                  000122ac    00000062     tasks.obj (.text:prvInitialiseTaskLists)
-                  0001230e    0000005c     heap_4.obj (.text:vPortFree)
-                  0001236a    0000005a     timers.obj (.text:prvCheckForValidListAndQueue)
-                  000123c4    00000058     bq25798.obj (.text:setTerminationChargeParam)
-                  0001241c    00000058     taskCheck.obj (.text:taskCmdCheck)
-                  00012474    00000056     batCharger.obj (.text:enableCurrentLimiter)
-                  000124ca    00000054     rts430x_lc_rd_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit_hold_wdt:__TI_auto_init_nobinit_nopinit_hold_wdt)
-                  0001251e    00000054     batCharger.obj (.text:enableBatCharger)
-                  00012572    00000054     batCharger.obj (.text:selectShipMode)
-                  000125c6    00000054     list.obj (.text:vListInsert)
-                  0001261a    00000052     interfaceI2c.obj (.text:I2C_Master_WriteReg)
-                  0001266c    00000052     timers.obj (.text:prvReloadTimer)
-                  000126be    00000050     tasks.obj (.text:prvCheckTasksWaitingTermination)
-                  0001270e    00000050     bq25798.obj (.text:setNTCControl1Param)
-                  0001275e    0000004e     queue.obj (.text:vQueueWaitForMessageRestricted)
-                  000127ac    0000004c     timers.obj (.text:prvProcessExpiredTimer)
-                  000127f8    0000004c     bq25798.obj (.text:setAdcControlParam)
-                  00012844    0000004c     timers.obj (.text:xTimerCreateTimerTask)
-                  00012890    00000048     bq25798.obj (.text:setPreChargeParam)
-                  000128d8    00000044     sendTelecmd.obj (.text:setBatVoltageThreshold)
-                  0001291c    00000044     sendTelecmd.obj (.text:setHeaterConfig)
-                  00012960    00000042     sendTelecmd.obj (.text:resetStatistics)
-                  000129a2    00000040     interfaceI2c.obj (.text:I2C_Master_ReadReg_with_timeout)
-                  000129e2    0000003c     sendTelecmd.obj (.text:reInitDevicesCmd)
-                  00012a1e    0000003c     sendTelecmd.obj (.text:sendCmd)
-                  00012a5a    0000003c     bq25798.obj (.text:setRechargeParam)
-                  00012a96    0000003a     clock.obj (.text:initClockTo16MHz)
-                  00012ad0    0000003a     bq25798.obj (.text:setChargerOCP)
-                  00012b0a    0000003a     list.obj (.text:uxListRemove)
-                  00012b44    00000038     timers.obj (.text:prvSampleTimeNow)
-                  00012b7c    00000038     bq25798.obj (.text:setNTCControl0Param)
-                  00012bb4    00000036     sendTelecmd.obj (.text:setMpptConfig)
-                  00012bea    00000034     gpio.obj (.text:GPIO_setAsOutputPin)
-                  00012c1e    00000034     tasks.obj (.text:vTaskDelay)
-                  00012c52    00000032     queue.obj (.text:prvCopyDataFromQueue)
-                  00012c84    00000032     sysSetup.obj (.text:sysSetup)
-                  00012cb6    00000030     main.obj (.text:main)
-                  00012ce6    00000030     tasks.obj (.text:vTaskPlaceOnEventList)
-                  00012d16    0000002e     timers.obj (.text:prvGetNextExpireTime)
-                  00012d44    0000002c     MSPMPU_INIT_LIB_CCS_msp430_large_code_restricted_data.lib : mpu_init.o (.text:__mpu_init)
-                  00012d70    0000002c     queue.obj (.text:prvIsQueueEmpty)
-                  00012d9c    0000002c     timers.obj (.text:prvSwitchTimerLists)
-                  00012dc8    0000002c     main.obj (.text:taskInit)
-                  00012df4    0000002c     list.obj (.text:vListInitialise)
-                  00012e20    0000002a     taskCheck.obj (.text:cmdUartGetByte)
-                  00012e4a    0000002a     queue.obj (.text:prvInitialiseNewQueue)
-                  00012e74    00000028     sendTelecmd.obj (.text:getAdcData)
-                  00012e9c    00000028     tasks.obj (.text:prvResetNextTaskUnblockTime)
-                  00012ec4    00000028     tasks.obj (.text:xTaskGetTickCount)
-                  00012eec    00000026     freeRtosFunctions.obj (.text:vApplicationSetupTimerInterrupt)
-                  00012f12    00000026     list.obj (.text:vListInsertEnd)
-                  00012f38    00000024     rts430x_lc_rd_eabi.lib : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init)
-                  00012f5c    00000024     port.obj (.text:pxPortInitialiseStack)
-                  00012f80    00000024     sendTelecmd.obj (.text:sendDigitalHkdata)
-                  00012fa4    00000022     eusci_a_uart.obj (.text:EUSCI_A_UART_transmitData)
-                  00012fc6    0000001e     adc.obj (.text:adcToMiliVolts)
-                  00012fe4    0000001c     interfaceI2c.obj (.text:CopyArray)
-                  00013000    0000001c     gpio.obj (.text:GPIO_setOutputHighOnPin)
-                  0001301c    0000001c     gpio.obj (.text:GPIO_setOutputLowOnPin)
-                  00013038    0000001c     rts430x_lc_rd_eabi.lib : mult1632_f5hw.asm.obj (.text:__mpyul)
-                  00013054    0000001a     global.obj (.text:wait_ms)
-                  0001306e    00000018     rts430x_lc_rd_eabi.lib : mult16_f5hw.asm.obj (.text)
-                  00013086    00000018     tasks.obj (.text:xTaskGetSchedulerState)
-                  0001309e    00000016     wdt_a.obj (.text:WDT_A_hold)
-                  000130b4    00000016     adc12.obj (.text:adc12Config)
-                  000130ca    00000016     rts430x_lc_rd_eabi.lib : memset.c.obj (.text:memset)
-                  000130e0    00000016     tasks.obj (.text:prvDeleteTCB)
-                  000130f6    00000016     tasks.obj (.text:prvIdleTask)
-                  0001310c    00000016     timers.obj (.text:prvTimerTask)
-                  00013122    00000016     rts430x_lc_rd_eabi.lib : div16u.asm.obj (.text)
-                  00013138    00000014                            : memcpy.c.obj (.text:memcpy)
-                  0001314c    00000014     tasks.obj (.text:vTaskInternalSetTimeOutState)
-                  00013160    00000012     rts430x_lc_rd_eabi.lib : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
-                  00013172    00000010     global.obj (.text:int16ToInt8)
-                  00013182    00000010     rts430x_lc_rd_eabi.lib : lsr32.asm.obj (.text:l_lsr)
-                  00013192    0000000c     sysSetup.obj (.text:_system_pre_init)
-                  0001319e    0000000c     sendTelecmd.obj (.text:initAnalogHkPckt)
-                  000131aa    0000000c     sendTelecmd.obj (.text:initDigitalHkPckt)
-                  000131b6    00000008     errorDetectionCheck.obj (.text:checksumOperation)
-                  000131be    00000008     sendTelecmd.obj (.text:resetCmd)
-                  000131c6    00000008     list.obj (.text:vListInitialiseItem)
-                  000131ce    00000006     eusci_a_uart.obj (.text:EUSCI_A_UART_enable)
-                  000131d4    00000006     rts430x_lc_rd_eabi.lib : exit.c.obj (.text:abort)
-                  000131da    00000006     tasks.obj (.text:uxTaskGetNumberOfTasks)
-                  000131e0    00000006     tasks.obj (.text:vTaskMissedYield)
-                  000131e6    00000006     tasks.obj (.text:vTaskSuspendAll)
-                  000131ec    00000002     rts430x_lc_rd_eabi.lib : startup.c.obj (.text:_system_post_cinit)
-                  000131ee    00000002     freeRtosFunctions.obj (.text:vApplicationIdleHook)
-                  000131f0    00000002     freeRtosFunctions.obj (.text:vApplicationMallocFailedHook)
-                  000131f2    00000002     freeRtosFunctions.obj (.text:vApplicationStackOverflowHook)
-                  000131f4    00000002     freeRtosFunctions.obj (.text:vApplicationTickHook)
-                  000131f6    00000002     freeRtosFunctions.obj (.text:vConfigureTimerForRunTimeStats)
+.text      0    00010000    00004a9a     
+                  00010000    00000466     rts430x_lc_rd_eabi.lib : frcdivd.c.obj (.text:__TI_frcdivd)
+                  00010466    00000306     adc.obj (.text:adc12Read)
+                  0001076c    000002e0     rts430x_lc_rd_eabi.lib : addd.c.obj (.text:__mspabi_addd)
+                  00010a4c    00000280                            : frcmpyd.c.obj (.text:__TI_frcmpyd)
+                  00010ccc    00000266                            : mpyd.c.obj (.text:__mspabi_mpyd)
+                  00010f32    00000248                            : frcaddd.c.obj (.text:__TI_frcaddd)
+                  0001117a    00000222                            : divd.c.obj (.text:__mspabi_divd)
+                  0001139c    000001d8     tasks.obj (.text:xTaskIncrementTick)
+                  00011574    0000018c     tasks.obj (.text:xTaskResumeAll)
+                  00011700    00000182     queue.obj (.text:xQueueReceive)
+                  00011882    00000162     msp430_uart.obj (.text:uartInit)
+                  000119e4    0000015a     timers.obj (.text:prvProcessReceivedCommands)
+                  00011b3e    0000014c     tasks.obj (.text:xTaskRemoveFromEventList)
+                  00011c8a    00000132     rts430x_lc_rd_eabi.lib : fs_add.asm.obj (.text)
+                  00011dbc    00000132     tasks.obj (.text:vTaskSwitchContext)
+                  00011eee    00000106     msp430_adc12.obj (.text:configPinAsAdc)
+                  00011ff4    000000f4     adc.obj (.text:getAllAdcData)
+                  000120e8    000000e4     heap_4.obj (.text:pvPortMalloc)
+                  000121cc    000000e2     tasks.obj (.text:prvAddNewTaskToReadyList)
+                  000122ae    000000da     tasks.obj (.text:prvInitialiseNewTask)
+                  00012388    000000d6     queue.obj (.text:xQueueGenericReset)
+                  0001245e    000000d0     tasks.obj (.text:xTaskPriorityDisinherit)
+                  0001252e    000000ca     adc.obj (.text:adcToMiliVolts_12bits_RT)
+                  000125f8    000000ca     batCharger.obj (.text:batChargerInit)
+                  000126c2    000000c4     tasks.obj (.text:prvAddCurrentTaskToDelayedList)
+                  00012786    000000b8     taskCheck.obj (.text:cmdUartChecker)
+                  0001283e    000000b2     rts430x_lc_rd_eabi.lib : renormd.c.obj (.text:__TI_renormd)
+                  000128f0    000000a6     portext.obj (.text)
+                  00012996    000000a4     tasks.obj (.text:xTaskCheckForTimeOut)
+                  00012a3a    000000a0     queue.obj (.text:prvUnlockQueue)
+                  00012ada    0000009c     queue.obj (.text:xQueueGenericSendFromISR)
+                  00012b76    0000009a     eusci_a_uart.obj (.text:EUSCI_A_UART_init)
+                  00012c10    0000009a     queue.obj (.text:prvCopyDataToQueue)
+                  00012caa    00000098     msp430_adc12.obj (.text:adc12Init)
+                  00012d42    00000094     msp430_i2c.obj (.text:bmu_i2c_init)
+                  00012dd6    00000092     heap_4.obj (.text:prvHeapInit)
+                  00012e68    0000008e     adc.obj (.text:findClosestTemperature)
+                  00012ef6    0000008c     rts430x_lc_rd_eabi.lib : cvtdf.c.obj (.text:__mspabi_cvtdf)
+                  00012f82    00000088     taskCheck.obj (.text:exeCmd)
+                  0001300a    00000088     tasks.obj (.text:xTaskCreate)
+                  00013092    00000086     queue.obj (.text:xQueueReceiveFromISR)
+                  00013118    00000080     rts430x_lc_rd_eabi.lib : fltuld.c.obj (.text:__mspabi_fltuld)
+                  00013198    0000007c     msp430_adc12.obj (.text:adc12ChannelReference)
+                  00013214    0000007a     timers.obj (.text:prvInsertTimerInActiveList)
+                  0001328e    0000007a     timers.obj (.text:prvProcessTimerOrBlockTask)
+                  00013308    00000076     rts430x_lc_rd_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss:__TI_decompress_lzss)
+                  0001337e    00000072     gpio.obj (.text:GPIO_setAsPeripheralModuleFunctionInputPin)
+                  000133f0    00000070     msp430_uart.obj (.text:uartTransmitData)
+                  00013460    00000070     queue.obj (.text:xQueueGenericCreate)
+                  000134d0    0000006e     bq25798.obj (.text:setChargerControl0Param)
+                  0001353e    0000006c     sendTelecmd.obj (.text:restoreConfigCmd)
+                  000135aa    0000006c     tasks.obj (.text:vTaskPlaceOnEventListRestricted)
+                  00013616    00000066     heap_4.obj (.text:prvInsertBlockIntoFreeList)
+                  0001367c    00000066     tasks.obj (.text:vTaskStartScheduler)
+                  000136e2    00000064     rts430x_lc_rd_eabi.lib : cvtfd.c.obj (.text:__mspabi_cvtfd)
+                  00013746    00000064     bq25798.obj (.text:setAdcEnable0stat)
+                  000137aa    00000062     tasks.obj (.text:prvInitialiseTaskLists)
+                  0001380c    00000062     bq25798.obj (.text:setMinVsys)
+                  0001386e    0000005c     heap_4.obj (.text:vPortFree)
+                  000138ca    0000005a     timers.obj (.text:prvCheckForValidListAndQueue)
+                  00013924    0000005a     sysSetup.obj (.text:sysSetup)
+                  0001397e    00000058     bq25798.obj (.text:setTerminationChargeParam)
+                  000139d6    00000056     batHeater.obj (.text:enableBatHeater)
+                  00013a2c    00000056     batCharger.obj (.text:enableCurrentLimiter)
+                  00013a82    00000054     rts430x_lc_rd_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit_hold_wdt:__TI_auto_init_nobinit_nopinit_hold_wdt)
+                  00013ad6    00000054     batMonitor.obj (.text:batMonitorEnable)
+                  00013b2a    00000054     batCharger.obj (.text:enableBatteryCharging)
+                  00013b7e    00000054     batCharger.obj (.text:selectShipMode)
+                  00013bd2    00000054     list.obj (.text:vListInsert)
+                  00013c26    00000052     msp430_i2c.obj (.text:I2C_Master_WriteReg)
+                  00013c78    00000052     timers.obj (.text:prvReloadTimer)
+                  00013cca    00000050     tasks.obj (.text:prvCheckTasksWaitingTermination)
+                  00013d1a    00000050     bq25798.obj (.text:setNTCControl1Param)
+                  00013d6a    0000004e     taskCheck.obj (.text:taskCmdCheck)
+                  00013db8    0000004e     queue.obj (.text:vQueueWaitForMessageRestricted)
+                  00013e06    0000004c     timers.obj (.text:prvProcessExpiredTimer)
+                  00013e52    0000004c     bq25798.obj (.text:setAdcControlParam)
+                  00013e9e    0000004c     timers.obj (.text:xTimerCreateTimerTask)
+                  00013eea    0000004a     rts430x_lc_rd_eabi.lib : fs_cmp.asm.obj (.text)
+                  00013f34    00000048     bq25798.obj (.text:setPreChargeParam)
+                  00013f7c    00000040     msp430_i2c.obj (.text:I2C_Master_ReadReg)
+                  00013fbc    00000040     sendTelecmd.obj (.text:getDigitalHkdata)
+                  00013ffc    00000040     main.obj (.text:main)
+                  0001403c    0000003e     adc.obj (.text:adcToMiliAmperes)
+                  0001407a    0000003e     rts430x_lc_rd_eabi.lib : asr32.asm.obj (.text:l_asr_const)
+                  000140b8    0000003e                            : lsl32.asm.obj (.text:l_lsl_const)
+                  000140f6    0000003e                            : lsr32.asm.obj (.text:l_lsr_const)
+                  00014134    0000003e     sendTelecmd.obj (.text:sendData)
+                  00014172    0000003c     bq25798.obj (.text:setRechargeParam)
+                  000141ae    0000003a     clock.obj (.text:initClockTo16MHz)
+                  000141e8    0000003a     bq25798.obj (.text:setChargerOCP)
+                  00014222    0000003a     list.obj (.text:uxListRemove)
+                  0001425c    00000038     timers.obj (.text:prvSampleTimeNow)
+                  00014294    00000038     bq25798.obj (.text:setNTCControl0Param)
+                  000142cc    00000034     gpio.obj (.text:GPIO_setAsOutputPin)
+                  00014300    00000034     tasks.obj (.text:vTaskDelay)
+                  00014334    00000032     rts430x_lc_rd_eabi.lib : subd.c.obj (.text:__mspabi_subd)
+                  00014366    00000032     queue.obj (.text:prvCopyDataFromQueue)
+                  00014398    00000030     bq40z50.obj (.text:batteryDAStatus2)
+                  000143c8    00000030     tasks.obj (.text:vTaskPlaceOnEventList)
+                  000143f8    0000002e     timers.obj (.text:prvGetNextExpireTime)
+                  00014426    0000002e     sendTelecmd.obj (.text:setChargingConfig)
+                  00014454    0000002c     MSPMPU_INIT_LIB_CCS_msp430_large_code_restricted_data.lib : mpu_init.o (.text:__mpu_init)
+                  00014480    0000002c     bq40z50.obj (.text:batteryCell1Voltage)
+                  000144ac    0000002c     bq40z50.obj (.text:batteryCell2Voltage)
+                  000144d8    0000002c     bq40z50.obj (.text:batteryCell3Voltage)
+                  00014504    0000002c     bq40z50.obj (.text:batteryCell4Voltage)
+                  00014530    0000002c     bq40z50.obj (.text:batteryCycleCount)
+                  0001455c    0000002c     bq40z50.obj (.text:batteryPackCurrent)
+                  00014588    0000002c     bq40z50.obj (.text:batteryPackVoltage)
+                  000145b4    0000002c     bq40z50.obj (.text:batteryRelativeSOC)
+                  000145e0    0000002c     queue.obj (.text:prvIsQueueEmpty)
+                  0001460c    0000002c     timers.obj (.text:prvSwitchTimerLists)
+                  00014638    0000002c     list.obj (.text:vListInitialise)
+                  00014664    0000002a     taskCheck.obj (.text:cmdUartGetByte)
+                  0001468e    0000002a     sendTelecmd.obj (.text:getAdcData)
+                  000146b8    0000002a     queue.obj (.text:prvInitialiseNewQueue)
+                  000146e2    00000028     tasks.obj (.text:prvResetNextTaskUnblockTime)
+                  0001470a    00000028     sendTelecmd.obj (.text:setOperationalMode)
+                  00014732    00000028     tasks.obj (.text:xTaskGetTickCount)
+                  0001475a    00000026     freeRtosFunctions.obj (.text:vApplicationSetupTimerInterrupt)
+                  00014780    00000024     rts430x_lc_rd_eabi.lib : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init)
+                  000147a4    00000024     port.obj (.text:pxPortInitialiseStack)
+                  000147c8    00000024     rts430x_lc_rd_eabi.lib : mult32_f5hw.asm.obj (.text)
+                  000147ec    00000022     eusci_a_uart.obj (.text:EUSCI_A_UART_transmitData)
+                  0001480e    00000022     sendTelecmd.obj (.text:setHeaterConfig)
+                  00014830    00000020     sendTelecmd.obj (.text:getConfigData)
+                  00014850    0000001e     adc.obj (.text:adcToMiliVolts)
+                  0001486e    0000001c     msp430_i2c.obj (.text:CopyArray)
+                  0001488a    0000001c     gpio.obj (.text:GPIO_setOutputHighOnPin)
+                  000148a6    0000001c     gpio.obj (.text:GPIO_setOutputLowOnPin)
+                  000148c2    0000001c     rts430x_lc_rd_eabi.lib : mult1632_f5hw.asm.obj (.text:__mpyul)
+                  000148de    00000018                            : mult16_f5hw.asm.obj (.text)
+                  000148f6    00000018     tasks.obj (.text:xTaskGetSchedulerState)
+                  0001490e    00000016     msp430_adc12.obj (.text:adc12Config)
+                  00014924    00000016     rts430x_lc_rd_eabi.lib : memset.c.obj (.text:memset)
+                  0001493a    00000016     tasks.obj (.text:prvDeleteTCB)
+                  00014950    00000016     tasks.obj (.text:prvIdleTask)
+                  00014966    00000016     timers.obj (.text:prvTimerTask)
+                  0001497c    00000016     rts430x_lc_rd_eabi.lib : div16u.asm.obj (.text)
+                  00014992    00000014     sendTelecmd.obj (.text:clearHkCmd)
+                  000149a6    00000014     rts430x_lc_rd_eabi.lib : memcpy.c.obj (.text:memcpy)
+                  000149ba    00000014     tasks.obj (.text:vTaskInternalSetTimeOutState)
+                  000149ce    00000012     batMonitor.obj (.text:batMonitorInit)
+                  000149e0    00000012     rts430x_lc_rd_eabi.lib : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
+                  000149f2    00000010     global.obj (.text:int16ToInt8)
+                  00014a02    00000010     rts430x_lc_rd_eabi.lib : asr32.asm.obj (.text:l_asr)
+                  00014a12    00000010                            : lsl32.asm.obj (.text:l_lsl)
+                  00014a22    00000010                            : lsr32.asm.obj (.text:l_lsr)
+                  00014a32    0000000c     sendTelecmd.obj (.text:initAnalogHkPckt)
+                  00014a3e    0000000c     sendTelecmd.obj (.text:initDigitalHkPckt)
+                  00014a4a    00000008     errorDetectionCheck.obj (.text:checksumOperation)
+                  00014a52    00000008     list.obj (.text:vListInitialiseItem)
+                  00014a5a    00000006     eusci_a_uart.obj (.text:EUSCI_A_UART_enable)
+                  00014a60    00000006     rts430x_lc_rd_eabi.lib : fltud.c.obj (.text:__mspabi_fltud)
+                  00014a66    00000006                            : exit.c.obj (.text:abort)
+                  00014a6c    00000006     tasks.obj (.text:uxTaskGetNumberOfTasks)
+                  00014a72    00000006     tasks.obj (.text:vTaskMissedYield)
+                  00014a78    00000006     tasks.obj (.text:vTaskSuspendAll)
+                  00014a7e    00000004     rts430x_lc_rd_eabi.lib : pre_init.c.obj (.text:_system_pre_init)
+                  00014a82    00000004     sendTelecmd.obj (.text:resetCmd)
+                  00014a86    00000004     sendTelecmd.obj (.text:setHeaterCmd)
+                  00014a8a    00000004     sendTelecmd.obj (.text:setSohPeriod)
+                  00014a8e    00000002     rts430x_lc_rd_eabi.lib : startup.c.obj (.text:_system_post_cinit)
+                  00014a90    00000002     freeRtosFunctions.obj (.text:vApplicationIdleHook)
+                  00014a92    00000002     freeRtosFunctions.obj (.text:vApplicationMallocFailedHook)
+                  00014a94    00000002     freeRtosFunctions.obj (.text:vApplicationStackOverflowHook)
+                  00014a96    00000002     freeRtosFunctions.obj (.text:vApplicationTickHook)
+                  00014a98    00000002     freeRtosFunctions.obj (.text:vConfigureTimerForRunTimeStats)
 
 MODULE SUMMARY
 
@@ -449,51 +500,57 @@ MODULE SUMMARY
     .\
        heap_4.obj                   568     0         2016   
        portext.obj                  166     0         0      
-       main.obj                     92      20        4      
+       main.obj                     140     12        6      
        freeRtosFunctions.obj        48      0         0      
     +--+----------------------------+-------+---------+---------+
-       Total:                       874     20        2020   
+       Total:                       922     12        2022   
                                                              
     .\freeRTOS\
-       tasks.obj                    3492    52        232    
+       tasks.obj                    3328    52        232    
        queue.obj                    1530    0         0      
        timers.obj                   1082    8         56     
-       list.obj                     232     0         0      
+       list.obj                     194     0         0      
        serial.obj                   106     2         8      
        port.obj                     52      2         2      
     +--+----------------------------+-------+---------+---------+
-       Total:                       6494    64        298    
-                                                             
-    .\liscoAPI\
-       adc.obj                      734     0         0      
-       taskCheck.obj                486     2         73     
-       sendTelecmd.obj              484     0         55     
-       batCharger.obj               530     0         0      
-       sysSetup.obj                 62      0         0      
-       clock.obj                    58      0         0      
-       global.obj                   42      0         0      
-    +--+----------------------------+-------+---------+---------+
-       Total:                       2396    2         128    
+       Total:                       6292    64        298    
                                                              
     .\liscoDriver\
-       interfaceI2c.obj             722     2         264    
-       adc12.obj                    570     2         0      
-       interfaceUart.obj            480     16        0      
+       msp430_i2c.obj               1066    6         264    
+       msp430_adc12.obj             570     2         0      
+       msp430_uart.obj              466     16        0      
+       clock.obj                    58      0         0      
        errorDetectionCheck.obj      8       0         0      
     +--+----------------------------+-------+---------+---------+
-       Total:                       1780    20        264    
+       Total:                       2168    24        264    
                                                              
     .\liscoDriver\bq25798\
-       bq25798.obj                  810     0         0      
+       bq25798.obj                  798     0         0      
     +--+----------------------------+-------+---------+---------+
-       Total:                       810     0         0      
+       Total:                       798     0         0      
+                                                             
+    .\liscoDriver\bq40z50\
+       bq40z50.obj                  400     0         33     
+    +--+----------------------------+-------+---------+---------+
+       Total:                       400     0         33     
+                                                             
+    .\source\
+       adc.obj                      1454    0         1000   
+       sendTelecmd.obj              484     0         123    
+       taskCheck.obj                500     2         73     
+       batCharger.obj               456     0         0      
+       batMonitor.obj               102     0         0      
+       sysSetup.obj                 90      0         0      
+       batHeater.obj                86      0         0      
+       global.obj                   16      0         0      
+    +--+----------------------------+-------+---------+---------+
+       Total:                       3188    2         1196   
                                                              
     .\tiDriver\
        gpio.obj                     222     28        0      
        eusci_a_uart.obj             194     0         0      
-       wdt_a.obj                    22      0         0      
     +--+----------------------------+-------+---------+---------+
-       Total:                       438     28        0      
+       Total:                       416     28        0      
                                                              
     C:\ti\ccs1000\ccs\ccs_base\msp430\lib\FR59xx\MSPMPU_INIT_LIB_CCS_msp430_large_code_restricted_data.lib
        mpu_init.o                   44      0         0      
@@ -501,9 +558,26 @@ MODULE SUMMARY
        Total:                       44      0         0      
                                                              
     C:\ti\ccs1000\ccs\tools\compiler\ti-cgt-msp430_20.2.0.LTS\lib\rts430x_lc_rd_eabi.lib
+       frcdivd.c.obj                1126    0         0      
+       addd.c.obj                   736     0         0      
+       frcmpyd.c.obj                640     0         0      
+       mpyd.c.obj                   614     0         0      
+       frcaddd.c.obj                584     0         0      
+       divd.c.obj                   546     0         0      
+       fs_add.asm.obj               306     0         0      
+       renormd.c.obj                178     0         0      
+       cvtdf.c.obj                  140     0         0      
+       fltuld.c.obj                 128     0         0      
        copy_decompress_lzss.c.obj   118     0         0      
+       cvtfd.c.obj                  100     0         0      
        autoinit.c.obj               84      0         0      
+       asr32.asm.obj                78      0         0      
+       lsl32.asm.obj                78      0         0      
+       lsr32.asm.obj                78      0         0      
+       fs_cmp.asm.obj               74      0         0      
+       subd.c.obj                   50      0         0      
        copy_zero_init.c.obj         36      0         0      
+       mult32_f5hw.asm.obj          36      0         0      
        boot.c.obj                   32      2         0      
        mult1632_f5hw.asm.obj        28      0         0      
        mult16_f5hw.asm.obj          24      0         0      
@@ -511,15 +585,14 @@ MODULE SUMMARY
        memset.c.obj                 22      0         0      
        memcpy.c.obj                 20      0         0      
        copy_decompress_none.c.obj   18      0         0      
-       lsr32.asm.obj                16      0         0      
        isr_trap.asm.obj             8       0         0      
        exit.c.obj                   6       0         0      
+       fltud.c.obj                  6       0         0      
+       pre_init.c.obj               4       0         0      
        int18.asm.obj                0       2         0      
        int19.asm.obj                0       2         0      
        int20.asm.obj                0       2         0      
        int21.asm.obj                0       2         0      
-       int22.asm.obj                0       2         0      
-       int23.asm.obj                0       2         0      
        int25.asm.obj                0       2         0      
        int26.asm.obj                0       2         0      
        int27.asm.obj                0       2         0      
@@ -542,30 +615,30 @@ MODULE SUMMARY
        int44.asm.obj                0       2         0      
        int49.asm.obj                0       2         0      
        int50.asm.obj                0       2         0      
-       int51.asm.obj                0       2         0      
        int52.asm.obj                0       2         0      
        int53.asm.obj                0       2         0      
        int54.asm.obj                0       2         0      
        startup.c.obj                2       0         0      
     +--+----------------------------+-------+---------+---------+
-       Total:                       436     66        0      
+       Total:                       5922    60        0      
                                                              
+       Heap:                        0       0         160    
        Stack:                       0       0         160    
-       Linker Generated:            0       44        0      
+       Linker Generated:            0       46        0      
     +--+----------------------------+-------+---------+---------+
-       Grand Total:                 13272   244       2870   
+       Grand Total:                 20150   236       4133   
 
 
 LINKER GENERATED COPY TABLES
 
-__TI_cinit_table @ 00004678 records: 2, size/record: 8, table size: 16
-	.data: load addr=00004668, load size=0000000a bytes, run addr=000024ca, run size=00000050 bytes, compression=lzss
-	.bss: load addr=00004672, load size=00000006 bytes, run addr=00001c00, run size=000008ca bytes, compression=zero_init
+__TI_cinit_table @ 00004cac records: 2, size/record: 8, table size: 16
+	.data: load addr=00004c8e, load size=0000000c bytes, run addr=000024dc, run size=00000161 bytes, compression=lzss
+	.bss: load addr=00004ca6, load size=00000006 bytes, run addr=00001c00, run size=000008dc bytes, compression=zero_init
 
 
 LINKER GENERATED HANDLER TABLE
 
-__TI_handler_table @ 0000465c records: 3, size/record: 4, table size: 12
+__TI_handler_table @ 00004c9a records: 3, size/record: 4, table size: 12
 	index: 0, handler: __TI_zero_init
 	index: 1, handler: __TI_decompress_lzss
 	index: 2, handler: __TI_decompress_none
@@ -806,7 +879,7 @@ address   name
 00000872  ADC12MEM9                                 
 00000873  ADC12MEM9_H                               
 00000872  ADC12MEM9_L                               
-000045ce  ADC12_ISR                                 
+00004c0a  ADC12_ISR                                 
 000009c0  AESACTL0                                  
 000009c1  AESACTL0_H                                
 000009c0  AESACTL0_L                                
@@ -837,7 +910,7 @@ address   name
 000004bc  BIN2BCD                                   
 000004bd  BIN2BCD_H                                 
 000004bc  BIN2BCD_L                                 
-000131d4  C$$EXIT                                   
+00014a66  C$$EXIT                                   
 0000043e  CAPTIO0CTL                                
 0000043f  CAPTIO0CTL_H                              
 0000043e  CAPTIO0CTL_L                              
@@ -931,7 +1004,13 @@ address   name
 0000016c  CSCTL6                                    
 0000016d  CSCTL6_H                                  
 0000016c  CSCTL6_L                                  
-00012fe4  CopyArray                                 
+0000262c  Cell1Voltage                              
+0000262e  Cell2Voltage                              
+00002630  Cell3Voltage                              
+00002632  Cell4Voltage                              
+0001486e  CopyArray                                 
+00002634  CycleCount                                
+000024a8  DAStatus2_Data                            
 00000510  DMA0CTL                                   
 00000511  DMA0CTL_H                                 
 00000510  DMA0CTL_L                                 
@@ -1019,9 +1098,9 @@ address   name
 0000050e  DMAIV                                     
 0000050f  DMAIV_H                                   
 0000050e  DMAIV_L                                   
-000131ce  EUSCI_A_UART_enable                       
-0001187c  EUSCI_A_UART_init                         
-00012fa4  EUSCI_A_UART_transmitData                 
+00014a5a  EUSCI_A_UART_enable                       
+00012b76  EUSCI_A_UART_init                         
+000147ec  EUSCI_A_UART_transmitData                 
 00000140  FRCTL0                                    
 00000141  FRCTL0_H                                  
 00000140  FRCTL0_L                                  
@@ -1031,12 +1110,12 @@ address   name
 00000146  GCCTL1                                    
 00000147  GCCTL1_H                                  
 00000146  GCCTL1_L                                  
-00012bea  GPIO_setAsOutputPin                       
-00011ee2  GPIO_setAsPeripheralModuleFunctionInputPin
-00013000  GPIO_setOutputHighOnPin                   
-0001301c  GPIO_setOutputLowOnPin                    
-000129a2  I2C_Master_ReadReg_with_timeout           
-0001261a  I2C_Master_WriteReg                       
+000142cc  GPIO_setAsOutputPin                       
+0001337e  GPIO_setAsPeripheralModuleFunctionInputPin
+0001488a  GPIO_setOutputHighOnPin                   
+000148a6  GPIO_setOutputLowOnPin                    
+00013f7c  I2C_Master_ReadReg                        
+00013c26  I2C_Master_WriteReg                       
 00000a80  LEACAP                                    
 00000a82  LEACAPH                                   
 00000a80  LEACAPL                                   
@@ -1163,7 +1242,7 @@ address   name
 000004c2  MPYS_L                                    
 000004c1  MPY_H                                     
 000004c0  MPY_L                                     
-0000250c  MasterMode                                
+0000261e  MasterMode                                
 000004c8  OP2                                       
 000004e2  OP2H                                      
 000004e3  OP2H_H                                    
@@ -1277,19 +1356,6 @@ address   name
 0000026b  P8SEL0                                    
 0000026d  P8SEL1                                    
 00000277  P8SELC                                    
-00000284  P9DIR                                     
-0000029a  P9IE                                      
-00000298  P9IES                                     
-0000029c  P9IFG                                     
-00000280  P9IN                                      
-0000028e  P9IV                                      
-0000028f  P9IV_H                                    
-0000028e  P9IV_L                                    
-00000282  P9OUT                                     
-00000286  P9REN                                     
-0000028a  P9SEL0                                    
-0000028c  P9SEL1                                    
-00000296  P9SELC                                    
 00000204  PADIR                                     
 00000205  PADIR_H                                   
 00000204  PADIR_L                                   
@@ -1410,36 +1476,6 @@ address   name
 00000276  PDSELC                                    
 00000277  PDSELC_H                                  
 00000276  PDSELC_L                                  
-00000284  PEDIR                                     
-00000285  PEDIR_H                                   
-00000284  PEDIR_L                                   
-0000029a  PEIE                                      
-00000298  PEIES                                     
-00000299  PEIES_H                                   
-00000298  PEIES_L                                   
-0000029b  PEIE_H                                    
-0000029a  PEIE_L                                    
-0000029c  PEIFG                                     
-0000029d  PEIFG_H                                   
-0000029c  PEIFG_L                                   
-00000280  PEIN                                      
-00000281  PEIN_H                                    
-00000280  PEIN_L                                    
-00000282  PEOUT                                     
-00000283  PEOUT_H                                   
-00000282  PEOUT_L                                   
-00000286  PEREN                                     
-00000287  PEREN_H                                   
-00000286  PEREN_L                                   
-0000028a  PESEL0                                    
-0000028b  PESEL0_H                                  
-0000028a  PESEL0_L                                  
-0000028c  PESEL1                                    
-0000028d  PESEL1_H                                  
-0000028c  PESEL1_L                                  
-00000296  PESELC                                    
-00000297  PESELC_H                                  
-00000296  PESELC_L                                  
 00000324  PJDIR                                     
 00000325  PJDIR_H                                   
 00000324  PJDIR_L                                   
@@ -1548,9 +1584,10 @@ address   name
 000004b6  RTCYEAR                                   
 000004b7  RTCYEAR_H                                 
 000004b6  RTCYEAR_L                                 
-0000250f  RXByteCtr                                 
-00004000  ReceiveBuf                                
-00002510  ReceiveIndex                              
+00004000  RT_table                                  
+00002621  RXByteCtr                                 
+000024dc  ReceiveBuf                                
+00002622  ReceiveIndex                              
 00000100  SFRIE1                                    
 00000101  SFRIE1_H                                  
 00000100  SFRIE1_L                                  
@@ -1782,10 +1819,11 @@ address   name
 000003d0  TB0R                                      
 000003d1  TB0R_H                                    
 000003d0  TB0R_L                                    
-00002511  TXByteCtr                                 
-00004080  TransmitBuf                               
-00002512  TransmitIndex                             
-0000250e  TransmitRegAddr                           
+00002623  TXByteCtr                                 
+00004b52  Timer0_B0_ISR                             
+0000255c  TransmitBuf                               
+00002624  TransmitIndex                             
+00002620  TransmitRegAddr                           
 000005d0  UCA0ABCTL                                 
 000005d1  UCA0ABCTL_H                               
 000005d0  UCA0ABCTL_L                               
@@ -2134,22 +2172,27 @@ address   name
 0000070e  UCB3TXBUF                                 
 0000070f  UCB3TXBUF_H                               
 0000070e  UCB3TXBUF_L                               
-00004562  USCI_A3_ISR                               
-00004400  USCI_B0_ISR                               
+00004b9e  USCI_A3_ISR                               
+00004800  USCI_B0_ISR                               
+000048f8  USCI_B1_ISR                               
+000049f0  USCI_B2_ISR                               
 0000015c  WDTCTL                                    
 0000015d  WDTCTL_H                                  
 0000015c  WDTCTL_L                                  
-0001309e  WDT_A_hold                                
 00002c00  __STACK_END                               
 000000a0  __STACK_SIZE                              
-00004678  __TI_CINIT_Base                           
-00004688  __TI_CINIT_Limit                          
-0000465c  __TI_Handler_Table_Base                   
-00004668  __TI_Handler_Table_Limit                  
-000045d8  __TI_ISR_TRAP                             
-000124ca  __TI_auto_init_nobinit_nopinit_hold_wdt   
-00011e6c  __TI_decompress_lzss                      
-00013160  __TI_decompress_none                      
+000000a0  __SYSMEM_SIZE                             
+00004cac  __TI_CINIT_Base                           
+00004cbc  __TI_CINIT_Limit                          
+00004c9a  __TI_Handler_Table_Base                   
+00004ca6  __TI_Handler_Table_Limit                  
+00004c14  __TI_ISR_TRAP                             
+00013a82  __TI_auto_init_nobinit_nopinit_hold_wdt   
+00013308  __TI_decompress_lzss                      
+000149e0  __TI_decompress_none                      
+00010f32  __TI_frcaddd                              
+00010000  __TI_frcdivd                              
+00010a4c  __TI_frcmpyd                              
 0000ffb4  __TI_int18                                
 0000ffb6  __TI_int19                                
 0000ffb8  __TI_int20                                
@@ -2190,137 +2233,219 @@ address   name
 ffffffff  __TI_pprof_out_hndl                       
 ffffffff  __TI_prof_data_size                       
 ffffffff  __TI_prof_data_start                      
-00012f38  __TI_zero_init                            
+0001283e  __TI_renormd                              
+00014780  __TI_zero_init                            
 ffffffff  __c_args__                                
 00000001  __mpu_enable                              
-00012d44  __mpu_init                                
-00013122  __mspabi_divu                             
-0001306e  __mspabi_mpyi_f5hw                        
-00013038  __mspabi_mpyul_f5hw                       
-00013122  __mspabi_remu                             
-00013182  __mspabi_srll                             
-0000459e  _c_int00_noargs_mpu                       
+00014454  __mpu_init                                
+0001076c  __mspabi_addd                             
+00011c90  __mspabi_addf                             
+00013eea  __mspabi_cmpf                             
+00012ef6  __mspabi_cvtdf                            
+000136e2  __mspabi_cvtfd                            
+0001117a  __mspabi_divd                             
+0001497c  __mspabi_divu                             
+00014a60  __mspabi_fltud                            
+00013118  __mspabi_fltuld                           
+00010ccc  __mspabi_mpyd                             
+000148de  __mspabi_mpyi_f5hw                        
+000147c8  __mspabi_mpyl_f5hw                        
+000148c2  __mspabi_mpyul_f5hw                       
+0001497c  __mspabi_remu                             
+00014a12  __mspabi_slll                             
+000140f0  __mspabi_slll_1                           
+000140cc  __mspabi_slll_10                          
+000140c8  __mspabi_slll_11                          
+000140c4  __mspabi_slll_12                          
+000140c0  __mspabi_slll_13                          
+000140bc  __mspabi_slll_14                          
+000140b8  __mspabi_slll_15                          
+000140ec  __mspabi_slll_2                           
+000140e8  __mspabi_slll_3                           
+000140e4  __mspabi_slll_4                           
+000140e0  __mspabi_slll_5                           
+000140dc  __mspabi_slll_6                           
+000140d8  __mspabi_slll_7                           
+000140d4  __mspabi_slll_8                           
+000140d0  __mspabi_slll_9                           
+00014a02  __mspabi_sral                             
+000140b2  __mspabi_sral_1                           
+0001408e  __mspabi_sral_10                          
+0001408a  __mspabi_sral_11                          
+00014086  __mspabi_sral_12                          
+00014082  __mspabi_sral_13                          
+0001407e  __mspabi_sral_14                          
+0001407a  __mspabi_sral_15                          
+000140ae  __mspabi_sral_2                           
+000140aa  __mspabi_sral_3                           
+000140a6  __mspabi_sral_4                           
+000140a2  __mspabi_sral_5                           
+0001409e  __mspabi_sral_6                           
+0001409a  __mspabi_sral_7                           
+00014096  __mspabi_sral_8                           
+00014092  __mspabi_sral_9                           
+00014a22  __mspabi_srll                             
+0001412e  __mspabi_srll_1                           
+0001410a  __mspabi_srll_10                          
+00014106  __mspabi_srll_11                          
+00014102  __mspabi_srll_12                          
+000140fe  __mspabi_srll_13                          
+000140fa  __mspabi_srll_14                          
+000140f6  __mspabi_srll_15                          
+0001412a  __mspabi_srll_2                           
+00014126  __mspabi_srll_3                           
+00014122  __mspabi_srll_4                           
+0001411e  __mspabi_srll_5                           
+0001411a  __mspabi_srll_6                           
+00014116  __mspabi_srll_7                           
+00014112  __mspabi_srll_8                           
+0001410e  __mspabi_srll_9                           
+00014334  __mspabi_subd                             
+00011c8a  __mspabi_subf                             
+00004bda  _c_int00_noargs_mpu                       
 0000fffe  _reset_vector                             
 00002b60  _stack                                    
-000131ec  _system_post_cinit                        
-00013192  _system_pre_init                          
-000131d4  abort                                     
-00011cfc  adc12ChannelReference                     
-000130b4  adc12Config                               
-000119b0  adc12Init                                 
-00010000  adc12Read                                 
-00012fc6  adcToMiliVolts                            
-0000415d  analogHkDataPckt                          
-00004177  byte                                      
-000131b6  checksumOperation                         
-0001149a  cmdUartChecker                            
-00012e20  cmdUartGetByte                            
-00010e8a  configPinAsAdc                            
-00004140  digitalHkDataPckt                         
-0001251e  enableBatCharger                          
-00012474  enableCurrentLimiter                      
-00011f54  exeCmd                                    
-00004400  fram_ipe_end                              
-00004400  fram_ipe_start                            
+000044a8  _sys_memory                               
+00014a8e  _system_post_cinit                        
+00014a7e  _system_pre_init                          
+00014a66  abort                                     
+00013198  adc12ChannelReference                     
+0001490e  adc12Config                               
+00012caa  adc12Init                                 
+00010466  adc12Read                                 
+0001403c  adcToMiliAmperes                          
+00014850  adcToMiliVolts                            
+0001252e  adcToMiliVolts_12bits_RT                  
+000044a4  adcValue                                  
+000043e4  analogHkDataPckt                          
+000125f8  batChargerInit                            
+00013ad6  batMonitorEnable                          
+000149ce  batMonitorInit                            
+00014480  batteryCell1Voltage                       
+000144ac  batteryCell2Voltage                       
+000144d8  batteryCell3Voltage                       
+00014504  batteryCell4Voltage                       
+00014530  batteryCycleCount                         
+00014398  batteryDAStatus2                          
+0001455c  batteryPackCurrent                        
+00014588  batteryPackVoltage                        
+000145b4  batteryRelativeSOC                        
+0000448a  bmuConfig                                 
+00012d42  bmu_i2c_init                              
+0000449f  byte                                      
+00014a4a  checksumOperation                         
+00014992  clearHkCmd                                
+00012786  cmdUartChecker                            
+00014664  cmdUartGetByte                            
+00011eee  configPinAsAdc                            
+00004465  digitalHkDataPckt                         
+000139d6  enableBatHeater                           
+00013b2a  enableBatteryCharging                     
+00013a2c  enableCurrentLimiter                      
+00012f82  exeCmd                                    
+00012e68  findClosestTemperature                    
+00004800  fram_ipe_end                              
+00004800  fram_ipe_start                            
 00004000  fram_rw_start                             
-00004400  fram_rx_start                             
-00012e74  getAdcData                                
-00011a48  getAllAdcData                             
-00010c4a  i2cInit                                   
-0001319e  initAnalogHkPckt                          
-00010d76  initBatCharger                            
-00012a96  initClockTo16MHz                          
-000131aa  initDigitalHkPckt                         
-00013172  int16ToInt8                               
-00012cb6  main                                      
-00013138  memcpy                                    
-000130ca  memset                                    
+00004800  fram_rx_start                             
+0001468e  getAdcData                                
+00011ff4  getAllAdcData                             
+00014830  getConfigData                             
+00013fbc  getDigitalHkdata                          
+00014a32  initAnalogHkPckt                          
+000141ae  initClockTo16MHz                          
+00014a3e  initDigitalHkPckt                         
+000149f2  int16ToInt8                               
+00013ffc  main                                      
+000149a6  memcpy                                    
+00014924  memset                                    
 0000a501  mpu_ctl0_value                            
 00001513  mpu_sam_value                             
-00000440  mpu_segment_border1                       
-00000440  mpu_segment_border2                       
-00004178  obcUartByteCtrl                           
-0000417b  obcUartDataIndex                          
-00004179  obcUartLenCtrl                            
-0000417a  obcUartPcktChecksum                       
-000024c6  obcUartQueue                              
-00004100  packetBuffer                              
-000044f8  prvUSCI_A0_ISR                            
-00010f90  pvPortMalloc                              
-000024ca  pxCurrentTCB                              
-00012f5c  pxPortInitialiseStack                     
-000129e2  reInitDevicesCmd                          
-000131be  resetCmd                                  
-00012960  resetStatistics                           
-00002513  rx_val                                    
-00012572  selectShipMode                            
-00012a1e  sendCmd                                   
-00012f80  sendDigitalHkdata                         
-000127f8  setAdcControlParam                        
-00012248  setAdcEnable0stat                         
-000128d8  setBatVoltageThreshold                    
-00012034  setChargerControl0Param                   
-00012ad0  setChargerOCP                             
-0001291c  setHeaterConfig                           
-000120a2  setMinVsys                                
-00012bb4  setMpptConfig                             
-00012b7c  setNTCControl0Param                       
-0001270e  setNTCControl1Param                       
-00012890  setPreChargeParam                         
-00012a5a  setRechargeParam                          
-000123c4  setTerminationChargeParam                 
-00012c84  sysSetup                                  
-0001241c  taskCmdCheck                              
-00012dc8  taskInit                                  
-00010710  uartInit                                  
-00011c7e  uartTransmitData                          
-00002514  ulRunTimeCounterOverflows                 
-00002518  usCriticalNesting                         
-00012b0a  uxListRemove                              
-000131da  uxTaskGetNumberOfTasks                    
-0000465a  uxTopUsedPriority                         
-000131ee  vApplicationIdleHook                      
-000131f0  vApplicationMallocFailedHook              
-00012eec  vApplicationSetupTimerInterrupt           
-000131f2  vApplicationStackOverflowHook             
-000131f4  vApplicationTickHook                      
-000131f6  vConfigureTimerForRunTimeStats            
-00012df4  vListInitialise                           
-000131c6  vListInitialiseItem                       
-000125c6  vListInsert                               
-00012f12  vListInsertEnd                            
-00011582  vPortCooperativeTickISR                   
-0001230e  vPortFree                                 
-00011552  vPortPreemptiveTickISR                    
-00012eec  vPortSetupTimerInterrupt                  
-000115ae  vPortYield                                
-0001275e  vQueueWaitForMessageRestricted            
-00012c1e  vTaskDelay                                
-000115f8  vTaskDelete                               
-0001314c  vTaskInternalSetTimeOutState              
-000131e0  vTaskMissedYield                          
-00012ce6  vTaskPlaceOnEventList                     
-00012110  vTaskPlaceOnEventListRestricted           
-000121e2  vTaskStartScheduler                       
-000131e6  vTaskSuspendAll                           
-00010b18  vTaskSwitchContext                        
-000045be  vTickISREntry                             
-00013054  wait_ms                                   
-000115de  xPortStartScheduler                       
-00011fc4  xQueueGenericCreate                       
-00011230  xQueueGenericReset                        
-000117e0  xQueueGenericSendFromISR                  
-0001058e  xQueueReceive                             
-00011bf8  xQueueReceiveFromISR                      
-0001169c  xTaskCheckForTimeOut                      
-00011b70  xTaskCreate                               
-00013086  xTaskGetSchedulerState                    
-00012ec4  xTaskGetTickCount                         
-0001022a  xTaskIncrementTick                        
-00011306  xTaskPriorityDisinherit                   
-000109cc  xTaskRemoveFromEventList                  
-00010402  xTaskResumeAll                            
-00012844  xTimerCreateTimerTask                     
+00000480  mpu_segment_border1                       
+00000480  mpu_segment_border2                       
+000044a0  obcUartByteCtrl                           
+000044a3  obcUartDataIndex                          
+000044a1  obcUartLenCtrl                            
+000044a2  obcUartPcktChecksum                       
+000024d8  obcUartQueue                              
+00002636  pack_current                              
+00002638  pack_voltage                              
+00004425  packetBuffer                              
+00004ae8  prvUSCI_A0_ISR                            
+000120e8  pvPortMalloc                              
+000025dc  pxCurrentTCB                              
+000147a4  pxPortInitialiseStack                     
+000044a6  receiverBuffer                            
+0000263c  relative_SOC                              
+00014a82  resetCmd                                  
+0001353e  restoreConfigCmd                          
+00002625  rx_val                                    
+00013b7e  selectShipMode                            
+00014134  sendData                                  
+00013e52  setAdcControlParam                        
+00013746  setAdcEnable0stat                         
+000134d0  setChargerControl0Param                   
+000141e8  setChargerOCP                             
+00014426  setChargingConfig                         
+00014a86  setHeaterCmd                              
+0001480e  setHeaterConfig                           
+0001380c  setMinVsys                                
+00014294  setNTCControl0Param                       
+00013d1a  setNTCControl1Param                       
+0001470a  setOperationalMode                        
+00013f34  setPreChargeParam                         
+00014172  setRechargeParam                          
+00014a8a  setSohPeriod                              
+0001397e  setTerminationChargeParam                 
+00013924  sysSetup                                  
+00013d6a  taskCmdCheck                              
+0000262a  timerCounter                              
+00011882  uartInit                                  
+000133f0  uartTransmitData                          
+00002626  ulRunTimeCounterOverflows                 
+0000263a  usCriticalNesting                         
+00014222  uxListRemove                              
+00014a6c  uxTaskGetNumberOfTasks                    
+00004c8c  uxTopUsedPriority                         
+00014a90  vApplicationIdleHook                      
+00014a92  vApplicationMallocFailedHook              
+0001475a  vApplicationSetupTimerInterrupt           
+00014a94  vApplicationStackOverflowHook             
+00014a96  vApplicationTickHook                      
+00014a98  vConfigureTimerForRunTimeStats            
+00014638  vListInitialise                           
+00014a52  vListInitialiseItem                       
+00013bd2  vListInsert                               
+00012920  vPortCooperativeTickISR                   
+0001386e  vPortFree                                 
+000128f0  vPortPreemptiveTickISR                    
+0001475a  vPortSetupTimerInterrupt                  
+0001294c  vPortYield                                
+00013db8  vQueueWaitForMessageRestricted            
+00014300  vTaskDelay                                
+000149ba  vTaskInternalSetTimeOutState              
+00014a72  vTaskMissedYield                          
+000143c8  vTaskPlaceOnEventList                     
+000135aa  vTaskPlaceOnEventListRestricted           
+0001367c  vTaskStartScheduler                       
+00014a78  vTaskSuspendAll                           
+00011dbc  vTaskSwitchContext                        
+00004bfa  vTickISREntry                             
+0001297c  xPortStartScheduler                       
+00013460  xQueueGenericCreate                       
+00012388  xQueueGenericReset                        
+00012ada  xQueueGenericSendFromISR                  
+00011700  xQueueReceive                             
+00013092  xQueueReceiveFromISR                      
+00012996  xTaskCheckForTimeOut                      
+0001300a  xTaskCreate                               
+000148f6  xTaskGetSchedulerState                    
+00014732  xTaskGetTickCount                         
+0001139c  xTaskIncrementTick                        
+0001245e  xTaskPriorityDisinherit                   
+00011b3e  xTaskRemoveFromEventList                  
+00011574  xTaskResumeAll                            
+00013e9e  xTimerCreateTimerTask                     
 
 
 GLOBAL SYMBOLS: SORTED BY Symbol Address 
@@ -2329,6 +2454,7 @@ address   name
 -------   ----                                      
 00000001  __mpu_enable                              
 000000a0  __STACK_SIZE                              
+000000a0  __SYSMEM_SIZE                             
 00000100  SFRIE1                                    
 00000100  SFRIE1_L                                  
 00000101  SFRIE1_H                                  
@@ -2649,49 +2775,6 @@ address   name
 0000027e  P8IV                                      
 0000027e  P8IV_L                                    
 0000027f  P8IV_H                                    
-00000280  P9IN                                      
-00000280  PEIN                                      
-00000280  PEIN_L                                    
-00000281  PEIN_H                                    
-00000282  P9OUT                                     
-00000282  PEOUT                                     
-00000282  PEOUT_L                                   
-00000283  PEOUT_H                                   
-00000284  P9DIR                                     
-00000284  PEDIR                                     
-00000284  PEDIR_L                                   
-00000285  PEDIR_H                                   
-00000286  P9REN                                     
-00000286  PEREN                                     
-00000286  PEREN_L                                   
-00000287  PEREN_H                                   
-0000028a  P9SEL0                                    
-0000028a  PESEL0                                    
-0000028a  PESEL0_L                                  
-0000028b  PESEL0_H                                  
-0000028c  P9SEL1                                    
-0000028c  PESEL1                                    
-0000028c  PESEL1_L                                  
-0000028d  PESEL1_H                                  
-0000028e  P9IV                                      
-0000028e  P9IV_L                                    
-0000028f  P9IV_H                                    
-00000296  P9SELC                                    
-00000296  PESELC                                    
-00000296  PESELC_L                                  
-00000297  PESELC_H                                  
-00000298  P9IES                                     
-00000298  PEIES                                     
-00000298  PEIES_L                                   
-00000299  PEIES_H                                   
-0000029a  P9IE                                      
-0000029a  PEIE                                      
-0000029a  PEIE_L                                    
-0000029b  PEIE_H                                    
-0000029c  P9IFG                                     
-0000029c  PEIFG                                     
-0000029c  PEIFG_L                                   
-0000029d  PEIFG_H                                   
 00000320  PJIN                                      
 00000320  PJIN_L                                    
 00000321  PJIN_H                                    
@@ -2856,8 +2939,6 @@ address   name
 0000043f  CAPTIO0CTL_H                              
 00000440  TA3CTL                                    
 00000440  TA3CTL_L                                  
-00000440  mpu_segment_border1                       
-00000440  mpu_segment_border2                       
 00000441  TA3CTL_H                                  
 00000442  TA3CCTL0                                  
 00000442  TA3CCTL0_L                                
@@ -2883,6 +2964,8 @@ address   name
 0000047e  CAPTIO1CTL                                
 0000047e  CAPTIO1CTL_L                              
 0000047f  CAPTIO1CTL_H                              
+00000480  mpu_segment_border1                       
+00000480  mpu_segment_border2                       
 000004a0  RTCCTL0                                   
 000004a0  RTCCTL0_L                                 
 000004a1  RTCCTL0_H                                 
@@ -3874,45 +3957,63 @@ address   name
 00000afc  LEAIVL                                    
 00000afe  LEAIVH                                    
 00001513  mpu_sam_value                             
-000024c6  obcUartQueue                              
-000024ca  pxCurrentTCB                              
-0000250c  MasterMode                                
-0000250e  TransmitRegAddr                           
-0000250f  RXByteCtr                                 
-00002510  ReceiveIndex                              
-00002511  TXByteCtr                                 
-00002512  TransmitIndex                             
-00002513  rx_val                                    
-00002514  ulRunTimeCounterOverflows                 
-00002518  usCriticalNesting                         
+000024a8  DAStatus2_Data                            
+000024d8  obcUartQueue                              
+000024dc  ReceiveBuf                                
+0000255c  TransmitBuf                               
+000025dc  pxCurrentTCB                              
+0000261e  MasterMode                                
+00002620  TransmitRegAddr                           
+00002621  RXByteCtr                                 
+00002622  ReceiveIndex                              
+00002623  TXByteCtr                                 
+00002624  TransmitIndex                             
+00002625  rx_val                                    
+00002626  ulRunTimeCounterOverflows                 
+0000262a  timerCounter                              
+0000262c  Cell1Voltage                              
+0000262e  Cell2Voltage                              
+00002630  Cell3Voltage                              
+00002632  Cell4Voltage                              
+00002634  CycleCount                                
+00002636  pack_current                              
+00002638  pack_voltage                              
+0000263a  usCriticalNesting                         
+0000263c  relative_SOC                              
 00002b60  _stack                                    
 00002c00  __STACK_END                               
-00004000  ReceiveBuf                                
+00004000  RT_table                                  
 00004000  fram_rw_start                             
-00004080  TransmitBuf                               
-00004100  packetBuffer                              
-00004140  digitalHkDataPckt                         
-0000415d  analogHkDataPckt                          
-00004177  byte                                      
-00004178  obcUartByteCtrl                           
-00004179  obcUartLenCtrl                            
-0000417a  obcUartPcktChecksum                       
-0000417b  obcUartDataIndex                          
-00004400  USCI_B0_ISR                               
-00004400  fram_ipe_end                              
-00004400  fram_ipe_start                            
-00004400  fram_rx_start                             
-000044f8  prvUSCI_A0_ISR                            
-00004562  USCI_A3_ISR                               
-0000459e  _c_int00_noargs_mpu                       
-000045be  vTickISREntry                             
-000045ce  ADC12_ISR                                 
-000045d8  __TI_ISR_TRAP                             
-0000465a  uxTopUsedPriority                         
-0000465c  __TI_Handler_Table_Base                   
-00004668  __TI_Handler_Table_Limit                  
-00004678  __TI_CINIT_Base                           
-00004688  __TI_CINIT_Limit                          
+000043e4  analogHkDataPckt                          
+00004425  packetBuffer                              
+00004465  digitalHkDataPckt                         
+0000448a  bmuConfig                                 
+0000449f  byte                                      
+000044a0  obcUartByteCtrl                           
+000044a1  obcUartLenCtrl                            
+000044a2  obcUartPcktChecksum                       
+000044a3  obcUartDataIndex                          
+000044a4  adcValue                                  
+000044a6  receiverBuffer                            
+000044a8  _sys_memory                               
+00004800  USCI_B0_ISR                               
+00004800  fram_ipe_end                              
+00004800  fram_ipe_start                            
+00004800  fram_rx_start                             
+000048f8  USCI_B1_ISR                               
+000049f0  USCI_B2_ISR                               
+00004ae8  prvUSCI_A0_ISR                            
+00004b52  Timer0_B0_ISR                             
+00004b9e  USCI_A3_ISR                               
+00004bda  _c_int00_noargs_mpu                       
+00004bfa  vTickISREntry                             
+00004c0a  ADC12_ISR                                 
+00004c14  __TI_ISR_TRAP                             
+00004c8c  uxTopUsedPriority                         
+00004c9a  __TI_Handler_Table_Base                   
+00004ca6  __TI_Handler_Table_Limit                  
+00004cac  __TI_CINIT_Base                           
+00004cbc  __TI_CINIT_Limit                          
 0000a501  mpu_ctl0_value                            
 0000ffb4  __TI_int18                                
 0000ffb6  __TI_int19                                
@@ -3952,126 +4053,202 @@ address   name
 0000fffa  __TI_int53                                
 0000fffc  __TI_int54                                
 0000fffe  _reset_vector                             
-00010000  adc12Read                                 
-0001022a  xTaskIncrementTick                        
-00010402  xTaskResumeAll                            
-0001058e  xQueueReceive                             
-00010710  uartInit                                  
-000109cc  xTaskRemoveFromEventList                  
-00010b18  vTaskSwitchContext                        
-00010c4a  i2cInit                                   
-00010d76  initBatCharger                            
-00010e8a  configPinAsAdc                            
-00010f90  pvPortMalloc                              
-00011230  xQueueGenericReset                        
-00011306  xTaskPriorityDisinherit                   
-0001149a  cmdUartChecker                            
-00011552  vPortPreemptiveTickISR                    
-00011582  vPortCooperativeTickISR                   
-000115ae  vPortYield                                
-000115de  xPortStartScheduler                       
-000115f8  vTaskDelete                               
-0001169c  xTaskCheckForTimeOut                      
-000117e0  xQueueGenericSendFromISR                  
-0001187c  EUSCI_A_UART_init                         
-000119b0  adc12Init                                 
-00011a48  getAllAdcData                             
-00011b70  xTaskCreate                               
-00011bf8  xQueueReceiveFromISR                      
-00011c7e  uartTransmitData                          
-00011cfc  adc12ChannelReference                     
-00011e6c  __TI_decompress_lzss                      
-00011ee2  GPIO_setAsPeripheralModuleFunctionInputPin
-00011f54  exeCmd                                    
-00011fc4  xQueueGenericCreate                       
-00012034  setChargerControl0Param                   
-000120a2  setMinVsys                                
-00012110  vTaskPlaceOnEventListRestricted           
-000121e2  vTaskStartScheduler                       
-00012248  setAdcEnable0stat                         
-0001230e  vPortFree                                 
-000123c4  setTerminationChargeParam                 
-0001241c  taskCmdCheck                              
-00012474  enableCurrentLimiter                      
-000124ca  __TI_auto_init_nobinit_nopinit_hold_wdt   
-0001251e  enableBatCharger                          
-00012572  selectShipMode                            
-000125c6  vListInsert                               
-0001261a  I2C_Master_WriteReg                       
-0001270e  setNTCControl1Param                       
-0001275e  vQueueWaitForMessageRestricted            
-000127f8  setAdcControlParam                        
-00012844  xTimerCreateTimerTask                     
-00012890  setPreChargeParam                         
-000128d8  setBatVoltageThreshold                    
-0001291c  setHeaterConfig                           
-00012960  resetStatistics                           
-000129a2  I2C_Master_ReadReg_with_timeout           
-000129e2  reInitDevicesCmd                          
-00012a1e  sendCmd                                   
-00012a5a  setRechargeParam                          
-00012a96  initClockTo16MHz                          
-00012ad0  setChargerOCP                             
-00012b0a  uxListRemove                              
-00012b7c  setNTCControl0Param                       
-00012bb4  setMpptConfig                             
-00012bea  GPIO_setAsOutputPin                       
-00012c1e  vTaskDelay                                
-00012c84  sysSetup                                  
-00012cb6  main                                      
-00012ce6  vTaskPlaceOnEventList                     
-00012d44  __mpu_init                                
-00012dc8  taskInit                                  
-00012df4  vListInitialise                           
-00012e20  cmdUartGetByte                            
-00012e74  getAdcData                                
-00012ec4  xTaskGetTickCount                         
-00012eec  vApplicationSetupTimerInterrupt           
-00012eec  vPortSetupTimerInterrupt                  
-00012f12  vListInsertEnd                            
-00012f38  __TI_zero_init                            
-00012f5c  pxPortInitialiseStack                     
-00012f80  sendDigitalHkdata                         
-00012fa4  EUSCI_A_UART_transmitData                 
-00012fc6  adcToMiliVolts                            
-00012fe4  CopyArray                                 
-00013000  GPIO_setOutputHighOnPin                   
-0001301c  GPIO_setOutputLowOnPin                    
-00013038  __mspabi_mpyul_f5hw                       
-00013054  wait_ms                                   
-0001306e  __mspabi_mpyi_f5hw                        
-00013086  xTaskGetSchedulerState                    
-0001309e  WDT_A_hold                                
-000130b4  adc12Config                               
-000130ca  memset                                    
-00013122  __mspabi_divu                             
-00013122  __mspabi_remu                             
-00013138  memcpy                                    
-0001314c  vTaskInternalSetTimeOutState              
-00013160  __TI_decompress_none                      
-00013172  int16ToInt8                               
-00013182  __mspabi_srll                             
-00013192  _system_pre_init                          
-0001319e  initAnalogHkPckt                          
-000131aa  initDigitalHkPckt                         
-000131b6  checksumOperation                         
-000131be  resetCmd                                  
-000131c6  vListInitialiseItem                       
-000131ce  EUSCI_A_UART_enable                       
-000131d4  C$$EXIT                                   
-000131d4  abort                                     
-000131da  uxTaskGetNumberOfTasks                    
-000131e0  vTaskMissedYield                          
-000131e6  vTaskSuspendAll                           
-000131ec  _system_post_cinit                        
-000131ee  vApplicationIdleHook                      
-000131f0  vApplicationMallocFailedHook              
-000131f2  vApplicationStackOverflowHook             
-000131f4  vApplicationTickHook                      
-000131f6  vConfigureTimerForRunTimeStats            
+00010000  __TI_frcdivd                              
+00010466  adc12Read                                 
+0001076c  __mspabi_addd                             
+00010a4c  __TI_frcmpyd                              
+00010ccc  __mspabi_mpyd                             
+00010f32  __TI_frcaddd                              
+0001117a  __mspabi_divd                             
+0001139c  xTaskIncrementTick                        
+00011574  xTaskResumeAll                            
+00011700  xQueueReceive                             
+00011882  uartInit                                  
+00011b3e  xTaskRemoveFromEventList                  
+00011c8a  __mspabi_subf                             
+00011c90  __mspabi_addf                             
+00011dbc  vTaskSwitchContext                        
+00011eee  configPinAsAdc                            
+00011ff4  getAllAdcData                             
+000120e8  pvPortMalloc                              
+00012388  xQueueGenericReset                        
+0001245e  xTaskPriorityDisinherit                   
+0001252e  adcToMiliVolts_12bits_RT                  
+000125f8  batChargerInit                            
+00012786  cmdUartChecker                            
+0001283e  __TI_renormd                              
+000128f0  vPortPreemptiveTickISR                    
+00012920  vPortCooperativeTickISR                   
+0001294c  vPortYield                                
+0001297c  xPortStartScheduler                       
+00012996  xTaskCheckForTimeOut                      
+00012ada  xQueueGenericSendFromISR                  
+00012b76  EUSCI_A_UART_init                         
+00012caa  adc12Init                                 
+00012d42  bmu_i2c_init                              
+00012e68  findClosestTemperature                    
+00012ef6  __mspabi_cvtdf                            
+00012f82  exeCmd                                    
+0001300a  xTaskCreate                               
+00013092  xQueueReceiveFromISR                      
+00013118  __mspabi_fltuld                           
+00013198  adc12ChannelReference                     
+00013308  __TI_decompress_lzss                      
+0001337e  GPIO_setAsPeripheralModuleFunctionInputPin
+000133f0  uartTransmitData                          
+00013460  xQueueGenericCreate                       
+000134d0  setChargerControl0Param                   
+0001353e  restoreConfigCmd                          
+000135aa  vTaskPlaceOnEventListRestricted           
+0001367c  vTaskStartScheduler                       
+000136e2  __mspabi_cvtfd                            
+00013746  setAdcEnable0stat                         
+0001380c  setMinVsys                                
+0001386e  vPortFree                                 
+00013924  sysSetup                                  
+0001397e  setTerminationChargeParam                 
+000139d6  enableBatHeater                           
+00013a2c  enableCurrentLimiter                      
+00013a82  __TI_auto_init_nobinit_nopinit_hold_wdt   
+00013ad6  batMonitorEnable                          
+00013b2a  enableBatteryCharging                     
+00013b7e  selectShipMode                            
+00013bd2  vListInsert                               
+00013c26  I2C_Master_WriteReg                       
+00013d1a  setNTCControl1Param                       
+00013d6a  taskCmdCheck                              
+00013db8  vQueueWaitForMessageRestricted            
+00013e52  setAdcControlParam                        
+00013e9e  xTimerCreateTimerTask                     
+00013eea  __mspabi_cmpf                             
+00013f34  setPreChargeParam                         
+00013f7c  I2C_Master_ReadReg                        
+00013fbc  getDigitalHkdata                          
+00013ffc  main                                      
+0001403c  adcToMiliAmperes                          
+0001407a  __mspabi_sral_15                          
+0001407e  __mspabi_sral_14                          
+00014082  __mspabi_sral_13                          
+00014086  __mspabi_sral_12                          
+0001408a  __mspabi_sral_11                          
+0001408e  __mspabi_sral_10                          
+00014092  __mspabi_sral_9                           
+00014096  __mspabi_sral_8                           
+0001409a  __mspabi_sral_7                           
+0001409e  __mspabi_sral_6                           
+000140a2  __mspabi_sral_5                           
+000140a6  __mspabi_sral_4                           
+000140aa  __mspabi_sral_3                           
+000140ae  __mspabi_sral_2                           
+000140b2  __mspabi_sral_1                           
+000140b8  __mspabi_slll_15                          
+000140bc  __mspabi_slll_14                          
+000140c0  __mspabi_slll_13                          
+000140c4  __mspabi_slll_12                          
+000140c8  __mspabi_slll_11                          
+000140cc  __mspabi_slll_10                          
+000140d0  __mspabi_slll_9                           
+000140d4  __mspabi_slll_8                           
+000140d8  __mspabi_slll_7                           
+000140dc  __mspabi_slll_6                           
+000140e0  __mspabi_slll_5                           
+000140e4  __mspabi_slll_4                           
+000140e8  __mspabi_slll_3                           
+000140ec  __mspabi_slll_2                           
+000140f0  __mspabi_slll_1                           
+000140f6  __mspabi_srll_15                          
+000140fa  __mspabi_srll_14                          
+000140fe  __mspabi_srll_13                          
+00014102  __mspabi_srll_12                          
+00014106  __mspabi_srll_11                          
+0001410a  __mspabi_srll_10                          
+0001410e  __mspabi_srll_9                           
+00014112  __mspabi_srll_8                           
+00014116  __mspabi_srll_7                           
+0001411a  __mspabi_srll_6                           
+0001411e  __mspabi_srll_5                           
+00014122  __mspabi_srll_4                           
+00014126  __mspabi_srll_3                           
+0001412a  __mspabi_srll_2                           
+0001412e  __mspabi_srll_1                           
+00014134  sendData                                  
+00014172  setRechargeParam                          
+000141ae  initClockTo16MHz                          
+000141e8  setChargerOCP                             
+00014222  uxListRemove                              
+00014294  setNTCControl0Param                       
+000142cc  GPIO_setAsOutputPin                       
+00014300  vTaskDelay                                
+00014334  __mspabi_subd                             
+00014398  batteryDAStatus2                          
+000143c8  vTaskPlaceOnEventList                     
+00014426  setChargingConfig                         
+00014454  __mpu_init                                
+00014480  batteryCell1Voltage                       
+000144ac  batteryCell2Voltage                       
+000144d8  batteryCell3Voltage                       
+00014504  batteryCell4Voltage                       
+00014530  batteryCycleCount                         
+0001455c  batteryPackCurrent                        
+00014588  batteryPackVoltage                        
+000145b4  batteryRelativeSOC                        
+00014638  vListInitialise                           
+00014664  cmdUartGetByte                            
+0001468e  getAdcData                                
+0001470a  setOperationalMode                        
+00014732  xTaskGetTickCount                         
+0001475a  vApplicationSetupTimerInterrupt           
+0001475a  vPortSetupTimerInterrupt                  
+00014780  __TI_zero_init                            
+000147a4  pxPortInitialiseStack                     
+000147c8  __mspabi_mpyl_f5hw                        
+000147ec  EUSCI_A_UART_transmitData                 
+0001480e  setHeaterConfig                           
+00014830  getConfigData                             
+00014850  adcToMiliVolts                            
+0001486e  CopyArray                                 
+0001488a  GPIO_setOutputHighOnPin                   
+000148a6  GPIO_setOutputLowOnPin                    
+000148c2  __mspabi_mpyul_f5hw                       
+000148de  __mspabi_mpyi_f5hw                        
+000148f6  xTaskGetSchedulerState                    
+0001490e  adc12Config                               
+00014924  memset                                    
+0001497c  __mspabi_divu                             
+0001497c  __mspabi_remu                             
+00014992  clearHkCmd                                
+000149a6  memcpy                                    
+000149ba  vTaskInternalSetTimeOutState              
+000149ce  batMonitorInit                            
+000149e0  __TI_decompress_none                      
+000149f2  int16ToInt8                               
+00014a02  __mspabi_sral                             
+00014a12  __mspabi_slll                             
+00014a22  __mspabi_srll                             
+00014a32  initAnalogHkPckt                          
+00014a3e  initDigitalHkPckt                         
+00014a4a  checksumOperation                         
+00014a52  vListInitialiseItem                       
+00014a5a  EUSCI_A_UART_enable                       
+00014a60  __mspabi_fltud                            
+00014a66  C$$EXIT                                   
+00014a66  abort                                     
+00014a6c  uxTaskGetNumberOfTasks                    
+00014a72  vTaskMissedYield                          
+00014a78  vTaskSuspendAll                           
+00014a7e  _system_pre_init                          
+00014a82  resetCmd                                  
+00014a86  setHeaterCmd                              
+00014a8a  setSohPeriod                              
+00014a8e  _system_post_cinit                        
+00014a90  vApplicationIdleHook                      
+00014a92  vApplicationMallocFailedHook              
+00014a94  vApplicationStackOverflowHook             
+00014a96  vApplicationTickHook                      
+00014a98  vConfigureTimerForRunTimeStats            
 ffffffff  __TI_pprof_out_hndl                       
 ffffffff  __TI_prof_data_size                       
 ffffffff  __TI_prof_data_start                      
 ffffffff  __c_args__                                
 
-[1746 symbols]
+[1798 symbols]

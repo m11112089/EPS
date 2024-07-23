@@ -1,0 +1,341 @@
+/*
+ * sendTelecmd.c
+ *
+ *  Created on: Nov 14, 2023
+ *      Author: bensh
+ */
+
+//*****************************************************************************
+// List of Includes
+//*****************************************************************************
+#include <sendTelecmd.h>
+#include <bmuDefaultConfig.h>
+
+//*****************************************************************************
+// List of Variables
+//*****************************************************************************
+#pragma PERSISTENT( analogHkDataPckt )
+analogHkData_t analogHkDataPckt = {0x00};
+#pragma PERSISTENT( digitalHkDataPckt )
+digitalHkData_t digitalHkDataPckt = {0x00};
+
+#pragma PERSISTENT( bmuConfig )
+configData_t bmuConfig = {CONFIG_DATA_PCKT_LEN,
+                          GET_EPS_CONFIG,
+                          DEFAULT_CHARGING_CONFIG,
+                          DEFAULT_PACK1_CHG_CURRENT_LIMIT_MSB,
+                          DEFAULT_PACK1_CHG_CURRENT_LIMIT_LSB,
+                          DEFAULT_PACK2_CHG_CURRENT_LIMIT_MSB,
+                          DEFAULT_PACK2_CHG_CURRENT_LIMIT_LSB,
+                          DEFAULT_PACK3_CHG_CURRENT_LIMIT_MSB,
+                          DEFAULT_PACK3_CHG_CURRENT_LIMIT_LSB,
+                          DEFAULT_HEATER_CONFIG,
+                          DEFAULT_MIN_TEMP_HEATER_ACTIVATION_MSB,
+                          DEFAULT_MIN_TEMP_HEATER_ACTIVATION_LSB,
+                          DEFAULT_MAX_TEMP_HEATER_DEACTIVATION_MSB,
+                          DEFAULT_MAX_TEMP_HEATER_DEACTIVATION_LSB,
+                          DEFAULT_NRML_MODE_VOLT_THRESHOLD_MSB,
+                          DEFAULT_NRML_MODE_VOLT_THRESHOLD_LSB,
+                          DEFAULT_SAFE_MODE_VOLT_THRESHOLD_MSB,
+                          DEFAULT_SAFE_MODE_VOLT_THRESHOLD_LSB,
+                          DEFAULT_CRTC_MODE_VOLT_THRESHOLD_MSB,
+                          DEFAULT_CRTC_MODE_VOLT_THRESHOLD_LSB,
+                         };
+
+// ****************************************************************************
+// See sendTelecmd.h for details of how to use this function.
+// ****************************************************************************
+uint8_t sendData
+(
+    uint8_t uartPort,
+    uint8_t* pcktdata,
+    uint8_t pcktLen
+)
+{
+    uint8_t index;
+    pcktdata[pcktLen-1] = 0x00;
+    for (index = 0; index < pcktLen - 1; index++) {
+        pcktdata[pcktLen-1] ^= pcktdata[index];
+    }
+    uartTransmitData(uartPort, (uint8_t*)pcktdata, pcktLen);
+
+    return 0;
+}
+
+// ****************************************************************************
+// See sendTelecmd.h for details of how to use this function.
+// ****************************************************************************
+uint8_t resetCmd
+(
+    void
+)
+{
+    // Do something
+    //PMMCTL0 = PMMPW | PMMSWPOR;
+
+    // Print
+    //printk("Rst cmd\n");
+
+    return 0;
+}
+
+// ****************************************************************************
+// See sendTelecmd.h for details of how to use this function.
+// ****************************************************************************
+uint8_t clearHkCmd
+(
+    void
+)
+{
+    // Do something
+    initAnalogHkPckt(&analogHkDataPckt);
+    initDigitalHkPckt(&digitalHkDataPckt);
+
+    // Print
+    //printk("Clear HK\n");
+
+    return 0;
+}
+
+// ****************************************************************************
+// See sendTelecmd.h for details of how to use this function.
+// ****************************************************************************
+uint8_t restoreConfigCmd
+(
+    void
+)
+{
+    // Exe
+    bmuConfig.chargerConfig = DEFAULT_CHARGING_CONFIG;
+    bmuConfig.pack1_currentLimit_Msb = DEFAULT_PACK1_CHG_CURRENT_LIMIT_MSB;
+    bmuConfig.pack1_currentLimit_Lsb = DEFAULT_PACK1_CHG_CURRENT_LIMIT_LSB;
+    bmuConfig.pack2_currentLimit_Msb = DEFAULT_PACK2_CHG_CURRENT_LIMIT_MSB;
+    bmuConfig.pack2_currentLimit_Lsb = DEFAULT_PACK2_CHG_CURRENT_LIMIT_LSB;
+    bmuConfig.pack3_currentLimit_Msb = DEFAULT_PACK3_CHG_CURRENT_LIMIT_MSB;
+    bmuConfig.pack3_currentLimit_Lsb = DEFAULT_PACK3_CHG_CURRENT_LIMIT_LSB;  // total 9 bytes
+
+    bmuConfig.heaterConfig = DEFAULT_HEATER_CONFIG;
+    bmuConfig.heater_minTempActivation_Msb = DEFAULT_MIN_TEMP_HEATER_ACTIVATION_MSB;
+    bmuConfig.heater_minTempActivation_Lsb = DEFAULT_MIN_TEMP_HEATER_ACTIVATION_LSB;
+    bmuConfig.heater_maxTempDeactivation_Msb = DEFAULT_MAX_TEMP_HEATER_DEACTIVATION_MSB;
+    bmuConfig.heater_maxTempDeactivation_Lsb = DEFAULT_MAX_TEMP_HEATER_DEACTIVATION_LSB;  // total 14 bytes
+
+    bmuConfig.nrmlModeVoltageThreshold_Msb = DEFAULT_NRML_MODE_VOLT_THRESHOLD_MSB;
+    bmuConfig.nrmlModeVoltageThreshold_Lsb = DEFAULT_NRML_MODE_VOLT_THRESHOLD_LSB;
+    bmuConfig.safeModeVoltageThreshold_Msb = DEFAULT_SAFE_MODE_VOLT_THRESHOLD_MSB;
+    bmuConfig.safeModeVoltageThreshold_Lsb = DEFAULT_SAFE_MODE_VOLT_THRESHOLD_LSB;
+    bmuConfig.crtcModeVoltageThreshold_Msb = DEFAULT_CRTC_MODE_VOLT_THRESHOLD_MSB;
+    bmuConfig.crtcModeVoltageThreshold_Lsb = DEFAULT_CRTC_MODE_VOLT_THRESHOLD_LSB;
+
+    return 0;
+}
+
+// ****************************************************************************
+// See sendTelecmd.h for details of how to use this function.
+// ****************************************************************************
+uint8_t setHeaterCmd
+(
+    void
+)
+{
+    // Exe
+    // TBD
+
+    // Print (for debug purposes)
+    //printk("Set Heater Cmd\n");
+
+    // Validation
+    // TBD
+
+    return 0;
+}
+
+// ****************************************************************************
+// See sendTelecmd.h for details of how to use this function.
+// ****************************************************************************
+uint8_t setSohPeriod
+(
+    void
+)
+{
+    // Configure timer for SOH
+    // TBD
+
+    // Print
+    //printk("Set SOH Period\n");
+
+    return 0;
+}
+
+// ****************************************************************************
+// See sendTelecmd.h for details of how to use this function.
+// ****************************************************************************
+uint8_t setHeaterConfig
+(
+    void
+)
+{
+    // Configure timer for SOH
+    bmuConfig.heaterConfig = packetBuffer.data[1];
+    bmuConfig.heater_minTempActivation_Msb = packetBuffer.data[2];
+    bmuConfig.heater_minTempActivation_Lsb = packetBuffer.data[3];
+    bmuConfig.heater_maxTempDeactivation_Msb = packetBuffer.data[4];
+    bmuConfig.heater_maxTempDeactivation_Lsb = packetBuffer.data[5];
+
+    // Print
+    //printk("Set SOH Period\n");
+
+    return 0;
+}
+
+// ****************************************************************************
+// See sendTelemetry.h for details of how to use this function.
+// ****************************************************************************
+uint8_t setOperationalMode
+(
+    void
+)
+{
+    // Update PDU configuration
+    bmuConfig.nrmlModeVoltageThreshold_Msb = packetBuffer.data[1];
+    bmuConfig.nrmlModeVoltageThreshold_Lsb = packetBuffer.data[2];
+    bmuConfig.safeModeVoltageThreshold_Msb = packetBuffer.data[3];
+    bmuConfig.safeModeVoltageThreshold_Lsb = packetBuffer.data[4];
+    bmuConfig.crtcModeVoltageThreshold_Msb = packetBuffer.data[5];
+    bmuConfig.crtcModeVoltageThreshold_Lsb = packetBuffer.data[6];
+
+    // Exe
+    //printk("Set op modes \n");
+
+    return 0;
+}
+
+// ****************************************************************************
+// See sendTelemetry.h for details of how to use this function.
+// ****************************************************************************
+uint8_t setChargingConfig
+(
+    void
+)
+{
+    // Prepare packet
+    bmuConfig.chargerConfig = packetBuffer.data[4];
+
+    bmuConfig.pack1_currentLimit_Msb = packetBuffer.data[5];
+    bmuConfig.pack1_currentLimit_Lsb = packetBuffer.data[6];
+    bmuConfig.pack2_currentLimit_Msb = packetBuffer.data[7];
+    bmuConfig.pack2_currentLimit_Lsb = packetBuffer.data[8];
+    bmuConfig.pack3_currentLimit_Msb = packetBuffer.data[9];
+    bmuConfig.pack3_currentLimit_Lsb = packetBuffer.data[10];
+
+    // Exe
+    //printk("Set Heater Config\n");
+
+    return 0;
+}
+
+// ****************************************************************************
+// See sendTelecmd.h for details of how to use this function.
+// ****************************************************************************
+void initAnalogHkPckt
+(
+    analogHkData_t* analogHk
+)
+{
+    memset(analogHk, 0x00, sizeof(analogHkData_t));
+}
+
+// ****************************************************************************
+// See sendTelecmd.h for details of how to use this function.
+// ****************************************************************************
+uint8_t getAdcData
+(
+    void
+)
+{
+    // Prepare the soh packet
+    analogHkDataPckt.pcktLen = ANALOG_HK_PCKT_LEN;
+    analogHkDataPckt.cmdCode = GET_ANALOG_ADC;
+    analogHkDataPckt.checksum = packetBuffer.checksum;
+
+    // Do something
+    getAllAdcData();
+
+    // Send the data back to OBC or PC
+    sendData(CN45_A3_UART, (uint8_t*)&analogHkDataPckt, sizeof(analogHkData_t));
+
+    // print
+    //printk("Analog HK\n");
+
+    return 0;
+}
+
+// ****************************************************************************
+// See sendTelecmd.h for details of how to use this function.
+// ****************************************************************************
+void initDigitalHkPckt
+(
+    digitalHkData_t* digitalHk
+)
+{
+    memset(digitalHk, 0x00, sizeof(digitalHkData_t));
+}
+
+// ****************************************************************************
+// See sendTelecmd.h for details of how to use this function.
+// ****************************************************************************
+uint8_t getDigitalHkdata
+(
+    void
+)
+{
+    // Prepare the soh packet
+    digitalHkDataPckt.pcktLen = DIGITAL_HK_PCKT_LEN;
+    digitalHkDataPckt.cmdCode = GET_DIGITAL_HK;
+
+    digitalHkDataPckt.pack3_soc = batteryRelativeSOC()[0];
+
+    digitalHkDataPckt.pack3_nCycles_Msb = batteryCycleCount()[1];
+    digitalHkDataPckt.pack3_nCycles_Lsb = batteryCycleCount()[0];
+
+    //digitalHkDataPckt.pack3_maxTemp1_Msb
+    //digitalHkDataPckt.pack3_maxTemp1_Lsb
+    //digitalHkDataPckt.pack3_maxTemp2_Msb
+    //digitalHkDataPckt.pack3_maxTemp2_Lsb
+
+    //digitalHkDataPckt.pack3_minTemp1_Msb
+    //digitalHkDataPckt.pack3_minTemp1_Lsb
+    //digitalHkDataPckt.pack3_minTemp2_Msb
+    //digitalHkDataPckt.pack3_minTemp2_Lsb
+
+    digitalHkDataPckt.checksum = packetBuffer.checksum;
+
+    // Send the data back to OBC or PC
+    sendData(CN45_A3_UART, (uint8_t*)&digitalHkDataPckt, sizeof(digitalHkDataPckt));
+
+    return 0;
+}
+
+// ****************************************************************************
+// See sendTelecmd.h for details of how to use this function.
+// ****************************************************************************
+uint8_t getConfigData
+(
+    void
+)
+{
+    // Allocate the received data
+
+    // Exe cmd
+
+    // Prepare packet
+    bmuConfig.pcktLen = CONFIG_DATA_PCKT_LEN;
+    bmuConfig.cmdCode = GET_EPS_CONFIG;
+
+    // Send pckt to PDU board
+    sendData(CN45_A3_UART, (uint8_t*)&bmuConfig, sizeof(bmuConfig));
+
+    //printk("Send BMU Config\n");
+
+    return 0;
+}

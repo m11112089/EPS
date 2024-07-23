@@ -11,10 +11,10 @@
 //*****************************************************************************
 // List of Includes
 //*****************************************************************************
-#include <global.h>
-#include <adc12.h>
-#include <interfaceI2c.h>
-#include <interfaceUart.h>
+#include <msp430_adc12.h>
+#include <msp430_i2c.h>
+#include <msp430_uart.h>
+#include <source/global.h>
 
 //*****************************************************************************
 // Select available adc128d818
@@ -98,17 +98,44 @@ typedef enum {
 //*****************************************************************************
 // the internal reference voltage is 2.56V
 //*****************************************************************************
-#define ADC128_VREF 2.56
+#define MAX4173_GAIN        50    // MAX4173 amplyfies the measure voltage
+#define ISNS_RESISTOR       0.01  // MAX4173 measures the resistor voltage
+#define ADC128_VREF         2.56
 
-#define VREF_12V    14592
+#define VREF_12V            14592
 #define VREF_LT3120_PROG    4670
-#define VREF_5V     5120
-#define VREF_3V3    5120
-#define VREF_CUR    1250
-#define VREF_2V5    2500
+#define VREF_5V             5120
+#define VREF_3V3            5120
+#define VREF_CUR            2560//2560/(MAX4173_GAIN*ISNS_RESISTOR)
+#define VREF_2V5            2500
+//#define VREF_2V56           2560
 
 #define ADC12_RESOLUTION    12
 #define ADC128_RESOLUTION   16
+
+//*****************************************************************************
+// ADC current sense OFFSET
+//*****************************************************************************
+#define RESISTOR_10_NK 10
+#define SYS_3V3     3300
+
+#define TPS26602_10K_GAIN       3
+#define TPS26602_10K_DIV        2
+#define TPS26602_10K_OFFSET     26
+#define TPS26602_12V_GAIN       2
+#define TPS26602_12V_DIV        1
+#define TPS26602_12V_OFFSET     22
+#define TPS26602_22K_GAIN       5
+#define TPS26602_22K_DIV        8
+#define TPS26602_22K_OFFSET     50
+#define MAX4137_GAIN            2
+#define MAX4137_DIV             1
+#define MAX4137_ISNS_OFFSET     116
+
+typedef struct resistanceTable {
+    int8_t Temp;
+    float  resistance;
+} resistanceTable_t;
 
 //*****************************************************************************
 // Initialize adc128 devices. Make sure to initialize I2C interface first.

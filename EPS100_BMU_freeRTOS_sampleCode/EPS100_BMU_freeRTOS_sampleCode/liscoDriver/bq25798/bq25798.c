@@ -8,8 +8,11 @@
 // ****************************************************************************
 // INCLUDES
 // ****************************************************************************
+
 #include <batCharger.h>
 #include <bq25798.h>
+#include <msp430_i2c.h>
+#include <msp430_uart.h>
 
 // ****************************************************************************
 // STRUCTS
@@ -29,7 +32,7 @@
 uint8_t vSysMin[1];
 uint8_t* getMinVsys(void)
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, MIN_SYS_VOLTAGE, sizeof(vSysMin), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, MIN_SYS_VOLTAGE, sizeof(vSysMin));
     CopyArray(ReceiveBuf, vSysMin, sizeof(vSysMin));
 
 #ifdef UART_transmitData
@@ -66,7 +69,7 @@ void setMinVsys(uint16_t voltage)
 
     // Read the current value of the register to preserve the reserved bits
     uint8_t currentValue;
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, MIN_SYS_VOLTAGE, sizeof(currentValue), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, MIN_SYS_VOLTAGE, sizeof(currentValue));
     CopyArray(ReceiveBuf, &currentValue, sizeof(currentValue));
 
     // Update the VSYSMIN bits with the new value
@@ -91,7 +94,7 @@ void setMinVsys(uint16_t voltage)
 uint8_t vReg[2];
 uint8_t* getChargerOVP(void)
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGE_VOLTAGE_LIM, sizeof(vReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGE_VOLTAGE_LIM, sizeof(vReg));
     CopyArray(ReceiveBuf, vReg, sizeof(vReg));
 
 #ifdef UART_transmitData
@@ -111,7 +114,7 @@ uint8_t* getChargerOVP(void)
 uint8_t iChg[2];
 uint8_t* getChargerOCP(void)
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGE_CURRENT_LIM, sizeof(iChg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGE_CURRENT_LIM, sizeof(iChg));
     CopyArray(ReceiveBuf, iChg, sizeof(iChg));
 
 #ifdef UART_transmitData
@@ -161,7 +164,7 @@ void setChargerOCP(uint16_t current_limit)
 uint8_t vInDpm[1] = {0};
 uint8_t* getVindpmLimit(void)
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, IN_VOLTAGE_LIM, sizeof(vInDpm), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, IN_VOLTAGE_LIM, sizeof(vInDpm));
     CopyArray(ReceiveBuf, vInDpm, sizeof(vInDpm));
 
 #ifdef UART_transmitData
@@ -180,7 +183,7 @@ uint8_t* getVindpmLimit(void)
 uint8_t iInDpm[2] = {0, 0};
 uint8_t* getIindpmLimit(void)
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, IN_CURRENT_LIM, sizeof(iInDpm), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, IN_CURRENT_LIM, sizeof(iInDpm));
     CopyArray(ReceiveBuf, iInDpm, sizeof(iInDpm));
 
 #ifdef UART_transmitData
@@ -200,7 +203,7 @@ uint8_t* getIindpmLimit(void)
 uint8_t vbat_lowv_iprechg[1];
 uint8_t* getPreChargeParam(void)
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, PRECHARGE_CTRL, sizeof(vbat_lowv_iprechg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, PRECHARGE_CTRL, sizeof(vbat_lowv_iprechg));
     CopyArray(ReceiveBuf, vbat_lowv_iprechg, sizeof(vbat_lowv_iprechg));
 
 #ifdef UART_transmitData
@@ -262,7 +265,7 @@ uint8_t reg_rst_stop_wd_chg_iterm[1];
 
 uint8_t* getTerminationChargeParam(void)
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, TERMINATION_CTRL, sizeof(reg_rst_stop_wd_chg_iterm), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, TERMINATION_CTRL, sizeof(reg_rst_stop_wd_chg_iterm));
     CopyArray(ReceiveBuf, reg_rst_stop_wd_chg_iterm, sizeof(reg_rst_stop_wd_chg_iterm));
 
 #ifdef UART_transmitData
@@ -305,7 +308,7 @@ void setTerminationChargeParam(uint8_t reg_rst, uint8_t stop_wd_chg, uint16_t it
 uint8_t rechargeControl[1] = {0};
 uint8_t* getRechargeParam()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, RECHARGE_CTRL, sizeof(rechargeControl), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, RECHARGE_CTRL, sizeof(rechargeControl));
     CopyArray(ReceiveBuf, rechargeControl, sizeof(rechargeControl));
 
 #ifdef UART_transmitData
@@ -373,7 +376,7 @@ void setRechargeParam(uint8_t cell, uint8_t trechg, uint8_t vrechg)
 uint8_t vOTGRegulation[2] = {0, 0};
 uint8_t* getVOTGregulation()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, VOTG_REGULATION, sizeof(vOTGRegulation), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, VOTG_REGULATION, sizeof(vOTGRegulation));
     CopyArray(ReceiveBuf, vOTGRegulation, sizeof(vOTGRegulation));
 
 #ifdef UART_transmitData
@@ -391,7 +394,7 @@ uint8_t* getVOTGregulation()
 uint8_t iOTGRegulation[1] = {0};
 uint8_t* getIOTGregulation()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, IOTG_REGULATION, sizeof(iOTGRegulation), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, IOTG_REGULATION, sizeof(iOTGRegulation));
     CopyArray(ReceiveBuf, iOTGRegulation, sizeof(iOTGRegulation));
 
 #ifdef UART_transmitData
@@ -409,7 +412,7 @@ uint8_t* getIOTGregulation()
 uint8_t timerControl[1] = {0};
 uint8_t* getTimerParam()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, TIMER_CTRL, sizeof(timerControl), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, TIMER_CTRL, sizeof(timerControl));
     CopyArray(ReceiveBuf, timerControl, sizeof(timerControl));
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, timerControl[0]);
@@ -481,7 +484,7 @@ uint8_t* getChargerControl0Param
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_CTRL0, sizeof(chargerControlReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_CTRL0, sizeof(chargerControlReg));
     CopyArray(ReceiveBuf, chargerControlReg, sizeof(chargerControlReg));
 
 #ifdef UART_transmitData
@@ -535,7 +538,7 @@ void setChargerControl0Param
 uint8_t chargerControlReg10[1] = {0};
 uint8_t* getChargerControl1Param()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_CTRL1, sizeof(chargerControlReg10), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_CTRL1, sizeof(chargerControlReg10));
     CopyArray(ReceiveBuf, chargerControlReg10, sizeof(chargerControlReg10));
 
 #ifdef UART_transmitData
@@ -567,7 +570,7 @@ void setChargerControl1Param
 uint8_t chargerControlReg11[1] = {0};
 uint8_t* getChargerControl2Param()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_CTRL2, sizeof(chargerControlReg11), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_CTRL2, sizeof(chargerControlReg11));
     CopyArray(ReceiveBuf, chargerControlReg11, sizeof(chargerControlReg11));
 
 #ifdef UART_transmitData
@@ -586,7 +589,7 @@ uint8_t* getChargerControl2Param()
 uint8_t chargerControlReg12[1] = {0};
 uint8_t* getChargerControl3Param()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_CTRL3, sizeof(chargerControlReg12), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_CTRL3, sizeof(chargerControlReg12));
     CopyArray(ReceiveBuf, chargerControlReg12, sizeof(chargerControlReg12));
 
 #ifdef UART_transmitData
@@ -604,7 +607,7 @@ uint8_t* getChargerControl3Param()
 uint8_t chargerControlReg13[1] = {0};
 uint8_t* getChargerControl4Param()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_CTRL4, sizeof(chargerControlReg13), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_CTRL4, sizeof(chargerControlReg13));
     CopyArray(ReceiveBuf, chargerControlReg13, sizeof(chargerControlReg13));
 
 #ifdef UART_transmitData
@@ -622,7 +625,7 @@ uint8_t* getChargerControl4Param()
 uint8_t chargerControlReg14[1] = {0};
 uint8_t* getChargerControl5Param()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_CTRL5, sizeof(chargerControlReg14), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_CTRL5, sizeof(chargerControlReg14));
     CopyArray(ReceiveBuf, chargerControlReg14, sizeof(chargerControlReg14));
 
 #ifdef UART_transmitData
@@ -640,7 +643,7 @@ uint8_t* getChargerControl5Param()
 uint8_t mpptControlReg[1] = {0};
 uint8_t* getMPPTParam()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, MPPT_CTRL, sizeof(mpptControlReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, MPPT_CTRL, sizeof(mpptControlReg));
     CopyArray(ReceiveBuf, mpptControlReg, sizeof(mpptControlReg));
 
 #ifdef UART_transmitData
@@ -661,7 +664,7 @@ uint8_t* getTempControlParam
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, TEMP_CTRL, sizeof(temperatureControlReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, TEMP_CTRL, sizeof(temperatureControlReg));
     CopyArray(ReceiveBuf, temperatureControlReg, sizeof(temperatureControlReg));
 
 #ifdef UART_transmitData
@@ -712,7 +715,7 @@ void setTempControlParam
 uint8_t ntcControl0Reg[1] = {0};
 uint8_t* getNTCControl0Param()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, NTC_CTRL0, sizeof(ntcControl0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, NTC_CTRL0, sizeof(ntcControl0Reg));
     CopyArray(ReceiveBuf, ntcControl0Reg, sizeof(ntcControl0Reg));
 
 #ifdef UART_transmitData
@@ -761,7 +764,7 @@ void setNTCControl0Param
 uint8_t ntcControl1Reg[1] = {0};
 uint8_t* getNTCControl1Param()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, NTC_CTRL1, sizeof(ntcControl1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, NTC_CTRL1, sizeof(ntcControl1Reg));
     CopyArray(ReceiveBuf, ntcControl1Reg, sizeof(ntcControl1Reg));
 
 #ifdef UART_transmitData
@@ -812,7 +815,7 @@ void setNTCControl1Param
 uint8_t icoCurrentLimitReg[2] = {0, 0};
 uint8_t* getICOCurrentLimit()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, ICO_CURRENT_LIM, sizeof(icoCurrentLimitReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, ICO_CURRENT_LIM, sizeof(icoCurrentLimitReg));
     CopyArray(ReceiveBuf, icoCurrentLimitReg, sizeof(icoCurrentLimitReg));
 
 #ifdef UART_transmitData
@@ -835,7 +838,7 @@ uint8_t* getChargerStatus0
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_STATUS0, sizeof(chargerStatus0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS0, sizeof(chargerStatus0Reg));
     CopyArray(ReceiveBuf, chargerStatus0Reg, sizeof(chargerStatus0Reg));
 
 #ifdef UART_transmitData
@@ -864,7 +867,7 @@ bool getChargerWDstat
 {
     bool WD_stat_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_STATUS0, sizeof(chargerStatus0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS0, sizeof(chargerStatus0Reg));
     CopyArray(ReceiveBuf, chargerStatus0Reg, sizeof(chargerStatus0Reg));
 
 #ifdef UART_transmitData
@@ -892,7 +895,7 @@ bool getChargerPGstat
 {
     bool PG_stat_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_STATUS0, sizeof(chargerStatus0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS0, sizeof(chargerStatus0Reg));
     CopyArray(ReceiveBuf, chargerStatus0Reg, sizeof(chargerStatus0Reg));
 
 #ifdef UART_transmitData
@@ -920,7 +923,7 @@ bool getChargerVBUSstat
 {
     bool VBUS_present_stat_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_STATUS0, sizeof(chargerStatus0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS0, sizeof(chargerStatus0Reg));
     CopyArray(ReceiveBuf, chargerStatus0Reg, sizeof(chargerStatus0Reg));
 
 #ifdef UART_transmitData
@@ -944,7 +947,7 @@ bool getChargerVBUSstat
 uint8_t chargerStatus1Reg = 0;
 uint8_t getChargerStatus1()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_STATUS1, sizeof(chargerStatus1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS1, sizeof(chargerStatus1Reg));
     CopyArray(ReceiveBuf, &chargerStatus1Reg, sizeof(chargerStatus1Reg));
 
 #ifdef UART_transmitData
@@ -970,7 +973,7 @@ uint8_t getChargerChargingStat
 {
     uint8_t CHG_stat_value = 0;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_STATUS1, sizeof(chargerStatus1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS1, sizeof(chargerStatus1Reg));
     CopyArray(ReceiveBuf, &chargerStatus1Reg, sizeof(chargerStatus1Reg));
 
 #ifdef UART_transmitData
@@ -1020,7 +1023,7 @@ uint8_t getChargerVbusStat
 {
     uint8_t VBUS_stat_value = 0;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_STATUS1, sizeof(chargerStatus1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS1, sizeof(chargerStatus1Reg));
     CopyArray(ReceiveBuf, &chargerStatus1Reg, sizeof(chargerStatus1Reg));
 
 #ifdef UART_transmitData
@@ -1078,7 +1081,7 @@ uint8_t* getChargerStatus2
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_STATUS2, sizeof(chargerStatus2Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS2, sizeof(chargerStatus2Reg));
     CopyArray(ReceiveBuf, chargerStatus2Reg, sizeof(chargerStatus2Reg));
 
 #ifdef UART_transmitData
@@ -1105,7 +1108,7 @@ bool getChargerTREGstat
 {
     bool TREG_stat_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_STATUS2, sizeof(chargerStatus2Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS2, sizeof(chargerStatus2Reg));
     CopyArray(ReceiveBuf, chargerStatus2Reg, sizeof(chargerStatus2Reg));
 
 #ifdef UART_transmitData
@@ -1133,7 +1136,7 @@ bool getChargerVBATstat
 {
     bool VBAT_present_stat_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_STATUS2, sizeof(chargerStatus2Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS2, sizeof(chargerStatus2Reg));
     CopyArray(ReceiveBuf, chargerStatus2Reg, sizeof(chargerStatus2Reg));
 
 #ifdef UART_transmitData
@@ -1160,7 +1163,7 @@ uint8_t* getChargerStatus3
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_STATUS3, sizeof(chargerStatus3Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS3, sizeof(chargerStatus3Reg));
     CopyArray(ReceiveBuf, chargerStatus3Reg, sizeof(chargerStatus3Reg));
 
 #ifdef UART_transmitData
@@ -1186,7 +1189,7 @@ bool getChargerVSYSstat
 {
     bool VSYS_stat_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_STATUS3, sizeof(chargerStatus3Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS3, sizeof(chargerStatus3Reg));
     CopyArray(ReceiveBuf, chargerStatus3Reg, sizeof(chargerStatus3Reg));
 
 #ifdef UART_transmitData
@@ -1217,7 +1220,7 @@ uint8_t* getChargerStatus4
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_STATUS4, sizeof(chargerStatus4Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS4, sizeof(chargerStatus4Reg));
     CopyArray(ReceiveBuf, chargerStatus4Reg, sizeof(chargerStatus4Reg));
 
 #ifdef UART_transmitData
@@ -1244,7 +1247,7 @@ bool getChargerTScoolStat
 {
     bool TS_cool_stat_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_STATUS4, sizeof(chargerStatus4Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS4, sizeof(chargerStatus4Reg));
     CopyArray(ReceiveBuf, chargerStatus4Reg, sizeof(chargerStatus4Reg));
 
 #ifdef UART_transmitData
@@ -1276,7 +1279,7 @@ bool getChargerTSwarmStat
 {
     bool TS_warm_stat_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_STATUS4, sizeof(chargerStatus4Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS4, sizeof(chargerStatus4Reg));
     CopyArray(ReceiveBuf, chargerStatus4Reg, sizeof(chargerStatus4Reg));
 
 #ifdef UART_transmitData
@@ -1307,7 +1310,7 @@ uint8_t* getFault0stat
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg));
     CopyArray(ReceiveBuf, faultStatus0Reg, sizeof(faultStatus0Reg));
 
 #ifdef UART_transmitData
@@ -1337,7 +1340,7 @@ bool getIbatFaultStat
 {
     bool IBAT_reg_stat_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg));
     CopyArray(ReceiveBuf, faultStatus0Reg, sizeof(faultStatus0Reg));
 
 #ifdef UART_transmitData
@@ -1366,7 +1369,7 @@ bool getVbusOvpFaultStat()
 {
     bool VBUS_OVP_stat_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg));
     CopyArray(ReceiveBuf, faultStatus0Reg, sizeof(faultStatus0Reg));
 
 #ifdef UART_transmitData
@@ -1398,7 +1401,7 @@ bool getVbatOvpFaultStat
 {
     bool VBAT_OVP_stat_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg));
     CopyArray(ReceiveBuf, faultStatus0Reg, sizeof(faultStatus0Reg));
 
 #ifdef UART_transmitData
@@ -1430,7 +1433,7 @@ bool getIbusOcpFaultStat
 {
     bool IBUS_OCP_stat_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg));
     CopyArray(ReceiveBuf, faultStatus0Reg, sizeof(faultStatus0Reg));
 
 #ifdef UART_transmitData
@@ -1462,7 +1465,7 @@ bool getIbatOcpFaultStat
 {
     bool IBAT_OCP_stat_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg));
     CopyArray(ReceiveBuf, faultStatus0Reg, sizeof(faultStatus0Reg));
 
 #ifdef UART_transmitData
@@ -1490,7 +1493,7 @@ bool getIbatOcpFaultStat
 uint8_t faultStatus1Reg[1] = {0};
 uint8_t* getFault1stat()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_STATUS1, sizeof(faultStatus1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS1, sizeof(faultStatus1Reg));
     CopyArray(ReceiveBuf, faultStatus1Reg, sizeof(faultStatus1Reg));
 
 #ifdef UART_transmitData
@@ -1518,7 +1521,7 @@ bool getVsysShortFaultStat
 {
     bool VSYS_short_stat_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_STATUS1, sizeof(faultStatus1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS1, sizeof(faultStatus1Reg));
     CopyArray(ReceiveBuf, faultStatus1Reg, sizeof(faultStatus1Reg));
 
 #ifdef UART_transmitData
@@ -1550,7 +1553,7 @@ bool getVsysOvpFaultStat
 {
     bool VSYS_OVP_stat_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_STATUS1, sizeof(faultStatus1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS1, sizeof(faultStatus1Reg));
     CopyArray(ReceiveBuf, faultStatus1Reg, sizeof(faultStatus1Reg));
 
 #ifdef UART_transmitData
@@ -1582,7 +1585,7 @@ bool getTshutFaultStat
 {
     bool TSHUT_stat_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_STATUS1, sizeof(faultStatus1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS1, sizeof(faultStatus1Reg));
     CopyArray(ReceiveBuf, faultStatus1Reg, sizeof(faultStatus1Reg));
 
 #ifdef UART_transmitData
@@ -1617,7 +1620,7 @@ uint8_t chargerFlag0Reg[1] = {0};
 bool getChargerFlag0()
 {
     bool charger_flag_0_status = false;
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_FLAG0, sizeof(chargerFlag0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG0, sizeof(chargerFlag0Reg));
     CopyArray(ReceiveBuf, chargerFlag0Reg, sizeof(chargerFlag0Reg));
 
 #ifdef UART_transmitData
@@ -1661,7 +1664,7 @@ bool getChargerWDFlag
 {
     bool WD_flag_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_FLAG0, sizeof(chargerFlag0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG0, sizeof(chargerFlag0Reg));
     CopyArray(ReceiveBuf, chargerFlag0Reg, sizeof(chargerFlag0Reg));
 
 #ifdef UART_transmitData
@@ -1686,7 +1689,7 @@ bool getChargerPGFlag()
 {
     bool PG_flag_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_FLAG0, sizeof(chargerFlag0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG0, sizeof(chargerFlag0Reg));
     CopyArray(ReceiveBuf, chargerFlag0Reg, sizeof(chargerFlag0Reg));
 
 #ifdef UART_transmitData
@@ -1714,7 +1717,7 @@ bool getChargerVBUSpresentFlag
 {
     bool VBUS_present_flag_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_FLAG0, sizeof(chargerFlag0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG0, sizeof(chargerFlag0Reg));
     CopyArray(ReceiveBuf, chargerFlag0Reg, sizeof(chargerFlag0Reg));
 
 #ifdef UART_transmitData
@@ -1742,7 +1745,7 @@ bool getChargerFlag1
 )
 {
     bool charger_flag_1_status = false;
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg));
     CopyArray(ReceiveBuf, chargerFlag1Reg, sizeof(chargerFlag1Reg));
 
 #ifdef UART_transmitData
@@ -1796,7 +1799,7 @@ bool getChargerChargingFlag
 {
     bool CHG_flag_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg));
     CopyArray(ReceiveBuf, chargerFlag1Reg, sizeof(chargerFlag1Reg));
 
 #ifdef UART_transmitData
@@ -1824,7 +1827,7 @@ bool getChargerVBUSFlag
 {
     bool VBUS_flag_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg));
     CopyArray(ReceiveBuf, chargerFlag1Reg, sizeof(chargerFlag1Reg));
 
 #ifdef UART_transmitData
@@ -1852,7 +1855,7 @@ bool getChargerTREGFlag
 {
     bool TREG_flag_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg));
     CopyArray(ReceiveBuf, chargerFlag1Reg, sizeof(chargerFlag1Reg));
 
 #ifdef UART_transmitData
@@ -1877,7 +1880,7 @@ bool getChargetVBATFlag
 {
     bool VBAT_present_flag_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg));
     CopyArray(ReceiveBuf, chargerFlag1Reg, sizeof(chargerFlag1Reg));
 
 #ifdef UART_transmitData
@@ -1906,7 +1909,7 @@ bool getChargerFlag2
 )
 {
     bool charger_flag_2_status = false;
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_FLAG2, sizeof(chargerFlag2Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG2, sizeof(chargerFlag2Reg));
     CopyArray(ReceiveBuf, chargerFlag2Reg, sizeof(chargerFlag2Reg));
 
 
@@ -1937,7 +1940,7 @@ uint8_t chargerFlag3Reg[1] = {0};
 bool getChargerFlag3()
 {
     bool charger_flag_3_status = false;
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_FLAG3, sizeof(chargerFlag3Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG3, sizeof(chargerFlag3Reg));
     CopyArray(ReceiveBuf, chargerFlag3Reg, sizeof(chargerFlag3Reg));
 
 #ifdef UART_transmitData
@@ -1981,7 +1984,7 @@ bool getChargerTScoolFlag
 {
     bool TS_cool_flag_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_FLAG3, sizeof(chargerFlag3Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG3, sizeof(chargerFlag3Reg));
     CopyArray(ReceiveBuf, chargerFlag3Reg, sizeof(chargerFlag3Reg));
 
 #ifdef UART_transmitData
@@ -2009,7 +2012,7 @@ bool getChargerTSwarmFlag
 {
     bool TS_warm_flag_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_FLAG3, sizeof(chargerFlag3Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG3, sizeof(chargerFlag3Reg));
     CopyArray(ReceiveBuf, chargerFlag3Reg, sizeof(chargerFlag3Reg));
 
 #ifdef UART_transmitData
@@ -2037,7 +2040,7 @@ bool getFault0Flag
 )
 {
     bool fault_flag_0_status = false;
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg));
     CopyArray(ReceiveBuf, faultFlag0Reg, sizeof(faultFlag0Reg));
 
 #ifdef UART_transmitData
@@ -2095,7 +2098,7 @@ bool getIbatFaultFlag
 {
     bool IBAT_reg_flag_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg));
     CopyArray(ReceiveBuf, faultFlag0Reg, sizeof(faultFlag0Reg));
 
 #ifdef UART_transmitData
@@ -2120,7 +2123,7 @@ bool getVbusOvpFaultFlag()
 {
     bool VBUS_OVP_flag_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg));
     CopyArray(ReceiveBuf, faultFlag0Reg, sizeof(faultFlag0Reg));
 
 #ifdef UART_transmitData
@@ -2145,7 +2148,7 @@ bool getVbatOvpFaultFlag()
 {
     bool VBAT_OVP_flag_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg));
     CopyArray(ReceiveBuf, faultFlag0Reg, sizeof(faultFlag0Reg));
 
 #ifdef UART_transmitData
@@ -2170,7 +2173,7 @@ bool getIbusOcpFaultFlag()
 {
     bool IBUS_OCP_flag_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg));
     CopyArray(ReceiveBuf, faultFlag0Reg, sizeof(faultFlag0Reg));
 
 #ifdef UART_transmitData
@@ -2195,7 +2198,7 @@ bool getVbatOcpFaultFlag()
 {
     bool IBAT_OCP_flag_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg));
     CopyArray(ReceiveBuf, faultFlag0Reg, sizeof(faultFlag0Reg));
 
 #ifdef UART_transmitData
@@ -2223,7 +2226,7 @@ bool getFault1Flag
 )
 {
     bool fault_flag_1_status = false;
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_FLAG1, sizeof(faultFlag1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG1, sizeof(faultFlag1Reg));
     CopyArray(ReceiveBuf, faultFlag1Reg, sizeof(faultFlag1Reg));
 
 #ifdef UART_transmitData
@@ -2272,7 +2275,7 @@ bool getVsysShortFaultFlag
 {
     bool VSYS_short_flag_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_FLAG1, sizeof(faultFlag1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG1, sizeof(faultFlag1Reg));
     CopyArray(ReceiveBuf, faultFlag1Reg, sizeof(faultFlag1Reg));
 
 #ifdef UART_transmitData
@@ -2300,7 +2303,7 @@ bool getVsysOvpFaultFlag
 {
     bool VSYS_OVP_flag_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_FLAG1, sizeof(faultFlag1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG1, sizeof(faultFlag1Reg));
     CopyArray(ReceiveBuf, faultFlag1Reg, sizeof(faultFlag1Reg));
 
 #ifdef UART_transmitData
@@ -2328,7 +2331,7 @@ bool getTshutFaultFlag
 {
     bool TSHUT_flag_status = false;
 
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_FLAG1, sizeof(faultFlag1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG1, sizeof(faultFlag1Reg));
     CopyArray(ReceiveBuf, faultFlag1Reg, sizeof(faultFlag1Reg));
 
 #ifdef UART_transmitData
@@ -2355,7 +2358,7 @@ uint8_t* getChargerMask0
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_MASK0, sizeof(chargerMask0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_MASK0, sizeof(chargerMask0Reg));
     CopyArray(ReceiveBuf, chargerMask0Reg, sizeof(chargerMask0Reg));
 
 #ifdef UART_transmitData
@@ -2411,7 +2414,7 @@ uint8_t* getChargerMask1
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_MASK1, sizeof(chargerMask1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_MASK1, sizeof(chargerMask1Reg));
     CopyArray(ReceiveBuf, chargerMask1Reg, sizeof(chargerMask1Reg));
 
 #ifdef UART_transmitData
@@ -2465,7 +2468,7 @@ uint8_t* getChargerMask2
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_MASK2, sizeof(chargerMask2Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_MASK2, sizeof(chargerMask2Reg));
     CopyArray(ReceiveBuf, chargerMask2Reg, sizeof(chargerMask2Reg));
 
 #ifdef UART_transmitData
@@ -2486,7 +2489,7 @@ uint8_t* getChargerMask3
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, CHARGER_MASK3, sizeof(chargerMask3Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_MASK3, sizeof(chargerMask3Reg));
     CopyArray(ReceiveBuf, chargerMask3Reg, sizeof(chargerMask3Reg));
 
 #ifdef UART_transmitData
@@ -2539,7 +2542,7 @@ uint8_t* getChargerFaultMask0
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_MASK0, sizeof(faultMask0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_MASK0, sizeof(faultMask0Reg));
     CopyArray(ReceiveBuf, faultMask0Reg, sizeof(faultMask0Reg));
 
 #ifdef UART_transmitData
@@ -2595,7 +2598,7 @@ uint8_t* getChargerFaultMask1
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, FAULT_MASK1, sizeof(faultMask1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_MASK1, sizeof(faultMask1Reg));
     CopyArray(ReceiveBuf, faultMask1Reg, sizeof(faultMask1Reg));
 
 #ifdef UART_transmitData
@@ -2648,7 +2651,7 @@ uint8_t* getAdcControlParam
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, ADC_CTRL, sizeof(adcControlReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, ADC_CTRL, sizeof(adcControlReg));
     CopyArray(ReceiveBuf, adcControlReg, sizeof(adcControlReg));
 
 #ifdef UART_transmitData
@@ -2701,7 +2704,7 @@ uint8_t* getAdcEnable0stat
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, ADC_FUNCTION_DISABLE0, sizeof(adcFunctionDisable0Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, ADC_FUNCTION_DISABLE0, sizeof(adcFunctionDisable0Reg));
     CopyArray(ReceiveBuf, adcFunctionDisable0Reg, sizeof(adcFunctionDisable0Reg));
 
 #ifdef UART_transmitData
@@ -2753,7 +2756,7 @@ void setAdcEnable0stat
 uint8_t adcFunctionDisable1Reg[1] = {0};
 uint8_t* getAdcEnable1stat()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, ADC_FUNCTION_DISABLE1, sizeof(adcFunctionDisable1Reg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, ADC_FUNCTION_DISABLE1, sizeof(adcFunctionDisable1Reg));
     CopyArray(ReceiveBuf, adcFunctionDisable1Reg, sizeof(adcFunctionDisable1Reg));
 
 #ifdef UART_transmitData
@@ -2774,7 +2777,7 @@ uint8_t* getIbus
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, IBUS_ADC, sizeof(ibusADCReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, IBUS_ADC, sizeof(ibusADCReg));
     CopyArray(ReceiveBuf, ibusADCReg, sizeof(ibusADCReg));
 
 #ifdef UART_transmitData
@@ -2795,7 +2798,7 @@ uint8_t* getIbus
 uint8_t ibatADCReg[2] = {0, 0};
 uint8_t* getIbat()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, IBAT_ADC, sizeof(ibatADCReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, IBAT_ADC, sizeof(ibatADCReg));
     CopyArray(ReceiveBuf, ibatADCReg, sizeof(ibatADCReg));
 
 #ifdef UART_transmitData
@@ -2815,7 +2818,7 @@ uint8_t* getIbat()
 uint8_t vbusADCReg[2] = {0, 0};
 uint8_t* getVbus()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, VBUS_ADC, sizeof(vbusADCReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, VBUS_ADC, sizeof(vbusADCReg));
     CopyArray(ReceiveBuf, vbusADCReg, sizeof(vbusADCReg));
 
 #ifdef UART_transmitData
@@ -2836,7 +2839,7 @@ uint8_t* getVbus()
 uint8_t vac1ADCReg[2] = {0, 0};
 uint8_t* getVac1()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, VAC1_ADC, sizeof(vac1ADCReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, VAC1_ADC, sizeof(vac1ADCReg));
     CopyArray(ReceiveBuf, vac1ADCReg, sizeof(vac1ADCReg));
 
 #ifdef UART_transmitData
@@ -2855,7 +2858,7 @@ uint8_t* getVac1()
 uint8_t vac2ADCReg[2] = {0, 0};
 uint8_t* getVac2()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, VAC2_ADC, sizeof(vac2ADCReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, VAC2_ADC, sizeof(vac2ADCReg));
     CopyArray(ReceiveBuf, vac2ADCReg, sizeof(vac2ADCReg));
 
 #ifdef UART_transmitData
@@ -2875,7 +2878,7 @@ uint8_t vbatADCReg[2] = {0, 0};
 // uint16_t  read_vbat_adc_reg()
 uint8_t* getVbat()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, VBAT_ADC, sizeof(vbatADCReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, VBAT_ADC, sizeof(vbatADCReg));
     CopyArray(ReceiveBuf, vbatADCReg, sizeof(vbatADCReg));
 
 #ifdef UART_transmitData
@@ -2897,7 +2900,7 @@ uint8_t* getVbat()
 uint8_t vsysADCReg[2] = {0, 0};
 uint8_t* getVsys()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, VSYS_ADC, sizeof(vsysADCReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, VSYS_ADC, sizeof(vsysADCReg));
     CopyArray(ReceiveBuf, vsysADCReg, sizeof(vsysADCReg));
 
 #ifdef UART_transmitData
@@ -2918,7 +2921,7 @@ uint8_t* getVsys()
 uint8_t tsADCReg[2] = {0, 0};
 uint8_t* getBatTemp()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, TS_ADC, sizeof(tsADCReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, TS_ADC, sizeof(tsADCReg));
     CopyArray(ReceiveBuf, tsADCReg, sizeof(tsADCReg));
 
 #ifdef UART_transmitData
@@ -2937,7 +2940,7 @@ uint8_t* getBatTemp()
 uint8_t tdieADCReg[2] = {0, 0};
 uint8_t* getDieTemp()
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, TDIE_ADC, sizeof(tdieADCReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, TDIE_ADC, sizeof(tdieADCReg));
     CopyArray(ReceiveBuf, tdieADCReg, sizeof(tdieADCReg));
 
 #ifdef UART_transmitData
@@ -2960,7 +2963,7 @@ uint8_t* getVdplus
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, DPLUS_ADC, sizeof(dPlusADCReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, DPLUS_ADC, sizeof(dPlusADCReg));
     CopyArray(ReceiveBuf, dPlusADCReg, sizeof(dPlusADCReg));
 
 #ifdef UART_transmitData
@@ -2982,7 +2985,7 @@ uint8_t* getVdminus
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, DMINUS_ADC, sizeof(dMinusADCReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, DMINUS_ADC, sizeof(dMinusADCReg));
     CopyArray(ReceiveBuf, dMinusADCReg, sizeof(dMinusADCReg));
 
 #ifdef UART_transmitData
@@ -3004,7 +3007,7 @@ uint8_t* getDpdmDriver
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, DPDM_DRIVER, sizeof(dpdmDriverReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, DPDM_DRIVER, sizeof(dpdmDriverReg));
     CopyArray(ReceiveBuf, dpdmDriverReg, sizeof(dpdmDriverReg));
 
 #ifdef UART_transmitData
@@ -3025,7 +3028,7 @@ uint8_t* getChargerInfo
     void
 )
 {
-    I2C_Master_ReadReg_with_timeout(BQ25798_ADDRESS, PART_INFO, sizeof(partInformationReg), 100);
+    I2C_Master_ReadReg(BQ25798_ADDRESS, PART_INFO, sizeof(partInformationReg));
     CopyArray(ReceiveBuf, partInformationReg, sizeof(partInformationReg));
 
 //uint8_t partNumber = (partInformationReg[0] >> 3) & 0x07; // å�–å¾— Bit5-3 çš„å€¼

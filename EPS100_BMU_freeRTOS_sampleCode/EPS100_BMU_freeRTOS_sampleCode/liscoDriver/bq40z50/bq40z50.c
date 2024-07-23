@@ -6,6 +6,8 @@
  */
 
 #include <bq40z50.h>
+#include <msp430_i2c.h>
+#include <msp430_uart.h>
 
 bool CAPM_Flag = false;
 extern uint8_t ReceiveBuf[MAX_BUFFER_SIZE];
@@ -249,7 +251,7 @@ void batteryMonitorTemperature(void) {
  */
 uint8_t pack_voltage[2] = {0, 0};
 
-void batteryPackVoltage(void) {
+uint8_t* batteryPackVoltage(void) {
     I2C_Master_ReadReg(BQ40Z50_ADDRESS, PACK_VOLTAGE, sizeof(pack_voltage));
     CopyArray(ReceiveBuf, pack_voltage, 2);
 #ifdef UART_transmitData
@@ -259,7 +261,8 @@ void batteryPackVoltage(void) {
 #ifdef ENABLE_PRINT
     hex2dec("pack_voltage",pack_voltage[1],pack_voltage[0],"mV");
 #endif
-    wait_ms(1000);
+    vTaskDelay(50);
+    return pack_voltage;
 }
 
 /******************************************************************************
@@ -268,9 +271,9 @@ void batteryPackVoltage(void) {
  * @param register address (0x0A)
  * @return Pack current in mA
  */
-uint16_t pack_current[2] = {0, 0};
+uint8_t pack_current[2] = {0, 0};
 
-void batteryPackCurrent(void) {
+uint8_t* batteryPackCurrent(void) {
     I2C_Master_ReadReg(BQ40Z50_ADDRESS, CURRENT, sizeof(pack_current));
     CopyArray(ReceiveBuf, pack_current, 2);
 #ifdef UART_transmitData
@@ -280,7 +283,8 @@ void batteryPackCurrent(void) {
 #ifdef ENABLE_PRINT
     hex2dec("pack_voltage",pack_current[1],pack_current[0],"mA");
 #endif
-    wait_ms(1000);
+    vTaskDelay(50);
+    return pack_current;
 }
 
 /******************************************************************************
@@ -312,7 +316,7 @@ void batteryPackAverageCurrent(void) {
  */
 uint8_t relative_SOC[1] = {0};
 
-void batteryRelativeSOC(void) {
+uint8_t* batteryRelativeSOC(void) {
     I2C_Master_ReadReg(BQ40Z50_ADDRESS, RELATIVE_SOC, sizeof(relative_SOC));
     CopyArray(ReceiveBuf, relative_SOC, 1);
 #ifdef UART_transmitData
@@ -321,7 +325,8 @@ void batteryRelativeSOC(void) {
 #ifdef ENABLE_PRINT
     hex2dec("pack_voltage",0,relative_SOC[0],"mA");
 #endif
-    wait_ms(1000);
+    vTaskDelay(50);
+    return relative_SOC;
 }
 
 /******************************************************************************
@@ -608,7 +613,7 @@ void batteryStatus(void) {
  */
 uint8_t CycleCount[2] = {0, 0};
 
-void batteryCycleCount(void) {
+uint8_t* batteryCycleCount(void) {
     I2C_Master_ReadReg(BQ40Z50_ADDRESS, CYCLE_COUNT, sizeof(CycleCount));
     CopyArray(ReceiveBuf, CycleCount, 2);
 #ifdef UART_transmitData
@@ -618,7 +623,8 @@ void batteryCycleCount(void) {
 #ifdef ENABLE_PRINT
     hex2dec("CycleCount",CycleCount[1],CycleCount[0],"");
 #endif
-    wait_ms(1000);
+    vTaskDelay(50);
+    return CycleCount;
 }
 
 /******************************************************************************
@@ -721,7 +727,7 @@ void batterySpecificationInfo(void) {
  */
 uint8_t Cell4Voltage[2] = {0, 0};
 
-void batteryCell4Voltage(void) {
+uint8_t* batteryCell4Voltage(void) {
     I2C_Master_ReadReg(BQ40Z50_ADDRESS, CELL_VOLTAGE4, sizeof(Cell4Voltage));
     CopyArray(ReceiveBuf, Cell4Voltage, 2);
 #ifdef UART_transmitData
@@ -732,7 +738,8 @@ void batteryCell4Voltage(void) {
 #ifdef ENABLE_PRINT
     hex2dec("Cell4Voltage",Cell4Voltage[1],Cell4Voltage[0],"mV");
 #endif
-   wait_ms(1000);
+    vTaskDelay(50);
+    return Cell4Voltage;
 }
 
 /******************************************************************************
@@ -743,7 +750,7 @@ void batteryCell4Voltage(void) {
  */
 uint8_t Cell3Voltage[2] = {0, 0};
 
-void batteryCell3Voltage(void) {
+uint8_t* batteryCell3Voltage(void) {
     I2C_Master_ReadReg(BQ40Z50_ADDRESS, CELL_VOLTAGE3, sizeof(Cell3Voltage));
     CopyArray(ReceiveBuf, Cell3Voltage, 2);
 #ifdef UART_transmitData
@@ -754,7 +761,8 @@ void batteryCell3Voltage(void) {
 #ifdef ENABLE_PRINT
     hex2dec("Cell3Voltage",Cell3Voltage[1],Cell3Voltage[0],"mV");
 #endif
-   wait_ms(1000);
+    vTaskDelay(50);
+    return Cell3Voltage;
 }
 
 /******************************************************************************
@@ -765,7 +773,7 @@ void batteryCell3Voltage(void) {
  */
 uint8_t Cell2Voltage[2] = {0, 0};
 
-void batteryCell2Voltage(void) {
+uint8_t* batteryCell2Voltage(void) {
     I2C_Master_ReadReg(BQ40Z50_ADDRESS, CELL_VOLTAGE2, sizeof(Cell2Voltage));
     CopyArray(ReceiveBuf, Cell2Voltage, 2);
 #ifdef UART_transmitData
@@ -776,7 +784,8 @@ void batteryCell2Voltage(void) {
 #ifdef ENABLE_PRINT
     hex2dec("Cell2Voltage",Cell2Voltage[1],Cell2Voltage[0],"mV");
 #endif
-   wait_ms(1000);
+    vTaskDelay(50);
+    return Cell2Voltage;
 }
 
 /******************************************************************************
@@ -787,7 +796,7 @@ void batteryCell2Voltage(void) {
  */
 uint8_t Cell1Voltage[2] = {0, 0};
 
-void batteryCell1Voltage(void) {
+uint8_t* batteryCell1Voltage(void) {
     I2C_Master_ReadReg(BQ40Z50_ADDRESS, CELL_VOLTAGE1, sizeof(Cell1Voltage));
     CopyArray(ReceiveBuf, Cell1Voltage, 2);
 #ifdef UART_transmitData
@@ -798,7 +807,8 @@ void batteryCell1Voltage(void) {
 #ifdef ENABLE_PRINT
     hex2dec("Cell1Voltage",Cell1Voltage[1],Cell1Voltage[0],"mV");
 #endif
-   wait_ms(1000);
+    vTaskDelay(50);
+   return Cell1Voltage;
 }
 
 /******************************************************************************
@@ -2431,7 +2441,7 @@ average power on ManufacturerBlockAccess() or ManufacturerData().
  * @return DAStatus1
  */
 uint8_t DAStatus1_Data[33] = {};
-void batteryDAstatus1(void) {
+uint8_t* batteryDAstatus1(void) {
     I2C_Master_ReadReg(BQ40Z50_ADDRESS, DA_STATUS1, sizeof(DAStatus1_Data));
     CopyArray(ReceiveBuf, DAStatus1_Data, sizeof(DAStatus1_Data));
 #ifdef UART_transmitData
@@ -2538,7 +2548,7 @@ void batteryDAstatus1(void) {
 //        hex2dec("Average Power",DAStatus1_Data[32],DAStatus1_Data[31],"cW");
 
 #endif
-   wait_ms(1000);
+   return DAStatus1_Data;
 }
 
 /******************************************************************************
@@ -2549,34 +2559,35 @@ temperature, and gauging temperature on ManufacturerBlockAccess() or Manufacture
  * @return DAStatus2_Data
  */
 uint8_t DAStatus2_Data[17] = {};
-void batteryDAStatus2(void) {
+uint8_t* batteryDAStatus2(void) {
     I2C_Master_ReadReg(BQ40Z50_ADDRESS, DA_STATUS2, sizeof(DAStatus2_Data));
     CopyArray(ReceiveBuf, DAStatus2_Data, sizeof(DAStatus2_Data));
 #ifdef UART_transmitData
 
     // EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DAStatus2_Data[0]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DAStatus2_Data[2]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DAStatus2_Data[1]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DAStatus2_Data[4]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DAStatus2_Data[3]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DAStatus2_Data[6]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DAStatus2_Data[5]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DAStatus2_Data[8]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DAStatus2_Data[7]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DAStatus2_Data[10]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DAStatus2_Data[9]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DAStatus2_Data[12]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DAStatus2_Data[11]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DAStatus2_Data[14]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DAStatus2_Data[13]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DAStatus2_Data[16]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DAStatus2_Data[15]);
+    EUSCI_A_UART_transmitData(EUSCI_A3_BASE, DAStatus2_Data[2]);
+    EUSCI_A_UART_transmitData(EUSCI_A3_BASE, DAStatus2_Data[1]);
+    EUSCI_A_UART_transmitData(EUSCI_A3_BASE, DAStatus2_Data[4]);
+    EUSCI_A_UART_transmitData(EUSCI_A3_BASE, DAStatus2_Data[3]);
+    EUSCI_A_UART_transmitData(EUSCI_A3_BASE, DAStatus2_Data[6]);
+    EUSCI_A_UART_transmitData(EUSCI_A3_BASE, DAStatus2_Data[5]);
+    EUSCI_A_UART_transmitData(EUSCI_A3_BASE, DAStatus2_Data[8]);
+    EUSCI_A_UART_transmitData(EUSCI_A3_BASE, DAStatus2_Data[7]);
+    EUSCI_A_UART_transmitData(EUSCI_A3_BASE, DAStatus2_Data[10]);
+    EUSCI_A_UART_transmitData(EUSCI_A3_BASE, DAStatus2_Data[9]);
+    EUSCI_A_UART_transmitData(EUSCI_A3_BASE, DAStatus2_Data[12]);
+    EUSCI_A_UART_transmitData(EUSCI_A3_BASE, DAStatus2_Data[11]);
+    EUSCI_A_UART_transmitData(EUSCI_A3_BASE, DAStatus2_Data[14]);
+    EUSCI_A_UART_transmitData(EUSCI_A3_BASE, DAStatus2_Data[13]);
+    EUSCI_A_UART_transmitData(EUSCI_A3_BASE, DAStatus2_Data[16]);
+    EUSCI_A_UART_transmitData(EUSCI_A3_BASE, DAStatus2_Data[15]);
 
 #endif
 #ifdef ENABLE_PRINT
 
 #endif
-   wait_ms(1000);
+    vTaskDelay(50);
+    return DAStatus2_Data;
 }
 
 /******************************************************************************

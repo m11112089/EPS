@@ -113,9 +113,9 @@ PDE_DEPS__QUOTED :=
 SUBDIRS := \
 . \
 freeRTOS \
-liscoAPI \
-liscoDriver \
 liscoDriver/bq25798 \
 liscoDriver/bq40z50 \
+liscoDriver \
+source \
 tiDriver \
 

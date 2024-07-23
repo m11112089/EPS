@@ -10,21 +10,10 @@ GEN_OPTS__FLAG :=
 GEN_CMDS__FLAG := 
 
 ORDERED_OBJS += \
-"./adc.obj" \
-"./adc12.obj" \
-"./adc128.obj" \
-"./clock.obj" \
 "./freeRtosFunctions.obj" \
-"./global.obj" \
 "./heap_4.obj" \
-"./interfaceI2c.obj" \
-"./interfaceUart.obj" \
 "./main.obj" \
 "./portext.obj" \
-"./powerSourceControl.obj" \
-"./sendTelemetry.obj" \
-"./sysSetup.obj" \
-"./taskCheck.obj" \
 "./freeRTOS/croutine.obj" \
 "./freeRTOS/event_groups.obj" \
 "./freeRTOS/list.obj" \
@@ -33,6 +22,17 @@ ORDERED_OBJS += \
 "./freeRTOS/stream_buffer.obj" \
 "./freeRTOS/tasks.obj" \
 "./freeRTOS/timers.obj" \
+"./liscoDriver/adc128/adc128.obj" \
+"./liscoDriver/msp430_adc12.obj" \
+"./liscoDriver/msp430_clock.obj" \
+"./liscoDriver/msp430_i2c.obj" \
+"./liscoDriver/msp430_uart.obj" \
+"./source/adc.obj" \
+"./source/global.obj" \
+"./source/powerSourceControl.obj" \
+"./source/sendTelemetry.obj" \
+"./source/sysSetup.obj" \
+"./source/taskCheck.obj" \
 "./tiDriver/adc12_b.obj" \
 "./tiDriver/aes256.obj" \
 "./tiDriver/comp_e.obj" \
@@ -83,9 +83,15 @@ RMDIR := RMDIR /S/Q
 -include sources.mk
 -include subdir_vars.mk
 -include freeRTOS/subdir_vars.mk
+-include liscoDriver/adc128/subdir_vars.mk
+-include liscoDriver/subdir_vars.mk
+-include source/subdir_vars.mk
 -include tiDriver/subdir_vars.mk
 -include subdir_rules.mk
 -include freeRTOS/subdir_rules.mk
+-include liscoDriver/adc128/subdir_rules.mk
+-include liscoDriver/subdir_rules.mk
+-include source/subdir_rules.mk
 -include tiDriver/subdir_rules.mk
 -include objects.mk
 
@@ -217,10 +223,10 @@ EPS100_PCU_freeRTOS_sampleCode.hex: $(EXE_OUTPUTS)
 # Other Targets
 clean:
 	-$(RM) $(BIN_OUTPUTS__QUOTED)$(EXE_OUTPUTS__QUOTED)
-	-$(RM) "adc.obj" "adc12.obj" "adc128.obj" "clock.obj" "freeRtosFunctions.obj" "global.obj" "heap_4.obj" "interfaceI2c.obj" "interfaceUart.obj" "main.obj" "portext.obj" "powerSourceControl.obj" "sendTelemetry.obj" "sysSetup.obj" "taskCheck.obj" "freeRTOS\croutine.obj" "freeRTOS\event_groups.obj" "freeRTOS\list.obj" "freeRTOS\port.obj" "freeRTOS\queue.obj" "freeRTOS\stream_buffer.obj" "freeRTOS\tasks.obj" "freeRTOS\timers.obj" "tiDriver\adc12_b.obj" "tiDriver\aes256.obj" "tiDriver\comp_e.obj" "tiDriver\crc.obj" "tiDriver\crc32.obj" "tiDriver\cs.obj" "tiDriver\dma.obj" "tiDriver\esi.obj" "tiDriver\eusci_a_spi.obj" "tiDriver\eusci_a_uart.obj" "tiDriver\eusci_b_i2c.obj" "tiDriver\eusci_b_spi.obj" "tiDriver\framctl.obj" "tiDriver\framctl_a.obj" "tiDriver\gpio.obj" "tiDriver\hspll.obj" "tiDriver\lcd_c.obj" "tiDriver\mpu.obj" "tiDriver\mpy32.obj" "tiDriver\mtif.obj" "tiDriver\pmm.obj" "tiDriver\ram.obj" "tiDriver\ref_a.obj" "tiDriver\rtc_b.obj" "tiDriver\rtc_c.obj" "tiDriver\saph.obj" "tiDriver\saph_a.obj" 
-	-$(RM) "tiDriver\sdhs.obj" "tiDriver\sfr.obj" "tiDriver\sysctl.obj" "tiDriver\timer_a.obj" "tiDriver\timer_b.obj" "tiDriver\tlv.obj" "tiDriver\uups.obj" "tiDriver\wdt_a.obj" 
-	-$(RM) "adc.d" "adc12.d" "adc128.d" "clock.d" "freeRtosFunctions.d" "global.d" "heap_4.d" "interfaceI2c.d" "interfaceUart.d" "main.d" "powerSourceControl.d" "sendTelemetry.d" "sysSetup.d" "taskCheck.d" "freeRTOS\croutine.d" "freeRTOS\event_groups.d" "freeRTOS\list.d" "freeRTOS\port.d" "freeRTOS\queue.d" "freeRTOS\stream_buffer.d" "freeRTOS\tasks.d" "freeRTOS\timers.d" "tiDriver\adc12_b.d" "tiDriver\aes256.d" "tiDriver\comp_e.d" "tiDriver\crc.d" "tiDriver\crc32.d" "tiDriver\cs.d" "tiDriver\dma.d" "tiDriver\esi.d" "tiDriver\eusci_a_spi.d" "tiDriver\eusci_a_uart.d" "tiDriver\eusci_b_i2c.d" "tiDriver\eusci_b_spi.d" "tiDriver\framctl.d" "tiDriver\framctl_a.d" "tiDriver\gpio.d" "tiDriver\hspll.d" "tiDriver\lcd_c.d" "tiDriver\mpu.d" "tiDriver\mpy32.d" "tiDriver\mtif.d" "tiDriver\pmm.d" "tiDriver\ram.d" "tiDriver\ref_a.d" "tiDriver\rtc_b.d" "tiDriver\rtc_c.d" "tiDriver\saph.d" "tiDriver\saph_a.d" "tiDriver\sdhs.d" "tiDriver\sfr.d" "tiDriver\sysctl.d" "tiDriver\timer_a.d" "tiDriver\timer_b.d" "tiDriver\tlv.d" 
-	-$(RM) "tiDriver\uups.d" "tiDriver\wdt_a.d" 
+	-$(RM) "freeRtosFunctions.obj" "heap_4.obj" "main.obj" "portext.obj" "freeRTOS\croutine.obj" "freeRTOS\event_groups.obj" "freeRTOS\list.obj" "freeRTOS\port.obj" "freeRTOS\queue.obj" "freeRTOS\stream_buffer.obj" "freeRTOS\tasks.obj" "freeRTOS\timers.obj" "liscoDriver\adc128\adc128.obj" "liscoDriver\msp430_adc12.obj" "liscoDriver\msp430_clock.obj" "liscoDriver\msp430_i2c.obj" "liscoDriver\msp430_uart.obj" "source\adc.obj" "source\global.obj" "source\powerSourceControl.obj" "source\sendTelemetry.obj" "source\sysSetup.obj" "source\taskCheck.obj" "tiDriver\adc12_b.obj" "tiDriver\aes256.obj" "tiDriver\comp_e.obj" "tiDriver\crc.obj" "tiDriver\crc32.obj" "tiDriver\cs.obj" "tiDriver\dma.obj" "tiDriver\esi.obj" "tiDriver\eusci_a_spi.obj" "tiDriver\eusci_a_uart.obj" "tiDriver\eusci_b_i2c.obj" "tiDriver\eusci_b_spi.obj" "tiDriver\framctl.obj" "tiDriver\framctl_a.obj" "tiDriver\gpio.obj" "tiDriver\hspll.obj" "tiDriver\lcd_c.obj" "tiDriver\mpu.obj" "tiDriver\mpy32.obj" "tiDriver\mtif.obj" "tiDriver\pmm.obj" 
+	-$(RM) "tiDriver\ram.obj" "tiDriver\ref_a.obj" "tiDriver\rtc_b.obj" "tiDriver\rtc_c.obj" "tiDriver\saph.obj" "tiDriver\saph_a.obj" "tiDriver\sdhs.obj" "tiDriver\sfr.obj" "tiDriver\sysctl.obj" "tiDriver\timer_a.obj" "tiDriver\timer_b.obj" "tiDriver\tlv.obj" "tiDriver\uups.obj" "tiDriver\wdt_a.obj" 
+	-$(RM) "freeRtosFunctions.d" "heap_4.d" "main.d" "freeRTOS\croutine.d" "freeRTOS\event_groups.d" "freeRTOS\list.d" "freeRTOS\port.d" "freeRTOS\queue.d" "freeRTOS\stream_buffer.d" "freeRTOS\tasks.d" "freeRTOS\timers.d" "liscoDriver\adc128\adc128.d" "liscoDriver\msp430_adc12.d" "liscoDriver\msp430_clock.d" "liscoDriver\msp430_i2c.d" "liscoDriver\msp430_uart.d" "source\adc.d" "source\global.d" "source\powerSourceControl.d" "source\sendTelemetry.d" "source\sysSetup.d" "source\taskCheck.d" "tiDriver\adc12_b.d" "tiDriver\aes256.d" "tiDriver\comp_e.d" "tiDriver\crc.d" "tiDriver\crc32.d" "tiDriver\cs.d" "tiDriver\dma.d" "tiDriver\esi.d" "tiDriver\eusci_a_spi.d" "tiDriver\eusci_a_uart.d" "tiDriver\eusci_b_i2c.d" "tiDriver\eusci_b_spi.d" "tiDriver\framctl.d" "tiDriver\framctl_a.d" "tiDriver\gpio.d" "tiDriver\hspll.d" "tiDriver\lcd_c.d" "tiDriver\mpu.d" "tiDriver\mpy32.d" "tiDriver\mtif.d" "tiDriver\pmm.d" "tiDriver\ram.d" "tiDriver\ref_a.d" "tiDriver\rtc_b.d" "tiDriver\rtc_c.d" "tiDriver\saph.d" "tiDriver\saph_a.d" 
+	-$(RM) "tiDriver\sdhs.d" "tiDriver\sfr.d" "tiDriver\sysctl.d" "tiDriver\timer_a.d" "tiDriver\timer_b.d" "tiDriver\tlv.d" "tiDriver\uups.d" "tiDriver\wdt_a.d" 
 	-$(RM) "portext.d" 
 	-@echo 'Finished clean'
 	-@echo ' '

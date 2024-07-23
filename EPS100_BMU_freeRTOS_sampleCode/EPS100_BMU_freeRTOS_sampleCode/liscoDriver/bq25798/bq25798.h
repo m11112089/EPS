@@ -13,8 +13,6 @@
  *****************************************************************************/
 
 #include <global.h>
-#include <interfaceUart.h>
-#include <interfaceI2c.h>
 
 // 
 typedef struct telemetry_packet{

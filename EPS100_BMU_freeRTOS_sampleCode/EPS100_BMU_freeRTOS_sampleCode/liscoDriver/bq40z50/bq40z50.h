@@ -9,8 +9,6 @@
 #define BQ40Z50_H_
 
 #include <global.h>
-#include <interfaceUart.h>
-#include <interfaceI2c.h>
 
 #define BQ40Z50_ADDRESS 0x0B   //(0x16<<1)|0x01
 
@@ -110,12 +108,12 @@ void batteryMonitorTemperature(void);
 /******************************************************************************
  * @brief This cmd reads battery pack voltage (in mV)
  */
-void batteryPackVoltage(void);
+uint8_t* batteryPackVoltage(void);
 
 /******************************************************************************
  * @brief Reads the measured current from the coulumb counter (in mA)
  */
-void batteryPackCurrent(void);
+uint8_t* batteryPackCurrent(void);
 
 /******************************************************************************
  * @brief Reads the measured average current (in mA)
@@ -125,7 +123,7 @@ void batteryPackAverageCurrent(void);
 /******************************************************************************
  * @brief Reads the battery relative SOC (in %)
  */
-void batteryRelativeSOC(void);
+uint8_t* batteryRelativeSOC(void);
 
 /******************************************************************************
  * @brief Reads the battery absolute SOC (in %)
@@ -172,7 +170,7 @@ void batteryBatteryStatus(void);
  *
  * @note: The default value is stored in the data flash value "Cycle Count"
  */
-void batteryCycleCount(void);
+uint8_t* batteryCycleCount(void);
 
 /******************************************************************************
  * @brief Reads the theoretical pack capacity. (mAh or 10mWh)
@@ -196,27 +194,29 @@ void batterySpecificationInfo(void);
 /******************************************************************************
  * @brief Reads cell#4 voltage. (in mV)
  */
-void batteryCell4Voltage(void);
+uint8_t* batteryCell4Voltage(void);
 
 /******************************************************************************
  * @brief Reads cell#3 voltage. (in mV)
  */
-void batteryCell3Voltage(void);
+uint8_t* batteryCell3Voltage(void);
 
 /******************************************************************************
  * @brief Reads cell#2 voltage. (in mV)
  */
-void batteryCell2Voltage(void);
+uint8_t* batteryCell2Voltage(void);
 
 /******************************************************************************
  * @brief Reads cell#1 voltage. (in mV)
  */
-void batteryCell1Voltage(void);
+uint8_t* batteryCell1Voltage(void);
 
 /******************************************************************************
  * @brief Reads pack DA status #1
  */
-void batteryDAstatus1(void);
+uint8_t* batteryDAstatus1(void);
+
+uint8_t* batteryDAStatus2(void);
 
 void batteryDEVICE_NAME(void);
 

@@ -4,7 +4,7 @@
 <stringAttribute key="com.ti.ccstudio.debug.debugModel.ATTR_PROGRAM.MSP430FR5994.ccxml.TI MSP430 USB1/MSP430" value="${build_artifact:EPS100_BMU_freeRTOS_sampleCode}"/>
 <stringAttribute key="com.ti.ccstudio.debug.debugModel.ATTR_PROJECT.MSP430FR5994.ccxml.TI MSP430 USB1/MSP430" value="EPS100_BMU_freeRTOS_sampleCode"/>
 <stringAttribute key="com.ti.ccstudio.debug.debugModel.ATTR_TARGET_CONFIG" value="${target_config_active_default:EPS100_BMU_freeRTOS_sampleCode}"/>
-<stringAttribute key="com.ti.ccstudio.debug.debugModel.MRU_PROGRAM.MSP430FR5994.ccxml.TI MSP430 USB1/MSP430" value="C:\Users\bensh\EPS100_BMU_freeRTOS_sampleCode\EPS100_BMU_freeRTOS_sampleCode\Debug\EPS100_BMU_freeRTOS_sampleCode.out"/>
+<stringAttribute key="com.ti.ccstudio.debug.debugModel.MRU_PROGRAM.MSP430FR5994.ccxml.TI MSP430 USB1/MSP430" value="C:\Users\bensh\EPS100_BMU_freeRTOS_sampleCode1\EPS100_BMU_freeRTOS_sampleCode\Debug\EPS100_BMU_freeRTOS_sampleCode.out"/>
 <listAttribute key="org.eclipse.debug.core.MAPPED_RESOURCE_PATHS">
 <listEntry value="/EPS100_BMU_freeRTOS_sampleCode"/>
 </listAttribute>

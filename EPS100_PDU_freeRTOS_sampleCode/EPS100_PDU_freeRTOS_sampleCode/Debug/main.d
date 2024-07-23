@@ -70,8 +70,8 @@ main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_samp
 main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/tiDriver/eusci_b_spi.h
 main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/tiDriver/sdhs.h
 main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/tiDriver/crc.h
-main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/sysSetup.h
-main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/global.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/freeRtosFunctions.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/global.h
 main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/tiDriver/driverlib.h
 main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-msp430_20.2.0.LTS/include/stdio.h
 main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-msp430_20.2.0.LTS/include/stdarg.h
@@ -79,22 +79,26 @@ main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-msp430_20.2.0.LTS/include/stri
 main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-msp430_20.2.0.LTS/include/math.h
 main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-msp430_20.2.0.LTS/include/_defs.h
 main.obj: C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-msp430_20.2.0.LTS/include/machine/_limits.h
-main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/pduUart.h
-main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/sendTeleCmd.h
-main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/global.h
-main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/interfaceUart.h
-main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/interfaceI2c.h
-main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/taskCheck.h
-main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/sendTelecmd.h
-main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/taskPcu.h
-main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/adc.h
-main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/adc12.h
-main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/adc.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/pduUart.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/sendTelecmd.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/global.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/msp430_i2c.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/msp430_uart.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/adc.h
 main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/adc128/adc128.h
-main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/pduPowerDistributionControl.h
-main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/clock.h
-main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/pduI2c.h
-main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/freeRtosFunctions.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/msp430_adc12.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/adc.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/pduPowerDistributionControl.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/taskCheck.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/sendTelecmd.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/taskPcu.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/pduDefaultConfig.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/sysSetup.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/msp430_clock.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/taskSoh.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/msp430_timer.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/pduI2c.h
+main.obj: C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/taskParse.h
 
 ../main.c: 
 C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/include/FreeRTOS.h: 
@@ -166,8 +170,8 @@ C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/tiD
 C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/tiDriver/eusci_b_spi.h: 
 C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/tiDriver/sdhs.h: 
 C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/tiDriver/crc.h: 
-C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/sysSetup.h: 
-C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/global.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/freeRtosFunctions.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/global.h: 
 C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/tiDriver/driverlib.h: 
 C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-msp430_20.2.0.LTS/include/stdio.h: 
 C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-msp430_20.2.0.LTS/include/stdarg.h: 
@@ -175,19 +179,23 @@ C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-msp430_20.2.0.LTS/include/string.h:
 C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-msp430_20.2.0.LTS/include/math.h: 
 C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-msp430_20.2.0.LTS/include/_defs.h: 
 C:/ti/ccs1000/ccs/tools/compiler/ti-cgt-msp430_20.2.0.LTS/include/machine/_limits.h: 
-C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/pduUart.h: 
-C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/sendTeleCmd.h: 
-C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/global.h: 
-C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/interfaceUart.h: 
-C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/interfaceI2c.h: 
-C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/taskCheck.h: 
-C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/sendTelecmd.h: 
-C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/taskPcu.h: 
-C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/adc.h: 
-C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/adc12.h: 
-C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/adc.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/pduUart.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/sendTelecmd.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/global.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/msp430_i2c.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/msp430_uart.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/adc.h: 
 C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/adc128/adc128.h: 
-C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/pduPowerDistributionControl.h: 
-C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/clock.h: 
-C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoAPI/pduI2c.h: 
-C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/freeRtosFunctions.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/msp430_adc12.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/adc.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/pduPowerDistributionControl.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/taskCheck.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/sendTelecmd.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/taskPcu.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/pduDefaultConfig.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/sysSetup.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/msp430_clock.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/taskSoh.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/liscoDriver/msp430_timer.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/pduI2c.h: 
+C:/Users/bensh/EPS100_PDU_freeRTOS_sampleCode/EPS100_PDU_freeRTOS_sampleCode/source/taskParse.h: 

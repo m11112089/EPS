@@ -113,5 +113,8 @@ PDE_DEPS__QUOTED :=
 SUBDIRS := \
 . \
 freeRTOS \
+liscoDriver/adc128 \
+liscoDriver \
+source \
 tiDriver \
 

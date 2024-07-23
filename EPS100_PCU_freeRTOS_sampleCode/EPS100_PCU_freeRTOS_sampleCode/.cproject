@@ -56,6 +56,9 @@
 									<listOptionValue builtIn="false" value="${PROJECT_ROOT}/include"/>
 									<listOptionValue builtIn="false" value="${PROJECT_ROOT}/Minimal"/>
 									<listOptionValue builtIn="false" value="${PROJECT_ROOT}/tiDriver"/>
+									<listOptionValue builtIn="false" value="${PROJECT_ROOT}/liscoDriver"/>
+									<listOptionValue builtIn="false" value="${PROJECT_ROOT}/liscoDriver/adc128"/>
+									<listOptionValue builtIn="false" value="${PROJECT_ROOT}/source"/>
 									<listOptionValue builtIn="false" value="${CG_TOOL_ROOT}/include"/>
 								</option>
 								<option id="com.ti.ccstudio.buildDefinitions.MSP430_20.2.compilerID.ADVICE__POWER.1365096273" name="Enable checking of ULP power rules (--advice:power)" superClass="com.ti.ccstudio.buildDefinitions.MSP430_20.2.compilerID.ADVICE__POWER" useByScannerDiscovery="false" value="&quot;all&quot;" valueType="string"/>
@@ -101,7 +104,7 @@
 						</toolChain>
 					</folderInfo>
 					<sourceEntries>
-						<entry excluding="freeRTOS/serial.c|main_full.c|Minimal" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name=""/>
+						<entry excluding="freeRTOS/serial.c|Minimal" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name=""/>
 					</sourceEntries>
 				</configuration>
 			</storageModule>

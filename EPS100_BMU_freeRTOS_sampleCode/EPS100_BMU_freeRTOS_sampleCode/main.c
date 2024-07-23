@@ -1,19 +1,3 @@
-/******************************************************************************
- * This project provides two demo applications.  A simple blinky style project,
- * and a more comprehensive test and demo application.  The
- * mainCREATE_SIMPLE_BLINKY_DEMO_ONLY setting (defined in this file) is used to
- * select between the two.  The simply blinky demo is implemented and described
- * in main_blinky.c.  The more comprehensive test and demo application is
- * implemented and described in main_full.c.
- *
- * This file implements the code that is not demo specific, including the
- * hardware setup and standard FreeRTOS hook functions.
- *
- * ENSURE TO READ THE DOCUMENTATION PAGE FOR THIS PORT AND DEMO APPLICATION ON
- * THE http://www.FreeRTOS.org WEB SITE FOR FULL INFORMATION ON USING THIS DEMO
- * APPLICATION, AND ITS ASSOCIATE FreeRTOS ARCHITECTURE PORT!
- */
-
 //*****************************************************************************
 // List of Includes
 //*****************************************************************************
@@ -30,11 +14,9 @@ functionality in an interrupt. */
 
 //  # TI includes #  //
 #include "driverlib.h"
-
-//  # Lisco includes #  //
-#include <sysSetup.h>
 #include <freeRtosFunctions.h>
-#include <interfaceUart.h>
+#include <global.h>
+#include <sysSetup.h>
 #include <taskCheck.h>
 
 // ****************************************************************************
@@ -94,24 +76,52 @@ void taskInit(void *param)
 // ****************************************************************************
 // main function
 // ****************************************************************************
-int main( void )
+int main(void)
 {
-    //  # Configure the hardware #  //
     sysSetup();
 
-    xTaskCreate(taskInit,
-                "taskInit",
-                50,
+    //  # Get all adc measurements #  //
+
+    /*xTaskCreate(taskInit,
+                    "taskInit",
+                    50,
+                    0,
+                    tskIDLE_PRIORITY,
+                    NULL);*/
+
+    TB0CCTL0 = CCIE;                        // TBCCR0 interrupt enabled
+    TB0CCR0 = 65535;
+    TB0CTL = TBSSEL__SMCLK | MC__CONTINOUS; // SMCLK, continuous mode
+
+    xTaskCreate(taskCmdCheck,
+                "taskCheck",
+                configMINIMAL_STACK_SIZE,
                 0,
-                tskIDLE_PRIORITY,
+                tskIDLE_PRIORITY+1,
                 NULL);
+
 
     //  # Start Scheduler #  //
     vTaskStartScheduler();
+	
+	return 0;
+}
 
-    /*while(1) {
-        wait_ms(1000);
-        enableBatCharger(BQ25798_1, ENABLE_CHARGE);
+uint16_t timerCounter = 0;
+// Timer0_B0 interrupt service routine
+#if defined(__TI_COMPILER_VERSION__) || defined(__IAR_SYSTEMS_ICC__)
+#pragma vector = TIMER0_B0_VECTOR
+__interrupt void Timer0_B0_ISR (void)
+#elif defined(__GNUC__)
+void __attribute__ ((interrupt(TIMER0_B0_VECTOR))) Timer0_B0_ISR (void)
+#else
+#error Compiler not supported!
+#endif
+{
+    TB0CCR0 += 65535;                       // Add Offset to TBCCR0
+    if (timerCounter == 125) {
+        timerCounter = 0;
+        enableBatteryCharging(CHARGER_3, ENABLE_CHARGE);
         //  # JEITA algorithm reduces the charging current during cold and hot temp #  //
         setNTCControl0Param(JEITA_VOVP_UNCHANGED,
                             JEITA_IOCP_UNCHANGED,
@@ -122,10 +132,8 @@ int main( void )
                             TEMP_HOT_THRESHOLD_65C,
                             TEMP_COLD_THRESHOLD_MINUS_10C,
                             IGNORE_TEMP);
-        printk("testing\n");
-    }*/
-
-    //__bis_SR_register(LPM0_bits | GIE);     // Enter LPM0 w/ interrupts
-    //__no_operation();
-    return 0;
+    } else {
+        timerCounter++;
+    }
 }
+
