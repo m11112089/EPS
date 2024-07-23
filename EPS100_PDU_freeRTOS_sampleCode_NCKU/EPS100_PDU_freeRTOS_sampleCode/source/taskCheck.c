@@ -37,9 +37,11 @@ bool exeCmd(uint8_t opCode) {
     bool result = FAILED;
 
     switch (opCode) {
-        case RST:  // OpCode = 0xA1  //
+        case SW_RST:  // OpCode = 0xA1  //
             resetCmd();
             result = SUCCESSFUL;
+            break;
+        case HW_RST:  // OpCode = 0xA2  //
             break;
         case CLEAR_HK:  // OpCode = 0xB0  //
             clearHkCmd();
