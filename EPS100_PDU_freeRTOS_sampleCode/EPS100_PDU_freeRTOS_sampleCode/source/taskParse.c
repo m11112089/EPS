@@ -72,6 +72,9 @@ void taskParse(void *pvParameters)
                      setAllOutputCmd();
                      break;
                  case (GET_ANALOG_ADC):
+
+                     getAdcData();
+
                      analogHkDataPckt.pcktLen = ANALOG_HK_PCKT_LEN;
                      analogHkDataPckt.cmdCode = GET_ANALOG_ADC;
                      analogHkDataPckt.checksum = computeTmChecksum((uint8_t*)&analogHkDataPckt, sizeof(analogHkData_t));
@@ -84,6 +87,9 @@ void taskParse(void *pvParameters)
                      }
                      break;
                  case (GET_DIGITAL_HK):
+
+                     getDigitalHkdata();
+
                      digitalHkDataPckt.pcktLen = DIGITAL_HK_PCKT_LEN;
                      digitalHkDataPckt.cmdCode = GET_DIGITAL_HK;
                      digitalHkDataPckt.checksum = computeTmChecksum((uint8_t*)&digitalHkDataPckt, sizeof(digitalHkData_t));
@@ -96,6 +102,9 @@ void taskParse(void *pvParameters)
                      }
                      break;
                  case (GET_EPS_CONFIG):
+
+                     getConfigData();
+
                      pduConfig.pcktLen = CONFIG_DATA_PCKT_LEN;
                      pduConfig.cmdCode = GET_EPS_CONFIG;
                      pduConfig.checksum = computeTmChecksum((uint8_t*)&pduConfig, sizeof(configData_t));
