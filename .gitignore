@@ -1,6 +1,10 @@
 /*/.jxbrowser-data/*
 /*/.metadata/*
 /*/dvt/*
+/*/.tempFiles/*
 /*/RemoteSystemsTempFiles/*
 /*/.*
 /.*/*
+/*/*/.launches/*
+/*/*/.settings/*
+/*/*/Debug/*
