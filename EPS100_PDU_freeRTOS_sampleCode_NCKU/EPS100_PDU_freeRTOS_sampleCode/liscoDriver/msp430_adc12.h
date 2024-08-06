@@ -1,32 +1,60 @@
-/*
- * adc12.h
- *
- *  Created on: Jul 21, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file msp430_adc12.h
+ * @brief This file contains functions of operating adc12 in msp430fr5994.
+ * @author bensh / Wayne Lee
+ * @date 2024-08-06
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
 
 #ifndef ADC12_H_
 #define ADC12_H_
 
-//*****************************************************************************
+
 // List of Includes
-//*****************************************************************************
 #include <source/adc.h>
 #include <source/global.h>
 
-//*****************************************************************************
-// Initializes MSP430 12-bit ADC module. The initialization includes: pin and
-// adc12 configuration.
-//
-// @brief Initialize MSP430 adc12 module
-// @param none
-// @return TBD
-//*****************************************************************************
-int adc12Init
-(
-    void
-);
+/**
+ * @brief Initialize MSP430 adc12 module
+ * @details Initializes MSP430 12-bit ADC module. The initialization includes: pin and adc12 configuration.
+ * @author bensh
+ * @date Jul 21, 2023
+ * @param[in] none
+ * @return 0 on success; otherwise, to be defined
+ * @todo check the functionality
+ */
 
+/**
+ * ************************************************************************
+ * @brief 
+ * @details 
+ * @author Wayne Lee
+ * @date 2024-08-06
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] 
+ * 
+ * @return 
+ * 
+ * @todo 
+ * 
+ * ************************************************************************
+ */
+int adc12Init(void);
+
+/**
+ * @brief 
+ * 
+ * @param adcChannel 
+ * @return int 
+ */
 //*****************************************************************************
 // Selects the target MSP430 pin and configures it as tertiary module function
 // For more info, please check the MSP430 datasheet.
