@@ -1,16 +1,22 @@
-/*
- * pcu_i2c.h
- *
- *  Created on: Jul 21, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file msp430_i2c.h
+ * @brief This file contains functions of controlling i2c in msp430fr5994.
+ * @author bensh / Wayne Lee
+ * @date 2024-08-12
+ * 
+ * ************************************************************************
+ * @copyright Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
+
 
 #ifndef INTERFACEI2C_H_
 #define INTERFACEI2C_H_
 
-//*****************************************************************************
+
 // List of Includes
-//*****************************************************************************
 #include <msp430_uart.h>
 #include <global.h>
 
@@ -41,7 +47,7 @@ typedef enum {
 typedef enum {
     MASTER_MODE = 0,
     SLAVE_MODE = 1,
-} i2c_masterMode_t;
+} i2c_Mode_t;
 
 //*****************************************************************************
 // I2C Mode
@@ -66,64 +72,112 @@ typedef enum I2C_SlaveByteCtrl{
     SLV_TM_DATA,
 } I2C_Control;
 
-//*****************************************************************************
-// I2C Initialization
-//
-// @brief This function initializes the target I2C interface. The initialization
-// configures the baudrate speed and the I2C mode.
-// @param i2cBaseAddress The board has three possible choices (i2c_BaseAddress_t)
-// @param i2cBaudrate The baudrate speed (i2c_Baudrate_t)
-// @param i2cMode Master/Slave Mode (i2c_masterMode_t)
-// @return TBD
-//*****************************************************************************
-void i2cInit
-(
-    uint16_t i2cBaseAddress,
-    uint8_t i2cBaudrate,
-    uint8_t i2cMode
-);
 
-//*****************************************************************************
-// Write a value to the target register of the target device.
-//
-// @brief This function writes a value to the target device.
-// @param dev_addr The target slave address
-// @param reg_addr The target register
-// @param reg_data The value
-// @param count The size of the data to be transmitted
-// @return TBD
-//*****************************************************************************
-I2C_Mode I2C_Master_WriteReg
-(
-    uint8_t dev_addr,   //slave_addr
-    uint8_t reg_addr,   //reg_addr
-    uint8_t *reg_data,  //txdata
-    uint8_t count       //len
-);
+/**
+ * ************************************************************************
+ * @brief Initialize the target I2C interface.
+ * @details This function initializes the target I2C interface. 
+ *  The initialization configures the baudrate speed and the I2C mode.
+ * @author bensh
+ * @date 2023-07-21
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] i2cBaseAddress : three possible choices.
+ * @param[in] i2cBaudrate : baudrate speed.
+ * @param[in] i2cMode : Master/Slave Mode.
+ * 
+ * @return none
+ * 
+ * @todo functionality of B3_I2C is not implemented yet.
+ * 
+ * ************************************************************************
+ */
+void i2cInit(
+    i2c_BaseAddress_t i2cBaseAddress,
+    i2c_Baudrate_t i2cBaudrate,
+    i2c_Mode_t i2cMode);
 
-//*****************************************************************************
-// Read a value of the target register of the target device.
-//
-// @brief This function read a value of the target device.
-// @param dev_addr The target slave address
-// @param reg_addr The target register
-// @param count The size of the data to be received
-// @param timeout Timeout time
-// @return I2C_Mode Indicates the transmission stage
-//*****************************************************************************
-I2C_Mode I2C_Master_ReadReg_with_timeout
-(
+
+/**
+ * ************************************************************************
+ * @brief Write a value to the target register of the slave device via i2c.
+ * @details Start a i2c communication from the master to write a value 
+ *  to the target register of the slave device.
+ * @author bensh
+ * @date 2023-07-21
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] dev_addr : target slave address.
+ * @param[in] reg_addr : target register.
+ * @param[in] reg_data : the pointer to the register data.
+ * @param[in] count : size of the data to be transmitted (bytes).
+ * 
+ * @return none
+ * 
+ * @todo functionality of B3_I2C is not implemented yet.
+ * 
+ * ************************************************************************
+ */
+I2C_Mode I2C_Master_WriteReg(
+    uint8_t dev_addr,   
+    uint8_t reg_addr,   
+    uint8_t *reg_data,  
+    uint8_t count);
+
+
+/**
+ * ************************************************************************
+ * @brief Read a value of the target device.
+ * @details Start a i2c communication from the master to read a value 
+ *  from the target register of the slave device.
+ * @author bensh
+ * @date 2023-07-21
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] dev_addr : target slave address.
+ * @param[in] reg_addr : target register.
+ * @param[in] count : size of the data to be transmitted (bytes).
+ * @param[in] timeout : out of the waiting time (ms).
+ * 
+ * @return TBD
+ * 
+ * @todo The timeout termination is not implemented.
+ * 
+ * ************************************************************************
+ */
+I2C_Mode I2C_Master_ReadReg_with_timeout(
     uint8_t dev_addr,
     uint8_t reg_addr,
     uint8_t count,
-    uint32_t timeout
-);
+    uint32_t timeout);
 
 //*****************************************************************************
 // @brief slave returns telemetry after receving read command.
 // @param none
 // @return none
 //*****************************************************************************
+
+/**
+ * ************************************************************************
+ * @brief Slave returns telemetry after receving read command.
+ * @details 
+ * 
+ * @author bensh
+ * @date 2023-07-21
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] TBD TBD
+ * 
+ * @return TBD
+ * 
+ * @todo The function is not implemented.
+ * 
+ * ************************************************************************
+ */
 void I2C_Slave_ProcessAsohCmd
 (
     void
@@ -138,6 +192,25 @@ void I2C_Slave_ProcessAsohCmd
 // @param count The size of the data to be received
 // @return I2C_Mode Indicates the transmission stage
 //*****************************************************************************
+
+/**
+ * ************************************************************************
+ * @brief Copy/Paste array contents.
+ * @details Copy the source array (or part of it) and move it to destination
+ *  array.
+ * @author bensh
+ * @date 2023-07-21
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] source : pointer of the source array.
+ * @param[in] dest : pointer of the destination array.
+ * @param[in] count : size of the data to be received (bytes).
+ * 
+ * @return I2C_Mode : indicates the transmission stage
+ * 
+ * ************************************************************************
+ */
 void CopyArray
 (
     uint8_t *source,

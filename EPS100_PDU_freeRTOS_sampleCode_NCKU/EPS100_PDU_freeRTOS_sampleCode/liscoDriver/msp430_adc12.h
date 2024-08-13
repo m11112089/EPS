@@ -7,10 +7,10 @@
  * @date 2024-08-06
  * 
  * ************************************************************************
- * @copyright 
- * Copyright (c) 2024 Liscotech. All rights reserved.
+ * @copyright Copyright (c) 2024 Liscotech. All rights reserved.
  * ************************************************************************
  */
+
 
 #ifndef ADC12_H_
 #define ADC12_H_
@@ -20,96 +20,85 @@
 #include <source/adc.h>
 #include <source/global.h>
 
-/**
- * @brief Initialize MSP430 adc12 module
- * @details Initializes MSP430 12-bit ADC module. The initialization includes: pin and adc12 configuration.
- * @author bensh
- * @date Jul 21, 2023
- * @param[in] none
- * @return 0 on success; otherwise, to be defined
- * @todo check the functionality
- */
 
 /**
  * ************************************************************************
- * @brief 
- * @details 
- * @author Wayne Lee
- * @date 2024-08-06
+ * @brief Selects the target pin and configures as tertiary module function.
+ * @details Selects the target MSP430 pin and configures it as tertiary module function. 
+ * For more information, please check the MSP430FR5994 datasheet.
+ * @author bensh
+ * @date 2023-07-21
  * 
  * ************************************************************************
  * 
- * @param[in] 
+ * @param[in] adcChannel : the enumerator of adcMeasurements_t.
  * 
- * @return 
+ * @return 0 on success; otherwise, to be defined
  * 
- * @todo 
+ * @todo Verify the change from uint8_t to enum is workable
+ * 
+ * ************************************************************************
+ */
+int configPinAsAdc(adcMeasurements_t adcChannel);
+
+
+/**
+ * ************************************************************************
+ * @brief Configure adc12
+ * @details Configure the adc12 modules in MSP430FR5994.
+ * @author bensh
+ * @date 2023-07-21
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] none
+ * 
+ * @return 0 on success; otherwise, to be defined
+ * 
+ * ************************************************************************
+ */
+int adc12Config(void);
+
+
+/**
+ * ************************************************************************
+ * @brief Configure adc12 memory control.
+ * @details Configure each adc12 memory in MSP430FR5994. This configuration
+ *  allows to select where each adc measurement should be allocated.
+ * @author bensh
+ * @date 2023-07-21
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] none
+ * 
+ * @return 0 on success; otherwise, to be defined
+ * 
+ * 
+ * ************************************************************************
+ */
+int adc12ChannelReference(void);
+
+
+/**
+ * ************************************************************************
+ * @brief Initialize MSP430 adc12 module
+ * @details Initializes MSP430 12-bit ADC module. 
+ *  The initialization includes: pin and adc12 configuration.
+ * @author bensh
+ * @date 2023-07-21
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] none
+ * 
+ * @return 0 on success; otherwise, to be defined
+ * 
+ * @todo check the functionality
  * 
  * ************************************************************************
  */
 int adc12Init(void);
 
-/**
- * @brief 
- * 
- * @param adcChannel 
- * @return int 
- */
-//*****************************************************************************
-// Selects the target MSP430 pin and configures it as tertiary module function
-// For more info, please check the MSP430 datasheet.
-//
-// @brief Selects the target pin and configures as tertiary module function.
-// @param [adcChannel] The target MSP430 pin
-// @return TBD
-//*****************************************************************************
-int configPinAsAdc
-(
-    uint8_t adcChannel
-);
-
-//*****************************************************************************
-// Configures MSP430 adc12.
-//
-// @brief Configures MSP430 adc12 module
-// @param none
-// @return TBD
-//*****************************************************************************
-int adc12Config
-(
-    void
-);
-
-//*****************************************************************************
-// Configures each adc12 memory. This configuration allows to select where each
-// adc measurement should be allocated.
-//
-// @brief Configures adc12 memory control.
-// @param none
-// @return TBD
-//*****************************************************************************
-int adc12ChannelReference
-(
-    void
-);
-
-//*****************************************************************************
-// Estimate the PCBA temperature based on RT resistance
-//*****************************************************************************
-int8_t findClosestTemperature
-(
-    float targetResistance
-);
-
-//*****************************************************************************
-// Find PCBA temperature
-//*****************************************************************************
-uint16_t adcToMiliVolts_12bits_RT
-(
-    uint8_t* adcData,
-    uint16_t vref,
-    uint8_t adcResolution,
-    uint32_t rh
-);
 
 #endif /* ADC12_H_ */

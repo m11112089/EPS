@@ -1,9 +1,18 @@
-/*
- * clock.c
- *
- *  Created on: May 17, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file msp430_clock.c
+ * @brief This file contains the implement of initializing the msp430fr5994
+ *  clock.
+ * @details The use of functions please see msp430_clock.h.
+ * @author bensh / Wayne Lee
+ * @date 2024-08-12
+ * 
+ * ************************************************************************
+ * @copyright Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
+
 
 #include <driverlib.h>
 #include <msp430_clock.h>

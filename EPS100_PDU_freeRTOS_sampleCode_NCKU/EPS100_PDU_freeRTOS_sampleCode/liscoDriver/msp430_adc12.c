@@ -1,26 +1,26 @@
-/*
- * adc12.c
- *
- *  Created on: Jul 21, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file msp430_adc12.c
+ * @brief This file contains the implement of operating adc12 in msp430fr5994.
+ * @details The use of functions please see msp430_adc12.h.
+ * @author bensh / Wayne Lee
+ * @date 2024-08-07
+ * 
+ * ************************************************************************
+ * @copyright Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
 
-//*****************************************************************************
+
 // List of includes
-//*****************************************************************************
 #include <msp430_adc12.h>
 
-//*****************************************************************************
-// See adc12.h for details of how to use this function.
-//*****************************************************************************
-int configPinAsAdc
-(
-    uint8_t adcChannel
-)
+
+int configPinAsAdc(adcMeasurements_t adcChannel)
 {
-    switch (adcChannel)
-    {
-        case VREF_2V5_VSNS:  // P1.2 A2 VREF
+    switch (adcChannel){
+        case VREF_2V5_VSNS:       // P1.2 A2 VREF
             P1SEL0 |= (BIT2); P1SEL1 |= (BIT2); break;
         case CN30_3V3_SW1_ISNS:   // P3.0 A12 3V3 SW1
             P3SEL0 |= (BIT0); P3SEL1 |= (BIT0); break;
@@ -61,9 +61,6 @@ int configPinAsAdc
     return 0;
 }
 
-//*****************************************************************************
-// See adc12.h for details of how to use this function.
-//*****************************************************************************
 int adc12Config (void)
 {
     // 16 ADC12CLK cycles and ADC ON
@@ -81,41 +78,32 @@ int adc12Config (void)
     return 0;
 }
 
-//*****************************************************************************
-// See adc12.h for details of how to use this function.
-//*****************************************************************************
 int adc12ChannelReference(void)
 {
-    ADC12MCTL0 |= ADC12INCH_0 | ADC12VRSEL_1;   // P1.0 A0  Vref-  // Tertiary Function
-    ADC12MCTL1 |= ADC12INCH_1 | ADC12VRSEL_1;   // P1.1 A1  Vref+  // Tertiary Function
-    ADC12MCTL2 |= ADC12INCH_2 | ADC12VRSEL_1;   // P1.2 A2  Vref  // Tertiary Function
-    ADC12MCTL3 |= ADC12INCH_3 | ADC12VRSEL_1;   // P1.3 A3  Vsys  // Tertiary Function
-    ADC12MCTL4 |= ADC12INCH_4 | ADC12VRSEL_1;   // P1.4 A4  Vbat  // Tertiary Function
-    ADC12MCTL5 |= ADC12INCH_5 | ADC12VRSEL_1;   // P1.5 A5  Vbat  // Tertiary Function
-    ADC12MCTL6 |= ADC12INCH_6 | ADC12VRSEL_1;   // P2.3 A6  5V  // Tertiary
-    ADC12MCTL7 |= ADC12INCH_7 | ADC12VRSEL_1;   // P2.4 A7  5VAlw1  // Tertiary
-    ADC12MCTL8 |= ADC12INCH_8 | ADC12VRSEL_1;   // P4.0 A8  5VAlw2  // Primary
-    ADC12MCTL9 |= ADC12INCH_9 | ADC12VRSEL_1;   // P4.1 A9  3V3  // Primary
-    ADC12MCTL10 |= ADC12INCH_10 | ADC12VRSEL_1; // P4.2 A10 3V3Alw1  // Primary
-    ADC12MCTL11 |= ADC12INCH_11 | ADC12VRSEL_1; // P4.3 A11 3V3Alw2  // Primary
+    ADC12MCTL0  |= ADC12INCH_0  | ADC12VRSEL_1; // P1.0 A0  Vref-   // Tertiary Function
+    ADC12MCTL1  |= ADC12INCH_1  | ADC12VRSEL_1; // P1.1 A1  Vref+   // Tertiary Function
+    ADC12MCTL2  |= ADC12INCH_2  | ADC12VRSEL_1; // P1.2 A2  Vref    // Tertiary Function
+    ADC12MCTL3  |= ADC12INCH_3  | ADC12VRSEL_1; // P1.3 A3  Vsys    // Tertiary Function
+    ADC12MCTL4  |= ADC12INCH_4  | ADC12VRSEL_1; // P1.4 A4  Vbat    // Tertiary Function
+    ADC12MCTL5  |= ADC12INCH_5  | ADC12VRSEL_1; // P1.5 A5  Vbat    // Tertiary Function
+    ADC12MCTL6  |= ADC12INCH_6  | ADC12VRSEL_1; // P2.3 A6  5V      // Tertiary
+    ADC12MCTL7  |= ADC12INCH_7  | ADC12VRSEL_1; // P2.4 A7  5VAlw1  // Tertiary
+    ADC12MCTL8  |= ADC12INCH_8  | ADC12VRSEL_1; // P4.0 A8  5VAlw2  // Primary
+    ADC12MCTL9  |= ADC12INCH_9  | ADC12VRSEL_1; // P4.1 A9  3V3     // Primary
+    ADC12MCTL10 |= ADC12INCH_10 | ADC12VRSEL_1; // P4.2 A10 3V3Alw1 // Primary
+    ADC12MCTL11 |= ADC12INCH_11 | ADC12VRSEL_1; // P4.3 A11 3V3Alw2 // Primary
     ADC12MCTL12 |= ADC12INCH_12 | ADC12VRSEL_1; // P3.0 A12 3V3SW1  // Primary Function
     ADC12MCTL13 |= ADC12INCH_13 | ADC12VRSEL_1; // P3.1 A13 3V3SW2  // Primary Function
     ADC12MCTL14 |= ADC12INCH_14 | ADC12VRSEL_1; // P3.2 A14 3V3SW3  // Primary Function
     ADC12MCTL15 |= ADC12INCH_15 | ADC12VRSEL_1; // P3.3 A15 3V3SW4  // Primary Function
-    ADC12MCTL16 |= ADC12INCH_16 | ADC12VRSEL_1; // P7.4 A16 5VSW1  // Second
-    ADC12MCTL17 |= ADC12INCH_17 | ADC12VRSEL_1; // P7.5 A17 5VSW2  // Primary
-    ADC12MCTL18 |= ADC12INCH_18 | ADC12VRSEL_1; // P7.6 A18 5VSW3  // Primary
-    ADC12MCTL19 |= ADC12INCH_19 | ADC12VRSEL_1 | ADC12EOS;    // P7.7 A19 5VSw4  // Primary
+    ADC12MCTL16 |= ADC12INCH_16 | ADC12VRSEL_1; // P7.4 A16 5VSW1   // Second
+    ADC12MCTL17 |= ADC12INCH_17 | ADC12VRSEL_1; // P7.5 A17 5VSW2   // Primary
+    ADC12MCTL18 |= ADC12INCH_18 | ADC12VRSEL_1; // P7.6 A18 5VSW3   // Primary
+    ADC12MCTL19 |= ADC12INCH_19 | ADC12VRSEL_1 | ADC12EOS; // P7.7 A19 5VSw4  // Primary
     return 0;
 }
 
-//*****************************************************************************
-// See adc12.h for details of how to use this function.
-//*****************************************************************************
-int adc12Init
-(
-    void
-)
+int adc12Init(void)
 {
     configPinAsAdc(VREF_2V5_VSNS);
     configPinAsAdc(CN22_VSYS_ISNS);
@@ -140,10 +128,11 @@ int adc12Init
     // By default, REFMSTR=1 => REFCTL is used to config the internal ref
     while(REFCTL0 & REFGENBUSY);  // if ref generator is busy, WAIT
     REFCTL0 |= REFVSEL_2 | REFON | REFOUT;  // Select internal ref = 2.5V and REF ON
+    
     // Now reference voltage is working, let us proceed to the next step
-
+    // Config adc12
     adc12Config();
-
+    // Config adc12 memory
     adc12ChannelReference();
 
     // Wait for reference generator to settle
@@ -152,9 +141,8 @@ int adc12Init
     return 0;
 }
 
-//*****************************************************************************
+
 // ADC12 Interrupt Handler
-//*****************************************************************************
 #if defined(__TI_COMPILER_VERSION__) || defined(__IAR_SYSTEMS_ICC__)
 #pragma vector=ADC12_VECTOR
 __interrupt
