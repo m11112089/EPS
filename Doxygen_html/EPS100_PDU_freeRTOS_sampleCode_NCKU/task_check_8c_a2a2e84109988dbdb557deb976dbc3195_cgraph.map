@@ -1,0 +1,11 @@
+<map id="cmdUartGetByte" name="cmdUartGetByte">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,56,124,83"/>
+<area shape="rect" id="Node000002" href="$queue_8c.html#ad0a166f3b1219a5e37e31f8090d4800d" title=" " alt="" coords="172,56,283,83"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,67,156,67,156,72,124,72"/>
+<area shape="rect" id="Node000003" href="$tasks_8c.html#a91fbc7c4b65e32fae51b7d43ebdcb131" title=" " alt="" coords="331,5,527,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="283,53,358,34,359,39,284,58"/>
+<area shape="rect" id="Node000004" href="$tasks_8c.html#adc9eb47ceecf7dd7ee325bebff9eafc5" title=" " alt="" coords="350,56,508,83"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="284,67,335,67,335,72,284,72"/>
+<area shape="rect" id="Node000006" href="$tasks_8c.html#a084d232640bd1d04bcac0b8784417015" title=" " alt="" coords="369,107,489,133"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="284,81,359,100,358,105,283,86"/>
+</map>

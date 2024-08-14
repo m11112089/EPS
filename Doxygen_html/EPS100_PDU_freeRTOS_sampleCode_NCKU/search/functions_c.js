@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['uartinit_0',['uartInit',['../msp430__uart_8h.html#a710543f0ffd8bad3747277c3a6edd15a',1,'msp430_uart.h']]],
+  ['uartreceivedata_1',['uartReceiveData',['../msp430__uart_8h.html#af7b5768dfa0e60a37bd1c1371fa0e3bd',1,'msp430_uart.h']]],
+  ['uarttransmitdata_2',['uartTransmitData',['../msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec',1,'msp430_uart.h']]],
+  ['ucqueuegetqueuetype_3',['ucQueueGetQueueType',['../queue_8h.html#a9730db0a2f63acbf7197fa4150d7fe08',1,'queue.h']]],
+  ['ultaskgenericnotifytake_4',['ulTaskGenericNotifyTake',['../task_8h.html#aa7ea902c5eebace6c3a9798ea4ea4519',1,'task.h']]],
+  ['ultaskgenericnotifyvalueclear_5',['ulTaskGenericNotifyValueClear',['../task_8h.html#a156163422864eaa54cb849f509dad07b',1,'task.h']]],
+  ['ultaskgetidleruntimecounter_6',['ulTaskGetIdleRunTimeCounter',['../task_8h.html#a859389003f0f706d37cde4b5b9576b92',1,'task.h']]],
+  ['ultaskgetidleruntimepercent_7',['ulTaskGetIdleRunTimePercent',['../task_8h.html#abbbd827b030bcbb337558051810bbcf5',1,'task.h']]],
+  ['usci_5fa1_5fisr_8',['USCI_A1_ISR',['../task_bmu_8c.html#a098779423feaafecef0cb899bee0ff9a',1,'taskBmu.c']]],
+  ['usci_5fa2_5fisr_9',['USCI_A2_ISR',['../task_pcu_8c.html#a026a1da64f46c3276584c2f08d0a600b',1,'taskPcu.c']]],
+  ['usci_5fa3_5fisr_10',['USCI_A3_ISR',['../task_check_8c.html#aa635dc8014c207be3e1ade9ec7aef97f',1,'taskCheck.c']]],
+  ['uxlistremove_11',['uxListRemove',['../list_8c.html#a274fdced76bbdd9d8a4c4840ded2920c',1,'uxListRemove(ListItem_t *const pxItemToRemove):&#160;list.c'],['../list_8h.html#a2eb1558482076fff8cafc63419c2d34a',1,'uxListRemove(ListItem_t *const pxItemToRemove) PRIVILEGED_FUNCTION:&#160;list.c']]],
+  ['uxqueuegetqueuenumber_12',['uxQueueGetQueueNumber',['../queue_8h.html#a7f7a4d9b75dcfbcefb2384da5df5290e',1,'queue.h']]],
+  ['uxqueuemessageswaiting_13',['uxQueueMessagesWaiting',['../queue_8h.html#add7ee0701ba35904d190811b9e5a4eda',1,'uxQueueMessagesWaiting(const QueueHandle_t xQueue) PRIVILEGED_FUNCTION:&#160;queue.c'],['../queue_8c.html#a4158a6134c9d1c60ffdb18d279d475b1',1,'uxQueueMessagesWaiting(const QueueHandle_t xQueue):&#160;queue.c']]],
+  ['uxqueuemessageswaitingfromisr_14',['uxQueueMessagesWaitingFromISR',['../queue_8c.html#ad5d110bc27c691ff8da238e0116bf92a',1,'uxQueueMessagesWaitingFromISR(const QueueHandle_t xQueue):&#160;queue.c'],['../queue_8h.html#a3e89b6189166f9544f283435e2732f9a',1,'uxQueueMessagesWaitingFromISR(const QueueHandle_t xQueue) PRIVILEGED_FUNCTION:&#160;queue.c']]],
+  ['uxqueuespacesavailable_15',['uxQueueSpacesAvailable',['../queue_8c.html#a27d6fb77ce7a0b5a16f6471730d33201',1,'uxQueueSpacesAvailable(const QueueHandle_t xQueue):&#160;queue.c'],['../queue_8h.html#aae75791e91707c1e0bb31d761921531c',1,'uxQueueSpacesAvailable(const QueueHandle_t xQueue) PRIVILEGED_FUNCTION:&#160;queue.c']]],
+  ['uxtaskgetnumberoftasks_16',['uxTaskGetNumberOfTasks',['../tasks_8c.html#a4b660446c721df74158dddb9fc189c1e',1,'uxTaskGetNumberOfTasks(void):&#160;tasks.c'],['../task_8h.html#a70a89a0f07c7db5d695707d1f6f44a4a',1,'uxTaskGetNumberOfTasks(void) PRIVILEGED_FUNCTION:&#160;tasks.c']]],
+  ['uxtaskgetstackhighwatermark_17',['uxTaskGetStackHighWaterMark',['../task_8h.html#a799967af01d328132cde814e47733437',1,'task.h']]],
+  ['uxtaskgetstackhighwatermark2_18',['uxTaskGetStackHighWaterMark2',['../task_8h.html#a7fd88fa038a89eb539bd41ce64a93744',1,'task.h']]],
+  ['uxtaskgetsystemstate_19',['uxTaskGetSystemState',['../task_8h.html#a8a02f03d55f4450d63d9ab40f40b0101',1,'task.h']]],
+  ['uxtaskgettasknumber_20',['uxTaskGetTaskNumber',['../task_8h.html#ad8bb91e2267905f0069918802fa7f8b8',1,'task.h']]],
+  ['uxtaskpriorityget_21',['uxTaskPriorityGet',['../task_8h.html#a18d1148c845f5c4bff3b9e5b2077e058',1,'task.h']]],
+  ['uxtaskprioritygetfromisr_22',['uxTaskPriorityGetFromISR',['../task_8h.html#a772bdcb1ae3cb58b0f12a172357f4a06',1,'task.h']]],
+  ['uxtaskreseteventitemvalue_23',['uxTaskResetEventItemValue',['../tasks_8c.html#a7ffe39eff8b9037b2de04f15a10ba717',1,'uxTaskResetEventItemValue(void):&#160;tasks.c'],['../task_8h.html#a7793b4bbe45c10d4c5104c126b89e87c',1,'uxTaskResetEventItemValue(void) PRIVILEGED_FUNCTION:&#160;tasks.c']]],
+  ['uxtimergetreloadmode_24',['uxTimerGetReloadMode',['../timers_8h.html#a0e66306f2e9c482a28e750e90eec3d65',1,'timers.h']]]
+];

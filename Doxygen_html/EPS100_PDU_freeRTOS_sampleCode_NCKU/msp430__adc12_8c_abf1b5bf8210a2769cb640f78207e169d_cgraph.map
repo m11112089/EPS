@@ -1,0 +1,9 @@
+<map id="adc12Init" name="adc12Init">
+<area shape="rect" id="Node000001" title="Initialize MSP430 adc12 module." alt="" coords="5,56,79,83"/>
+<area shape="rect" id="Node000002" href="$msp430__adc12_8c.html#a45e1361c66d50b066af30037200fcac5" title="Configure adc12 memory control." alt="" coords="127,5,288,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,56,146,35,147,40,80,61"/>
+<area shape="rect" id="Node000003" href="$msp430__adc12_8c.html#a5a12dd468ac2ae4d0fd84e5a140fed47" title="Configure adc12." alt="" coords="161,56,254,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="79,67,146,67,146,72,79,72"/>
+<area shape="rect" id="Node000004" href="$msp430__adc12_8c.html#a8d615ea89aca923492e6891be780f992" title="Selects the target pin and configures as tertiary module function." alt="" coords="151,107,264,133"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="80,78,147,99,146,104,78,83"/>
+</map>

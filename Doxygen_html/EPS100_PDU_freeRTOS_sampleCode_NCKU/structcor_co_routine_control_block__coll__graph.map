@@ -1,0 +1,9 @@
+<map id="corCoRoutineControlBlock" name="corCoRoutineControlBlock">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,117,179,144"/>
+<area shape="rect" id="Node000002" href="$structx_l_i_s_t___i_t_e_m.html" title=" " alt="" coords="176,8,267,35"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,34,133,45,109,63,101,76,97,90,94,117,89,117,91,89,97,73,105,60,131,40,160,29"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="284,11,294,21,286,31,268,34,267,29,283,27,288,21,281,15"/>
+<area shape="rect" id="Node000003" href="$structx_l_i_s_t.html" title=" " alt="" coords="238,117,292,144"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="216,50,214,71,219,92,229,105,242,115,238,119,225,109,215,94,209,72,211,49"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="273,102,275,82,271,62,260,48,246,37,249,33,264,45,276,60,281,82,278,103"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="setSohPeriod" name="setSohPeriod">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,105,32"/>
+<area shape="rect" id="Node000002" href="$send_telecmd_8c.html#a926988ed11c4c5bd284a94c8d5b31332" title=" " alt="" coords="153,5,229,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,16,137,16,137,21,105,21"/>
+<area shape="rect" id="Node000003" href="$msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec" title="Transmit an array through the target UART interface." alt="" coords="277,5,397,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="230,16,261,16,261,21,230,21"/>
+</map>

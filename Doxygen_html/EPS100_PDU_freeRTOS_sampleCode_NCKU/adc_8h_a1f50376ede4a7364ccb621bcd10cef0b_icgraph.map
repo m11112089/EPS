@@ -1,0 +1,11 @@
+<map id="findClosestTemperature" name="findClosestTemperature">
+<area shape="rect" id="Node000001" title="Estimate the temperature." alt="" coords="636,5,793,32"/>
+<area shape="rect" id="Node000002" href="$adc_8c.html#a8a106d2efd847401226fde84918550ec" title=" " alt="" coords="416,5,588,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="621,21,588,21,588,16,621,16"/>
+<area shape="rect" id="Node000003" href="$adc_8c.html#a04f4afd6dca645b31051c17b8f30ea97" title=" " alt="" coords="275,5,368,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="401,21,369,21,369,16,401,16"/>
+<area shape="rect" id="Node000004" href="$adc_8c.html#a5242c9a9defa6549dea78ce256dadf06" title="Reads all ADC measurements." alt="" coords="123,5,227,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="259,21,228,21,228,16,259,16"/>
+<area shape="rect" id="Node000005" href="$task_soh_8c.html#a0ba8c3538f0fff7a024671a7cc71f268" title=" " alt="" coords="5,5,75,32"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="107,21,75,21,75,16,107,16"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="source/taskSoh.h" name="source/taskSoh.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="17,5,140,32"/>
+<area shape="rect" id="Node000002" href="$global_8h.html" title=" " alt="" coords="45,155,111,181"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="57,35,31,54,11,81,9,98,16,115,29,130,45,144,42,148,25,134,11,118,4,99,6,79,28,51,54,31"/>
+<area shape="rect" id="Node000033" href="$msp430__timer_8h.html" title="This file contains functions of initializing/enabling timers." alt="" coords="21,80,135,107"/>
+<area shape="poly" id="edge3_Node000001_Node000033" title=" " alt="" coords="81,33,81,64,76,64,76,33"/>
+<area shape="rect" id="Node000025" href="$adc_8h.html" title="This file contains functions of adc measurements.." alt="" coords="160,80,213,107"/>
+<area shape="poly" id="edge5_Node000001_Node000025" title=" " alt="" coords="99,30,156,69,153,73,96,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="41,229,116,256"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="81,182,81,214,76,214,76,182"/>
+<area shape="poly" id="edge4_Node000033_Node000002" title=" " alt="" coords="81,107,81,139,76,139,76,107"/>
+<area shape="poly" id="edge6_Node000025_Node000002" title=" " alt="" coords="169,109,111,148,108,143,166,105"/>
+</map>

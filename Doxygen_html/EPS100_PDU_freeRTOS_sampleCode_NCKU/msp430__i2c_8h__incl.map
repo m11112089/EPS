@@ -1,0 +1,12 @@
+<map id="liscoDriver/msp430_i2c.h" name="liscoDriver/msp430_i2c.h">
+<area shape="rect" id="Node000001" title="This file contains functions of controlling the i2c interface in msp430fr5994." alt="" coords="39,5,170,48"/>
+<area shape="rect" id="Node000002" href="$msp430__uart_8h.html" title="Tihs file contains functions of controlling the UART interface in msp430fr5994." alt="" coords="5,96,113,123"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,50,76,84,71,81,90,47"/>
+<area shape="rect" id="Node000003" href="$global_8h.html" title=" " alt="" coords="50,171,159,197"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="116,48,126,83,127,123,118,156,113,155,122,122,120,84,111,49"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="69,122,91,156,86,159,65,125"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="21,245,97,272"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="99,199,77,233,73,231,94,196"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="121,245,181,272"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="115,196,137,231,133,234,110,199"/>
+</map>

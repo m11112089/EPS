@@ -1,0 +1,13 @@
+<map id="liscoDriver/msp430_clock.c" name="liscoDriver/msp430_clock.c">
+<area shape="rect" id="Node000001" title="This file contains the implement of initializing the msp430fr5994 clock." alt="" coords="71,5,202,48"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,245,81,272"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,51,86,72,68,97,55,131,48,167,44,230,39,229,43,166,50,130,63,95,82,68,105,47"/>
+<area shape="rect" id="Node000003" href="$msp430__clock_8h.html" title="This file contains functions of mantaining the clock in msp430fr5994." alt="" coords="78,96,194,123"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="139,49,139,80,134,80,134,49"/>
+<area shape="rect" id="Node000004" href="$global_8h_source.html" title=" " alt="" coords="82,171,191,197"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="169,46,192,68,210,95,212,115,204,134,190,150,173,164,170,160,186,147,200,131,207,114,204,97,188,71,165,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="139,123,139,155,134,155,134,123"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="122,200,73,238,69,234,118,196"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="106,245,166,272"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="139,198,139,230,134,230,134,198"/>
+</map>

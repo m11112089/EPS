@@ -1,0 +1,9 @@
+<map id="getDigitalHkdata" name="getDigitalHkdata">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,122,57"/>
+<area shape="rect" id="Node000002" href="$send_telecmd_8c.html#a926988ed11c4c5bd284a94c8d5b31332" title=" " alt="" coords="175,5,252,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,32,159,25,160,30,123,37"/>
+<area shape="rect" id="Node000004" href="$task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="170,56,257,83"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="123,51,155,57,154,62,122,56"/>
+<area shape="rect" id="Node000003" href="$msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec" title="Transmit an array through the target UART interface." alt="" coords="305,5,425,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="252,16,289,16,289,21,252,21"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="tskTaskControlBlock" name="tskTaskControlBlock">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,117,147,144"/>
+<area shape="rect" id="Node000002" href="$structx_l_i_s_t___i_t_e_m.html" title=" " alt="" coords="150,8,242,35"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,36,113,47,93,63,85,76,81,90,78,117,73,116,75,89,80,73,89,60,110,42,134,31"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="259,11,268,21,260,31,243,34,242,29,258,27,263,21,255,15"/>
+<area shape="rect" id="Node000003" href="$structx_l_i_s_t.html" title=" " alt="" coords="210,117,264,144"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="191,50,189,71,194,92,203,105,216,115,212,119,199,108,189,94,184,72,186,50"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="246,102,250,82,246,62,235,48,220,37,224,33,239,45,250,60,255,82,251,103"/>
+</map>

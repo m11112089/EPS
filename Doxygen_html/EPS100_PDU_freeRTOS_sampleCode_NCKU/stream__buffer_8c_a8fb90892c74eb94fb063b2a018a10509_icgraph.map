@@ -1,0 +1,11 @@
+<map id="xStreamBufferSpacesAvailable" name="xStreamBufferSpacesAvailable">
+<area shape="rect" id="Node000001" title=" " alt="" coords="501,56,699,83"/>
+<area shape="rect" id="Node000002" href="$stream__buffer_8c.html#a77c2ae33c45c948e7af4d61fdd6cf1f1" title=" " alt="" coords="294,5,428,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="518,55,427,35,428,30,519,50"/>
+<area shape="rect" id="Node000003" href="$stream__buffer_8c.html#adf807ecf262fcd5df2584d5d3e6ed6c5" title=" " alt="" coords="294,56,428,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="485,72,428,72,428,67,485,67"/>
+<area shape="rect" id="Node000004" href="$stream__buffer_8c.html#a3072d8c5cedf79a72550da051a0866b4" title=" " alt="" coords="269,107,453,133"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="519,89,428,109,427,103,518,84"/>
+<area shape="rect" id="Node000005" href="$_stream_buffer_interrupt_8c.html#af3f60c22ce30ae50d54d3c49d5c8b825" title=" " alt="" coords="5,107,221,133"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="253,123,221,123,221,117,253,117"/>
+</map>

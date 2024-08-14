@@ -1,0 +1,9 @@
+<map id="getAdcData" name="getAdcData">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,95,57"/>
+<area shape="rect" id="Node000002" href="$send_telecmd_8c.html#a926988ed11c4c5bd284a94c8d5b31332" title=" " alt="" coords="148,5,224,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,33,133,26,134,31,96,38"/>
+<area shape="rect" id="Node000004" href="$task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="143,56,230,83"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="96,50,128,56,127,61,95,55"/>
+<area shape="rect" id="Node000003" href="$msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec" title="Transmit an array through the target UART interface." alt="" coords="278,5,398,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="225,16,262,16,262,21,225,21"/>
+</map>

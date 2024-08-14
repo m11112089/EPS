@@ -1,0 +1,14 @@
+<map id="liscoDriver/msp430_adc12.h" name="liscoDriver/msp430_adc12.h">
+<area shape="rect" id="Node000001" title="This file contains functions of operating adc12s in msp430fr5994." alt="" coords="44,5,175,48"/>
+<area shape="rect" id="Node000002" href="$adc128_8h.html" title="This file contains functions of operating adc128d818." alt="" coords="102,96,229,139"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,60,155,94,150,97,128,63"/>
+<area shape="rect" id="Node000003" href="$adc_8h.html" title="This file contains functions of adc measurements.." alt="" coords="5,187,102,213"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="93,63,70,130,55,187,50,186,65,128,88,62"/>
+<area shape="rect" id="Node000011" href="$sys_setup_8h.html" title=" " alt="" coords="163,187,293,213"/>
+<area shape="poly" id="edge7_Node000001_Node000011" title=" " alt="" coords="190,50,219,69,242,95,250,119,250,145,237,187,232,185,244,144,245,120,238,97,216,73,187,54"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="126,150,73,188,70,184,123,146"/>
+<area shape="poly" id="edge5_Node000002_Node000011" title=" " alt="" coords="193,149,220,184,216,188,189,153"/>
+<area shape="poly" id="edge3_Node000003_Node000001" title=" " alt="" coords="66,172,89,109,106,48,111,49,94,110,71,173"/>
+<area shape="rect" id="Node000004" href="$adc_8c.html" title=" " alt="" coords="5,261,102,288"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="56,229,56,261,51,261,51,229"/>
+</map>
