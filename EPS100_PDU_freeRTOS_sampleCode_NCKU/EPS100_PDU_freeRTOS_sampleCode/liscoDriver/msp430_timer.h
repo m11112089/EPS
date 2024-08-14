@@ -1,16 +1,40 @@
-/*
- * msp430_timer.h
- *
- *  Created on: Apr 1, 2024
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file msp430_timer.h
+ * @brief This file contains functions of initializing/enabling timers.
+ * @author bensh / Wayne Lee
+ * @date 2024-08-13
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
+
 
 #ifndef SOURCE_MSP430_TIMER_H_
 #define SOURCE_MSP430_TIMER_H_
 
-#include <global.h>
 
-typedef enum {
+// List of Includes
+#include "source/global.h"
+
+
+/**
+ * ************************************************************************
+ * @brief Enumerate the available timers
+ * @author bensh
+ * @date 2024-04-01
+ * 
+ * ************************************************************************
+ * 
+ * @todo Verify the timer list
+ * 
+ * ************************************************************************
+ */
+typedef enum MSP430_TIMERS {
     TA0,
     TA1,
     TA2,
@@ -19,8 +43,42 @@ typedef enum {
     TB0,
 } msp430_timer_list;
 
-void enableTimer(uint8_t timer);
 
-void timerInit(uint8_t timer);
+/**
+ * ************************************************************************
+ * @brief Enable a timer
+ * @author bensh
+ * @date 2024-04-01
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] timer : the enumerator of msp430_timer_list.
+ * 
+ * @return none
+ * 
+ * @todo Only TB0 is implemented. Implement the rest of the timers
+ * 
+ * ************************************************************************
+ */
+void enableTimer(msp430_timer_list timer);
 
-#endif /* SOURCE_MSP430_TIMER_H_ */
+
+/**
+ * ************************************************************************
+ * @brief Initialize a timer
+ * @author bensh
+ * @date 2024-04-01
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] timer : the enumerator of msp430_timer_list.
+ * 
+ * @return none
+ * 
+ * @todo Only TB0 is implemented. Implement the rest of the timers
+ * 
+ * ************************************************************************
+ */
+void timerInit(msp430_timer_list timer);
+
+#endif 

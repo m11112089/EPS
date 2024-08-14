@@ -1,18 +1,26 @@
-/*
- * lpdu_adc128.c
- *
- *  Created on: Jul 26, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file adc128.c
+ * @brief This file contains the implement of initializing the msp430fr5994
+ *  clock.
+ * @details 
+ * @author bensh / Wayne Lee
+ * @date 2024-08-13
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
 
-//*****************************************************************************
+
 // List of Includes
-//*****************************************************************************
 #include <adc128.h>
 
-//*****************************************************************************
+
 // List of Variables
-//*****************************************************************************
 extern uint8_t startADC[1];
 
 #pragma PERSISTENT( adc128_mode1 )
@@ -27,13 +35,8 @@ uint8_t measurement_mode[1] = {0x01};
 #pragma PERSISTENT( startADC )
 uint8_t startADC[1] = {0x01};
 
-//*****************************************************************************
-// See lpdu_adc128.h for details of how to use this function.
-//*****************************************************************************
-void adc128Init
-(
-    uint8_t adc128Device
-)
+
+void adc128Init(adc128_device_t adc128Device)
 {
     //  # Initialize variables #  //
     //uint8_t adc128_mode1[1] = {ADC128_MODE1};  // 8 voltage measurements.
@@ -95,15 +98,8 @@ void adc128Init
 
 }
 
-//*****************************************************************************
-// See lpdu_adc128.h for details of how to use this function.
-//*****************************************************************************
 uint8_t revisionIdReg[1];
-
-uint8_t checkAdc128Status
-(
-    uint8_t adc128Device
-)
+uint8_t checkAdc128Status(adc128_device_t adc128Device)
 {
     I2C_Master_ReadReg_with_timeout(ADC128_2_ADDR, REVISION_ID_REG, sizeof(revisionIdReg), 100);
     CopyArray(ReceiveBuf, revisionIdReg, sizeof(revisionIdReg));

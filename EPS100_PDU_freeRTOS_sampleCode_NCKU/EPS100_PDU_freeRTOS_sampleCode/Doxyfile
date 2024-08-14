@@ -1059,7 +1059,8 @@ EXCLUDE_SYMLINKS       = NO
 # Note that the wildcards are matched against the file with absolute path, so to
 # exclude all test directories for example use the pattern */test/*
 
-EXCLUDE_PATTERNS       = EXCLUDE_PATTERNS = */tiDriver/*.c */tiDriver/*.h */tiDriver/**/*.c */tiDriver/**/*.h
+EXCLUDE_PATTERNS       = */tiDriver/*.c */tiDriver/*.h */tiDriver/**/*.c */tiDriver/**/*.h \
+                         */liscoDriver/*.c */liscoDriver/adc128/*.c
 
 # The EXCLUDE_SYMBOLS tag can be used to specify one or more symbol names
 # (namespaces, classes, functions, etc.) that should be excluded from the
@@ -2724,7 +2725,7 @@ DOT_GRAPH_MAX_NODES    = 5
 # Minimum value: 0, maximum value: 1000, default value: 0.
 # This tag requires that the tag HAVE_DOT is set to YES.
 
-MAX_DOT_GRAPH_DEPTH    = 50
+MAX_DOT_GRAPH_DEPTH    = 5
 
 # Set the DOT_MULTI_TARGETS tag to YES to allow dot to generate multiple output
 # files in one run (i.e. multiple -o and -T options on the command line). This

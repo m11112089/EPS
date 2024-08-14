@@ -3,7 +3,7 @@
  * 
  * @file msp430_adc12.c
  * @brief This file contains the implement of operating adc12 in msp430fr5994.
- * @details The use of functions please see msp430_adc12.h.
+ * @details For the use of functions, please see msp430_adc12.h.
  * @author bensh / Wayne Lee
  * @date 2024-08-07
  * 
@@ -14,7 +14,7 @@
 
 
 // List of includes
-#include <msp430_adc12.h>
+#include "msp430_adc12.h"
 
 
 int configPinAsAdc(adcMeasurements_t adcChannel)

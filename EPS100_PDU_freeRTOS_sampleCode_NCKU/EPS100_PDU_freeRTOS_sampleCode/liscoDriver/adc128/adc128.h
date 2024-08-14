@@ -1,56 +1,92 @@
-/*
- * lpdu_adc128.h
- *
- *  Created on: Jul 26, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file adc128.h
+ * @brief This file contains functions of operating adc128d818.
+ * @details 
+ * @author bensh / Wayne Lee
+ * @date 2024-08-13
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
+
 
 #ifndef ADC128_H_
 #define ADC128_H_
 
-//*****************************************************************************
+
 // List of Includes
-//*****************************************************************************
-#include <msp430_adc12.h>
-#include <msp430_i2c.h>
-#include <msp430_uart.h>
-#include <source/global.h>
+#include "liscoDriver/msp430_adc12.h"
+#include "liscoDriver/msp430_i2c.h"
+#include "liscoDriver/msp430_uart.h"
+#include "source/global.h"
 
-//*****************************************************************************
-// Select available adc128d818
-// @brief This enumeration specifies the available adc128d818 devices.
-//*****************************************************************************
-typedef enum {
+
+/**
+ * ************************************************************************
+ * @brief emumerate the available adc128 devices
+ * @author bensh
+ * @date 2023-07-26
+ * 
+ * ************************************************************************
+ * 
+ * @todo Complete the documentation of the list
+ * 
+ * ************************************************************************
+ */
+typedef enum ADC128_DEVICES{
+    /** TBD */
     adc128_0 = 0,
+    /** TBD */
     adc128_1 = 1,
+    /** TBD */
     adc128_2 = 2,
-} adc_device_t;
+} adc128_device_t;
 
-//*****************************************************************************
-// Select available adc128d818 channels
-// @brief This enumeration specifies the available adc128d818 channels.
-//*****************************************************************************
-typedef enum {
+
+/**
+ * ************************************************************************
+ * @brief emumerate the adc128 channels
+ * @author bensh
+ * @date 2023-07-26
+ * 
+ * ************************************************************************
+ * 
+ * @todo Complete the documentation of the list
+ * 
+ * ************************************************************************
+ */
+typedef enum ADC128_CHANNELS{
+    /** TBD */
     adc128_channel0 = 0,
+    /** TBD */
     adc128_channel1 = 1,
+    /** TBD */
     adc128_channel2 = 2,
+    /** TBD */
     adc128_channel3 = 3,
+    /** TBD */
     adc128_channel4 = 4,
+    /** TBD */
     adc128_channel5 = 5,
+    /** TBD */
     adc128_channel6 = 6,
+    /** TBD */
     adc128_channel7 = 7,
-} adc_channel_t;
+} adc128_channel_t;
 
-//*****************************************************************************
+
 // List of available adc128d818 slave addresses.
-//*****************************************************************************
 #define ADC128_0_ADDR 0x1D
 #define ADC128_1_ADDR 0x1F
 #define ADC128_2_ADDR 0x35
 
-//*****************************************************************************
-// adc128d818 registers.
-//*****************************************************************************
+
+// List of adc128d818 registers.
 #define CONFIG_REG                      0x00
 #define INTERRUPT_STATUS_REG            0x01
 #define INTERRUPT_MASK_REG              0x03
@@ -87,17 +123,15 @@ typedef enum {
 #define MANUFACTURER_ID_REG             0x3E
 #define REVISION_ID_REG                 0x3F
 
-//*****************************************************************************
+
 // adc128d818 operational modes (using the internal reference voltage)
-//*****************************************************************************
 #define ADC128_MODE0 0x00
 #define ADC128_MODE1 0x02
 #define ADC128_MODE2 0x04
 #define ADC128_MODE3 0x06
 
-//*****************************************************************************
+
 // the internal reference voltage is 2.56V
-//*****************************************************************************
 #define MAX4173_GAIN        50    // MAX4173 amplyfies the measure voltage
 #define ISNS_RESISTOR       0.01  // MAX4173 measures the resistor voltage
 #define ADC128_VREF         2.56
@@ -106,16 +140,15 @@ typedef enum {
 #define VREF_LT3120_PROG    4670
 #define VREF_5V             5120
 #define VREF_3V3            5120
-#define VREF_CUR            2560//2560/(MAX4173_GAIN*ISNS_RESISTOR)
+#define VREF_CUR            2560  //2560/(MAX4173_GAIN*ISNS_RESISTOR)
 #define VREF_2V5            2500
 //#define VREF_2V56           2560
 
 #define ADC12_RESOLUTION    12
 #define ADC128_RESOLUTION   16
 
-//*****************************************************************************
+
 // ADC current sense OFFSET
-//*****************************************************************************
 #define RESISTOR_10_NK 10
 #define SYS_3V3     3300
 
@@ -132,33 +165,53 @@ typedef enum {
 #define MAX4137_DIV             1
 #define MAX4137_ISNS_OFFSET     116
 
-typedef struct resistanceTable {
+
+typedef struct RESISTANCE_TABLE {
+    /** Corresponding temperature */
     int8_t Temp;
+    /** Resistance */
     float  resistance;
 } resistanceTable_t;
 
-//*****************************************************************************
-// Initialize adc128 devices. Make sure to initialize I2C interface first.
-//
-// @brief Verify if adc128 is working or not
-// @param adc_number The target adc128 device.
-// @return TBD
-//*****************************************************************************
-void adc128Init
-(
-    uint8_t adc128Device
-);
 
-//*****************************************************************************
-// Check adc128 status. Verify if it is working or not
-//
-// @brief Verify if adc128 is working or not
-// @param adc_number The target adc128 device.
-// @return TBD
-//*****************************************************************************
-uint8_t checkAdc128Status
-(
-    uint8_t adc128Device
-);
+/**
+ * ************************************************************************
+ * @brief Initialize adc128 devices.
+ * @details Initialize adc128 devices, using i2c interface.
+ * @author bensh
+ * @date 2023-07-26
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] adc128Device : target adc128 device (adc128_device_t).
+ * 
+ * @return none
+ * 
+ * @todo Verify if adc128 is working or not.
+ * @note Make sure to initialize I2C interface first.
+ * 
+ * ************************************************************************
+ */
+void adc128Init(adc128_device_t adc128Device);
 
-#endif /* ADC128_H_ */
+
+/**
+ * ************************************************************************
+ * @brief Check adc128 status.
+ * @details  Verify the selected adc128if it is working or not.
+ * @author Wayne Lee
+ * @date 2024-08-13
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] adc128Device : target adc128 device (adc128_device_t).
+ * 
+ * @return TBD
+ * 
+ * @todo Check the functionality of the adc128.
+ * 
+ * ************************************************************************
+ */
+uint8_t checkAdc128Status(adc128_device_t adc128Device);
+
+#endif 
