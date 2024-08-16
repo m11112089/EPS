@@ -37,11 +37,11 @@
  * ************************************************************************
  */
 typedef enum I2C_PORT {
-    /** TBD */
+    /** ADC128 I2C address */
     B0_I2C = 0,
-    /** TBD */
+    /** OBC I2C address (CN40) */
     B1_I2C = 1,
-    /** TBD */
+    /** Reserved I2C address (CN57) */
     B2_I2C = 2,
     /** TBD */
     B3_I2C = 3,
@@ -266,7 +266,6 @@ void CopyArray(
 /**
  * ************************************************************************
  * @brief Copy/Paste array contents with a delay time
- * @deprecated The function seems to be deprecated and not be implemented.
  *  Please use CopyArray().
  * @author Wayne Lee
  * @date 2024-08-13
@@ -278,6 +277,8 @@ void CopyArray(
  * @param[in] count : size of the data to be received (bytes).
  * 
  * @return the state of the i2c communication. (I2C_Mode)
+ * 
+ * @deprecated The function seems to be deprecated and not be implemented.
  * 
  * ************************************************************************
  */

@@ -1,14 +1,22 @@
-/*
- * taskSoh.c
- *
- *  Created on: Apr 1, 2024
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file taskSoh.c
+ * @brief This file contains the implementataion of the FreeRTOS task to 
+ * schedule the State of Health (SOH) routine.
+ * @details For the use of functions, please see taskSoh.h.
+ * @author Wayne Lee
+ * @date 2024-08-15
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
 
-// ****************************************************************************
-// INCLUDES
-// ****************************************************************************
-#include <taskSoh.h>
+// List of includes
+#include "source/taskSoh.h"
 
 // timerCounter = 125 for 0.5s
 // timerCounter = 250 for 1s
@@ -22,9 +30,7 @@ uint8_t sohByte;
 #define sohPeriodInSec   3
 #define sohTimerCounter  250*sohPeriodInSec
 
-// ****************************************************************************
-// See taskSoh.h for details of how to use this function.
-// ****************************************************************************
+
 void taskSoh(void *pvParameters)
 {
     timerCounter = 0;
@@ -50,9 +56,6 @@ void taskSoh(void *pvParameters)
     vTaskDelete(0);
 }
 
-// ****************************************************************************
-// See taskSoh.h for details of how to use this function.
-// ****************************************************************************
 uint8_t sohTimerInit(void) {
     timerInit(TB0);
     enableTimer(TB0);
@@ -62,9 +65,8 @@ uint8_t sohTimerInit(void) {
     return 0;
 }
 
-//******************************************************************************
-// TIMER B0 Interrupt **********************************************************
-//******************************************************************************
+
+// TIMER B0 Interrupt
 #if defined(__TI_COMPILER_VERSION__) || defined(__IAR_SYSTEMS_ICC__)
 #pragma vector = TIMER0_B0_VECTOR
 __interrupt void Timer0_B0_ISR (void)

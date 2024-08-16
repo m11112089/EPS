@@ -1,18 +1,24 @@
-/*
- * taskBmu.c
- *
- *  Created on: Dec 19, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file taskBmu.c
+ * @brief This file contains the implementation of the interrupt service 
+ *  routine (ISR) for the PDU-BMU UART communication.
+ * @details For the use of functions, please also see taskBmu.h.
+ * @author bensh / Wayne Lee
+ * @date 2024-08-16 (Created: 2023-12-19)
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
 
-// ****************************************************************************
-// INCLUDES
-// ****************************************************************************
-#include <taskBmu.h>
+// List of Includes
+#include "source/taskBmu.h"
 
-// ****************************************************************************
-// VARIABLES
-// ****************************************************************************
+// List of Variables
 #pragma PERSISTENT( bmuByte )
 uint8_t bmuByte = 0;
 
@@ -28,23 +34,36 @@ uint8_t bmuUartDataIndex = 0;
 #pragma PERSISTENT( bmuPacketBuffer )
 bmuPacket_t bmuPacketBuffer = {0x00};
 
-// ****************************************************************************
-// See taskBmu.h for details of how to use this function.
-// ****************************************************************************
+// List of Functions
 void initBmuPacket(bmuPacket_t* bmuPacket) {
     memset(&bmuPacket, 0x00, sizeof(bmuPacket_t));
 }
 
-//******************************************************************************
-// UART A1 Interrupt - This port is used to interface with BMU
-//******************************************************************************
+// Interrupt Service Routine (BMU UART)
+/**
+ * ************************************************************************
+ * @brief Interrupt Service Routine for handling UART communication via 
+ *  USCI_A1.
+ * @details 
+ * @author bensh
+ * @date 2023-12-19
+ * 
+ * ************************************************************************
+ * 
+ * @todo Complete the implementation and documentation of the ISR.
+ * 
+ * ************************************************************************
+ */
 #if defined(__TI_COMPILER_VERSION__) || defined(__IAR_SYSTEMS_ICC__)
 #pragma vector=USCI_A1_VECTOR
 __interrupt
 #elif defined(__GNUC__)
 __attribute__((interrupt(USCI_A1_VECTOR)))
+#else
+#error Compiler does not support!
 #endif
-void USCI_A1_ISR(void) {
+void USCI_A1_ISR(void)
+{
     switch(__even_in_range(UCA1IV,USCI_UART_UCTXCPTIFG)) {
         case USCI_NONE:
             break;

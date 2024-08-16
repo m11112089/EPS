@@ -32,10 +32,7 @@ uint8_t startADC[1] = {0x01};
 //*****************************************************************************
 // See adc128.h for details of how to use this function.
 //*****************************************************************************
-uint8_t adc128Init
-(
-    uint8_t adc128Device
-)
+uint8_t adc128Init(uint8_t adc128Device)
 {
     //  # Initialize variables #  //
     //uint8_t adc128_mode1[1] = {ADC128_MODE1};  // 8 voltage measurements.
@@ -72,10 +69,7 @@ uint8_t adc128Init
 //*****************************************************************************
 uint8_t revisionIdReg[1];
 
-uint8_t checkAdc128Status
-(
-    uint8_t adc128Device
-)
+uint8_t checkAdc128Status(uint8_t adc128Device)
 {
     I2C_Master_ReadReg_with_timeout(ADC128_2_ADDR, REVISION_ID_REG, sizeof(revisionIdReg), 100);
     CopyArray(ReceiveBuf, revisionIdReg, sizeof(revisionIdReg));

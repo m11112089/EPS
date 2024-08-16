@@ -1,0 +1,23 @@
+/**
+ * @page ISR_List Interrupt Service Routines List
+ *
+ *
+ * This page provides a comprehensive list of all the Interrupt Service Routines (ISR) used in PDU firmware.
+ * Each ISR is associated with a specific hardware interrupt and is responsible for handling the interrupt event.
+ *
+ * - [__interrupt void USCI_B1_ISR(void)](#__interrupt_void_USCI_B1_ISR(void))
+ * - [__interrupt void USCI_A3_ISR(void)](#__interrupt void USCI_A3_ISR(void))
+ *
+ * ## Details of each ISR
+ *
+ * 
+ * @ref __interrupt void USCI_B1_ISR(void), ISR for OBC-PDU I2C. \n
+ * @ref __interrupt void USCI_A1_ISR(void), ISR for PDU-BMU UART. \n
+ * @ref __interrupt void USCI_A2_ISR(void), ISR for PDU-PCU UART. \n
+ * @ref __interrupt void USCI_A3_ISR(void), ISR for debug UART. \n
+ 
+ * 
+ * This ISR is triggered by the I2C interrupt from OBC100.
+ *
+ * 
+ */

@@ -166,14 +166,6 @@ typedef enum ADC128_CHANNELS{
 #define MAX4137_ISNS_OFFSET     116
 
 
-typedef struct RESISTANCE_TABLE {
-    /** Corresponding temperature */
-    int8_t Temp;
-    /** Resistance */
-    float  resistance;
-} resistanceTable_t;
-
-
 /**
  * ************************************************************************
  * @brief Initialize adc128 devices.

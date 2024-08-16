@@ -1,18 +1,24 @@
-/*
- * sysSetup.c
- *
- *  Created on: Oct 17, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file sysSetup.c
+ * @brief This file contains the implementataion of system setup for the 
+ *  further application on MSP430FR5994.
+ * @details For the use of functions, please see sysSetup.h.
+ * @author Wayne Lee
+ * @date 2024-08-15 (Created: 2023-10-17)
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
 
-// ****************************************************************************
 // List of Includes
-// ****************************************************************************
-#include <sysSetup.h>
+#include "source/sysSetup.h"
 
-// ****************************************************************************
-// See sysSetup.h for details of how to use this function.
-// ****************************************************************************
+
 void sysSetup( void )
 {
     //  # Stop Watchdog timer. #  //
@@ -96,9 +102,6 @@ void sysSetup( void )
     sohTimerInit();
 }
 
-// ****************************************************************************
-// See sysSetup.h for details of how to use this function.
-// ****************************************************************************
 void setUnusedPins(void)
 {
     // Not connected pins, please refer to circuit

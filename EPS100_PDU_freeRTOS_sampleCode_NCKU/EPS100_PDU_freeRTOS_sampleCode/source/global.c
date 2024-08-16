@@ -1,34 +1,33 @@
-/*
- * global.c
- *
- *  Created on: Oct 17, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file global.c
+ * @brief This file contains the implement of global functions.
+ * @details For the use of functions, please see global.h.
+ * @author bensh / Wayne Lee
+ * @date 2024-08-14
+ * 
+ * ************************************************************************
+ * @copyright Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
 
-// ****************************************************************************
-// INCLUDES
-// ****************************************************************************
-#include <source/global.h>
 
-// ****************************************************************************
-// See global.h for details of how to use this function.
-// ****************************************************************************
-void wait_ms
-(
-        int waitingTime_in_ms
-)
+// List of includes
+#include "source/global.h"
+
+
+void wait_ms(int waitingTime_in_ms)
 {
     int count;
-    for (count = 0; count < waitingTime_in_ms; count++)
-    {
+    for (count = 0; count < waitingTime_in_ms; count++){
+        // MSP430 built-in function, delay operation about 1 ms for clock 
+        // working at 16 MHz.
         __delay_cycles(16000);
     }
 }
 
-// ****************************************************************************
-// See global.h for details of how to use this function.
-// ****************************************************************************
-uint8_t* int16ToInt8(uint16_t data, uint8_t dataArr[2])
+uint8_t *int16ToInt8(uint16_t data, uint8_t dataArr[2])
 {
     dataArr[0] = data>>8;
     dataArr[1] = data;
