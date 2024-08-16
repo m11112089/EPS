@@ -1,7 +1,7 @@
 <map id="sohTimerInit" name="sohTimerInit">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,97,57"/>
-<area shape="rect" id="Node000002" href="$msp430__timer_8h.html#a6dd8ba8904b534fa7fcd25f05d6319a7" title="Enable a timer." alt="" coords="145,5,236,32"/>
+<area shape="rect" id="Node000001" title="Initialize the timer for the SOH task." alt="" coords="5,31,97,57"/>
+<area shape="rect" id="Node000002" href="$msp430__timer_8c.html#a6dd8ba8904b534fa7fcd25f05d6319a7" title="Enable a timer." alt="" coords="145,5,236,32"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,33,129,27,130,32,98,38"/>
-<area shape="rect" id="Node000003" href="$msp430__timer_8h.html#aea54b8159286d72101af7aea0f60f896" title="Initialize a timer." alt="" coords="157,56,224,83"/>
+<area shape="rect" id="Node000003" href="$msp430__timer_8c.html#aea54b8159286d72101af7aea0f60f896" title="Initialize a timer." alt="" coords="157,56,224,83"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="98,50,142,58,141,63,97,55"/>
 </map>

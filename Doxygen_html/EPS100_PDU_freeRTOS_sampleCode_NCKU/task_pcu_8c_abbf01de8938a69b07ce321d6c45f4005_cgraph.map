@@ -1,0 +1,5 @@
+<map id="USCI_A2_ISR" name="USCI_A2_ISR">
+<area shape="rect" id="Node000001" title="Interrupt Service Routine for handling UART communication via USCI_A2." alt="" coords="5,5,108,32"/>
+<area shape="rect" id="Node000002" href="$task_check_8c.html#ab043f48978765b20780225a0ef79e973" title="Calculate the checksum of a packet." alt="" coords="156,5,293,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,16,140,16,140,21,108,21"/>
+</map>

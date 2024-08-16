@@ -161,6 +161,8 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="semphr_8h_source.html#l00040">40</a> of file <a class="el" href="semphr_8h_source.html">semphr.h</a>.</p>
+
 </div>
 </div>
 <a id="a124bb5bd7805baa06fbd3239840d6803" name="a124bb5bd7805baa06fbd3239840d6803"></a>
@@ -175,6 +177,8 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="semphr_8h_source.html#l00042">42</a> of file <a class="el" href="semphr_8h_source.html">semphr.h</a>.</p>
+
 </div>
 </div>
 <a id="a93bd07e28aed3084bdafa1f4e99700b2" name="a93bd07e28aed3084bdafa1f4e99700b2"></a>
@@ -188,6 +192,8 @@ Typedefs</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="semphr_8h_source.html#l00041">41</a> of file <a class="el" href="semphr_8h_source.html">semphr.h</a>.</p>
 
 </div>
 </div>
@@ -207,14 +213,16 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p><a class="el" href="semphr_8h.html">semphr.h</a> </p><div class="fragment"><div class="line"><a class="code hl_struct" href="structtsk_task_control_block.html">TaskHandle_t</a> xSemaphoreGetMutexHolder( <a class="code hl_struct" href="struct_queue_definition.html">SemaphoreHandle_t</a> xMutex );</div>
-<div class="ttc" id="astruct_queue_definition_html"><div class="ttname"><a href="struct_queue_definition.html">QueueDefinition</a></div><div class="ttdef"><b>Definition</b> queue.c:101</div></div>
-<div class="ttc" id="astructtsk_task_control_block_html"><div class="ttname"><a href="structtsk_task_control_block.html">tskTaskControlBlock</a></div><div class="ttdef"><b>Definition</b> tasks.c:255</div></div>
+<div class="ttc" id="astruct_queue_definition_html"><div class="ttname"><a href="struct_queue_definition.html">QueueDefinition</a></div><div class="ttdef"><b>Definition</b> <a href="queue_8c_source.html#l00100">queue.c:101</a></div></div>
+<div class="ttc" id="astructtsk_task_control_block_html"><div class="ttname"><a href="structtsk_task_control_block.html">tskTaskControlBlock</a></div><div class="ttdef"><b>Definition</b> <a href="tasks_8c_source.html#l00254">tasks.c:255</a></div></div>
 </div><!-- fragment --><p>If xMutex is indeed a mutex type semaphore, return the current mutex holder. If xMutex is not a mutex type semaphore, or the mutex is available (not held by a task), return NULL.</p>
 <p>Note: This is a good way of determining if the calling task is the mutex holder, but not a good way of determining the identity of the mutex holder as the holder may change between the function exiting and the returned value being tested. <a class="el" href="semphr_8h.html">semphr.h</a> </p><div class="fragment"><div class="line"><a class="code hl_struct" href="structtsk_task_control_block.html">TaskHandle_t</a> xSemaphoreGetMutexHolderFromISR( <a class="code hl_struct" href="struct_queue_definition.html">SemaphoreHandle_t</a> xMutex );</div>
 </div><!-- fragment --><p>If xMutex is indeed a mutex type semaphore, return the current mutex holder. If xMutex is not a mutex type semaphore, or the mutex is available (not held by a task), return NULL. <a class="el" href="semphr_8h.html">semphr.h</a> </p><div class="fragment"><div class="line"><a class="code hl_typedef" href="portmacro_8h.html#a8e88a5e44a5243b3d1c29af17fd6b5bd">UBaseType_t</a> <a class="code hl_define" href="semphr_8h.html#aa26a3d7cf9b5595a652daeb7f81229f3">uxSemaphoreGetCount</a>( <a class="code hl_struct" href="struct_queue_definition.html">SemaphoreHandle_t</a> xSemaphore );</div>
-<div class="ttc" id="aportmacro_8h_html_a8e88a5e44a5243b3d1c29af17fd6b5bd"><div class="ttname"><a href="portmacro_8h.html#a8e88a5e44a5243b3d1c29af17fd6b5bd">UBaseType_t</a></div><div class="ttdeci">unsigned short UBaseType_t</div><div class="ttdef"><b>Definition</b> portmacro.h:63</div></div>
-<div class="ttc" id="asemphr_8h_html_aa26a3d7cf9b5595a652daeb7f81229f3"><div class="ttname"><a href="semphr_8h.html#aa26a3d7cf9b5595a652daeb7f81229f3">uxSemaphoreGetCount</a></div><div class="ttdeci">#define uxSemaphoreGetCount(xSemaphore)</div><div class="ttdef"><b>Definition</b> semphr.h:1177</div></div>
+<div class="ttc" id="aportmacro_8h_html_a8e88a5e44a5243b3d1c29af17fd6b5bd"><div class="ttname"><a href="portmacro_8h.html#a8e88a5e44a5243b3d1c29af17fd6b5bd">UBaseType_t</a></div><div class="ttdeci">unsigned short UBaseType_t</div><div class="ttdef"><b>Definition</b> <a href="portmacro_8h_source.html#l00063">portmacro.h:63</a></div></div>
+<div class="ttc" id="asemphr_8h_html_aa26a3d7cf9b5595a652daeb7f81229f3"><div class="ttname"><a href="semphr_8h.html#aa26a3d7cf9b5595a652daeb7f81229f3">uxSemaphoreGetCount</a></div><div class="ttdeci">#define uxSemaphoreGetCount(xSemaphore)</div><div class="ttdef"><b>Definition</b> <a href="semphr_8h_source.html#l01177">semphr.h:1177</a></div></div>
 </div><!-- fragment --><p>If the semaphore is a counting semaphore then <a class="el" href="semphr_8h.html#aa26a3d7cf9b5595a652daeb7f81229f3">uxSemaphoreGetCount()</a> returns its current count value. If the semaphore is a binary semaphore then <a class="el" href="semphr_8h.html#aa26a3d7cf9b5595a652daeb7f81229f3">uxSemaphoreGetCount()</a> returns 1 if the semaphore is available, and 0 if the semaphore is not available. </p>
+
+<p class="definition">Definition at line <a class="el" href="semphr_8h_source.html#l01177">1177</a> of file <a class="el" href="semphr_8h_source.html">semphr.h</a>.</p>
 
 </div>
 </div>
@@ -234,8 +242,10 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p><a class="el" href="semphr_8h.html">semphr.h</a> </p><div class="fragment"><div class="line"><a class="code hl_typedef" href="portmacro_8h.html#a8e88a5e44a5243b3d1c29af17fd6b5bd">UBaseType_t</a> <a class="code hl_define" href="semphr_8h.html#a03b7cb6ac11b161ce9e11f18a111d24c">uxSemaphoreGetCountFromISR</a>( <a class="code hl_struct" href="struct_queue_definition.html">SemaphoreHandle_t</a> xSemaphore );</div>
-<div class="ttc" id="asemphr_8h_html_a03b7cb6ac11b161ce9e11f18a111d24c"><div class="ttname"><a href="semphr_8h.html#a03b7cb6ac11b161ce9e11f18a111d24c">uxSemaphoreGetCountFromISR</a></div><div class="ttdeci">#define uxSemaphoreGetCountFromISR(xSemaphore)</div><div class="ttdef"><b>Definition</b> semphr.h:1191</div></div>
+<div class="ttc" id="asemphr_8h_html_a03b7cb6ac11b161ce9e11f18a111d24c"><div class="ttname"><a href="semphr_8h.html#a03b7cb6ac11b161ce9e11f18a111d24c">uxSemaphoreGetCountFromISR</a></div><div class="ttdeci">#define uxSemaphoreGetCountFromISR(xSemaphore)</div><div class="ttdef"><b>Definition</b> <a href="semphr_8h_source.html#l01191">semphr.h:1191</a></div></div>
 </div><!-- fragment --><p>If the semaphore is a counting semaphore then <a class="el" href="semphr_8h.html#a03b7cb6ac11b161ce9e11f18a111d24c">uxSemaphoreGetCountFromISR()</a> returns its current count value. If the semaphore is a binary semaphore then <a class="el" href="semphr_8h.html#a03b7cb6ac11b161ce9e11f18a111d24c">uxSemaphoreGetCountFromISR()</a> returns 1 if the semaphore is available, and 0 if the semaphore is not available. </p>
+
+<p class="definition">Definition at line <a class="el" href="semphr_8h_source.html#l01191">1191</a> of file <a class="el" href="semphr_8h_source.html">semphr.h</a>.</p>
 
 </div>
 </div>
@@ -255,6 +265,8 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="semphr_8h_source.html#l01129">1129</a> of file <a class="el" href="semphr_8h_source.html">semphr.h</a>.</p>
+
 </div>
 </div>
 <a id="aae55761cabfa9bf85c8f4430f78c0953" name="aae55761cabfa9bf85c8f4430f78c0953"></a>
@@ -272,6 +284,8 @@ Typedefs</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="semphr_8h_source.html#l00460">460</a> of file <a class="el" href="semphr_8h_source.html">semphr.h</a>.</p>
 
 </div>
 </div>
@@ -301,6 +315,8 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="semphr_8h_source.html#l00640">640</a> of file <a class="el" href="semphr_8h_source.html">semphr.h</a>.</p>
+
 </div>
 </div>
 <a id="af116e436d2a5ae5bd72dbade2b5ea930" name="af116e436d2a5ae5bd72dbade2b5ea930"></a>
@@ -328,6 +344,8 @@ Typedefs</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="semphr_8h_source.html#l00298">298</a> of file <a class="el" href="semphr_8h_source.html">semphr.h</a>.</p>
 
 </div>
 </div>
@@ -360,8 +378,8 @@ Typedefs</h2></td></tr>
 <div class="line">                       <a class="code hl_struct" href="struct_queue_definition.html">SemaphoreHandle_t</a> xSemaphore,</div>
 <div class="line">                       <a class="code hl_typedef" href="portmacro_8h.html#ac826f39420fcf5b32ba7123a1d243f99">BaseType_t</a> *pxHigherPriorityTaskWoken</div>
 <div class="line">                   );</div>
-<div class="ttc" id="aportmacro_8h_html_ac826f39420fcf5b32ba7123a1d243f99"><div class="ttname"><a href="portmacro_8h.html#ac826f39420fcf5b32ba7123a1d243f99">BaseType_t</a></div><div class="ttdeci">short BaseType_t</div><div class="ttdef"><b>Definition</b> portmacro.h:62</div></div>
-<div class="ttc" id="asemphr_8h_html_a076419b58e072655686939016e7ca3c5"><div class="ttname"><a href="semphr_8h.html#a076419b58e072655686939016e7ca3c5">xSemaphoreTakeFromISR</a></div><div class="ttdeci">#define xSemaphoreTakeFromISR(xSemaphore, pxHigherPriorityTaskWoken)</div><div class="ttdef"><b>Definition</b> semphr.h:675</div></div>
+<div class="ttc" id="aportmacro_8h_html_ac826f39420fcf5b32ba7123a1d243f99"><div class="ttname"><a href="portmacro_8h.html#ac826f39420fcf5b32ba7123a1d243f99">BaseType_t</a></div><div class="ttdeci">short BaseType_t</div><div class="ttdef"><b>Definition</b> <a href="portmacro_8h_source.html#l00062">portmacro.h:62</a></div></div>
+<div class="ttc" id="asemphr_8h_html_a076419b58e072655686939016e7ca3c5"><div class="ttname"><a href="semphr_8h.html#a076419b58e072655686939016e7ca3c5">xSemaphoreTakeFromISR</a></div><div class="ttdeci">#define xSemaphoreTakeFromISR(xSemaphore, pxHigherPriorityTaskWoken)</div><div class="ttdef"><b>Definition</b> <a href="semphr_8h_source.html#l00675">semphr.h:675</a></div></div>
 </div><!-- fragment --><p><em>Macro</em> to take a semaphore from an ISR. The semaphore must have previously been created with a call to xSemaphoreCreateBinary() or xSemaphoreCreateCounting().</p>
 <p>Mutex type semaphores (those created using a call to xSemaphoreCreateMutex()) must not be used with this macro.</p>
 <p>This macro can be used from an ISR, however taking a semaphore from an ISR is not a common operation. It is likely to only be useful when taking a counting semaphore when an interrupt is obtaining an object from a resource pool (when the semaphore count indicates the number of resources available).</p>
@@ -373,6 +391,8 @@ Typedefs</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>pdTRUE if the semaphore was successfully taken, otherwise pdFALSE </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="semphr_8h_source.html#l00675">675</a> of file <a class="el" href="semphr_8h_source.html">semphr.h</a>.</p>
 
 </div>
 </div>
@@ -388,6 +408,8 @@ Typedefs</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="semphr_8h_source.html#l00038">38</a> of file <a class="el" href="semphr_8h_source.html">semphr.h</a>.</p>
 
 </div>
 </div>

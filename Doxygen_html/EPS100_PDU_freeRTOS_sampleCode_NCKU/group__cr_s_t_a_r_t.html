@@ -100,8 +100,8 @@ $(document).ready(function(){initNavTree('group__cr_s_t_a_r_t.html',''); initRes
 </div><!--header-->
 <div class="contents">
 <p>croutine. h </p><div class="fragment"><div class="line"><a class="code hl_define" href="croutine_8h.html#a19a57a201a325e8af1207ed68c4aedde">crSTART</a>( <a class="code hl_typedef" href="croutine_8h.html#a33b9d058688c92258155b5756d9936dd">CoRoutineHandle_t</a> xHandle );</div>
-<div class="ttc" id="acroutine_8h_html_a19a57a201a325e8af1207ed68c4aedde"><div class="ttname"><a href="croutine_8h.html#a19a57a201a325e8af1207ed68c4aedde">crSTART</a></div><div class="ttdeci">#define crSTART(pxCRCB)</div><div class="ttdef"><b>Definition</b> croutine.h:214</div></div>
-<div class="ttc" id="acroutine_8h_html_a33b9d058688c92258155b5756d9936dd"><div class="ttname"><a href="croutine_8h.html#a33b9d058688c92258155b5756d9936dd">CoRoutineHandle_t</a></div><div class="ttdeci">void * CoRoutineHandle_t</div><div class="ttdef"><b>Definition</b> croutine.h:47</div></div>
+<div class="ttc" id="acroutine_8h_html_a19a57a201a325e8af1207ed68c4aedde"><div class="ttname"><a href="croutine_8h.html#a19a57a201a325e8af1207ed68c4aedde">crSTART</a></div><div class="ttdeci">#define crSTART(pxCRCB)</div><div class="ttdef"><b>Definition</b> <a href="croutine_8h_source.html#l00214">croutine.h:214</a></div></div>
+<div class="ttc" id="acroutine_8h_html_a33b9d058688c92258155b5756d9936dd"><div class="ttname"><a href="croutine_8h.html#a33b9d058688c92258155b5756d9936dd">CoRoutineHandle_t</a></div><div class="ttdeci">void * CoRoutineHandle_t</div><div class="ttdef"><b>Definition</b> <a href="croutine_8h_source.html#l00047">croutine.h:47</a></div></div>
 </div><!-- fragment --><p>This macro MUST always be called at the start of a co-routine function.</p>
 <p>Example usage: </p><div class="fragment"><div class="line"><span class="comment">// Co-routine to be created.</span></div>
 <div class="line"><span class="keywordtype">void</span> vACoRoutine( <a class="code hl_typedef" href="croutine_8h.html#a33b9d058688c92258155b5756d9936dd">CoRoutineHandle_t</a> xHandle, <a class="code hl_typedef" href="portmacro_8h.html#a8e88a5e44a5243b3d1c29af17fd6b5bd">UBaseType_t</a> uxIndex )</div>
@@ -120,8 +120,8 @@ $(document).ready(function(){initNavTree('group__cr_s_t_a_r_t.html',''); initRes
 <div class="line">  <span class="comment">// Must end every co-routine with a call to crEND();</span></div>
 <div class="line">  <a class="code hl_define" href="croutine_8h.html#ae6038cc976689b50000475ebfc4e2f23">crEND</a>();</div>
 <div class="line">}</div>
-<div class="ttc" id="acroutine_8h_html_ae6038cc976689b50000475ebfc4e2f23"><div class="ttname"><a href="croutine_8h.html#ae6038cc976689b50000475ebfc4e2f23">crEND</a></div><div class="ttdeci">#define crEND()</div><div class="ttdef"><b>Definition</b> croutine.h:249</div></div>
-<div class="ttc" id="aportmacro_8h_html_a8e88a5e44a5243b3d1c29af17fd6b5bd"><div class="ttname"><a href="portmacro_8h.html#a8e88a5e44a5243b3d1c29af17fd6b5bd">UBaseType_t</a></div><div class="ttdeci">unsigned short UBaseType_t</div><div class="ttdef"><b>Definition</b> portmacro.h:63</div></div>
+<div class="ttc" id="acroutine_8h_html_ae6038cc976689b50000475ebfc4e2f23"><div class="ttname"><a href="croutine_8h.html#ae6038cc976689b50000475ebfc4e2f23">crEND</a></div><div class="ttdeci">#define crEND()</div><div class="ttdef"><b>Definition</b> <a href="croutine_8h_source.html#l00249">croutine.h:249</a></div></div>
+<div class="ttc" id="aportmacro_8h_html_a8e88a5e44a5243b3d1c29af17fd6b5bd"><div class="ttname"><a href="portmacro_8h.html#a8e88a5e44a5243b3d1c29af17fd6b5bd">UBaseType_t</a></div><div class="ttdeci">unsigned short UBaseType_t</div><div class="ttdef"><b>Definition</b> <a href="portmacro_8h_source.html#l00063">portmacro.h:63</a></div></div>
 </div><!-- fragment --><p>croutine. h </p><div class="fragment"><div class="line"><a class="code hl_define" href="croutine_8h.html#ae6038cc976689b50000475ebfc4e2f23">crEND</a>();</div>
 </div><!-- fragment --><p>This macro MUST always be called at the end of a co-routine function.</p>
 <p>Example usage: </p><div class="fragment"><div class="line"><span class="comment">// Co-routine to be created.</span></div>

@@ -184,8 +184,8 @@ Typedefs</h2></td></tr>
 </div><div class="memdoc">
 <p><a class="el" href="message__buffer_8h.html">message_buffer.h</a></p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_define" href="message__buffer_8h.html#aa29d6c50600a7b0154e4a47e7c981d1a">vMessageBufferDelete</a>( <a class="code hl_struct" href="struct_stream_buffer_def__t.html">MessageBufferHandle_t</a> xMessageBuffer );</div>
-<div class="ttc" id="amessage__buffer_8h_html_aa29d6c50600a7b0154e4a47e7c981d1a"><div class="ttname"><a href="message__buffer_8h.html#aa29d6c50600a7b0154e4a47e7c981d1a">vMessageBufferDelete</a></div><div class="ttdeci">#define vMessageBufferDelete(xMessageBuffer)</div><div class="ttdef"><b>Definition</b> message_buffer.h:662</div></div>
-<div class="ttc" id="astruct_stream_buffer_def__t_html"><div class="ttname"><a href="struct_stream_buffer_def__t.html">StreamBufferDef_t</a></div><div class="ttdef"><b>Definition</b> stream_buffer.c:224</div></div>
+<div class="ttc" id="amessage__buffer_8h_html_aa29d6c50600a7b0154e4a47e7c981d1a"><div class="ttname"><a href="message__buffer_8h.html#aa29d6c50600a7b0154e4a47e7c981d1a">vMessageBufferDelete</a></div><div class="ttdeci">#define vMessageBufferDelete(xMessageBuffer)</div><div class="ttdef"><b>Definition</b> <a href="message__buffer_8h_source.html#l00662">message_buffer.h:662</a></div></div>
+<div class="ttc" id="astruct_stream_buffer_def__t_html"><div class="ttname"><a href="struct_stream_buffer_def__t.html">StreamBufferDef_t</a></div><div class="ttdef"><b>Definition</b> <a href="stream__buffer_8c_source.html#l00223">stream_buffer.c:224</a></div></div>
 </div><!-- fragment --><p>Deletes a message buffer that was previously created using a call to <a class="el" href="message__buffer_8h.html#a2959cd0e3d2bd20d46908e5c9872be36">xMessageBufferCreate()</a> or <a class="el" href="message__buffer_8h.html#acc84f4a15dbd39ecbad35f7337e78b2c">xMessageBufferCreateStatic()</a>. If the message buffer was created using dynamic memory (that is, by <a class="el" href="message__buffer_8h.html#a2959cd0e3d2bd20d46908e5c9872be36">xMessageBufferCreate()</a>), then the allocated memory is freed.</p>
 <p>A message buffer handle must not be used after the message buffer has been deleted.</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -194,6 +194,8 @@ Typedefs</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+<p class="definition">Definition at line <a class="el" href="message__buffer_8h_source.html#l00662">662</a> of file <a class="el" href="message__buffer_8h_source.html">message_buffer.h</a>.</p>
 
 </div>
 </div>
@@ -212,6 +214,8 @@ Typedefs</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="message__buffer_8h_source.html#l00158">158</a> of file <a class="el" href="message__buffer_8h_source.html">message_buffer.h</a>.</p>
 
 </div>
 </div>
@@ -247,6 +251,8 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="message__buffer_8h_source.html#l00240">240</a> of file <a class="el" href="message__buffer_8h_source.html">message_buffer.h</a>.</p>
+
 </div>
 </div>
 <a id="a7bc30ef43be4bd228d80de1da88c71d8" name="a7bc30ef43be4bd228d80de1da88c71d8"></a>
@@ -265,8 +271,8 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p><a class="el" href="message__buffer_8h.html">message_buffer.h</a> </p><div class="fragment"><div class="line"><a class="code hl_typedef" href="portmacro_8h.html#ac826f39420fcf5b32ba7123a1d243f99">BaseType_t</a> <a class="code hl_define" href="message__buffer_8h.html#a7bc30ef43be4bd228d80de1da88c71d8">xMessageBufferIsEmpty</a>( <a class="code hl_struct" href="struct_stream_buffer_def__t.html">MessageBufferHandle_t</a> xMessageBuffer );</div>
-<div class="ttc" id="amessage__buffer_8h_html_a7bc30ef43be4bd228d80de1da88c71d8"><div class="ttname"><a href="message__buffer_8h.html#a7bc30ef43be4bd228d80de1da88c71d8">xMessageBufferIsEmpty</a></div><div class="ttdeci">#define xMessageBufferIsEmpty(xMessageBuffer)</div><div class="ttdef"><b>Definition</b> message_buffer.h:697</div></div>
-<div class="ttc" id="aportmacro_8h_html_ac826f39420fcf5b32ba7123a1d243f99"><div class="ttname"><a href="portmacro_8h.html#ac826f39420fcf5b32ba7123a1d243f99">BaseType_t</a></div><div class="ttdeci">short BaseType_t</div><div class="ttdef"><b>Definition</b> portmacro.h:62</div></div>
+<div class="ttc" id="amessage__buffer_8h_html_a7bc30ef43be4bd228d80de1da88c71d8"><div class="ttname"><a href="message__buffer_8h.html#a7bc30ef43be4bd228d80de1da88c71d8">xMessageBufferIsEmpty</a></div><div class="ttdeci">#define xMessageBufferIsEmpty(xMessageBuffer)</div><div class="ttdef"><b>Definition</b> <a href="message__buffer_8h_source.html#l00697">message_buffer.h:697</a></div></div>
+<div class="ttc" id="aportmacro_8h_html_ac826f39420fcf5b32ba7123a1d243f99"><div class="ttname"><a href="portmacro_8h.html#ac826f39420fcf5b32ba7123a1d243f99">BaseType_t</a></div><div class="ttdeci">short BaseType_t</div><div class="ttdef"><b>Definition</b> <a href="portmacro_8h_source.html#l00062">portmacro.h:62</a></div></div>
 </div><!-- fragment --><p>Tests to see if a message buffer is empty (does not contain any messages).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -275,6 +281,8 @@ Typedefs</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>If the message buffer referenced by xMessageBuffer is empty then pdTRUE is returned. Otherwise pdFALSE is returned. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="message__buffer_8h_source.html#l00697">697</a> of file <a class="el" href="message__buffer_8h_source.html">message_buffer.h</a>.</p>
 
 </div>
 </div>
@@ -294,7 +302,7 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p><a class="el" href="message__buffer_8h.html">message_buffer.h</a> </p><div class="fragment"><div class="line"><a class="code hl_typedef" href="portmacro_8h.html#ac826f39420fcf5b32ba7123a1d243f99">BaseType_t</a> <a class="code hl_define" href="message__buffer_8h.html#a60a7e136b74c2a8ce703a99ef636f179">xMessageBufferIsFull</a>( <a class="code hl_struct" href="struct_stream_buffer_def__t.html">MessageBufferHandle_t</a> xMessageBuffer );</div>
-<div class="ttc" id="amessage__buffer_8h_html_a60a7e136b74c2a8ce703a99ef636f179"><div class="ttname"><a href="message__buffer_8h.html#a60a7e136b74c2a8ce703a99ef636f179">xMessageBufferIsFull</a></div><div class="ttdeci">#define xMessageBufferIsFull(xMessageBuffer)</div><div class="ttdef"><b>Definition</b> message_buffer.h:680</div></div>
+<div class="ttc" id="amessage__buffer_8h_html_a60a7e136b74c2a8ce703a99ef636f179"><div class="ttname"><a href="message__buffer_8h.html#a60a7e136b74c2a8ce703a99ef636f179">xMessageBufferIsFull</a></div><div class="ttdeci">#define xMessageBufferIsFull(xMessageBuffer)</div><div class="ttdef"><b>Definition</b> <a href="message__buffer_8h_source.html#l00680">message_buffer.h:680</a></div></div>
 </div><!-- fragment --><p>Tests to see if a message buffer is full. A message buffer is full if it cannot accept any more messages, of any size, until space is made available by a message being removed from the message buffer.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -303,6 +311,8 @@ Typedefs</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>If the message buffer referenced by xMessageBuffer is full then pdTRUE is returned. Otherwise pdFALSE is returned. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="message__buffer_8h_source.html#l00680">680</a> of file <a class="el" href="message__buffer_8h_source.html">message_buffer.h</a>.</p>
 
 </div>
 </div>
@@ -321,6 +331,8 @@ Typedefs</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="message__buffer_8h_source.html#l00766">766</a> of file <a class="el" href="message__buffer_8h_source.html">message_buffer.h</a>.</p>
 
 </div>
 </div>
@@ -362,6 +374,8 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="message__buffer_8h_source.html#l00539">539</a> of file <a class="el" href="message__buffer_8h_source.html">message_buffer.h</a>.</p>
+
 </div>
 </div>
 <a id="a22b1a37d0d4f39acd87250f73d9aab0c" name="a22b1a37d0d4f39acd87250f73d9aab0c"></a>
@@ -389,6 +403,8 @@ Typedefs</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="message__buffer_8h_source.html#l00847">847</a> of file <a class="el" href="message__buffer_8h_source.html">message_buffer.h</a>.</p>
 
 </div>
 </div>
@@ -430,6 +446,8 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="message__buffer_8h_source.html#l00641">641</a> of file <a class="el" href="message__buffer_8h_source.html">message_buffer.h</a>.</p>
+
 </div>
 </div>
 <a id="a6d22ac0fd0463b202f2e22674380a41c" name="a6d22ac0fd0463b202f2e22674380a41c"></a>
@@ -447,6 +465,8 @@ Typedefs</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="message__buffer_8h_source.html#l00721">721</a> of file <a class="el" href="message__buffer_8h_source.html">message_buffer.h</a>.</p>
 
 </div>
 </div>
@@ -488,6 +508,8 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="message__buffer_8h_source.html#l00345">345</a> of file <a class="el" href="message__buffer_8h_source.html">message_buffer.h</a>.</p>
+
 </div>
 </div>
 <a id="a45918d12bf530cb2b4bf21c0936460a9" name="a45918d12bf530cb2b4bf21c0936460a9"></a>
@@ -515,6 +537,8 @@ Typedefs</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="message__buffer_8h_source.html#l00806">806</a> of file <a class="el" href="message__buffer_8h_source.html">message_buffer.h</a>.</p>
 
 </div>
 </div>
@@ -556,6 +580,8 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="message__buffer_8h_source.html#l00450">450</a> of file <a class="el" href="message__buffer_8h_source.html">message_buffer.h</a>.</p>
+
 </div>
 </div>
 <a id="a9f1e75a283ef603e914e10ae354e5ab8" name="a9f1e75a283ef603e914e10ae354e5ab8"></a>
@@ -573,6 +599,8 @@ Typedefs</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="message__buffer_8h_source.html#l00744">744</a> of file <a class="el" href="message__buffer_8h_source.html">message_buffer.h</a>.</p>
 
 </div>
 </div>
@@ -592,6 +620,8 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="message__buffer_8h_source.html#l00746">746</a> of file <a class="el" href="message__buffer_8h_source.html">message_buffer.h</a>.</p>
+
 </div>
 </div>
 <h2 class="groupheader">Typedef Documentation</h2>
@@ -607,6 +637,8 @@ Typedefs</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Type by which message buffers are referenced. For example, a call to <a class="el" href="message__buffer_8h.html#a2959cd0e3d2bd20d46908e5c9872be36">xMessageBufferCreate()</a> returns an MessageBufferHandle_t variable that can then be used as a parameter to <a class="el" href="message__buffer_8h.html#a858f6da6fe24a226c45caf1634ea1605">xMessageBufferSend()</a>, <a class="el" href="message__buffer_8h.html#af12a227ba511a95cbea5aa81c7f3ba12">xMessageBufferReceive()</a>, etc. Message buffer is essentially built as a stream buffer hence its handle is also set to same type as a stream buffer handle. </p>
+
+<p class="definition">Definition at line <a class="el" href="message__buffer_8h_source.html#l00086">86</a> of file <a class="el" href="message__buffer_8h_source.html">message_buffer.h</a>.</p>
 
 </div>
 </div>

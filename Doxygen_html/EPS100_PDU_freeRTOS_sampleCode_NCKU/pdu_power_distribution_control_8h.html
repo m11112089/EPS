@@ -102,14 +102,17 @@ $(document).ready(function(){initNavTree('pdu_power_distribution_control_8h.html
   <div class="headertitle"><div class="title">pduPowerDistributionControl.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;<a class="el" href="global_8h_source.html">global.h</a>&gt;</code><br />
+
+<p>This file contains functions of controlling the on/off state of the power distribution channels via GPIOs on MSP430FR5994.  
+<a href="#details">More...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="global_8h_source.html">global.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for pduPowerDistributionControl.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="pdu_power_distribution_control_8h__incl.png" border="0" usemap="#asource_2pdu_power_distribution_control_8h" alt=""/></div>
 <map name="asource_2pdu_power_distribution_control_8h" id="asource_2pdu_power_distribution_control_8h">
-<area shape="rect" title=" " alt="" coords="42,5,228,48"/>
-<area shape="rect" href="global_8h.html" title=" " alt="" coords="102,96,168,123"/>
+<area shape="rect" title="This file contains functions of controlling the on/off state of the power distribution channels via G..." alt="" coords="42,5,228,48"/>
+<area shape="rect" href="global_8h.html" title="This file contains the global settings, variables, and function of the PDU firmware." alt="" coords="102,96,168,123"/>
 <area shape="poly" title=" " alt="" coords="138,49,138,80,132,80,132,49"/>
 <area shape="rect" title=" " alt="" coords="5,171,81,197"/>
 <area shape="poly" title=" " alt="" coords="121,125,72,163,69,159,117,121"/>
@@ -124,14 +127,14 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="pdu_power_distribution_control_8h__dep__incl.png" border="0" usemap="#asource_2pdu_power_distribution_control_8hdep" alt=""/></div>
 <map name="asource_2pdu_power_distribution_control_8hdep" id="asource_2pdu_power_distribution_control_8hdep">
-<area shape="rect" title=" " alt="" coords="255,5,441,48"/>
-<area shape="rect" href="pdu_power_distribution_control_8c.html" title=" " alt="" coords="5,96,192,139"/>
+<area shape="rect" title="This file contains functions of controlling the on/off state of the power distribution channels via G..." alt="" coords="255,5,441,48"/>
+<area shape="rect" href="pdu_power_distribution_control_8c.html" title="This file contains the implementataion of controlling the on/off state of the power distribution chan..." alt="" coords="5,96,192,139"/>
 <area shape="poly" title=" " alt="" coords="276,56,158,98,156,93,274,51"/>
-<area shape="rect" href="send_telecmd_8h.html" title=" " alt="" coords="216,104,368,131"/>
+<area shape="rect" href="send_telecmd_8h.html" title="This file contains functions of the UART debug utility." alt="" coords="216,104,368,131"/>
 <area shape="poly" title=" " alt="" coords="329,63,302,105,297,102,324,60"/>
-<area shape="rect" href="sys_setup_8h.html" title=" " alt="" coords="308,261,438,288"/>
+<area shape="rect" href="sys_setup_8h.html" title="This file starts up the system and set up the unused pins." alt="" coords="308,261,438,288"/>
 <area shape="poly" title=" " alt="" coords="381,59,402,95,408,119,410,143,404,190,393,232,381,262,376,260,388,230,399,189,404,143,403,119,397,97,377,61"/>
-<area shape="rect" href="global_8h.html" title=" " alt="" coords="273,187,382,213"/>
+<area shape="rect" href="global_8h.html" title="This file contains the global settings, variables, and function of the PDU firmware." alt="" coords="273,187,382,213"/>
 <area shape="poly" title=" " alt="" coords="298,144,318,185,313,188,293,147"/>
 <area shape="poly" title=" " alt="" coords="352,175,367,157,377,138,381,115,377,91,359,49,364,47,383,90,386,115,382,140,371,160,356,178"/>
 <area shape="poly" title=" " alt="" coords="322,174,302,132,307,130,327,171"/>
@@ -146,6 +149,7 @@ Enumerations</h2></td></tr>
 <tr class="memitem:a2196d0ecd0b6f6499e56834f94e2e000"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pdu_power_distribution_control_8h.html#a2196d0ecd0b6f6499e56834f94e2e000">switch_status_t</a> { <a class="el" href="pdu_power_distribution_control_8h.html#a2196d0ecd0b6f6499e56834f94e2e000a44eaafa32143d3ddf31d2074e76a0f60">SWITCH_ON</a> = 1
 , <a class="el" href="pdu_power_distribution_control_8h.html#a2196d0ecd0b6f6499e56834f94e2e000a31773366e575d3bc1209834eedf2f525">SWITCH_OFF</a> = 2
  }</td></tr>
+<tr class="memdesc:a2196d0ecd0b6f6499e56834f94e2e000"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enumerate the state of the power output.  <a href="pdu_power_distribution_control_8h.html#a2196d0ecd0b6f6499e56834f94e2e000">More...</a><br /></td></tr>
 <tr class="separator:a2196d0ecd0b6f6499e56834f94e2e000"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae9536d5986a0afe9e4a7b7bb8152cfb3"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pdu_power_distribution_control_8h.html#ae9536d5986a0afe9e4a7b7bb8152cfb3">switchable_channel_t</a> { <br />
 &#160;&#160;<a class="el" href="pdu_power_distribution_control_8h.html#ae9536d5986a0afe9e4a7b7bb8152cfb3ac74b759376894631cfeb0ba8194075ea">CN30_3V3SW1</a> = 1
@@ -162,6 +166,7 @@ Enumerations</h2></td></tr>
 , <a class="el" href="pdu_power_distribution_control_8h.html#ae9536d5986a0afe9e4a7b7bb8152cfb3a404e907ed0cc2ddd12015c5782ac6df7">CN35_12VSW2</a> = 10
 <br />
  }</td></tr>
+<tr class="memdesc:ae9536d5986a0afe9e4a7b7bb8152cfb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enumerate the switchable channels of the power output.  <a href="pdu_power_distribution_control_8h.html#ae9536d5986a0afe9e4a7b7bb8152cfb3">More...</a><br /></td></tr>
 <tr class="separator:ae9536d5986a0afe9e4a7b7bb8152cfb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a598f6f85a573568810279a0aa1581f77"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pdu_power_distribution_control_8h.html#a598f6f85a573568810279a0aa1581f77">alwayson_channel_t</a> { <br />
 &#160;&#160;<a class="el" href="pdu_power_distribution_control_8h.html#a598f6f85a573568810279a0aa1581f77ad7c1815b1e13894873998728683ee1d0">CN26_VBAT</a> = 1
@@ -174,16 +179,30 @@ Enumerations</h2></td></tr>
 , <a class="el" href="pdu_power_distribution_control_8h.html#a598f6f85a573568810279a0aa1581f77ad316552a9c65f94c56c1baa642e3fef0">CN31_5V</a> = 7
 <br />
  }</td></tr>
+<tr class="memdesc:a598f6f85a573568810279a0aa1581f77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enumerate the always-on channels of the power output.  <a href="pdu_power_distribution_control_8h.html#a598f6f85a573568810279a0aa1581f77">More...</a><br /></td></tr>
 <tr class="separator:a598f6f85a573568810279a0aa1581f77"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a29508febf31ec33833e37ec8394d2af5"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pdu_power_distribution_control_8h.html#a29508febf31ec33833e37ec8394d2af5">enableSwitchableOutput</a> (uint8_t outputChannel, uint8_t switchState)</td></tr>
-<tr class="separator:a29508febf31ec33833e37ec8394d2af5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a14c53a1eb9124766c534a1b35d25e37c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pdu_power_distribution_control_8h.html#a14c53a1eb9124766c534a1b35d25e37c">enableAlwaysonOutput</a> (uint8_t outputChannel, uint8_t switchState)</td></tr>
-<tr class="separator:a14c53a1eb9124766c534a1b35d25e37c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6b201cedea46403f2e46a3aec79fecf"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pdu_power_distribution_control_8h.html#af6b201cedea46403f2e46a3aec79fecf">enableSwitchableOutput</a> (<a class="el" href="pdu_power_distribution_control_8h.html#ae9536d5986a0afe9e4a7b7bb8152cfb3">switchable_channel_t</a> outputChannel, <a class="el" href="pdu_power_distribution_control_8h.html#a2196d0ecd0b6f6499e56834f94e2e000">switch_status_t</a> switchState)</td></tr>
+<tr class="memdesc:af6b201cedea46403f2e46a3aec79fecf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Switch ON/OFF switchable power output.  <br /></td></tr>
+<tr class="separator:af6b201cedea46403f2e46a3aec79fecf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada5be3ed6de61d6286e88e9cf401ff44"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pdu_power_distribution_control_8h.html#ada5be3ed6de61d6286e88e9cf401ff44">enableAlwaysonOutput</a> (<a class="el" href="pdu_power_distribution_control_8h.html#a598f6f85a573568810279a0aa1581f77">alwayson_channel_t</a> outputChannel, <a class="el" href="pdu_power_distribution_control_8h.html#a2196d0ecd0b6f6499e56834f94e2e000">switch_status_t</a> switchState)</td></tr>
+<tr class="memdesc:ada5be3ed6de61d6286e88e9cf401ff44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable/Disable the always-on power output channel.  <br /></td></tr>
+<tr class="separator:ada5be3ed6de61d6286e88e9cf401ff44"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>This file contains functions of controlling the on/off state of the power distribution channels via GPIOs on MSP430FR5994. </p>
+<hr  />
+<dl class="section author"><dt>Author</dt><dd>Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024-08-15 (Created: 2023-07-19) </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>0.1</dd></dl>
+<hr  />
+ <dl class="section copyright"><dt>Copyright</dt><dd>Copyright (c) 2024 Liscotech. All rights reserved. <hr  />
+ </dd></dl>
+
+<p class="definition">Definition in file <a class="el" href="pdu_power_distribution_control_8h_source.html">pduPowerDistributionControl.h</a>.</p>
+</div><h2 class="groupheader">Enumeration Type Documentation</h2>
 <a id="a598f6f85a573568810279a0aa1581f77" name="a598f6f85a573568810279a0aa1581f77"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a598f6f85a573568810279a0aa1581f77">&#9670;&#160;</a></span>alwayson_channel_t</h2>
 
@@ -195,7 +214,14 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<table class="fieldtable">
+
+<p>Enumerate the always-on channels of the power output. </p>
+<hr  />
+<p>This enumeration specifies the always-on channels of the power output. </p><dl class="section author"><dt>Author</dt><dd>Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-07-19</dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000025">Todo:</a></b></dt><dd>Complete the documentation of the list</dd></dl>
+<hr  />
+ <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a598f6f85a573568810279a0aa1581f77ad7c1815b1e13894873998728683ee1d0" name="a598f6f85a573568810279a0aa1581f77ad7c1815b1e13894873998728683ee1d0"></a>CN26_VBAT&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a598f6f85a573568810279a0aa1581f77af5547071b95198a55074baef06673e2d" name="a598f6f85a573568810279a0aa1581f77af5547071b95198a55074baef06673e2d"></a>CN31_VBAT&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a598f6f85a573568810279a0aa1581f77aa3d3d0feb3d94bc40390e838776cd32c" name="a598f6f85a573568810279a0aa1581f77aa3d3d0feb3d94bc40390e838776cd32c"></a>CN33CN35_12V&#160;</td><td class="fielddoc"></td></tr>
@@ -204,6 +230,8 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a598f6f85a573568810279a0aa1581f77a99c2698985ca4b0e399f138738fd83fe" name="a598f6f85a573568810279a0aa1581f77a99c2698985ca4b0e399f138738fd83fe"></a>CN36_5V&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a598f6f85a573568810279a0aa1581f77ad316552a9c65f94c56c1baa642e3fef0" name="a598f6f85a573568810279a0aa1581f77ad316552a9c65f94c56c1baa642e3fef0"></a>CN31_5V&#160;</td><td class="fielddoc"></td></tr>
 </table>
+
+<p class="definition">Definition at line <a class="el" href="pdu_power_distribution_control_8h_source.html#l00081">81</a> of file <a class="el" href="pdu_power_distribution_control_8h_source.html">pduPowerDistributionControl.h</a>.</p>
 
 </div>
 </div>
@@ -218,10 +246,19 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<table class="fieldtable">
+
+<p>Enumerate the state of the power output. </p>
+<hr  />
+<p>This enumeration specifies the state of each output power channel. </p><dl class="section author"><dt>Author</dt><dd>Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-07-19</dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000023">Todo:</a></b></dt><dd>Complete the documentation of the list</dd></dl>
+<hr  />
+ <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a2196d0ecd0b6f6499e56834f94e2e000a44eaafa32143d3ddf31d2074e76a0f60" name="a2196d0ecd0b6f6499e56834f94e2e000a44eaafa32143d3ddf31d2074e76a0f60"></a>SWITCH_ON&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a2196d0ecd0b6f6499e56834f94e2e000a31773366e575d3bc1209834eedf2f525" name="a2196d0ecd0b6f6499e56834f94e2e000a31773366e575d3bc1209834eedf2f525"></a>SWITCH_OFF&#160;</td><td class="fielddoc"></td></tr>
 </table>
+
+<p class="definition">Definition at line <a class="el" href="pdu_power_distribution_control_8h_source.html#l00037">37</a> of file <a class="el" href="pdu_power_distribution_control_8h_source.html">pduPowerDistributionControl.h</a>.</p>
 
 </div>
 </div>
@@ -236,7 +273,14 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<table class="fieldtable">
+
+<p>Enumerate the switchable channels of the power output. </p>
+<hr  />
+<p>This enumeration specifies the switchable channels of the power output. </p><dl class="section author"><dt>Author</dt><dd>Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-07-19</dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000024">Todo:</a></b></dt><dd>Complete the documentation of the list</dd></dl>
+<hr  />
+ <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ae9536d5986a0afe9e4a7b7bb8152cfb3ac74b759376894631cfeb0ba8194075ea" name="ae9536d5986a0afe9e4a7b7bb8152cfb3ac74b759376894631cfeb0ba8194075ea"></a>CN30_3V3SW1&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ae9536d5986a0afe9e4a7b7bb8152cfb3a43112ea49f5711d0f9425416617cc235" name="ae9536d5986a0afe9e4a7b7bb8152cfb3a43112ea49f5711d0f9425416617cc235"></a>CN30_3V3SW2&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ae9536d5986a0afe9e4a7b7bb8152cfb3a0dc28d28f803b3899e7a236f0c58dd72" name="ae9536d5986a0afe9e4a7b7bb8152cfb3a0dc28d28f803b3899e7a236f0c58dd72"></a>CN30_3V3SW3&#160;</td><td class="fielddoc"></td></tr>
@@ -249,25 +293,27 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="ae9536d5986a0afe9e4a7b7bb8152cfb3a404e907ed0cc2ddd12015c5782ac6df7" name="ae9536d5986a0afe9e4a7b7bb8152cfb3a404e907ed0cc2ddd12015c5782ac6df7"></a>CN35_12VSW2&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
+<p class="definition">Definition at line <a class="el" href="pdu_power_distribution_control_8h_source.html#l00055">55</a> of file <a class="el" href="pdu_power_distribution_control_8h_source.html">pduPowerDistributionControl.h</a>.</p>
+
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="a14c53a1eb9124766c534a1b35d25e37c" name="a14c53a1eb9124766c534a1b35d25e37c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a14c53a1eb9124766c534a1b35d25e37c">&#9670;&#160;</a></span>enableAlwaysonOutput()</h2>
+<a id="ada5be3ed6de61d6286e88e9cf401ff44" name="ada5be3ed6de61d6286e88e9cf401ff44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada5be3ed6de61d6286e88e9cf401ff44">&#9670;&#160;</a></span>enableAlwaysonOutput()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int enableAlwaysonOutput </td>
+          <td class="memname">uint8_t enableAlwaysonOutput </td>
           <td>(</td>
-          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramtype"><a class="el" href="pdu_power_distribution_control_8h.html#a598f6f85a573568810279a0aa1581f77">alwayson_channel_t</a>&#160;</td>
           <td class="paramname"><em>outputChannel</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramtype"><a class="el" href="pdu_power_distribution_control_8h.html#a2196d0ecd0b6f6499e56834f94e2e000">switch_status_t</a>&#160;</td>
           <td class="paramname"><em>switchState</em>&#160;</td>
         </tr>
         <tr>
@@ -277,27 +323,44 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Enable/Disable the always-on power output channel. </p>
+<hr  />
+<p>This functions allows to switch ON/OFF always-ON power output. It is done by setting GPIO pins related to each power output. </p><dl class="section author"><dt>Author</dt><dd>Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024-07-19</dd></dl>
+<hr  />
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">outputChannel</td><td>: target power output channel (alwayson_channel_t) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">switchState</td><td>: turn ON/OFF the target output (switch_status_t)</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success; otherwise, to be defined.</dd></dl>
+<hr  />
+ 
+<p class="definition">Definition at line <a class="el" href="pdu_power_distribution_control_8c_source.html#l00089">89</a> of file <a class="el" href="pdu_power_distribution_control_8c_source.html">pduPowerDistributionControl.c</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="pdu_power_distribution_control_8h_a14c53a1eb9124766c534a1b35d25e37c_icgraph.png" border="0" usemap="#apdu_power_distribution_control_8h_a14c53a1eb9124766c534a1b35d25e37c_icgraph" alt=""/></div>
-<map name="apdu_power_distribution_control_8h_a14c53a1eb9124766c534a1b35d25e37c_icgraph" id="apdu_power_distribution_control_8h_a14c53a1eb9124766c534a1b35d25e37c_icgraph">
-<area shape="rect" title=" " alt="" coords="404,56,558,83"/>
+<div class="center"><img src="pdu_power_distribution_control_8h_ada5be3ed6de61d6286e88e9cf401ff44_icgraph.png" border="0" usemap="#apdu_power_distribution_control_8h_ada5be3ed6de61d6286e88e9cf401ff44_icgraph" alt=""/></div>
+<map name="apdu_power_distribution_control_8h_ada5be3ed6de61d6286e88e9cf401ff44_icgraph" id="apdu_power_distribution_control_8h_ada5be3ed6de61d6286e88e9cf401ff44_icgraph">
+<area shape="rect" title="Enable/Disable the always&#45;on power output channel." alt="" coords="404,56,558,83"/>
 <area shape="rect" href="send_telecmd_8c.html#a6e66be0ce29dfc81edf1da78bb3f601d" title=" " alt="" coords="236,31,356,57"/>
 <area shape="poly" title=" " alt="" coords="388,59,356,55,357,50,389,54"/>
-<area shape="rect" href="sys_setup_8c.html#a0a77f0bddc608c6858a96a323fcebdaa" title=" " alt="" coords="258,81,334,108"/>
+<area shape="rect" href="sys_setup_8c.html#a0a77f0bddc608c6858a96a323fcebdaa" title="Start up the system." alt="" coords="258,81,334,108"/>
 <area shape="poly" title=" " alt="" coords="389,85,335,92,334,87,388,79"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="62,5,131,32"/>
 <area shape="poly" title=" " alt="" coords="220,37,131,26,132,20,221,32"/>
-<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title=" " alt="" coords="5,56,188,83"/>
+<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title="Execute the corresponding operations when receiving the data." alt="" coords="5,56,188,83"/>
 <area shape="poly" title=" " alt="" coords="221,56,188,60,188,55,220,51"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="a29508febf31ec33833e37ec8394d2af5" name="a29508febf31ec33833e37ec8394d2af5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a29508febf31ec33833e37ec8394d2af5">&#9670;&#160;</a></span>enableSwitchableOutput()</h2>
+<a id="af6b201cedea46403f2e46a3aec79fecf" name="af6b201cedea46403f2e46a3aec79fecf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6b201cedea46403f2e46a3aec79fecf">&#9670;&#160;</a></span>enableSwitchableOutput()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -305,13 +368,13 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">uint8_t enableSwitchableOutput </td>
           <td>(</td>
-          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramtype"><a class="el" href="pdu_power_distribution_control_8h.html#ae9536d5986a0afe9e4a7b7bb8152cfb3">switchable_channel_t</a>&#160;</td>
           <td class="paramname"><em>outputChannel</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramtype"><a class="el" href="pdu_power_distribution_control_8h.html#a2196d0ecd0b6f6499e56834f94e2e000">switch_status_t</a>&#160;</td>
           <td class="paramname"><em>switchState</em>&#160;</td>
         </tr>
         <tr>
@@ -321,19 +384,36 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Switch ON/OFF switchable power output. </p>
+<hr  />
+<p>This functions allows to switch ON/OFF switchable power output. It is done by setting GPIO pins related to each power output. </p><dl class="section author"><dt>Author</dt><dd>Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024-07-19</dd></dl>
+<hr  />
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">outputChannel</td><td>: target power output channel (switchable_channel_t) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">switchState</td><td>: turn ON/OFF the target output (switch_status_t)</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success; otherwise, to be defined.</dd></dl>
+<hr  />
+ 
+<p class="definition">Definition at line <a class="el" href="pdu_power_distribution_control_8c_source.html#l00023">23</a> of file <a class="el" href="pdu_power_distribution_control_8c_source.html">pduPowerDistributionControl.c</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="pdu_power_distribution_control_8h_a29508febf31ec33833e37ec8394d2af5_icgraph.png" border="0" usemap="#apdu_power_distribution_control_8h_a29508febf31ec33833e37ec8394d2af5_icgraph" alt=""/></div>
-<map name="apdu_power_distribution_control_8h_a29508febf31ec33833e37ec8394d2af5_icgraph" id="apdu_power_distribution_control_8h_a29508febf31ec33833e37ec8394d2af5_icgraph">
-<area shape="rect" title=" " alt="" coords="404,56,565,83"/>
+<div class="center"><img src="pdu_power_distribution_control_8h_af6b201cedea46403f2e46a3aec79fecf_icgraph.png" border="0" usemap="#apdu_power_distribution_control_8h_af6b201cedea46403f2e46a3aec79fecf_icgraph" alt=""/></div>
+<map name="apdu_power_distribution_control_8h_af6b201cedea46403f2e46a3aec79fecf_icgraph" id="apdu_power_distribution_control_8h_af6b201cedea46403f2e46a3aec79fecf_icgraph">
+<area shape="rect" title="Switch ON/OFF switchable power output." alt="" coords="404,56,565,83"/>
 <area shape="rect" href="send_telecmd_8c.html#a6e66be0ce29dfc81edf1da78bb3f601d" title=" " alt="" coords="236,31,356,57"/>
 <area shape="poly" title=" " alt="" coords="388,59,356,55,356,49,389,54"/>
-<area shape="rect" href="sys_setup_8c.html#a0a77f0bddc608c6858a96a323fcebdaa" title=" " alt="" coords="258,81,334,108"/>
+<area shape="rect" href="sys_setup_8c.html#a0a77f0bddc608c6858a96a323fcebdaa" title="Start up the system." alt="" coords="258,81,334,108"/>
 <area shape="poly" title=" " alt="" coords="389,85,335,92,334,87,389,80"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="62,5,131,32"/>
 <area shape="poly" title=" " alt="" coords="220,37,131,26,132,20,221,32"/>
-<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title=" " alt="" coords="5,56,188,83"/>
+<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title="Execute the corresponding operations when receiving the data." alt="" coords="5,56,188,83"/>
 <area shape="poly" title=" " alt="" coords="221,56,188,60,188,55,220,51"/>
 </map>
 </div>

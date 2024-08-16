@@ -101,19 +101,22 @@ $(document).ready(function(){initNavTree('pdu_default_config_8h.html',''); initR
   <div class="headertitle"><div class="title">pduDefaultConfig.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>This file contains the default configuration of the PDU.  
+<a href="#details">More...</a></p>
 <div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="pdu_default_config_8h__dep__incl.png" border="0" usemap="#asource_2pdu_default_config_8hdep" alt=""/></div>
 <map name="asource_2pdu_default_config_8hdep" id="asource_2pdu_default_config_8hdep">
-<area shape="rect" title=" " alt="" coords="19,5,192,32"/>
-<area shape="rect" href="send_telecmd_8h.html" title=" " alt="" coords="29,80,182,107"/>
+<area shape="rect" title="This file contains the default configuration of the PDU." alt="" coords="19,5,192,32"/>
+<area shape="rect" href="send_telecmd_8h.html" title="This file contains functions of the UART debug utility." alt="" coords="29,80,182,107"/>
 <area shape="poly" title=" " alt="" coords="108,48,108,80,103,80,103,48"/>
-<area shape="rect" href="global_8h.html" title=" " alt="" coords="5,155,115,181"/>
+<area shape="rect" href="global_8h.html" title="This file contains the global settings, variables, and function of the PDU firmware." alt="" coords="5,155,115,181"/>
 <area shape="poly" title=" " alt="" coords="83,121,63,156,59,153,79,118"/>
-<area shape="rect" href="task_bmu_8h.html" title=" " alt="" coords="42,229,169,256"/>
+<area shape="rect" href="task_bmu_8h.html" title="This file contains the management of the interrupt service routine (ISR) for the PDU&#45;BMU UART communi..." alt="" coords="42,229,169,256"/>
 <area shape="poly" title=" " alt="" coords="120,120,129,154,130,175,126,196,114,230,109,228,121,195,125,175,124,155,114,122"/>
-<area shape="rect" href="send_telecmd_8c.html" title=" " alt="" coords="189,155,342,181"/>
+<area shape="rect" href="send_telecmd_8c.html" title="This file contains the implementation of the UART debug utility." alt="" coords="189,155,342,181"/>
 <area shape="poly" title=" " alt="" coords="148,111,238,152,236,156,146,116"/>
 <area shape="poly" title=" " alt="" coords="82,141,102,106,107,109,86,143"/>
 <area shape="poly" title=" " alt="" coords="78,193,100,228,95,230,74,196"/>
@@ -157,7 +160,18 @@ Macros</h2></td></tr>
 <tr class="memitem:ace18ca42abe6255aa414de2506a5974f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pdu_default_config_8h.html#ace18ca42abe6255aa414de2506a5974f">DEFAULT_INIT_MODE_CONFIG_LSB</a>&#160;&#160;&#160;0x3C</td></tr>
 <tr class="separator:ace18ca42abe6255aa414de2506a5974f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Macro Definition Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>This file contains the default configuration of the PDU. </p>
+<hr  />
+<p>The head file contains the default configuration of the PDU. The details of the configuration can be found in the developer guide and i2c protocol. </p><dl class="section author"><dt>Author</dt><dd>bensh / Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024-08-14 (created: 2024-03-20) </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>0.1</dd></dl>
+<hr  />
+ <dl class="section copyright"><dt>Copyright</dt><dd>Copyright (c) 2024 Liscotech. All rights reserved. <hr  />
+ </dd></dl>
+
+<p class="definition">Definition in file <a class="el" href="pdu_default_config_8h_source.html">pduDefaultConfig.h</a>.</p>
+</div><h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="a25c409d9b3e79deace893bc1b7cce4d5" name="a25c409d9b3e79deace893bc1b7cce4d5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a25c409d9b3e79deace893bc1b7cce4d5">&#9670;&#160;</a></span>DEFAULT_CRTC_MODE_CONFIG_LSB</h2>
 
@@ -169,6 +183,9 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Please see the explanation in DEFAULT_CRTC_MODE_CONFIG_MSB. </p>
+
+<p class="definition">Definition at line <a class="el" href="pdu_default_config_8h_source.html#l00150">150</a> of file <a class="el" href="pdu_default_config_8h_source.html">pduDefaultConfig.h</a>.</p>
 
 </div>
 </div>
@@ -183,6 +200,25 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Default configuration under Critical mode: <br  />
+ [bit 15] (H1.48, Sw#1 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 14] (H1.50, Sw#2 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 13] (H1.52, Sw#3 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 12] (CN37, Sw#4 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 11] (H1.47, Sw#1 5V ) 0: to disable OR 1: to enable <br  />
+[bit 10] (H1.49, Sw#2 5V ) 0: to disable OR 1: to enable <br  />
+[bit 9] (H1.51, Sw#3 5V ) 0: to disable OR 1: to enable <br  />
+[bit 8] (CN38, Sw#4 5V ) 0: to disable OR 1: to enable <br  />
+[bit 7] (CN33, Sw#1 12V ) 0: to disable OR 1: to enable <br  />
+[bit 6] (CN35, Sw#1 12V ) 0: to disable OR 1: to enable <br  />
+[bit 5] (CN39, Al#1 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 4] (CN31.27/28, Al#2 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 3] (CN36, Al#1 5V ) 0: to disable OR 1: to enable <br  />
+[bit 2] (CN31.25/26, Al#2 5V ) 0: to disable OR 1: to enable <br  />
+[bit 1] (CN26, Al#1 Unreg) 0: to disable OR 1: to enable <br  />
+[bit 0] (CN31.45/46, Al#2 Unreg) 0: to disable OR 1: to enable </p>
+
+<p class="definition">Definition at line <a class="el" href="pdu_default_config_8h_source.html#l00148">148</a> of file <a class="el" href="pdu_default_config_8h_source.html">pduDefaultConfig.h</a>.</p>
 
 </div>
 </div>
@@ -197,6 +233,10 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Voltage threshold (normal -&gt; safe): 0x2D50 (hex) = 11600 (dec). <br  />
+Most significiant byte: 0x2D. </p>
+
+<p class="definition">Definition at line <a class="el" href="pdu_default_config_8h_source.html#l00056">56</a> of file <a class="el" href="pdu_default_config_8h_source.html">pduDefaultConfig.h</a>.</p>
 
 </div>
 </div>
@@ -211,6 +251,10 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Voltage threshold (normal -&gt; safe): 0x2D50 (hex) = 11600 (dec). <br  />
+Most significiant byte: 0x2D. </p>
+
+<p class="definition">Definition at line <a class="el" href="pdu_default_config_8h_source.html#l00052">52</a> of file <a class="el" href="pdu_default_config_8h_source.html">pduDefaultConfig.h</a>.</p>
 
 </div>
 </div>
@@ -225,6 +269,9 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Please see the explanation in DEFAULT_FULL_MODE_CONFIG_MSB. </p>
+
+<p class="definition">Definition at line <a class="el" href="pdu_default_config_8h_source.html#l00081">81</a> of file <a class="el" href="pdu_default_config_8h_source.html">pduDefaultConfig.h</a>.</p>
 
 </div>
 </div>
@@ -239,6 +286,25 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Default configuration under Full mode: <br  />
+[bit 15] (H1.48, Sw#1 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 14] (H1.50, Sw#2 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 13] (H1.52, Sw#3 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 12] (CN37, Sw#4 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 11] (H1.47, Sw#1 5V ) 0: to disable OR 1: to enable <br  />
+[bit 10] (H1.49, Sw#2 5V ) 0: to disable OR 1: to enable <br  />
+[bit 09] (H1.51, Sw#3 5V ) 0: to disable OR 1: to enable <br  />
+[bit 08] (CN38, Sw#4 5V ) 0: to disable OR 1: to enable <br  />
+[bit 07] (CN33, Sw#1 12V ) 0: to disable OR 1: to enable <br  />
+[bit 06] (CN35, Sw#1 12V ) 0: to disable OR 1: to enable <br  />
+[bit 05] (CN39, Al#1 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 04] (CN31.27/28, Al#2 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 03] (CN36, Al#1 5V ) 0: to disable OR 1: to enable <br  />
+[bit 02] (CN31.25/26, Al#2 5V ) 0: to disable OR 1: to enable <br  />
+[bit 01] (CN26, Al#1 Unreg) 0: to disable OR 1: to enable <br  />
+[bit 00] (CN31.45/46, Al#2 Unreg) 0: to disable OR 1: to enable </p>
+
+<p class="definition">Definition at line <a class="el" href="pdu_default_config_8h_source.html#l00079">79</a> of file <a class="el" href="pdu_default_config_8h_source.html">pduDefaultConfig.h</a>.</p>
 
 </div>
 </div>
@@ -253,6 +319,9 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Please see the explanation in DEFAULT_INIT_MODE_CONFIG_MSB. </p>
+
+<p class="definition">Definition at line <a class="el" href="pdu_default_config_8h_source.html#l00173">173</a> of file <a class="el" href="pdu_default_config_8h_source.html">pduDefaultConfig.h</a>.</p>
 
 </div>
 </div>
@@ -267,6 +336,25 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Configuration for initialization: <br  />
+ [bit 15] (H1.48, Sw#1 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 14] (H1.50, Sw#2 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 13] (H1.52, Sw#3 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 12] (CN37, Sw#4 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 11] (H1.47, Sw#1 5V ) 0: to disable OR 1: to enable <br  />
+[bit 10] (H1.49, Sw#2 5V ) 0: to disable OR 1: to enable <br  />
+[bit 9] (H1.51, Sw#3 5V ) 0: to disable OR 1: to enable <br  />
+[bit 8] (CN38, Sw#4 5V ) 0: to disable OR 1: to enable <br  />
+[bit 7] (CN33, Sw#1 12V ) 0: to disable OR 1: to enable <br  />
+[bit 6] (CN35, Sw#1 12V ) 0: to disable OR 1: to enable <br  />
+[bit 5] (CN39, Al#1 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 4] (CN31.27/28, Al#2 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 3] (CN36, Al#1 5V ) 0: to disable OR 1: to enable <br  />
+[bit 2] (CN31.25/26, Al#2 5V ) 0: to disable OR 1: to enable <br  />
+[bit 1] (CN26, Al#1 Unreg) 0: to disable OR 1: to enable <br  />
+[bit 0] (CN31.45/46, Al#2 Unreg) 0: to disable OR 1: to enable </p>
+
+<p class="definition">Definition at line <a class="el" href="pdu_default_config_8h_source.html#l00171">171</a> of file <a class="el" href="pdu_default_config_8h_source.html">pduDefaultConfig.h</a>.</p>
 
 </div>
 </div>
@@ -281,6 +369,9 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Please see the explanation in DEFAULT_NRML_MODE_CONFIG_MSB. </p>
+
+<p class="definition">Definition at line <a class="el" href="pdu_default_config_8h_source.html#l00104">104</a> of file <a class="el" href="pdu_default_config_8h_source.html">pduDefaultConfig.h</a>.</p>
 
 </div>
 </div>
@@ -295,6 +386,25 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Default configuration under Normal mode: <br  />
+ [bit 15] (H1.48, Sw#1 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 14] (H1.50, Sw#2 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 13] (H1.52, Sw#3 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 12] (CN37, Sw#4 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 11] (H1.47, Sw#1 5V ) 0: to disable OR 1: to enable <br  />
+[bit 10] (H1.49, Sw#2 5V ) 0: to disable OR 1: to enable <br  />
+[bit 09] (H1.51, Sw#3 5V ) 0: to disable OR 1: to enable <br  />
+[bit 08] (CN38, Sw#4 5V ) 0: to disable OR 1: to enable <br  />
+[bit 07] (CN33, Sw#1 12V ) 0: to disable OR 1: to enable <br  />
+[bit 06] (CN35, Sw#1 12V ) 0: to disable OR 1: to enable <br  />
+[bit 05] (CN39, Al#1 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 04] (CN31.27/28, Al#2 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 03] (CN36, Al#1 5V ) 0: to disable OR 1: to enable <br  />
+[bit 02] (CN31.25/26, Al#2 5V ) 0: to disable OR 1: to enable <br  />
+[bit 01] (CN26, Al#1 Unreg) 0: to disable OR 1: to enable <br  />
+[bit 00] (CN31.45/46, Al#2 Unreg) 0: to disable OR 1: to enable </p>
+
+<p class="definition">Definition at line <a class="el" href="pdu_default_config_8h_source.html#l00102">102</a> of file <a class="el" href="pdu_default_config_8h_source.html">pduDefaultConfig.h</a>.</p>
 
 </div>
 </div>
@@ -309,6 +419,10 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Voltage threshold (full -&gt; normal): 0x3CF0 (hex) = 15600 (dec). <br  />
+Most significiant byte: 0xF0. </p>
+
+<p class="definition">Definition at line <a class="el" href="pdu_default_config_8h_source.html#l00032">32</a> of file <a class="el" href="pdu_default_config_8h_source.html">pduDefaultConfig.h</a>.</p>
 
 </div>
 </div>
@@ -323,6 +437,10 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Voltage threshold (full -&gt; normal): 0x3CF0 (hex) = 15600 (dec). <br  />
+Most significiant byte: 0x3C. </p>
+
+<p class="definition">Definition at line <a class="el" href="pdu_default_config_8h_source.html#l00028">28</a> of file <a class="el" href="pdu_default_config_8h_source.html">pduDefaultConfig.h</a>.</p>
 
 </div>
 </div>
@@ -337,6 +455,9 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Please see the explanation in DEFAULT_SAFE_MODE_CONFIG_MSB. </p>
+
+<p class="definition">Definition at line <a class="el" href="pdu_default_config_8h_source.html#l00127">127</a> of file <a class="el" href="pdu_default_config_8h_source.html">pduDefaultConfig.h</a>.</p>
 
 </div>
 </div>
@@ -351,6 +472,25 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Default configuration under Safe mode: <br  />
+ [bit 15] (H1.48, Sw#1 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 14] (H1.50, Sw#2 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 13] (H1.52, Sw#3 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 12] (CN37, Sw#4 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 11] (H1.47, Sw#1 5V ) 0: to disable OR 1: to enable <br  />
+[bit 10] (H1.49, Sw#2 5V ) 0: to disable OR 1: to enable <br  />
+[bit 09] (H1.51, Sw#3 5V ) 0: to disable OR 1: to enable <br  />
+[bit 08] (CN38, Sw#4 5V ) 0: to disable OR 1: to enable <br  />
+[bit 07] (CN33, Sw#1 12V ) 0: to disable OR 1: to enable <br  />
+[bit 06] (CN35, Sw#1 12V ) 0: to disable OR 1: to enable <br  />
+[bit 05] (CN39, Al#1 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 04] (CN31.27/28, Al#2 3V3 ) 0: to disable OR 1: to enable <br  />
+[bit 03] (CN36, Al#1 5V ) 0: to disable OR 1: to enable <br  />
+[bit 02] (CN31.25/26, Al#2 5V ) 0: to disable OR 1: to enable <br  />
+[bit 01] (CN26, Al#1 Unreg) 0: to disable OR 1: to enable <br  />
+[bit 00] (CN31.45/46, Al#2 Unreg) 0: to disable OR 1: to enable </p>
+
+<p class="definition">Definition at line <a class="el" href="pdu_default_config_8h_source.html#l00125">125</a> of file <a class="el" href="pdu_default_config_8h_source.html">pduDefaultConfig.h</a>.</p>
 
 </div>
 </div>
@@ -365,6 +505,10 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Voltage threshold (normal -&gt; safe): 0x3520 (hex) = 13600 (dec). <br  />
+Most significiant byte: 0x20. </p>
+
+<p class="definition">Definition at line <a class="el" href="pdu_default_config_8h_source.html#l00044">44</a> of file <a class="el" href="pdu_default_config_8h_source.html">pduDefaultConfig.h</a>.</p>
 
 </div>
 </div>
@@ -379,6 +523,10 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Voltage threshold (normal -&gt; safe): 0x3520 (hex) = 13600 (dec). <br  />
+Most significiant byte: 0x35. </p>
+
+<p class="definition">Definition at line <a class="el" href="pdu_default_config_8h_source.html#l00040">40</a> of file <a class="el" href="pdu_default_config_8h_source.html">pduDefaultConfig.h</a>.</p>
 
 </div>
 </div>

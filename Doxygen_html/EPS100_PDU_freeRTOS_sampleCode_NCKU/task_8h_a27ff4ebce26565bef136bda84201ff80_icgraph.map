@@ -1,12 +1,12 @@
 <map id="vTaskDelete" name="vTaskDelete">
 <area shape="rect" id="Node000001" title=" " alt="" coords="275,81,366,108"/>
-<area shape="rect" id="Node000002" href="$task_check_8c.html#a8aafb22e17a0bae31825c33c99e9de2a" title=" " alt="" coords="117,5,227,32"/>
+<area shape="rect" id="Node000002" href="$task_check_8c.html#a8aafb22e17a0bae31825c33c99e9de2a" title="Check the UART communication and execute the command." alt="" coords="117,5,227,32"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="278,76,199,35,201,30,280,71"/>
 <area shape="rect" id="Node000003" href="$main_8c.html#a01dbc4f6972ee5b9dab70b676389b316" title=" " alt="" coords="5,107,69,133"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="259,92,191,91,117,97,70,110,68,105,116,92,191,86,260,87"/>
-<area shape="rect" id="Node000005" href="$task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title=" " alt="" coords="132,107,212,133"/>
+<area shape="rect" id="Node000005" href="$task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title="Parse the command from the I2C master device and execute the corresponding command." alt="" coords="132,107,212,133"/>
 <area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="260,108,213,116,212,111,259,102"/>
-<area shape="rect" id="Node000006" href="$task_soh_8c.html#a0ba8c3538f0fff7a024671a7cc71f268" title=" " alt="" coords="137,157,206,184"/>
+<area shape="rect" id="Node000006" href="$task_soh_8c.html#a0ba8c3538f0fff7a024671a7cc71f268" title="Perform the State of Health (SOH) routine." alt="" coords="137,157,206,184"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="283,118,228,148,205,159,202,154,226,143,280,114"/>
 <area shape="poly" id="edge4_Node000005_Node000003" title=" " alt="" coords="116,123,69,123,69,117,116,117"/>
 <area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="122,155,68,134,70,129,124,150"/>

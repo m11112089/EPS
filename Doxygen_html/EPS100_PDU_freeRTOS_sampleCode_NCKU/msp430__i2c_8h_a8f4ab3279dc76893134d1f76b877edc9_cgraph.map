@@ -1,0 +1,5 @@
+<map id="I2C_Master_WriteReg" name="I2C_Master_WriteReg">
+<area shape="rect" id="Node000001" title="Write a value to the target register of the slave device via i2c." alt="" coords="5,5,154,32"/>
+<area shape="rect" id="Node000002" href="$msp430__i2c_8c.html#ae99c12c9dd11fd1a92daeaaed7986ee7" title="Copy/Paste array contents." alt="" coords="202,5,284,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,16,186,16,186,21,154,21"/>
+</map>

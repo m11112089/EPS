@@ -9,7 +9,7 @@ var send_telecmd_8c =
     [ "initDigitalHkPckt", "send_telecmd_8c.html#a98bef7c8f4bedf344bcac0753c74daf8", null ],
     [ "resetCmd", "send_telecmd_8c.html#a6ce5374aa990fb06f97805b80a21d4aa", null ],
     [ "restoreConfig", "send_telecmd_8c.html#ae8367a5839c98538ad0a25f3520acd07", null ],
-    [ "sendData", "send_telecmd_8c.html#a926988ed11c4c5bd284a94c8d5b31332", null ],
+    [ "sendData", "send_telecmd_8c.html#a2abf582bfe6f4b4914772a106203dfb8", null ],
     [ "setAllOutputCmd", "send_telecmd_8c.html#a6e66be0ce29dfc81edf1da78bb3f601d", null ],
     [ "setChargingConfig", "send_telecmd_8c.html#a3f0dce2edf19831645a79d335520fec2", null ],
     [ "setHeaterCmd", "send_telecmd_8c.html#a6f78237486ae9076b0b60da50dae2e60", null ],

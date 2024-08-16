@@ -101,25 +101,30 @@ $(document).ready(function(){initNavTree('task_soh_8h.html',''); initResizable()
   <div class="headertitle"><div class="title">taskSoh.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;<a class="el" href="global_8h_source.html">global.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="msp430__timer_8h_source.html">msp430_timer.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="adc_8h_source.html">adc.h</a>&gt;</code><br />
+
+<p>This file defines a FreeRTOS task to handle the State of Health (SOH) routine.  
+<a href="#details">More...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="adc_8h_source.html">source/adc.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="global_8h_source.html">source/global.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="msp430__timer_8h_source.html">liscoDriver/msp430_timer.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for taskSoh.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="task_soh_8h__incl.png" border="0" usemap="#asource_2task_soh_8h" alt=""/></div>
 <map name="asource_2task_soh_8h" id="asource_2task_soh_8h">
-<area shape="rect" title=" " alt="" coords="17,5,140,32"/>
-<area shape="rect" href="global_8h.html" title=" " alt="" coords="45,155,111,181"/>
-<area shape="poly" title=" " alt="" coords="57,35,31,54,11,81,9,98,16,115,29,130,45,144,42,148,25,134,11,118,4,99,6,79,28,51,54,31"/>
-<area shape="rect" href="msp430__timer_8h.html" title="This file contains functions of initializing/enabling timers." alt="" coords="21,80,135,107"/>
-<area shape="poly" title=" " alt="" coords="81,33,81,64,76,64,76,33"/>
-<area shape="rect" href="adc_8h.html" title="This file contains functions of adc measurements.." alt="" coords="160,80,213,107"/>
-<area shape="poly" title=" " alt="" coords="99,30,156,69,153,73,96,35"/>
-<area shape="rect" title=" " alt="" coords="41,229,116,256"/>
-<area shape="poly" title=" " alt="" coords="81,182,81,214,76,214,76,182"/>
-<area shape="poly" title=" " alt="" coords="81,107,81,139,76,139,76,107"/>
-<area shape="poly" title=" " alt="" coords="169,109,111,148,108,143,166,105"/>
+<area shape="rect" title="This file defines a FreeRTOS task to handle the State of Health (SOH) routine." alt="" coords="131,5,254,32"/>
+<area shape="rect" href="adc_8h.html" title="This file contains functions of adc measurements." alt="" coords="42,80,138,107"/>
+<area shape="poly" title=" " alt="" coords="176,35,122,73,119,68,173,30"/>
+<area shape="rect" href="global_8h.html" title="This file contains the global settings, variables, and function of the PDU firmware." alt="" coords="86,245,195,272"/>
+<area shape="poly" title=" " alt="" coords="195,33,188,103,181,151,170,198,156,232,151,230,165,197,176,150,183,103,189,32"/>
+<area shape="rect" href="msp430__timer_8h.html" title="This file contains functions of initializing/enabling timers." alt="" coords="230,155,360,197"/>
+<area shape="poly" title=" " alt="" coords="203,31,275,140,271,143,199,34"/>
+<area shape="poly" title=" " alt="" coords="65,109,37,129,15,156,8,176,15,196,40,222,72,239,70,243,37,226,10,199,3,176,10,153,33,125,62,105"/>
+<area shape="rect" href="msp430__adc12_8h.html" title="This file contains functions of operating adc12s in msp430fr5994." alt="" coords="25,155,155,197"/>
+<area shape="poly" title=" " alt="" coords="86,107,84,140,78,139,80,107"/>
+<area shape="poly" title=" " alt="" coords="95,154,96,122,101,122,100,155"/>
+<area shape="poly" title=" " alt="" coords="105,197,127,231,122,234,101,199"/>
+<area shape="poly" title=" " alt="" coords="257,200,180,240,177,235,254,196"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -127,15 +132,15 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="task_soh_8h__dep__incl.png" border="0" usemap="#asource_2task_soh_8hdep" alt=""/></div>
 <map name="asource_2task_soh_8hdep" id="asource_2task_soh_8hdep">
-<area shape="rect" title=" " alt="" coords="76,5,200,32"/>
+<area shape="rect" title="This file defines a FreeRTOS task to handle the State of Health (SOH) routine." alt="" coords="76,5,200,32"/>
 <area shape="rect" href="main_8c.html" title=" " alt="" coords="5,155,66,181"/>
 <area shape="poly" title=" " alt="" coords="104,43,82,60,63,81,46,120,39,155,34,154,41,119,59,79,78,56,101,39"/>
-<area shape="rect" href="sys_setup_8h.html" title=" " alt="" coords="73,80,203,107"/>
+<area shape="rect" href="sys_setup_8h.html" title="This file starts up the system and set up the unused pins." alt="" coords="73,80,203,107"/>
 <area shape="poly" title=" " alt="" coords="141,48,141,80,136,80,136,48"/>
-<area shape="rect" href="task_soh_8c.html" title=" " alt="" coords="227,80,350,107"/>
+<area shape="rect" href="task_soh_8c.html" title="This file contains the implementataion of the FreeRTOS task to schedule the State of Health (SOH) rou..." alt="" coords="227,80,350,107"/>
 <area shape="poly" title=" " alt="" coords="179,37,264,77,261,82,177,41"/>
 <area shape="poly" title=" " alt="" coords="109,118,55,156,52,152,106,114"/>
-<area shape="rect" href="sys_setup_8c.html" title=" " alt="" coords="90,155,221,181"/>
+<area shape="rect" href="sys_setup_8c.html" title="This file contains the implementataion of system setup for the further application on MSP430FR5994." alt="" coords="90,155,221,181"/>
 <area shape="poly" title=" " alt="" coords="147,121,155,154,150,155,142,123"/>
 </map>
 </div>
@@ -145,11 +150,24 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a0ba8c3538f0fff7a024671a7cc71f268"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_soh_8h.html#a0ba8c3538f0fff7a024671a7cc71f268">taskSoh</a> (void *pvParameters)</td></tr>
+<tr class="memdesc:a0ba8c3538f0fff7a024671a7cc71f268"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform the State of Health (SOH) routine.  <br /></td></tr>
 <tr class="separator:a0ba8c3538f0fff7a024671a7cc71f268"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a56b84a4b5a38aa02ecc9b4e02ce9515d"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_soh_8h.html#a56b84a4b5a38aa02ecc9b4e02ce9515d">sohTimerInit</a> (void)</td></tr>
+<tr class="memdesc:a56b84a4b5a38aa02ecc9b4e02ce9515d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the timer for the SOH task.  <br /></td></tr>
 <tr class="separator:a56b84a4b5a38aa02ecc9b4e02ce9515d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Function Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>This file defines a FreeRTOS task to handle the State of Health (SOH) routine. </p>
+<hr  />
+<dl class="section author"><dt>Author</dt><dd>Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024-08-15 </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>0.1</dd></dl>
+<hr  />
+ <dl class="section copyright"><dt>Copyright</dt><dd>Copyright (c) 2024 Liscotech. All rights reserved. <hr  />
+ </dd></dl>
+
+<p class="definition">Definition in file <a class="el" href="task_soh_8h_source.html">taskSoh.h</a>.</p>
+</div><h2 class="groupheader">Function Documentation</h2>
 <a id="a56b84a4b5a38aa02ecc9b4e02ce9515d" name="a56b84a4b5a38aa02ecc9b4e02ce9515d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a56b84a4b5a38aa02ecc9b4e02ce9515d">&#9670;&#160;</a></span>sohTimerInit()</h2>
 
@@ -165,15 +183,31 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Initialize the timer for the SOH task. </p>
+<hr  />
+<p>This function will initialize the timer for the SOH task. </p><dl class="section author"><dt>Author</dt><dd>Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024-04-01</dd></dl>
+<hr  />
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">none</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success; ortherwise, to be defined.</dd></dl>
+<hr  />
+ 
+<p class="definition">Definition at line <a class="el" href="task_soh_8c_source.html#l00059">59</a> of file <a class="el" href="task_soh_8c_source.html">taskSoh.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="task_soh_8h_a56b84a4b5a38aa02ecc9b4e02ce9515d_cgraph.png" border="0" usemap="#atask_soh_8h_a56b84a4b5a38aa02ecc9b4e02ce9515d_cgraph" alt=""/></div>
 <map name="atask_soh_8h_a56b84a4b5a38aa02ecc9b4e02ce9515d_cgraph" id="atask_soh_8h_a56b84a4b5a38aa02ecc9b4e02ce9515d_cgraph">
-<area shape="rect" title=" " alt="" coords="5,31,97,57"/>
-<area shape="rect" href="msp430__timer_8h.html#a6dd8ba8904b534fa7fcd25f05d6319a7" title="Enable a timer." alt="" coords="145,5,236,32"/>
+<area shape="rect" title="Initialize the timer for the SOH task." alt="" coords="5,31,97,57"/>
+<area shape="rect" href="msp430__timer_8c.html#a6dd8ba8904b534fa7fcd25f05d6319a7" title="Enable a timer." alt="" coords="145,5,236,32"/>
 <area shape="poly" title=" " alt="" coords="97,33,129,27,130,32,98,38"/>
-<area shape="rect" href="msp430__timer_8h.html#aea54b8159286d72101af7aea0f60f896" title="Initialize a timer." alt="" coords="157,56,224,83"/>
+<area shape="rect" href="msp430__timer_8c.html#aea54b8159286d72101af7aea0f60f896" title="Initialize a timer." alt="" coords="157,56,224,83"/>
 <area shape="poly" title=" " alt="" coords="98,50,142,58,141,63,97,55"/>
 </map>
 </div>
@@ -182,8 +216,8 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="task_soh_8h_a56b84a4b5a38aa02ecc9b4e02ce9515d_icgraph.png" border="0" usemap="#atask_soh_8h_a56b84a4b5a38aa02ecc9b4e02ce9515d_icgraph" alt=""/></div>
 <map name="atask_soh_8h_a56b84a4b5a38aa02ecc9b4e02ce9515d_icgraph" id="atask_soh_8h_a56b84a4b5a38aa02ecc9b4e02ce9515d_icgraph">
-<area shape="rect" title=" " alt="" coords="227,5,318,32"/>
-<area shape="rect" href="sys_setup_8c.html#a0a77f0bddc608c6858a96a323fcebdaa" title=" " alt="" coords="103,5,179,32"/>
+<area shape="rect" title="Initialize the timer for the SOH task." alt="" coords="227,5,318,32"/>
+<area shape="rect" href="sys_setup_8c.html#a0a77f0bddc608c6858a96a323fcebdaa" title="Start up the system." alt="" coords="103,5,179,32"/>
 <area shape="poly" title=" " alt="" coords="211,21,180,21,180,16,211,16"/>
 <area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,55,32"/>
 <area shape="poly" title=" " alt="" coords="87,21,55,21,55,16,87,16"/>
@@ -207,12 +241,28 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Perform the State of Health (SOH) routine. </p>
+<hr  />
+<p>This function will perform the State of Health (SOH) routine by acquiring the ADC data and sending the data to FRAM (need confirmation). </p><dl class="section author"><dt>Author</dt><dd>Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024-04-01</dd></dl>
+<hr  />
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pvParameters</td><td>: the pointer to the task parameters.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000037">Todo:</a></b></dt><dd>Confirm the data storage location and check the task meeting the requirements.</dd></dl>
+<hr  />
+ 
+<p class="definition">Definition at line <a class="el" href="task_soh_8c_source.html#l00034">34</a> of file <a class="el" href="task_soh_8c_source.html">taskSoh.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="task_soh_8h_a0ba8c3538f0fff7a024671a7cc71f268_cgraph.png" border="0" usemap="#atask_soh_8h_a0ba8c3538f0fff7a024671a7cc71f268_cgraph" alt=""/></div>
 <map name="atask_soh_8h_a0ba8c3538f0fff7a024671a7cc71f268_cgraph" id="atask_soh_8h_a0ba8c3538f0fff7a024671a7cc71f268_cgraph">
-<area shape="rect" title=" " alt="" coords="5,81,75,108"/>
+<area shape="rect" title="Perform the State of Health (SOH) routine." alt="" coords="5,81,75,108"/>
 <area shape="rect" href="adc_8c.html#a5242c9a9defa6549dea78ce256dadf06" title="Reads all ADC measurements." alt="" coords="126,5,230,32"/>
 <area shape="poly" title=" " alt="" coords="60,79,121,42,131,37,133,42,124,46,63,83"/>
 <area shape="rect" href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="135,56,222,83"/>
@@ -228,7 +278,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="task_soh_8h_a0ba8c3538f0fff7a024671a7cc71f268_icgraph.png" border="0" usemap="#atask_soh_8h_a0ba8c3538f0fff7a024671a7cc71f268_icgraph" alt=""/></div>
 <map name="atask_soh_8h_a0ba8c3538f0fff7a024671a7cc71f268_icgraph" id="atask_soh_8h_a0ba8c3538f0fff7a024671a7cc71f268_icgraph">
-<area shape="rect" title=" " alt="" coords="214,5,283,32"/>
+<area shape="rect" title="Perform the State of Health (SOH) routine." alt="" coords="214,5,283,32"/>
 <area shape="rect" href="main_8c.html#a01dbc4f6972ee5b9dab70b676389b316" title=" " alt="" coords="103,5,166,32"/>
 <area shape="poly" title=" " alt="" coords="199,21,166,21,166,16,199,16"/>
 <area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,55,32"/>

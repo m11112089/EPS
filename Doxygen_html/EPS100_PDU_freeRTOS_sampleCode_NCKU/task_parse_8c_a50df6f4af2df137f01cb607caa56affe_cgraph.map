@@ -1,0 +1,12 @@
+<map id="USCI_B1_ISR" name="USCI_B1_ISR">
+<area shape="rect" id="Node000001" title="Interrupt Service Routine for handling I2C communication via USCI_B1." alt="" coords="5,56,108,83"/>
+<area shape="rect" id="Node000002" href="$task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title="Execute the corresponding operations when receiving the data." alt="" coords="156,56,338,83"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,67,140,67,140,72,108,72"/>
+<area shape="rect" id="Node000003" href="$send_telecmd_8c.html#a2b7296dc5600d02994e9a6aa40de790c" title=" " alt="" coords="388,5,481,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="299,53,373,33,374,38,300,58"/>
+<area shape="rect" id="Node000009" href="$send_telecmd_8c.html#a6ce5374aa990fb06f97805b80a21d4aa" title="Reset the boards. (code: 0xA1)" alt="" coords="396,56,473,83"/>
+<area shape="poly" id="edge3_Node000002_Node000009" title=" " alt="" coords="339,67,380,67,380,72,339,72"/>
+<area shape="rect" id="Node000010" href="$send_telecmd_8c.html#ae8367a5839c98538ad0a25f3520acd07" title=" " alt="" coords="386,131,483,157"/>
+<area shape="poly" id="edge4_Node000002_Node000010" title=" " alt="" coords="284,81,386,122,384,127,282,86"/>
+<area shape="poly" id="edge5_Node000010_Node000010" title=" " alt="" coords="403,132,397,122,401,112,414,106,435,104,457,107,469,113,467,118,456,112,435,109,415,111,405,116,402,121,407,129"/>
+</map>

@@ -1,11 +1,11 @@
 <map id="cmdUartChecker" name="cmdUartChecker">
 <area shape="rect" id="Node000001" title=" " alt="" coords="5,31,124,57"/>
-<area shape="rect" id="Node000002" href="$task_check_8c.html#a8b076e0d59cf3b9974109b872a1a4e12" title=" " alt="" coords="172,5,309,32"/>
+<area shape="rect" id="Node000002" href="$task_check_8c.html#ab043f48978765b20780225a0ef79e973" title="Calculate the checksum of a packet." alt="" coords="172,5,309,32"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,33,156,28,156,33,124,38"/>
 <area shape="rect" id="Node000003" href="$task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="206,56,275,83"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="124,50,191,60,190,65,124,55"/>
 <area shape="rect" id="Node000004" href="$send_telecmd_8c.html#a2b7296dc5600d02994e9a6aa40de790c" title=" " alt="" coords="357,31,449,57"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="275,61,341,51,342,56,276,67"/>
-<area shape="rect" id="Node000009" href="$send_telecmd_8c.html#a2ff61d02dfd7cad5421ff69ba251fb4a" title=" " alt="" coords="358,81,448,108"/>
-<area shape="poly" id="edge4_Node000003_Node000009" title=" " alt="" coords="276,72,344,83,343,88,275,77"/>
+<area shape="rect" id="Node000010" href="$send_telecmd_8c.html#a2ff61d02dfd7cad5421ff69ba251fb4a" title=" " alt="" coords="358,81,448,108"/>
+<area shape="poly" id="edge4_Node000003_Node000010" title=" " alt="" coords="276,72,344,83,343,88,275,77"/>
 </map>

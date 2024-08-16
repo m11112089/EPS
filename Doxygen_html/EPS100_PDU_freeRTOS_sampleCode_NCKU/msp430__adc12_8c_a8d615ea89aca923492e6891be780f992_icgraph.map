@@ -1,5 +1,9 @@
 <map id="configPinAsAdc" name="configPinAsAdc">
-<area shape="rect" id="Node000001" title="Selects the target pin and configures as tertiary module function." alt="" coords="127,5,240,32"/>
-<area shape="rect" id="Node000002" href="$msp430__adc12_8c.html#abf1b5bf8210a2769cb640f78207e169d" title="Initialize MSP430 adc12 module." alt="" coords="5,5,79,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,21,79,21,79,16,111,16"/>
+<area shape="rect" id="Node000001" title="Selects the target pin and configures as tertiary module function." alt="" coords="348,5,462,32"/>
+<area shape="rect" id="Node000002" href="$msp430__adc12_8c.html#abf1b5bf8210a2769cb640f78207e169d" title="Initialize MSP430 adc12 module." alt="" coords="227,5,300,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="333,21,301,21,301,16,333,16"/>
+<area shape="rect" id="Node000003" href="$sys_setup_8c.html#a0a77f0bddc608c6858a96a323fcebdaa" title="Start up the system." alt="" coords="103,5,179,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="212,21,179,21,179,16,212,16"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,55,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="87,21,55,21,55,16,87,16"/>
 </map>

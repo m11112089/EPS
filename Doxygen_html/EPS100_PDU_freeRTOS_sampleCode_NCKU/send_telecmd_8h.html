@@ -97,7 +97,7 @@ $(document).ready(function(){initNavTree('send_telecmd_8h.html',''); initResizab
 
 <div class="header">
   <div class="summary">
-<a href="#nested-classes">Classes</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
 <a href="#define-members">Macros</a> &#124;
 <a href="#enum-members">Enumerations</a> &#124;
 <a href="#func-members">Functions</a> &#124;
@@ -105,19 +105,22 @@ $(document).ready(function(){initNavTree('send_telecmd_8h.html',''); initResizab
   <div class="headertitle"><div class="title">sendTelecmd.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;<a class="el" href="global_8h_source.html">global.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="msp430__i2c_8h_source.html">msp430_i2c.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="msp430__uart_8h_source.html">msp430_uart.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="adc_8h_source.html">adc.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="pdu_power_distribution_control_8h_source.html">pduPowerDistributionControl.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="task_check_8h_source.html">taskCheck.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="task_pcu_8h_source.html">taskPcu.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="pdu_default_config_8h_source.html">pduDefaultConfig.h</a>&gt;</code><br />
+
+<p>This file contains functions of the UART debug utility.  
+<a href="#details">More...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="msp430__i2c_8h_source.html">liscoDriver/msp430_i2c.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="msp430__uart_8h_source.html">liscoDriver/msp430_uart.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="global_8h_source.html">source/global.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="adc_8h_source.html">source/adc.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="pdu_power_distribution_control_8h_source.html">source/pduPowerDistributionControl.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="task_check_8h_source.html">source/taskCheck.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="task_pcu_8h_source.html">source/taskPcu.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="pdu_default_config_8h_source.html">source/pduDefaultConfig.h</a>&quot;</code><br />
 </div>
 <p><a href="send_telecmd_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
-Classes</h2></td></tr>
+Data Structures</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structset_heater_cmd__t.html">setHeaterCmd_t</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structset_input_cmd__t.html">setInputCmd_t</a></td></tr>
@@ -174,6 +177,7 @@ Enumerations</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a6ce5374aa990fb06f97805b80a21d4aa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="send_telecmd_8h.html#a6ce5374aa990fb06f97805b80a21d4aa">resetCmd</a> (void)</td></tr>
+<tr class="memdesc:a6ce5374aa990fb06f97805b80a21d4aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset the boards. (code: 0xA1)  <br /></td></tr>
 <tr class="separator:a6ce5374aa990fb06f97805b80a21d4aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2b7296dc5600d02994e9a6aa40de790c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="send_telecmd_8h.html#a2b7296dc5600d02994e9a6aa40de790c">clearHkCmd</a> (void)</td></tr>
 <tr class="separator:a2b7296dc5600d02994e9a6aa40de790c"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -205,8 +209,9 @@ Functions</h2></td></tr>
 <tr class="separator:ac595f3423b9a8e83db8beebc135e777f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2ff61d02dfd7cad5421ff69ba251fb4a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="send_telecmd_8h.html#a2ff61d02dfd7cad5421ff69ba251fb4a">getAdcData</a> (void)</td></tr>
 <tr class="separator:a2ff61d02dfd7cad5421ff69ba251fb4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac819a233c9ceb6599e47eac4899b8a36"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="send_telecmd_8h.html#ac819a233c9ceb6599e47eac4899b8a36">sendData</a> (uint8_t uartPort, uint8_t *pcktdata, uint8_t pcktLen)</td></tr>
-<tr class="separator:ac819a233c9ceb6599e47eac4899b8a36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1efc4d4052736d07087ccce26b1714c9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="send_telecmd_8h.html#a1efc4d4052736d07087ccce26b1714c9">sendData</a> (uint8_t uartPort, uint8_t *pcktdata, uint8_t pcktLen)</td></tr>
+<tr class="memdesc:a1efc4d4052736d07087ccce26b1714c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send command or data package. It includes error detection computation.  <br /></td></tr>
+<tr class="separator:a1efc4d4052736d07087ccce26b1714c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aed8d9a2d626f45b1c6b32ea4bb21e629"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="send_telecmd_8h.html#aed8d9a2d626f45b1c6b32ea4bb21e629">initAnalogHkPckt</a> (<a class="el" href="structanalog_hk_data__t.html">analogHkData_t</a> *analogHk)</td></tr>
 <tr class="separator:aed8d9a2d626f45b1c6b32ea4bb21e629"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a98bef7c8f4bedf344bcac0753c74daf8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="send_telecmd_8h.html#a98bef7c8f4bedf344bcac0753c74daf8">initDigitalHkPckt</a> (<a class="el" href="structdigital_hk_data__t.html">digitalHkData_t</a> *digitalHk)</td></tr>
@@ -223,7 +228,18 @@ Variables</h2></td></tr>
 <tr class="memitem:aeaecf09538db1ade0866cf20b7750fd2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeps_version__t.html">epsVersion_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="send_telecmd_8h.html#aeaecf09538db1ade0866cf20b7750fd2">epsVersion</a></td></tr>
 <tr class="separator:aeaecf09538db1ade0866cf20b7750fd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Macro Definition Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>This file contains functions of the UART debug utility. </p>
+<hr  />
+<dl class="section author"><dt>Author</dt><dd>Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024-08-16 (Created: 2023-11-14) </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>0.1</dd></dl>
+<hr  />
+ <dl class="section copyright"><dt>Copyright</dt><dd>Copyright (c) 2024 Liscotech. All rights reserved. <hr  />
+ </dd></dl>
+
+<p class="definition">Definition in file <a class="el" href="send_telecmd_8h_source.html">sendTelecmd.h</a>.</p>
+</div><h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="ad3a3cee176663caa49dee14db8564fa9" name="ad3a3cee176663caa49dee14db8564fa9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad3a3cee176663caa49dee14db8564fa9">&#9670;&#160;</a></span>ANALOG_HK_PCKT_LEN</h2>
 
@@ -235,6 +251,8 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8h_source.html#l00248">248</a> of file <a class="el" href="send_telecmd_8h_source.html">sendTelecmd.h</a>.</p>
 
 </div>
 </div>
@@ -250,6 +268,8 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8h_source.html#l00218">218</a> of file <a class="el" href="send_telecmd_8h_source.html">sendTelecmd.h</a>.</p>
+
 </div>
 </div>
 <a id="ac0705bf77161f119d1123c85a33cfeb6" name="ac0705bf77161f119d1123c85a33cfeb6"></a>
@@ -263,6 +283,8 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8h_source.html#l00534">534</a> of file <a class="el" href="send_telecmd_8h_source.html">sendTelecmd.h</a>.</p>
 
 </div>
 </div>
@@ -278,6 +300,8 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8h_source.html#l00435">435</a> of file <a class="el" href="send_telecmd_8h_source.html">sendTelecmd.h</a>.</p>
+
 </div>
 </div>
 <a id="a04c49308111fa5e47e0f8cfa608a6ba3" name="a04c49308111fa5e47e0f8cfa608a6ba3"></a>
@@ -291,6 +315,8 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8h_source.html#l00594">594</a> of file <a class="el" href="send_telecmd_8h_source.html">sendTelecmd.h</a>.</p>
 
 </div>
 </div>
@@ -306,6 +332,8 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8h_source.html#l00180">180</a> of file <a class="el" href="send_telecmd_8h_source.html">sendTelecmd.h</a>.</p>
+
 </div>
 </div>
 <a id="aedd4e7ef6c0bee4ac50c5243adda455f" name="aedd4e7ef6c0bee4ac50c5243adda455f"></a>
@@ -319,6 +347,8 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8h_source.html#l00090">90</a> of file <a class="el" href="send_telecmd_8h_source.html">sendTelecmd.h</a>.</p>
 
 </div>
 </div>
@@ -334,6 +364,8 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8h_source.html#l00116">116</a> of file <a class="el" href="send_telecmd_8h_source.html">sendTelecmd.h</a>.</p>
+
 </div>
 </div>
 <a id="a04fea8f7e988efdd29fdb855815aa214" name="a04fea8f7e988efdd29fdb855815aa214"></a>
@@ -347,6 +379,8 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8h_source.html#l00159">159</a> of file <a class="el" href="send_telecmd_8h_source.html">sendTelecmd.h</a>.</p>
 
 </div>
 </div>
@@ -370,6 +404,8 @@ Variables</h2></td></tr>
 <tr><td class="fieldname"><a id="aa3a46685da4b026a2c076943d2dac758ad995e9f0b9494f9b53aef11d4d4cacef" name="aa3a46685da4b026a2c076943d2dac758ad995e9f0b9494f9b53aef11d4d4cacef"></a>INIT_MODE&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8h_source.html#l00033">33</a> of file <a class="el" href="send_telecmd_8h_source.html">sendTelecmd.h</a>.</p>
+
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
@@ -388,6 +424,8 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00093">93</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -398,9 +436,9 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="94,53,148,35,149,40,96,58"/>
 <area shape="rect" href="send_telecmd_8c.html#a98bef7c8f4bedf344bcac0753c74daf8" title=" " alt="" coords="148,56,265,83"/>
 <area shape="poly" title=" " alt="" coords="98,67,132,67,132,72,98,72"/>
-<area shape="rect" href="send_telecmd_8c.html#a926988ed11c4c5bd284a94c8d5b31332" title=" " alt="" coords="168,107,244,133"/>
+<area shape="rect" href="send_telecmd_8c.html#a2abf582bfe6f4b4914772a106203dfb8" title="Send command or data package. It includes error detection computation." alt="" coords="168,107,244,133"/>
 <area shape="poly" title=" " alt="" coords="96,81,155,100,153,105,94,86"/>
-<area shape="rect" href="msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec" title="Transmit an array through the target UART interface." alt="" coords="315,107,435,133"/>
+<area shape="rect" href="msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="315,107,435,133"/>
 <area shape="poly" title=" " alt="" coords="245,117,300,117,300,123,245,123"/>
 </map>
 </div>
@@ -412,12 +450,12 @@ Here is the caller graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="402,31,494,57"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="228,5,298,32"/>
 <area shape="poly" title=" " alt="" coords="386,38,298,26,298,21,387,33"/>
-<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title=" " alt="" coords="172,56,354,83"/>
+<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title="Execute the corresponding operations when receiving the data." alt="" coords="172,56,354,83"/>
 <area shape="poly" title=" " alt="" coords="387,55,355,59,354,54,386,50"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="5,5,124,32"/>
 <area shape="poly" title=" " alt="" coords="213,21,124,21,124,16,213,16"/>
-<area shape="rect" href="task_parse_8c.html#a06586a7fd6be240931b3251e6dedc1d4" title=" " alt="" coords="35,56,94,83"/>
-<area shape="poly" title=" " alt="" coords="156,72,94,72,94,67,156,67"/>
+<area shape="rect" href="task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title="Parse the command from the I2C master device and execute the corresponding command." alt="" coords="24,56,105,83"/>
+<area shape="poly" title=" " alt="" coords="156,72,105,72,105,67,156,67"/>
 </map>
 </div>
 
@@ -438,18 +476,21 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00396">396</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="send_telecmd_8h_a2ff61d02dfd7cad5421ff69ba251fb4a_cgraph.png" border="0" usemap="#asend_telecmd_8h_a2ff61d02dfd7cad5421ff69ba251fb4a_cgraph" alt=""/></div>
 <map name="asend_telecmd_8h_a2ff61d02dfd7cad5421ff69ba251fb4a_cgraph" id="asend_telecmd_8h_a2ff61d02dfd7cad5421ff69ba251fb4a_cgraph">
 <area shape="rect" title=" " alt="" coords="5,31,95,57"/>
-<area shape="rect" href="send_telecmd_8c.html#a926988ed11c4c5bd284a94c8d5b31332" title=" " alt="" coords="148,5,224,32"/>
-<area shape="poly" title=" " alt="" coords="95,33,133,26,134,31,96,38"/>
-<area shape="rect" href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="143,56,230,83"/>
-<area shape="poly" title=" " alt="" coords="96,50,128,56,127,61,95,55"/>
-<area shape="rect" href="msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec" title="Transmit an array through the target UART interface." alt="" coords="278,5,398,32"/>
-<area shape="poly" title=" " alt="" coords="225,16,262,16,262,21,225,21"/>
+<area shape="rect" href="send_telecmd_8c.html#a2abf582bfe6f4b4914772a106203dfb8" title="Send command or data package. It includes error detection computation." alt="" coords="143,5,219,32"/>
+<area shape="poly" title=" " alt="" coords="95,33,127,26,128,32,96,38"/>
+<area shape="rect" href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="435,31,523,57"/>
+<area shape="poly" title=" " alt="" coords="95,41,420,41,420,47,95,47"/>
+<area shape="rect" href="msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="267,5,387,32"/>
+<area shape="poly" title=" " alt="" coords="220,16,251,16,251,21,220,21"/>
+<area shape="poly" title=" " alt="" coords="388,26,420,32,420,37,387,31"/>
 </map>
 </div>
 <div class="dynheader">
@@ -460,11 +501,11 @@ Here is the caller graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="382,31,471,57"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="218,5,288,32"/>
 <area shape="poly" title=" " alt="" coords="366,38,288,26,288,21,367,33"/>
-<area shape="rect" href="task_parse_8c.html#a0cf2fa13ae4355a7af09d106948794ba" title=" " alt="" coords="172,56,334,83"/>
+<area shape="rect" href="task_parse_8c.html#a0cf2fa13ae4355a7af09d106948794ba" title="Process the command received from the I2C master device." alt="" coords="172,56,334,83"/>
 <area shape="poly" title=" " alt="" coords="367,55,335,60,334,55,366,50"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="5,5,124,32"/>
 <area shape="poly" title=" " alt="" coords="203,21,124,21,124,16,203,16"/>
-<area shape="rect" href="task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title=" " alt="" coords="24,56,105,83"/>
+<area shape="rect" href="task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title="Parse the command from the I2C master device and execute the corresponding command." alt="" coords="24,56,105,83"/>
 <area shape="poly" title=" " alt="" coords="156,72,105,72,105,67,156,67"/>
 </map>
 </div>
@@ -486,18 +527,21 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00465">465</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="send_telecmd_8h_a5057049805f063ceda918d5d58cdb52e_cgraph.png" border="0" usemap="#asend_telecmd_8h_a5057049805f063ceda918d5d58cdb52e_cgraph" alt=""/></div>
 <map name="asend_telecmd_8h_a5057049805f063ceda918d5d58cdb52e_cgraph" id="asend_telecmd_8h_a5057049805f063ceda918d5d58cdb52e_cgraph">
 <area shape="rect" title=" " alt="" coords="5,31,108,57"/>
-<area shape="rect" href="send_telecmd_8c.html#a926988ed11c4c5bd284a94c8d5b31332" title=" " alt="" coords="161,5,238,32"/>
-<area shape="poly" title=" " alt="" coords="108,32,145,25,146,31,109,38"/>
-<area shape="rect" href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="156,56,243,83"/>
-<area shape="poly" title=" " alt="" coords="109,50,141,56,140,62,108,56"/>
-<area shape="rect" href="msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec" title="Transmit an array through the target UART interface." alt="" coords="291,5,411,32"/>
-<area shape="poly" title=" " alt="" coords="238,16,275,16,275,21,238,21"/>
+<area shape="rect" href="send_telecmd_8c.html#a2abf582bfe6f4b4914772a106203dfb8" title="Send command or data package. It includes error detection computation." alt="" coords="156,5,232,32"/>
+<area shape="poly" title=" " alt="" coords="107,32,140,26,141,31,108,37"/>
+<area shape="rect" href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="448,31,536,57"/>
+<area shape="poly" title=" " alt="" coords="108,41,433,41,433,47,108,47"/>
+<area shape="rect" href="msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="280,5,400,32"/>
+<area shape="poly" title=" " alt="" coords="233,16,264,16,264,21,233,21"/>
+<area shape="poly" title=" " alt="" coords="401,26,433,32,433,37,400,31"/>
 </map>
 </div>
 <div class="dynheader">
@@ -508,11 +552,11 @@ Here is the caller graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="382,31,484,57"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="218,5,288,32"/>
 <area shape="poly" title=" " alt="" coords="366,37,287,26,288,21,367,32"/>
-<area shape="rect" href="task_parse_8c.html#a0cf2fa13ae4355a7af09d106948794ba" title=" " alt="" coords="172,56,334,83"/>
+<area shape="rect" href="task_parse_8c.html#a0cf2fa13ae4355a7af09d106948794ba" title="Process the command received from the I2C master device." alt="" coords="172,56,334,83"/>
 <area shape="poly" title=" " alt="" coords="367,56,335,60,334,55,366,51"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="5,5,124,32"/>
 <area shape="poly" title=" " alt="" coords="203,21,124,21,124,16,203,16"/>
-<area shape="rect" href="task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title=" " alt="" coords="24,56,105,83"/>
+<area shape="rect" href="task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title="Parse the command from the I2C master device and execute the corresponding command." alt="" coords="24,56,105,83"/>
 <area shape="poly" title=" " alt="" coords="156,72,105,72,105,67,156,67"/>
 </map>
 </div>
@@ -534,18 +578,21 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00443">443</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="send_telecmd_8h_a3398de0c9c1e3304072b4222bbf92fca_cgraph.png" border="0" usemap="#asend_telecmd_8h_a3398de0c9c1e3304072b4222bbf92fca_cgraph" alt=""/></div>
 <map name="asend_telecmd_8h_a3398de0c9c1e3304072b4222bbf92fca_cgraph" id="asend_telecmd_8h_a3398de0c9c1e3304072b4222bbf92fca_cgraph">
 <area shape="rect" title=" " alt="" coords="5,31,122,57"/>
-<area shape="rect" href="send_telecmd_8c.html#a926988ed11c4c5bd284a94c8d5b31332" title=" " alt="" coords="175,5,252,32"/>
-<area shape="poly" title=" " alt="" coords="122,32,159,25,160,30,123,37"/>
-<area shape="rect" href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="170,56,257,83"/>
-<area shape="poly" title=" " alt="" coords="123,51,155,57,154,62,122,56"/>
-<area shape="rect" href="msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec" title="Transmit an array through the target UART interface." alt="" coords="305,5,425,32"/>
-<area shape="poly" title=" " alt="" coords="252,16,289,16,289,21,252,21"/>
+<area shape="rect" href="send_telecmd_8c.html#a2abf582bfe6f4b4914772a106203dfb8" title="Send command or data package. It includes error detection computation." alt="" coords="170,5,246,32"/>
+<area shape="poly" title=" " alt="" coords="122,31,154,25,155,31,123,36"/>
+<area shape="rect" href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="462,31,550,57"/>
+<area shape="poly" title=" " alt="" coords="122,41,447,41,447,47,122,47"/>
+<area shape="rect" href="msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="294,5,414,32"/>
+<area shape="poly" title=" " alt="" coords="247,16,278,16,278,21,247,21"/>
+<area shape="poly" title=" " alt="" coords="415,26,447,32,447,37,414,31"/>
 </map>
 </div>
 <div class="dynheader">
@@ -556,11 +603,11 @@ Here is the caller graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="382,31,498,57"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="218,5,288,32"/>
 <area shape="poly" title=" " alt="" coords="366,37,288,26,288,21,367,31"/>
-<area shape="rect" href="task_parse_8c.html#a0cf2fa13ae4355a7af09d106948794ba" title=" " alt="" coords="172,56,334,83"/>
+<area shape="rect" href="task_parse_8c.html#a0cf2fa13ae4355a7af09d106948794ba" title="Process the command received from the I2C master device." alt="" coords="172,56,334,83"/>
 <area shape="poly" title=" " alt="" coords="367,57,335,61,334,56,366,51"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="5,5,124,32"/>
 <area shape="poly" title=" " alt="" coords="203,21,124,21,124,16,203,16"/>
-<area shape="rect" href="task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title=" " alt="" coords="24,56,105,83"/>
+<area shape="rect" href="task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title="Parse the command from the I2C master device and execute the corresponding command." alt="" coords="24,56,105,83"/>
 <area shape="poly" title=" " alt="" coords="156,72,105,72,105,67,156,67"/>
 </map>
 </div>
@@ -582,16 +629,20 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00485">485</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="send_telecmd_8h_ac595f3423b9a8e83db8beebc135e777f_cgraph.png" border="0" usemap="#asend_telecmd_8h_ac595f3423b9a8e83db8beebc135e777f_cgraph" alt=""/></div>
 <map name="asend_telecmd_8h_ac595f3423b9a8e83db8beebc135e777f_cgraph" id="asend_telecmd_8h_ac595f3423b9a8e83db8beebc135e777f_cgraph">
 <area shape="rect" title=" " alt="" coords="5,5,89,32"/>
-<area shape="rect" href="send_telecmd_8c.html#a926988ed11c4c5bd284a94c8d5b31332" title=" " alt="" coords="137,5,213,32"/>
+<area shape="rect" href="send_telecmd_8c.html#a2abf582bfe6f4b4914772a106203dfb8" title="Send command or data package. It includes error detection computation." alt="" coords="137,5,213,32"/>
 <area shape="poly" title=" " alt="" coords="89,16,121,16,121,21,89,21"/>
-<area shape="rect" href="msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec" title="Transmit an array through the target UART interface." alt="" coords="261,5,381,32"/>
+<area shape="rect" href="msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="261,5,381,32"/>
 <area shape="poly" title=" " alt="" coords="214,16,245,16,245,21,214,21"/>
+<area shape="rect" href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="429,5,517,32"/>
+<area shape="poly" title=" " alt="" coords="382,16,414,16,414,21,382,21"/>
 </map>
 </div>
 <div class="dynheader">
@@ -604,7 +655,7 @@ Here is the caller graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="432,21,400,21,400,16,432,16"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="164,5,282,32"/>
 <area shape="poly" title=" " alt="" coords="315,21,283,21,283,16,315,16"/>
-<area shape="rect" href="task_check_8c.html#a8aafb22e17a0bae31825c33c99e9de2a" title=" " alt="" coords="5,5,116,32"/>
+<area shape="rect" href="task_check_8c.html#a8aafb22e17a0bae31825c33c99e9de2a" title="Check the UART communication and execute the command." alt="" coords="5,5,116,32"/>
 <area shape="poly" title=" " alt="" coords="148,21,116,21,116,16,148,16"/>
 </map>
 </div>
@@ -626,6 +677,8 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00391">391</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -634,11 +687,11 @@ Here is the caller graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="376,56,497,83"/>
 <area shape="rect" href="send_telecmd_8c.html#a2b7296dc5600d02994e9a6aa40de790c" title=" " alt="" coords="236,31,328,57"/>
 <area shape="poly" title=" " alt="" coords="360,60,328,54,329,49,361,54"/>
-<area shape="rect" href="sys_setup_8c.html#a0a77f0bddc608c6858a96a323fcebdaa" title=" " alt="" coords="244,81,320,108"/>
+<area shape="rect" href="sys_setup_8c.html#a0a77f0bddc608c6858a96a323fcebdaa" title="Start up the system." alt="" coords="244,81,320,108"/>
 <area shape="poly" title=" " alt="" coords="361,84,321,91,320,86,360,79"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="62,5,131,32"/>
 <area shape="poly" title=" " alt="" coords="220,38,131,26,132,21,221,33"/>
-<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title=" " alt="" coords="5,56,188,83"/>
+<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title="Execute the corresponding operations when receiving the data." alt="" coords="5,56,188,83"/>
 <area shape="poly" title=" " alt="" coords="221,55,189,59,188,54,220,50"/>
 </map>
 </div>
@@ -660,6 +713,8 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00438">438</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -670,7 +725,7 @@ Here is the caller graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="527,47,495,47,495,41,527,41"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="228,5,298,32"/>
 <area shape="poly" title=" " alt="" coords="386,38,298,26,298,21,387,33"/>
-<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title=" " alt="" coords="172,56,354,83"/>
+<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title="Execute the corresponding operations when receiving the data." alt="" coords="172,56,354,83"/>
 <area shape="poly" title=" " alt="" coords="387,55,355,59,354,54,386,50"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="5,5,124,32"/>
 <area shape="poly" title=" " alt="" coords="213,21,124,21,124,16,213,16"/>
@@ -694,16 +749,35 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Reset the boards. (code: 0xA1) </p>
+<hr  />
+<p>This function performs SW reset of all boards. </p><dl class="section author"><dt>Author</dt><dd></dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024-08-16</dd></dl>
+<hr  />
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">none</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>none</dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000026">Todo:</a></b></dt><dd>Implement the function.</dd></dl>
+<hr  />
+ 
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00076">76</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="send_telecmd_8h_a6ce5374aa990fb06f97805b80a21d4aa_cgraph.png" border="0" usemap="#asend_telecmd_8h_a6ce5374aa990fb06f97805b80a21d4aa_cgraph" alt=""/></div>
 <map name="asend_telecmd_8h_a6ce5374aa990fb06f97805b80a21d4aa_cgraph" id="asend_telecmd_8h_a6ce5374aa990fb06f97805b80a21d4aa_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,83,32"/>
-<area shape="rect" href="send_telecmd_8c.html#a926988ed11c4c5bd284a94c8d5b31332" title=" " alt="" coords="131,5,207,32"/>
+<area shape="rect" title="Reset the boards. (code: 0xA1)" alt="" coords="5,5,83,32"/>
+<area shape="rect" href="send_telecmd_8c.html#a2abf582bfe6f4b4914772a106203dfb8" title="Send command or data package. It includes error detection computation." alt="" coords="131,5,207,32"/>
 <area shape="poly" title=" " alt="" coords="83,16,115,16,115,21,83,21"/>
-<area shape="rect" href="msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec" title="Transmit an array through the target UART interface." alt="" coords="255,5,375,32"/>
+<area shape="rect" href="msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="255,5,375,32"/>
 <area shape="poly" title=" " alt="" coords="208,16,239,16,239,21,208,21"/>
+<area shape="rect" href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="423,5,511,32"/>
+<area shape="poly" title=" " alt="" coords="376,16,408,16,408,21,376,21"/>
 </map>
 </div>
 <div class="dynheader">
@@ -711,15 +785,15 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="send_telecmd_8h_a6ce5374aa990fb06f97805b80a21d4aa_icgraph.png" border="0" usemap="#asend_telecmd_8h_a6ce5374aa990fb06f97805b80a21d4aa_icgraph" alt=""/></div>
 <map name="asend_telecmd_8h_a6ce5374aa990fb06f97805b80a21d4aa_icgraph" id="asend_telecmd_8h_a6ce5374aa990fb06f97805b80a21d4aa_icgraph">
-<area shape="rect" title=" " alt="" coords="402,31,479,57"/>
+<area shape="rect" title="Reset the boards. (code: 0xA1)" alt="" coords="402,31,479,57"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="228,5,298,32"/>
 <area shape="poly" title=" " alt="" coords="387,39,298,26,299,21,387,34"/>
-<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title=" " alt="" coords="172,56,354,83"/>
+<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title="Execute the corresponding operations when receiving the data." alt="" coords="172,56,354,83"/>
 <area shape="poly" title=" " alt="" coords="387,54,355,59,354,54,387,49"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="5,5,124,32"/>
 <area shape="poly" title=" " alt="" coords="213,21,124,21,124,16,213,16"/>
-<area shape="rect" href="task_parse_8c.html#a06586a7fd6be240931b3251e6dedc1d4" title=" " alt="" coords="35,56,94,83"/>
-<area shape="poly" title=" " alt="" coords="156,72,94,72,94,67,156,67"/>
+<area shape="rect" href="task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title="Parse the command from the I2C master device and execute the corresponding command." alt="" coords="24,56,105,83"/>
+<area shape="poly" title=" " alt="" coords="156,72,105,72,105,67,156,67"/>
 </map>
 </div>
 
@@ -740,6 +814,8 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00111">111</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -747,10 +823,12 @@ Here is the call graph for this function:</div>
 <map name="asend_telecmd_8h_ae8367a5839c98538ad0a25f3520acd07_cgraph" id="asend_telecmd_8h_ae8367a5839c98538ad0a25f3520acd07_cgraph">
 <area shape="rect" title=" " alt="" coords="5,29,103,56"/>
 <area shape="poly" title=" " alt="" coords="30,30,26,21,29,11,39,5,54,3,71,5,79,12,76,16,69,10,54,8,40,10,33,14,31,20,35,28"/>
-<area shape="rect" href="send_telecmd_8c.html#a926988ed11c4c5bd284a94c8d5b31332" title=" " alt="" coords="151,29,227,56"/>
+<area shape="rect" href="send_telecmd_8c.html#a2abf582bfe6f4b4914772a106203dfb8" title="Send command or data package. It includes error detection computation." alt="" coords="151,29,227,56"/>
 <area shape="poly" title=" " alt="" coords="103,40,135,40,135,45,103,45"/>
-<area shape="rect" href="msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec" title="Transmit an array through the target UART interface." alt="" coords="275,29,395,56"/>
+<area shape="rect" href="msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="275,29,395,56"/>
 <area shape="poly" title=" " alt="" coords="228,40,259,40,259,45,228,45"/>
+<area shape="rect" href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="443,29,531,56"/>
+<area shape="poly" title=" " alt="" coords="396,40,428,40,428,45,396,45"/>
 </map>
 </div>
 <div class="dynheader">
@@ -762,12 +840,12 @@ Here is the caller graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="483,18,472,12,451,9,431,11,421,16,418,21,423,29,419,32,413,22,417,12,430,6,451,4,473,7,485,13"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="228,5,298,32"/>
 <area shape="poly" title=" " alt="" coords="386,38,297,26,298,21,387,33"/>
-<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title=" " alt="" coords="172,56,354,83"/>
+<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title="Execute the corresponding operations when receiving the data." alt="" coords="172,56,354,83"/>
 <area shape="poly" title=" " alt="" coords="387,55,355,60,354,54,386,50"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="5,5,124,32"/>
 <area shape="poly" title=" " alt="" coords="213,21,124,21,124,16,213,16"/>
-<area shape="rect" href="task_parse_8c.html#a06586a7fd6be240931b3251e6dedc1d4" title=" " alt="" coords="35,56,94,83"/>
-<area shape="poly" title=" " alt="" coords="156,72,94,72,94,67,156,67"/>
+<area shape="rect" href="task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title="Parse the command from the I2C master device and execute the corresponding command." alt="" coords="24,56,105,83"/>
+<area shape="poly" title=" " alt="" coords="156,72,105,72,105,67,156,67"/>
 </map>
 </div>
 
@@ -791,14 +869,14 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="ac819a233c9ceb6599e47eac4899b8a36" name="ac819a233c9ceb6599e47eac4899b8a36"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac819a233c9ceb6599e47eac4899b8a36">&#9670;&#160;</a></span>sendData()</h2>
+<a id="a1efc4d4052736d07087ccce26b1714c9" name="a1efc4d4052736d07087ccce26b1714c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1efc4d4052736d07087ccce26b1714c9">&#9670;&#160;</a></span>sendData()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint8_t sendData </td>
+          <td class="memname">void sendData </td>
           <td>(</td>
           <td class="paramtype">uint8_t&#160;</td>
           <td class="paramname"><em>uartPort</em>, </td>
@@ -822,14 +900,35 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Send command or data package. It includes error detection computation. </p>
+<hr  />
+ <dl class="section author"><dt>Author</dt><dd>bensh / Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024-08-16</dd></dl>
+<hr  />
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">uartPort</td><td>: the target uart port </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">pcktdata</td><td>: the message to be sent </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">pcktLen</td><td>: the message size</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>none</dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000027">Todo:</a></b></dt><dd></dd></dl>
+<hr  />
+ 
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00062">62</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="send_telecmd_8h_ac819a233c9ceb6599e47eac4899b8a36_cgraph.png" border="0" usemap="#asend_telecmd_8h_ac819a233c9ceb6599e47eac4899b8a36_cgraph" alt=""/></div>
-<map name="asend_telecmd_8h_ac819a233c9ceb6599e47eac4899b8a36_cgraph" id="asend_telecmd_8h_ac819a233c9ceb6599e47eac4899b8a36_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,82,32"/>
-<area shape="rect" href="msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec" title="Transmit an array through the target UART interface." alt="" coords="130,5,250,32"/>
+<div class="center"><img src="send_telecmd_8h_a1efc4d4052736d07087ccce26b1714c9_cgraph.png" border="0" usemap="#asend_telecmd_8h_a1efc4d4052736d07087ccce26b1714c9_cgraph" alt=""/></div>
+<map name="asend_telecmd_8h_a1efc4d4052736d07087ccce26b1714c9_cgraph" id="asend_telecmd_8h_a1efc4d4052736d07087ccce26b1714c9_cgraph">
+<area shape="rect" title="Send command or data package. It includes error detection computation." alt="" coords="5,5,82,32"/>
+<area shape="rect" href="msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="130,5,250,32"/>
 <area shape="poly" title=" " alt="" coords="82,16,114,16,114,21,82,21"/>
+<area shape="rect" href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="298,5,385,32"/>
+<area shape="poly" title=" " alt="" coords="251,16,283,16,283,21,251,21"/>
 </map>
 </div>
 
@@ -850,15 +949,17 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00180">180</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="send_telecmd_8h_a6e66be0ce29dfc81edf1da78bb3f601d_cgraph.png" border="0" usemap="#asend_telecmd_8h_a6e66be0ce29dfc81edf1da78bb3f601d_cgraph" alt=""/></div>
 <map name="asend_telecmd_8h_a6e66be0ce29dfc81edf1da78bb3f601d_cgraph" id="asend_telecmd_8h_a6e66be0ce29dfc81edf1da78bb3f601d_cgraph">
 <area shape="rect" title=" " alt="" coords="5,31,126,57"/>
-<area shape="rect" href="pdu_power_distribution_control_8c.html#a14c53a1eb9124766c534a1b35d25e37c" title=" " alt="" coords="177,5,332,32"/>
+<area shape="rect" href="pdu_power_distribution_control_8c.html#ada5be3ed6de61d6286e88e9cf401ff44" title="Enable/Disable the always&#45;on power output channel." alt="" coords="177,5,332,32"/>
 <area shape="poly" title=" " alt="" coords="126,33,161,28,162,34,127,39"/>
-<area shape="rect" href="pdu_power_distribution_control_8c.html#a29508febf31ec33833e37ec8394d2af5" title=" " alt="" coords="174,56,335,83"/>
+<area shape="rect" href="pdu_power_distribution_control_8c.html#af6b201cedea46403f2e46a3aec79fecf" title="Switch ON/OFF switchable power output." alt="" coords="174,56,335,83"/>
 <area shape="poly" title=" " alt="" coords="127,49,158,54,158,59,126,55"/>
 </map>
 </div>
@@ -870,12 +971,12 @@ Here is the caller graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="402,31,522,57"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="228,5,298,32"/>
 <area shape="poly" title=" " alt="" coords="386,37,298,26,298,20,387,32"/>
-<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title=" " alt="" coords="172,56,354,83"/>
+<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title="Execute the corresponding operations when receiving the data." alt="" coords="172,56,354,83"/>
 <area shape="poly" title=" " alt="" coords="387,56,355,60,354,55,386,51"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="5,5,124,32"/>
 <area shape="poly" title=" " alt="" coords="213,21,124,21,124,16,213,16"/>
-<area shape="rect" href="task_parse_8c.html#a06586a7fd6be240931b3251e6dedc1d4" title=" " alt="" coords="35,56,94,83"/>
-<area shape="poly" title=" " alt="" coords="156,72,94,72,94,67,156,67"/>
+<area shape="rect" href="task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title="Parse the command from the I2C master device and execute the corresponding command." alt="" coords="24,56,105,83"/>
+<area shape="poly" title=" " alt="" coords="156,72,105,72,105,67,156,67"/>
 </map>
 </div>
 
@@ -896,16 +997,20 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00366">366</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="send_telecmd_8h_a3f0dce2edf19831645a79d335520fec2_cgraph.png" border="0" usemap="#asend_telecmd_8h_a3f0dce2edf19831645a79d335520fec2_cgraph" alt=""/></div>
 <map name="asend_telecmd_8h_a3f0dce2edf19831645a79d335520fec2_cgraph" id="asend_telecmd_8h_a3f0dce2edf19831645a79d335520fec2_cgraph">
 <area shape="rect" title=" " alt="" coords="5,5,132,32"/>
-<area shape="rect" href="send_telecmd_8c.html#a926988ed11c4c5bd284a94c8d5b31332" title=" " alt="" coords="180,5,256,32"/>
+<area shape="rect" href="send_telecmd_8c.html#a2abf582bfe6f4b4914772a106203dfb8" title="Send command or data package. It includes error detection computation." alt="" coords="180,5,256,32"/>
 <area shape="poly" title=" " alt="" coords="132,16,164,16,164,21,132,21"/>
-<area shape="rect" href="msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec" title="Transmit an array through the target UART interface." alt="" coords="304,5,424,32"/>
+<area shape="rect" href="msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="304,5,424,32"/>
 <area shape="poly" title=" " alt="" coords="257,16,288,16,288,21,257,21"/>
+<area shape="rect" href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="472,5,560,32"/>
+<area shape="poly" title=" " alt="" coords="425,16,457,16,457,21,425,21"/>
 </map>
 </div>
 <div class="dynheader">
@@ -916,12 +1021,12 @@ Here is the caller graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="402,31,528,57"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="228,5,298,32"/>
 <area shape="poly" title=" " alt="" coords="387,37,297,26,298,20,387,32"/>
-<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title=" " alt="" coords="172,56,354,83"/>
+<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title="Execute the corresponding operations when receiving the data." alt="" coords="172,56,354,83"/>
 <area shape="poly" title=" " alt="" coords="387,56,355,61,354,55,386,51"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="5,5,124,32"/>
 <area shape="poly" title=" " alt="" coords="213,21,124,21,124,16,213,16"/>
-<area shape="rect" href="task_parse_8c.html#a06586a7fd6be240931b3251e6dedc1d4" title=" " alt="" coords="35,56,94,83"/>
-<area shape="poly" title=" " alt="" coords="156,72,94,72,94,67,156,67"/>
+<area shape="rect" href="task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title="Parse the command from the I2C master device and execute the corresponding command." alt="" coords="24,56,105,83"/>
+<area shape="poly" title=" " alt="" coords="156,72,105,72,105,67,156,67"/>
 </map>
 </div>
 
@@ -942,16 +1047,20 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00138">138</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="send_telecmd_8h_a6f78237486ae9076b0b60da50dae2e60_cgraph.png" border="0" usemap="#asend_telecmd_8h_a6f78237486ae9076b0b60da50dae2e60_cgraph" alt=""/></div>
 <map name="asend_telecmd_8h_a6f78237486ae9076b0b60da50dae2e60_cgraph" id="asend_telecmd_8h_a6f78237486ae9076b0b60da50dae2e60_cgraph">
 <area shape="rect" title=" " alt="" coords="5,5,110,32"/>
-<area shape="rect" href="send_telecmd_8c.html#a926988ed11c4c5bd284a94c8d5b31332" title=" " alt="" coords="158,5,234,32"/>
+<area shape="rect" href="send_telecmd_8c.html#a2abf582bfe6f4b4914772a106203dfb8" title="Send command or data package. It includes error detection computation." alt="" coords="158,5,234,32"/>
 <area shape="poly" title=" " alt="" coords="110,16,142,16,142,21,110,21"/>
-<area shape="rect" href="msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec" title="Transmit an array through the target UART interface." alt="" coords="282,5,402,32"/>
+<area shape="rect" href="msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="282,5,402,32"/>
 <area shape="poly" title=" " alt="" coords="235,16,266,16,266,21,235,21"/>
+<area shape="rect" href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="450,5,538,32"/>
+<area shape="poly" title=" " alt="" coords="403,16,435,16,435,21,403,21"/>
 </map>
 </div>
 <div class="dynheader">
@@ -962,12 +1071,12 @@ Here is the caller graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="402,31,506,57"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="228,5,298,32"/>
 <area shape="poly" title=" " alt="" coords="386,38,298,26,298,21,387,32"/>
-<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title=" " alt="" coords="172,56,354,83"/>
+<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title="Execute the corresponding operations when receiving the data." alt="" coords="172,56,354,83"/>
 <area shape="poly" title=" " alt="" coords="387,55,355,60,354,55,387,50"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="5,5,124,32"/>
 <area shape="poly" title=" " alt="" coords="213,21,124,21,124,16,213,16"/>
-<area shape="rect" href="task_parse_8c.html#a06586a7fd6be240931b3251e6dedc1d4" title=" " alt="" coords="35,56,94,83"/>
-<area shape="poly" title=" " alt="" coords="156,72,94,72,94,67,156,67"/>
+<area shape="rect" href="task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title="Parse the command from the I2C master device and execute the corresponding command." alt="" coords="24,56,105,83"/>
+<area shape="poly" title=" " alt="" coords="156,72,105,72,105,67,156,67"/>
 </map>
 </div>
 
@@ -988,16 +1097,20 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00323">323</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="send_telecmd_8h_a616983b5630c07e254af0c8f9fbd7fa9_cgraph.png" border="0" usemap="#asend_telecmd_8h_a616983b5630c07e254af0c8f9fbd7fa9_cgraph" alt=""/></div>
 <map name="asend_telecmd_8h_a616983b5630c07e254af0c8f9fbd7fa9_cgraph" id="asend_telecmd_8h_a616983b5630c07e254af0c8f9fbd7fa9_cgraph">
 <area shape="rect" title=" " alt="" coords="5,5,119,32"/>
-<area shape="rect" href="send_telecmd_8c.html#a926988ed11c4c5bd284a94c8d5b31332" title=" " alt="" coords="167,5,243,32"/>
+<area shape="rect" href="send_telecmd_8c.html#a2abf582bfe6f4b4914772a106203dfb8" title="Send command or data package. It includes error detection computation." alt="" coords="167,5,243,32"/>
 <area shape="poly" title=" " alt="" coords="119,16,151,16,151,21,119,21"/>
-<area shape="rect" href="msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec" title="Transmit an array through the target UART interface." alt="" coords="291,5,411,32"/>
+<area shape="rect" href="msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="291,5,411,32"/>
 <area shape="poly" title=" " alt="" coords="244,16,275,16,275,21,244,21"/>
+<area shape="rect" href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="459,5,547,32"/>
+<area shape="poly" title=" " alt="" coords="412,16,444,16,444,21,412,21"/>
 </map>
 </div>
 <div class="dynheader">
@@ -1008,12 +1121,12 @@ Here is the caller graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="402,31,515,57"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="228,5,298,32"/>
 <area shape="poly" title=" " alt="" coords="386,37,298,26,298,20,387,32"/>
-<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title=" " alt="" coords="172,56,354,83"/>
+<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title="Execute the corresponding operations when receiving the data." alt="" coords="172,56,354,83"/>
 <area shape="poly" title=" " alt="" coords="387,56,355,60,354,55,386,51"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="5,5,124,32"/>
 <area shape="poly" title=" " alt="" coords="213,21,124,21,124,16,213,16"/>
-<area shape="rect" href="task_parse_8c.html#a06586a7fd6be240931b3251e6dedc1d4" title=" " alt="" coords="35,56,94,83"/>
-<area shape="poly" title=" " alt="" coords="156,72,94,72,94,67,156,67"/>
+<area shape="rect" href="task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title="Parse the command from the I2C master device and execute the corresponding command." alt="" coords="24,56,105,83"/>
+<area shape="poly" title=" " alt="" coords="156,72,105,72,105,67,156,67"/>
 </map>
 </div>
 
@@ -1034,16 +1147,20 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00159">159</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="send_telecmd_8h_a99627654211dd6346dff222f784bb03f_cgraph.png" border="0" usemap="#asend_telecmd_8h_a99627654211dd6346dff222f784bb03f_cgraph" alt=""/></div>
 <map name="asend_telecmd_8h_a99627654211dd6346dff222f784bb03f_cgraph" id="asend_telecmd_8h_a99627654211dd6346dff222f784bb03f_cgraph">
 <area shape="rect" title=" " alt="" coords="5,5,100,32"/>
-<area shape="rect" href="send_telecmd_8c.html#a926988ed11c4c5bd284a94c8d5b31332" title=" " alt="" coords="148,5,224,32"/>
+<area shape="rect" href="send_telecmd_8c.html#a2abf582bfe6f4b4914772a106203dfb8" title="Send command or data package. It includes error detection computation." alt="" coords="148,5,224,32"/>
 <area shape="poly" title=" " alt="" coords="100,16,132,16,132,21,100,21"/>
-<area shape="rect" href="msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec" title="Transmit an array through the target UART interface." alt="" coords="272,5,392,32"/>
+<area shape="rect" href="msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="272,5,392,32"/>
 <area shape="poly" title=" " alt="" coords="225,16,256,16,256,21,225,21"/>
+<area shape="rect" href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="440,5,528,32"/>
+<area shape="poly" title=" " alt="" coords="393,16,425,16,425,21,393,21"/>
 </map>
 </div>
 <div class="dynheader">
@@ -1054,12 +1171,12 @@ Here is the caller graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="402,31,496,57"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="228,5,298,32"/>
 <area shape="poly" title=" " alt="" coords="386,38,297,26,298,21,387,33"/>
-<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title=" " alt="" coords="172,56,354,83"/>
+<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title="Execute the corresponding operations when receiving the data." alt="" coords="172,56,354,83"/>
 <area shape="poly" title=" " alt="" coords="387,55,355,60,354,54,386,50"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="5,5,124,32"/>
 <area shape="poly" title=" " alt="" coords="213,21,124,21,124,16,213,16"/>
-<area shape="rect" href="task_parse_8c.html#a06586a7fd6be240931b3251e6dedc1d4" title=" " alt="" coords="35,56,94,83"/>
-<area shape="poly" title=" " alt="" coords="156,72,94,72,94,67,156,67"/>
+<area shape="rect" href="task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title="Parse the command from the I2C master device and execute the corresponding command." alt="" coords="24,56,105,83"/>
+<area shape="poly" title=" " alt="" coords="156,72,105,72,105,67,156,67"/>
 </map>
 </div>
 
@@ -1080,6 +1197,8 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00343">343</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1088,12 +1207,12 @@ Here is the caller graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="402,31,539,57"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="228,5,298,32"/>
 <area shape="poly" title=" " alt="" coords="386,36,298,25,298,20,387,31"/>
-<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title=" " alt="" coords="172,56,354,83"/>
+<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title="Execute the corresponding operations when receiving the data." alt="" coords="172,56,354,83"/>
 <area shape="poly" title=" " alt="" coords="387,57,355,61,354,56,386,52"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="5,5,124,32"/>
 <area shape="poly" title=" " alt="" coords="213,21,124,21,124,16,213,16"/>
-<area shape="rect" href="task_parse_8c.html#a06586a7fd6be240931b3251e6dedc1d4" title=" " alt="" coords="35,56,94,83"/>
-<area shape="poly" title=" " alt="" coords="156,72,94,72,94,67,156,67"/>
+<area shape="rect" href="task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title="Parse the command from the I2C master device and execute the corresponding command." alt="" coords="24,56,105,83"/>
+<area shape="poly" title=" " alt="" coords="156,72,105,72,105,67,156,67"/>
 </map>
 </div>
 
@@ -1114,6 +1233,8 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00298">298</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1122,12 +1243,12 @@ Here is the caller graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="402,31,507,57"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="228,5,298,32"/>
 <area shape="poly" title=" " alt="" coords="386,38,298,26,298,21,387,32"/>
-<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title=" " alt="" coords="172,56,354,83"/>
+<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title="Execute the corresponding operations when receiving the data." alt="" coords="172,56,354,83"/>
 <area shape="poly" title=" " alt="" coords="387,56,355,60,354,55,386,50"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="5,5,124,32"/>
 <area shape="poly" title=" " alt="" coords="213,21,124,21,124,16,213,16"/>
-<area shape="rect" href="task_parse_8c.html#a06586a7fd6be240931b3251e6dedc1d4" title=" " alt="" coords="35,56,94,83"/>
-<area shape="poly" title=" " alt="" coords="156,72,94,72,94,67,156,67"/>
+<area shape="rect" href="task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title="Parse the command from the I2C master device and execute the corresponding command." alt="" coords="24,56,105,83"/>
+<area shape="poly" title=" " alt="" coords="156,72,105,72,105,67,156,67"/>
 </map>
 </div>
 
@@ -1148,16 +1269,20 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00303">303</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="send_telecmd_8h_aced9e96c7e2009d3ae3c2e891511576c_cgraph.png" border="0" usemap="#asend_telecmd_8h_aced9e96c7e2009d3ae3c2e891511576c_cgraph" alt=""/></div>
 <map name="asend_telecmd_8h_aced9e96c7e2009d3ae3c2e891511576c_cgraph" id="asend_telecmd_8h_aced9e96c7e2009d3ae3c2e891511576c_cgraph">
 <area shape="rect" title=" " alt="" coords="5,5,105,32"/>
-<area shape="rect" href="send_telecmd_8c.html#a926988ed11c4c5bd284a94c8d5b31332" title=" " alt="" coords="153,5,229,32"/>
+<area shape="rect" href="send_telecmd_8c.html#a2abf582bfe6f4b4914772a106203dfb8" title="Send command or data package. It includes error detection computation." alt="" coords="153,5,229,32"/>
 <area shape="poly" title=" " alt="" coords="105,16,137,16,137,21,105,21"/>
-<area shape="rect" href="msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec" title="Transmit an array through the target UART interface." alt="" coords="277,5,397,32"/>
+<area shape="rect" href="msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="277,5,397,32"/>
 <area shape="poly" title=" " alt="" coords="230,16,261,16,261,21,230,21"/>
+<area shape="rect" href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="445,5,533,32"/>
+<area shape="poly" title=" " alt="" coords="398,16,430,16,430,21,398,21"/>
 </map>
 </div>
 <div class="dynheader">
@@ -1168,12 +1293,12 @@ Here is the caller graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="402,31,501,57"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="228,5,298,32"/>
 <area shape="poly" title=" " alt="" coords="386,38,298,26,298,21,387,33"/>
-<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title=" " alt="" coords="172,56,354,83"/>
+<area shape="rect" href="task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title="Execute the corresponding operations when receiving the data." alt="" coords="172,56,354,83"/>
 <area shape="poly" title=" " alt="" coords="387,55,355,60,354,54,386,50"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="5,5,124,32"/>
 <area shape="poly" title=" " alt="" coords="213,21,124,21,124,16,213,16"/>
-<area shape="rect" href="task_parse_8c.html#a06586a7fd6be240931b3251e6dedc1d4" title=" " alt="" coords="35,56,94,83"/>
-<area shape="poly" title=" " alt="" coords="156,72,94,72,94,67,156,67"/>
+<area shape="rect" href="task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title="Parse the command from the I2C master device and execute the corresponding command." alt="" coords="24,56,105,83"/>
+<area shape="poly" title=" " alt="" coords="156,72,105,72,105,67,156,67"/>
 </map>
 </div>
 
@@ -1200,6 +1325,8 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00021">21</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
+
 </div>
 </div>
 <a id="af6f2ef1d45ab38365dcd2ff62440f4ad" name="af6f2ef1d45ab38365dcd2ff62440f4ad"></a>
@@ -1221,6 +1348,8 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00024">24</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 
 </div>
 </div>
@@ -1244,6 +1373,8 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00052">52</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
+
 </div>
 </div>
 <a id="aba0284719e627fb14e6fa9fed14ccfe1" name="aba0284719e627fb14e6fa9fed14ccfe1"></a>
@@ -1265,6 +1396,8 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="send_telecmd_8c_source.html#l00027">27</a> of file <a class="el" href="send_telecmd_8c_source.html">sendTelecmd.c</a>.</p>
 
 </div>
 </div>

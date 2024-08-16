@@ -1,20 +1,20 @@
 <map id="source/taskCheck.h" name="source/taskCheck.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="39,5,177,32"/>
-<area shape="rect" id="Node000002" href="$msp430__i2c_8h.html" title="This file contains functions of controlling the i2c interface in msp430fr5994." alt="" coords="101,80,203,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,31,139,65,134,68,113,34"/>
-<area shape="rect" id="Node000003" href="$msp430__uart_8h.html" title="Tihs file contains functions of controlling the UART interface in msp430fr5994." alt="" coords="72,155,179,181"/>
-<area shape="poly" id="edge11_Node000001_Node000003" title=" " alt="" coords="104,33,92,67,90,86,92,106,109,141,104,143,87,107,84,86,87,66,99,32"/>
-<area shape="rect" id="Node000004" href="$global_8h.html" title=" " alt="" coords="151,229,260,256"/>
-<area shape="poly" id="edge12_Node000001_Node000004" title=" " alt="" coords="142,30,176,49,192,62,205,79,217,113,219,150,210,214,205,214,214,150,212,114,200,81,188,66,173,53,140,35"/>
-<area shape="rect" id="Node000024" href="$send_telecmd_8h.html" title=" " alt="" coords="5,304,115,331"/>
-<area shape="poly" id="edge13_Node000001_Node000024" title=" " alt="" coords="95,34,62,86,47,120,35,155,25,205,29,255,40,289,35,291,24,257,19,205,29,154,42,118,58,83,91,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="150,108,138,141,133,139,145,106"/>
-<area shape="poly" id="edge10_Node000002_Node000004" title=" " alt="" coords="164,106,179,127,193,154,202,185,206,214,201,215,197,186,188,156,175,130,160,109"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="141,180,182,217,179,221,137,184"/>
-<area shape="poly" id="edge9_Node000004_Node000001" title=" " alt="" coords="214,228,227,200,236,162,237,120,233,100,224,81,203,58,175,41,177,36,206,54,229,79,238,98,242,120,241,162,232,201,219,230"/>
-<area shape="poly" id="edge4_Node000004_Node000024" title=" " alt="" coords="174,259,93,299,91,294,172,254"/>
-<area shape="poly" id="edge8_Node000024_Node000001" title=" " alt="" coords="61,304,48,256,43,205,53,154,75,94,99,45,103,47,80,96,59,155,49,205,53,256,66,303"/>
-<area shape="poly" id="edge6_Node000024_Node000002" title=" " alt="" coords="54,304,47,276,42,237,44,194,58,153,77,129,103,112,106,116,81,133,62,156,50,195,48,237,52,275,59,303"/>
-<area shape="poly" id="edge7_Node000024_Node000003" title=" " alt="" coords="63,302,111,195,116,197,68,305"/>
-<area shape="poly" id="edge5_Node000024_Node000004" title=" " alt="" coords="91,301,172,261,175,266,94,306"/>
+<area shape="rect" id="Node000001" title="This file contains the routines to handle the UART communication and command execution." alt="" coords="21,5,158,32"/>
+<area shape="rect" id="Node000002" href="$msp430__i2c_8h.html" title="This file contains functions of controlling the i2c interface in msp430fr5994." alt="" coords="76,80,206,123"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,31,122,66,118,69,95,34"/>
+<area shape="rect" id="Node000003" href="$msp430__uart_8h.html" title="Tihs file contains functions of controlling the UART interface in msp430fr5994." alt="" coords="62,171,170,197"/>
+<area shape="poly" id="edge11_Node000001_Node000003" title=" " alt="" coords="84,33,67,74,63,98,67,122,77,141,92,159,88,162,73,144,61,124,58,98,62,72,79,31"/>
+<area shape="rect" id="Node000004" href="$global_8h.html" title="This file contains the global settings, variables, and function of the PDU firmware." alt="" coords="141,245,251,272"/>
+<area shape="poly" id="edge12_Node000001_Node000004" title=" " alt="" coords="139,30,177,48,195,62,209,79,218,97,223,118,223,159,214,199,204,232,199,230,209,198,217,159,217,118,213,99,204,81,191,66,175,53,137,35"/>
+<area shape="rect" id="Node000024" href="$send_telecmd_8h.html" title="This file contains functions of the UART debug utility." alt="" coords="5,320,115,347"/>
+<area shape="poly" id="edge13_Node000001_Node000024" title=" " alt="" coords="74,34,58,55,45,81,31,125,25,161,24,245,24,272,37,306,32,308,19,272,19,245,20,161,26,124,40,79,53,53,69,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="137,124,127,156,122,155,132,122"/>
+<area shape="poly" id="edge10_Node000002_Node000004" title=" " alt="" coords="158,122,184,170,192,200,197,230,191,230,187,202,179,172,154,124"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="132,196,173,233,169,237,128,200"/>
+<area shape="poly" id="edge9_Node000004_Node000001" title=" " alt="" coords="206,244,223,213,238,170,242,124,238,102,228,82,204,56,171,39,174,35,207,52,233,78,243,100,247,124,243,172,228,215,211,246"/>
+<area shape="poly" id="edge4_Node000004_Node000024" title=" " alt="" coords="167,275,91,314,88,310,164,270"/>
+<area shape="poly" id="edge8_Node000024_Node000001" title=" " alt="" coords="59,321,43,272,43,245,44,161,50,124,64,79,81,45,86,47,69,81,55,125,49,161,48,245,48,272,64,319"/>
+<area shape="poly" id="edge5_Node000024_Node000002" title=" " alt="" coords="53,320,44,292,37,253,37,211,41,190,48,169,64,147,85,129,88,133,68,151,53,172,46,191,42,211,43,253,49,291,58,319"/>
+<area shape="poly" id="edge6_Node000024_Node000003" title=" " alt="" coords="62,319,103,211,108,213,67,320"/>
+<area shape="poly" id="edge7_Node000024_Node000004" title=" " alt="" coords="90,317,165,278,168,282,92,322"/>
 </map>

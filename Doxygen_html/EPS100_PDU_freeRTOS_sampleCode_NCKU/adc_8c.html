@@ -102,45 +102,53 @@ $(document).ready(function(){initNavTree('adc_8c.html',''); initResizable(); });
   <div class="headertitle"><div class="title">adc.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &quot;<a class="el" href="adc_8h_source.html">adc.h</a>&quot;</code><br />
+
+<p>This file contains the implementation of adc measurements.  
+<a href="#details">More...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="adc_8h_source.html">source/adc.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for adc.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="adc_8c__incl.png" border="0" usemap="#asource_2adc_8c" alt=""/></div>
 <map name="asource_2adc_8c" id="asource_2adc_8c">
-<area shape="rect" title=" " alt="" coords="65,5,161,32"/>
-<area shape="rect" href="adc_8h.html" title="This file contains functions of adc measurements.." alt="" coords="86,80,140,107"/>
-<area shape="poly" title=" " alt="" coords="116,33,116,64,110,64,110,33"/>
-<area shape="rect" href="adc128_8h.html" title="This file contains functions of operating adc128d818." alt="" coords="120,155,194,181"/>
-<area shape="poly" title=" " alt="" coords="123,106,144,140,139,143,119,109"/>
-<area shape="rect" href="msp430__adc12_8h.html" title="This file contains functions of operating adc12s in msp430fr5994." alt="" coords="5,229,136,272"/>
-<area shape="poly" title=" " alt="" coords="107,108,90,157,75,215,70,213,85,156,102,106"/>
-<area shape="rect" href="msp430__i2c_8h.html" title="This file contains functions of controlling the i2c interface in msp430fr5994." alt="" coords="170,237,272,264"/>
-<area shape="poly" title=" " alt="" coords="142,102,177,122,194,136,209,153,222,188,225,222,220,223,217,189,204,156,191,140,174,126,139,107"/>
-<area shape="poly" title=" " alt="" coords="145,184,106,220,102,217,142,180"/>
-<area shape="poly" title=" " alt="" coords="169,180,204,224,200,227,165,183"/>
-<area shape="poly" title=" " alt="" coords="80,228,97,176,110,122,115,123,102,177,85,230"/>
+<area shape="rect" title="This file contains the implementation of adc measurements." alt="" coords="41,5,137,32"/>
+<area shape="rect" href="adc_8h.html" title="This file contains functions of adc measurements." alt="" coords="41,80,137,107"/>
+<area shape="poly" title=" " alt="" coords="92,33,92,64,86,64,86,33"/>
+<area shape="rect" href="global_8h.html" title="This file contains the global settings, variables, and function of the PDU firmware." alt="" coords="34,245,144,272"/>
+<area shape="poly" title=" " alt="" coords="64,109,36,129,14,156,8,176,14,196,30,218,51,235,48,239,26,222,9,199,3,176,9,153,32,125,61,105"/>
+<area shape="rect" href="msp430__adc12_8h.html" title="This file contains functions of operating adc12s in msp430fr5994." alt="" coords="24,155,154,197"/>
+<area shape="poly" title=" " alt="" coords="85,107,83,140,77,139,80,107"/>
+<area shape="rect" href="msp430__i2c_8h.html" title="This file contains functions of controlling the i2c interface in msp430fr5994." alt="" coords="178,155,309,197"/>
+<area shape="poly" title=" " alt="" coords="114,105,192,145,189,150,112,110"/>
+<area shape="poly" title=" " alt="" coords="94,154,95,122,100,122,100,155"/>
+<area shape="poly" title=" " alt="" coords="92,198,92,229,86,229,86,198"/>
+<area shape="poly" title=" " alt="" coords="205,200,128,240,126,235,203,196"/>
 </map>
 </div>
-</div><table class="memberdecls">
+</div>
+<p><a href="adc_8c_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a5242c9a9defa6549dea78ce256dadf06"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="adc_8c.html#a5242c9a9defa6549dea78ce256dadf06">getAllAdcData</a> (void)</td></tr>
 <tr class="memdesc:a5242c9a9defa6549dea78ce256dadf06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads all ADC measurements.  <br /></td></tr>
 <tr class="separator:a5242c9a9defa6549dea78ce256dadf06"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab932747bd306717ad20cf391af889dd6"><td class="memItemLeft" align="right" valign="top">uint8_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="adc_8c.html#ab932747bd306717ad20cf391af889dd6">adc12Read</a> (uint8_t adc12Channel, uint8_t *vol)</td></tr>
-<tr class="memdesc:ab932747bd306717ad20cf391af889dd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read ADC measured values from adc12.  <br /></td></tr>
-<tr class="separator:ab932747bd306717ad20cf391af889dd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a04f4afd6dca645b31051c17b8f30ea97"><td class="memItemLeft" align="right" valign="top">uint8_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="adc_8c.html#a04f4afd6dca645b31051c17b8f30ea97">adc128Read</a> (uint8_t adcChannel, uint8_t *vol)</td></tr>
-<tr class="separator:a04f4afd6dca645b31051c17b8f30ea97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afe86c7bcab57da473736167952013852"><td class="memItemLeft" align="right" valign="top">uint8_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="adc_8c.html#afe86c7bcab57da473736167952013852">adc12Read</a> (<a class="el" href="msp430__adc12_8h.html#aa2356ce768f888dbe9b180f1bd6b1c0a">adcMeasurements_t</a> adc12Channel, uint8_t *vol)</td></tr>
+<tr class="memdesc:afe86c7bcab57da473736167952013852"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read ADC measured values from adc12.  <br /></td></tr>
+<tr class="separator:afe86c7bcab57da473736167952013852"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f14728a9337b2f9c2cd11d1ea9d70f8"><td class="memItemLeft" align="right" valign="top">uint8_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="adc_8c.html#a4f14728a9337b2f9c2cd11d1ea9d70f8">adc128Read</a> (<a class="el" href="msp430__adc12_8h.html#aa2356ce768f888dbe9b180f1bd6b1c0a">adcMeasurements_t</a> adcChannel, uint8_t *vol)</td></tr>
+<tr class="separator:a4f14728a9337b2f9c2cd11d1ea9d70f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a46316e12affef863ef53fdd52ffb66c5"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="adc_8c.html#a46316e12affef863ef53fdd52ffb66c5">adcToMiliVolts</a> (uint8_t *adcData, uint16_t vref, uint8_t adcResolution)</td></tr>
+<tr class="memdesc:a46316e12affef863ef53fdd52ffb66c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert the ADC value to voltage (mV).  <br /></td></tr>
 <tr class="separator:a46316e12affef863ef53fdd52ffb66c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab4a6c7799830cb9763f101001c304050"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="adc_8c.html#ab4a6c7799830cb9763f101001c304050">adcToMiliAmperes</a> (uint8_t *adcData, uint16_t vref, uint8_t adcResolution, uint16_t gain, uint16_t div, uint16_t offset)</td></tr>
+<tr class="memdesc:ab4a6c7799830cb9763f101001c304050"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert the ADC value to current (mA).  <br /></td></tr>
 <tr class="separator:ab4a6c7799830cb9763f101001c304050"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1f50376ede4a7364ccb621bcd10cef0b"><td class="memItemLeft" align="right" valign="top">int8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="adc_8c.html#a1f50376ede4a7364ccb621bcd10cef0b">findClosestTemperature</a> (float targetResistance)</td></tr>
-<tr class="memdesc:a1f50376ede4a7364ccb621bcd10cef0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estimate the temperature.  <br /></td></tr>
+<tr class="memdesc:a1f50376ede4a7364ccb621bcd10cef0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculate the temperature based on the RT resistance.  <br /></td></tr>
 <tr class="separator:a1f50376ede4a7364ccb621bcd10cef0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8a106d2efd847401226fde84918550ec"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="adc_8c.html#a8a106d2efd847401226fde84918550ec">adcToMiliVolts_12bits_RT</a> (uint8_t *adcData, uint16_t vref, uint8_t adcResolution, uint32_t rh)</td></tr>
+<tr class="memdesc:a8a106d2efd847401226fde84918550ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculate the temperature based on the RT resistance.  <br /></td></tr>
 <tr class="separator:a8a106d2efd847401226fde84918550ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
@@ -153,12 +161,23 @@ Variables</h2></td></tr>
 <tr class="separator:a8bc808c31f1dff2e77d2867925587d21"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab63423e9a20518e60966fd297392b865"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="adc_8c.html#ab63423e9a20518e60966fd297392b865">adc16</a> = {0x0000}</td></tr>
 <tr class="separator:ab63423e9a20518e60966fd297392b865"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac5887a7f2278e53b0982e2b85c895354"><td class="memItemLeft" align="right" valign="top"><a class="el" href="adc128_8h.html#ac32361514caac7004e24c4fe65867769">resistanceTable_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="adc_8c.html#ac5887a7f2278e53b0982e2b85c895354">RT_table</a> []</td></tr>
+<tr class="memitem:ac5887a7f2278e53b0982e2b85c895354"><td class="memItemLeft" align="right" valign="top"><a class="el" href="adc_8h.html#ac32361514caac7004e24c4fe65867769">resistanceTable_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="adc_8c.html#ac5887a7f2278e53b0982e2b85c895354">RT_table</a> []</td></tr>
 <tr class="separator:ac5887a7f2278e53b0982e2b85c895354"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Function Documentation</h2>
-<a id="a04f4afd6dca645b31051c17b8f30ea97" name="a04f4afd6dca645b31051c17b8f30ea97"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a04f4afd6dca645b31051c17b8f30ea97">&#9670;&#160;</a></span>adc128Read()</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>This file contains the implementation of adc measurements. </p>
+<hr  />
+<p>For the use of functions, please also see <a class="el" href="adc_8h.html" title="This file contains functions of adc measurements.">adc.h</a>. </p><dl class="section author"><dt>Author</dt><dd>bensh / Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024-08-16 (Created: 2023-10-11) </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>0.1</dd></dl>
+<hr  />
+ <dl class="section copyright"><dt>Copyright</dt><dd>Copyright (c) 2024 Liscotech. All rights reserved. <hr  />
+ </dd></dl>
+
+<p class="definition">Definition in file <a class="el" href="adc_8c_source.html">adc.c</a>.</p>
+</div><h2 class="groupheader">Function Documentation</h2>
+<a id="a4f14728a9337b2f9c2cd11d1ea9d70f8" name="a4f14728a9337b2f9c2cd11d1ea9d70f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f14728a9337b2f9c2cd11d1ea9d70f8">&#9670;&#160;</a></span>adc128Read()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -166,7 +185,7 @@ Variables</h2></td></tr>
         <tr>
           <td class="memname">uint8_t * adc128Read </td>
           <td>(</td>
-          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramtype"><a class="el" href="msp430__adc12_8h.html#aa2356ce768f888dbe9b180f1bd6b1c0a">adcMeasurements_t</a>&#160;</td>
           <td class="paramname"><em>adcChannel</em>, </td>
         </tr>
         <tr>
@@ -182,15 +201,17 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="adc_8c_source.html#l00492">492</a> of file <a class="el" href="adc_8c_source.html">adc.c</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="adc_8c_a04f4afd6dca645b31051c17b8f30ea97_icgraph.png" border="0" usemap="#aadc_8c_a04f4afd6dca645b31051c17b8f30ea97_icgraph" alt=""/></div>
-<map name="aadc_8c_a04f4afd6dca645b31051c17b8f30ea97_icgraph" id="aadc_8c_a04f4afd6dca645b31051c17b8f30ea97_icgraph">
+<div class="center"><img src="adc_8c_a4f14728a9337b2f9c2cd11d1ea9d70f8_icgraph.png" border="0" usemap="#aadc_8c_a4f14728a9337b2f9c2cd11d1ea9d70f8_icgraph" alt=""/></div>
+<map name="aadc_8c_a4f14728a9337b2f9c2cd11d1ea9d70f8_icgraph" id="aadc_8c_a4f14728a9337b2f9c2cd11d1ea9d70f8_icgraph">
 <area shape="rect" title=" " alt="" coords="484,5,577,32"/>
 <area shape="rect" href="adc_8c.html#a5242c9a9defa6549dea78ce256dadf06" title="Reads all ADC measurements." alt="" coords="331,5,436,32"/>
 <area shape="poly" title=" " alt="" coords="468,21,436,21,436,16,468,16"/>
-<area shape="rect" href="task_soh_8c.html#a0ba8c3538f0fff7a024671a7cc71f268" title=" " alt="" coords="214,5,283,32"/>
+<area shape="rect" href="task_soh_8c.html#a0ba8c3538f0fff7a024671a7cc71f268" title="Perform the State of Health (SOH) routine." alt="" coords="214,5,283,32"/>
 <area shape="poly" title=" " alt="" coords="316,21,284,21,284,16,316,16"/>
 <area shape="rect" href="main_8c.html#a01dbc4f6972ee5b9dab70b676389b316" title=" " alt="" coords="103,5,166,32"/>
 <area shape="poly" title=" " alt="" coords="199,21,166,21,166,16,199,16"/>
@@ -201,8 +222,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="ab932747bd306717ad20cf391af889dd6" name="ab932747bd306717ad20cf391af889dd6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab932747bd306717ad20cf391af889dd6">&#9670;&#160;</a></span>adc12Read()</h2>
+<a id="afe86c7bcab57da473736167952013852" name="afe86c7bcab57da473736167952013852"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe86c7bcab57da473736167952013852">&#9670;&#160;</a></span>adc12Read()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -210,7 +231,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">uint8_t * adc12Read </td>
           <td>(</td>
-          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramtype"><a class="el" href="msp430__adc12_8h.html#aa2356ce768f888dbe9b180f1bd6b1c0a">adcMeasurements_t</a>&#160;</td>
           <td class="paramname"><em>adc12Channel</em>, </td>
         </tr>
         <tr>
@@ -234,36 +255,38 @@ Here is the caller graph for this function:</div>
 <hr  />
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname"></td><td></td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">adc12Channel</td><td>: the channel of the ADC12.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd></dd></dl>
-<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000019">Todo:</a></b></dt><dd></dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>the pointer of the ADC data array (uint8_t x2).</dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000019">Todo:</a></b></dt><dd>Complete the function.</dd></dl>
 <hr  />
- <div class="dynheader">
+ 
+<p class="definition">Definition at line <a class="el" href="adc_8c_source.html#l00266">266</a> of file <a class="el" href="adc_8c_source.html">adc.c</a>.</p>
+<div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="adc_8c_ab932747bd306717ad20cf391af889dd6_cgraph.png" border="0" usemap="#aadc_8c_ab932747bd306717ad20cf391af889dd6_cgraph" alt=""/></div>
-<map name="aadc_8c_ab932747bd306717ad20cf391af889dd6_cgraph" id="aadc_8c_ab932747bd306717ad20cf391af889dd6_cgraph">
+<div class="center"><img src="adc_8c_afe86c7bcab57da473736167952013852_cgraph.png" border="0" usemap="#aadc_8c_afe86c7bcab57da473736167952013852_cgraph" alt=""/></div>
+<map name="aadc_8c_afe86c7bcab57da473736167952013852_cgraph" id="aadc_8c_afe86c7bcab57da473736167952013852_cgraph">
 <area shape="rect" title="Read ADC measured values from adc12." alt="" coords="5,56,92,83"/>
-<area shape="rect" href="adc_8c.html#ab4a6c7799830cb9763f101001c304050" title=" " alt="" coords="140,5,268,32"/>
+<area shape="rect" href="adc_8c.html#ab4a6c7799830cb9763f101001c304050" title="Convert the ADC value to current (mA)." alt="" coords="140,5,268,32"/>
 <area shape="poly" title=" " alt="" coords="91,53,145,35,147,40,93,58"/>
-<area shape="rect" href="adc_8c.html#a46316e12affef863ef53fdd52ffb66c5" title=" " alt="" coords="151,56,257,83"/>
+<area shape="rect" href="adc_8c.html#a46316e12affef863ef53fdd52ffb66c5" title="Convert the ADC value to voltage (mV)." alt="" coords="151,56,257,83"/>
 <area shape="poly" title=" " alt="" coords="92,67,135,67,135,72,92,72"/>
-<area shape="rect" href="global_8c.html#aa585618bfedd42b815f728391f4f0c10" title=" " alt="" coords="162,107,246,133"/>
+<area shape="rect" href="global_8c.html#aa585618bfedd42b815f728391f4f0c10" title="Convert a uint16_t interger to two uint8_t intergers (array)." alt="" coords="162,107,246,133"/>
 <area shape="poly" title=" " alt="" coords="93,81,148,99,146,104,91,86"/>
 </map>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="adc_8c_ab932747bd306717ad20cf391af889dd6_icgraph.png" border="0" usemap="#aadc_8c_ab932747bd306717ad20cf391af889dd6_icgraph" alt=""/></div>
-<map name="aadc_8c_ab932747bd306717ad20cf391af889dd6_icgraph" id="aadc_8c_ab932747bd306717ad20cf391af889dd6_icgraph">
+<div class="center"><img src="adc_8c_afe86c7bcab57da473736167952013852_icgraph.png" border="0" usemap="#aadc_8c_afe86c7bcab57da473736167952013852_icgraph" alt=""/></div>
+<map name="aadc_8c_afe86c7bcab57da473736167952013852_icgraph" id="aadc_8c_afe86c7bcab57da473736167952013852_icgraph">
 <area shape="rect" title="Read ADC measured values from adc12." alt="" coords="484,5,570,32"/>
 <area shape="rect" href="adc_8c.html#a5242c9a9defa6549dea78ce256dadf06" title="Reads all ADC measurements." alt="" coords="331,5,436,32"/>
 <area shape="poly" title=" " alt="" coords="468,21,436,21,436,16,468,16"/>
-<area shape="rect" href="task_soh_8c.html#a0ba8c3538f0fff7a024671a7cc71f268" title=" " alt="" coords="214,5,283,32"/>
+<area shape="rect" href="task_soh_8c.html#a0ba8c3538f0fff7a024671a7cc71f268" title="Perform the State of Health (SOH) routine." alt="" coords="214,5,283,32"/>
 <area shape="poly" title=" " alt="" coords="316,21,284,21,284,16,316,16"/>
 <area shape="rect" href="main_8c.html#a01dbc4f6972ee5b9dab70b676389b316" title=" " alt="" coords="103,5,166,32"/>
 <area shape="poly" title=" " alt="" coords="199,21,166,21,166,16,199,16"/>
@@ -323,19 +346,40 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Convert the ADC value to current (mA). </p>
+<hr  />
+<p>This function converts the ADC value from the target ADC to current (mA) . </p><dl class="section author"><dt>Author</dt><dd>bensh </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-07-13</dd></dl>
+<hr  />
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">adcData</td><td>: pointer of the ADC data array. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">vref</td><td>: reference voltage of the ADC. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">adcResolution</td><td>: resolution of the ADC. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">gain</td><td>: gain of the ADC. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">div</td><td>: divider of the ADC. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">offset</td><td>: offset of the ADC.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>current in mA (16-bit format).</dd></dl>
+<hr  />
+ 
+<p class="definition">Definition at line <a class="el" href="adc_8c_source.html#l00774">774</a> of file <a class="el" href="adc_8c_source.html">adc.c</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="adc_8c_ab4a6c7799830cb9763f101001c304050_icgraph.png" border="0" usemap="#aadc_8c_ab4a6c7799830cb9763f101001c304050_icgraph" alt=""/></div>
 <map name="aadc_8c_ab4a6c7799830cb9763f101001c304050_icgraph" id="aadc_8c_ab4a6c7799830cb9763f101001c304050_icgraph">
-<area shape="rect" title=" " alt="" coords="416,31,545,57"/>
-<area shape="rect" href="adc_8c.html#a04f4afd6dca645b31051c17b8f30ea97" title=" " alt="" coords="275,5,368,32"/>
+<area shape="rect" title="Convert the ADC value to current (mA)." alt="" coords="416,31,545,57"/>
+<area shape="rect" href="adc_8c.html#a4f14728a9337b2f9c2cd11d1ea9d70f8" title=" " alt="" coords="275,5,368,32"/>
 <area shape="poly" title=" " alt="" coords="401,34,368,29,369,23,401,29"/>
-<area shape="rect" href="adc_8c.html#ab932747bd306717ad20cf391af889dd6" title="Read ADC measured values from adc12." alt="" coords="278,56,365,83"/>
+<area shape="rect" href="adc_8c.html#afe86c7bcab57da473736167952013852" title="Read ADC measured values from adc12." alt="" coords="278,56,365,83"/>
 <area shape="poly" title=" " alt="" coords="402,59,366,65,365,60,401,54"/>
 <area shape="rect" href="adc_8c.html#a5242c9a9defa6549dea78ce256dadf06" title="Reads all ADC measurements." alt="" coords="123,31,227,57"/>
 <area shape="poly" title=" " alt="" coords="260,32,228,38,227,32,259,27"/>
-<area shape="rect" href="task_soh_8c.html#a0ba8c3538f0fff7a024671a7cc71f268" title=" " alt="" coords="5,31,75,57"/>
+<area shape="rect" href="task_soh_8c.html#a0ba8c3538f0fff7a024671a7cc71f268" title="Perform the State of Health (SOH) routine." alt="" coords="5,31,75,57"/>
 <area shape="poly" title=" " alt="" coords="107,47,75,47,75,41,107,41"/>
 <area shape="poly" title=" " alt="" coords="262,62,227,56,228,50,263,57"/>
 </map>
@@ -374,19 +418,38 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Convert the ADC value to voltage (mV). </p>
+<hr  />
+<p>This function converts the ADC value from the target ADC to voltage (mV) . </p><dl class="section author"><dt>Author</dt><dd>bensh </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-07-13</dd></dl>
+<hr  />
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">adcData</td><td>: pointer of the ADC data array. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">vref</td><td>: reference voltage of the ADC. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">adcResolution</td><td>: resolution of the ADC.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>voltage in mV (16-bit format).</dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000020">Todo:</a></b></dt><dd>Complete the function.</dd></dl>
+<hr  />
+ 
+<p class="definition">Definition at line <a class="el" href="adc_8c_source.html#l00761">761</a> of file <a class="el" href="adc_8c_source.html">adc.c</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="adc_8c_a46316e12affef863ef53fdd52ffb66c5_icgraph.png" border="0" usemap="#aadc_8c_a46316e12affef863ef53fdd52ffb66c5_icgraph" alt=""/></div>
 <map name="aadc_8c_a46316e12affef863ef53fdd52ffb66c5_icgraph" id="aadc_8c_a46316e12affef863ef53fdd52ffb66c5_icgraph">
-<area shape="rect" title=" " alt="" coords="416,31,523,57"/>
-<area shape="rect" href="adc_8c.html#a04f4afd6dca645b31051c17b8f30ea97" title=" " alt="" coords="275,5,368,32"/>
+<area shape="rect" title="Convert the ADC value to voltage (mV)." alt="" coords="416,31,523,57"/>
+<area shape="rect" href="adc_8c.html#a4f14728a9337b2f9c2cd11d1ea9d70f8" title=" " alt="" coords="275,5,368,32"/>
 <area shape="poly" title=" " alt="" coords="401,35,368,29,369,24,401,30"/>
-<area shape="rect" href="adc_8c.html#ab932747bd306717ad20cf391af889dd6" title="Read ADC measured values from adc12." alt="" coords="278,56,365,83"/>
+<area shape="rect" href="adc_8c.html#afe86c7bcab57da473736167952013852" title="Read ADC measured values from adc12." alt="" coords="278,56,365,83"/>
 <area shape="poly" title=" " alt="" coords="401,58,366,65,365,59,400,53"/>
 <area shape="rect" href="adc_8c.html#a5242c9a9defa6549dea78ce256dadf06" title="Reads all ADC measurements." alt="" coords="123,31,227,57"/>
 <area shape="poly" title=" " alt="" coords="260,32,228,38,227,32,259,27"/>
-<area shape="rect" href="task_soh_8c.html#a0ba8c3538f0fff7a024671a7cc71f268" title=" " alt="" coords="5,31,75,57"/>
+<area shape="rect" href="task_soh_8c.html#a0ba8c3538f0fff7a024671a7cc71f268" title="Perform the State of Health (SOH) routine." alt="" coords="5,31,75,57"/>
 <area shape="poly" title=" " alt="" coords="107,47,75,47,75,41,107,41"/>
 <area shape="poly" title=" " alt="" coords="262,62,227,56,228,50,263,57"/>
 </map>
@@ -431,13 +494,33 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Calculate the temperature based on the RT resistance. </p>
+<hr  />
+<p>Find the PCBA closest temperature based on RT resistance </p><dl class="section author"><dt>Author</dt><dd>bensh </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-07-23</dd></dl>
+<hr  />
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">adcData</td><td>: pointer of the ADC data array. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">vref</td><td>: reference voltage of the ADC. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">adcResolution</td><td>: resolution of the ADC. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">rh</td><td>: unknown</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>closest interger temperature</dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000021">Todo:</a></b></dt><dd>Find out what is the rh.</dd></dl>
+<hr  />
+ 
+<p class="definition">Definition at line <a class="el" href="adc_8c_source.html#l00813">813</a> of file <a class="el" href="adc_8c_source.html">adc.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="adc_8c_a8a106d2efd847401226fde84918550ec_cgraph.png" border="0" usemap="#aadc_8c_a8a106d2efd847401226fde84918550ec_cgraph" alt=""/></div>
 <map name="aadc_8c_a8a106d2efd847401226fde84918550ec_cgraph" id="aadc_8c_a8a106d2efd847401226fde84918550ec_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,177,32"/>
-<area shape="rect" href="adc_8c.html#a1f50376ede4a7364ccb621bcd10cef0b" title="Estimate the temperature." alt="" coords="225,5,382,32"/>
+<area shape="rect" title="Calculate the temperature based on the RT resistance." alt="" coords="5,5,177,32"/>
+<area shape="rect" href="adc_8c.html#a1f50376ede4a7364ccb621bcd10cef0b" title="Calculate the temperature based on the RT resistance." alt="" coords="225,5,382,32"/>
 <area shape="poly" title=" " alt="" coords="177,16,209,16,209,21,177,21"/>
 </map>
 </div>
@@ -446,12 +529,12 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="adc_8c_a8a106d2efd847401226fde84918550ec_icgraph.png" border="0" usemap="#aadc_8c_a8a106d2efd847401226fde84918550ec_icgraph" alt=""/></div>
 <map name="aadc_8c_a8a106d2efd847401226fde84918550ec_icgraph" id="aadc_8c_a8a106d2efd847401226fde84918550ec_icgraph">
-<area shape="rect" title=" " alt="" coords="528,5,699,32"/>
-<area shape="rect" href="adc_8c.html#a04f4afd6dca645b31051c17b8f30ea97" title=" " alt="" coords="386,5,480,32"/>
+<area shape="rect" title="Calculate the temperature based on the RT resistance." alt="" coords="528,5,699,32"/>
+<area shape="rect" href="adc_8c.html#a4f14728a9337b2f9c2cd11d1ea9d70f8" title=" " alt="" coords="386,5,480,32"/>
 <area shape="poly" title=" " alt="" coords="512,21,480,21,480,16,512,16"/>
 <area shape="rect" href="adc_8c.html#a5242c9a9defa6549dea78ce256dadf06" title="Reads all ADC measurements." alt="" coords="234,5,338,32"/>
 <area shape="poly" title=" " alt="" coords="371,21,339,21,339,16,371,16"/>
-<area shape="rect" href="task_soh_8c.html#a0ba8c3538f0fff7a024671a7cc71f268" title=" " alt="" coords="117,5,186,32"/>
+<area shape="rect" href="task_soh_8c.html#a0ba8c3538f0fff7a024671a7cc71f268" title="Perform the State of Health (SOH) routine." alt="" coords="117,5,186,32"/>
 <area shape="poly" title=" " alt="" coords="218,21,186,21,186,16,218,16"/>
 <area shape="rect" href="main_8c.html#a01dbc4f6972ee5b9dab70b676389b316" title=" " alt="" coords="5,5,69,32"/>
 <area shape="poly" title=" " alt="" coords="101,21,69,21,69,16,101,16"/>
@@ -476,32 +559,34 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Estimate the temperature. </p>
+<p>Calculate the temperature based on the RT resistance. </p>
 <hr  />
-<p>Estimate the PCBA temperature based on RT resistance </p><dl class="section author"><dt>Author</dt><dd>bensh </dd></dl>
-<dl class="section date"><dt>Date</dt><dd>2024-08-07</dd></dl>
+<p>Find the PCBA closest temperature based on RT resistance </p><dl class="section author"><dt>Author</dt><dd>bensh </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-07-23</dd></dl>
 <hr  />
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">targetResistance</td><td>Comment: resistance of the on-board resistor(s)</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">targetResistance</td><td>: resistance of the on-board resistor(s)</td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>closest interger temperature</dd></dl>
 <hr  />
- <div class="dynheader">
+ 
+<p class="definition">Definition at line <a class="el" href="adc_8c_source.html#l00796">796</a> of file <a class="el" href="adc_8c_source.html">adc.c</a>.</p>
+<div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="adc_8c_a1f50376ede4a7364ccb621bcd10cef0b_icgraph.png" border="0" usemap="#aadc_8c_a1f50376ede4a7364ccb621bcd10cef0b_icgraph" alt=""/></div>
 <map name="aadc_8c_a1f50376ede4a7364ccb621bcd10cef0b_icgraph" id="aadc_8c_a1f50376ede4a7364ccb621bcd10cef0b_icgraph">
-<area shape="rect" title="Estimate the temperature." alt="" coords="636,5,793,32"/>
-<area shape="rect" href="adc_8c.html#a8a106d2efd847401226fde84918550ec" title=" " alt="" coords="416,5,588,32"/>
+<area shape="rect" title="Calculate the temperature based on the RT resistance." alt="" coords="636,5,793,32"/>
+<area shape="rect" href="adc_8c.html#a8a106d2efd847401226fde84918550ec" title="Calculate the temperature based on the RT resistance." alt="" coords="416,5,588,32"/>
 <area shape="poly" title=" " alt="" coords="621,21,588,21,588,16,621,16"/>
-<area shape="rect" href="adc_8c.html#a04f4afd6dca645b31051c17b8f30ea97" title=" " alt="" coords="275,5,368,32"/>
+<area shape="rect" href="adc_8c.html#a4f14728a9337b2f9c2cd11d1ea9d70f8" title=" " alt="" coords="275,5,368,32"/>
 <area shape="poly" title=" " alt="" coords="401,21,369,21,369,16,401,16"/>
 <area shape="rect" href="adc_8c.html#a5242c9a9defa6549dea78ce256dadf06" title="Reads all ADC measurements." alt="" coords="123,5,227,32"/>
 <area shape="poly" title=" " alt="" coords="259,21,228,21,228,16,259,16"/>
-<area shape="rect" href="task_soh_8c.html#a0ba8c3538f0fff7a024671a7cc71f268" title=" " alt="" coords="5,5,75,32"/>
+<area shape="rect" href="task_soh_8c.html#a0ba8c3538f0fff7a024671a7cc71f268" title="Perform the State of Health (SOH) routine." alt="" coords="5,5,75,32"/>
 <area shape="poly" title=" " alt="" coords="107,21,75,21,75,16,107,16"/>
 </map>
 </div>
@@ -537,19 +622,21 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>0 on success; otherwise, to be defined.</dd></dl>
 <hr  />
- <div class="dynheader">
+ 
+<p class="definition">Definition at line <a class="el" href="adc_8c_source.html#l00208">208</a> of file <a class="el" href="adc_8c_source.html">adc.c</a>.</p>
+<div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="adc_8c_a5242c9a9defa6549dea78ce256dadf06_cgraph.png" border="0" usemap="#aadc_8c_a5242c9a9defa6549dea78ce256dadf06_cgraph" alt=""/></div>
 <map name="aadc_8c_a5242c9a9defa6549dea78ce256dadf06_cgraph" id="aadc_8c_a5242c9a9defa6549dea78ce256dadf06_cgraph">
 <area shape="rect" title="Reads all ADC measurements." alt="" coords="5,31,110,57"/>
-<area shape="rect" href="adc_8c.html#a04f4afd6dca645b31051c17b8f30ea97" title=" " alt="" coords="158,5,251,32"/>
+<area shape="rect" href="adc_8c.html#a4f14728a9337b2f9c2cd11d1ea9d70f8" title=" " alt="" coords="158,5,251,32"/>
 <area shape="poly" title=" " alt="" coords="110,32,142,27,143,32,111,38"/>
-<area shape="rect" href="adc_8c.html#ab932747bd306717ad20cf391af889dd6" title="Read ADC measured values from adc12." alt="" coords="161,56,248,83"/>
+<area shape="rect" href="adc_8c.html#afe86c7bcab57da473736167952013852" title="Read ADC measured values from adc12." alt="" coords="161,56,248,83"/>
 <area shape="poly" title=" " alt="" coords="111,50,146,57,145,62,110,56"/>
-<area shape="rect" href="adc_8c.html#ab4a6c7799830cb9763f101001c304050" title=" " alt="" coords="299,5,427,32"/>
+<area shape="rect" href="adc_8c.html#ab4a6c7799830cb9763f101001c304050" title="Convert the ADC value to current (mA)." alt="" coords="299,5,427,32"/>
 <area shape="poly" title=" " alt="" coords="251,16,283,16,283,21,251,21"/>
-<area shape="rect" href="adc_8c.html#a46316e12affef863ef53fdd52ffb66c5" title=" " alt="" coords="310,56,416,83"/>
+<area shape="rect" href="adc_8c.html#a46316e12affef863ef53fdd52ffb66c5" title="Convert the ADC value to voltage (mV)." alt="" coords="310,56,416,83"/>
 <area shape="poly" title=" " alt="" coords="250,30,305,48,304,53,248,35"/>
 <area shape="poly" title=" " alt="" coords="247,53,304,35,305,40,249,58"/>
 <area shape="poly" title=" " alt="" coords="248,67,295,67,295,72,248,72"/>
@@ -561,7 +648,7 @@ Here is the caller graph for this function:</div>
 <div class="center"><img src="adc_8c_a5242c9a9defa6549dea78ce256dadf06_icgraph.png" border="0" usemap="#aadc_8c_a5242c9a9defa6549dea78ce256dadf06_icgraph" alt=""/></div>
 <map name="aadc_8c_a5242c9a9defa6549dea78ce256dadf06_icgraph" id="aadc_8c_a5242c9a9defa6549dea78ce256dadf06_icgraph">
 <area shape="rect" title="Reads all ADC measurements." alt="" coords="331,5,436,32"/>
-<area shape="rect" href="task_soh_8c.html#a0ba8c3538f0fff7a024671a7cc71f268" title=" " alt="" coords="214,5,283,32"/>
+<area shape="rect" href="task_soh_8c.html#a0ba8c3538f0fff7a024671a7cc71f268" title="Perform the State of Health (SOH) routine." alt="" coords="214,5,283,32"/>
 <area shape="poly" title=" " alt="" coords="316,21,284,21,284,16,316,16"/>
 <area shape="rect" href="main_8c.html#a01dbc4f6972ee5b9dab70b676389b316" title=" " alt="" coords="103,5,166,32"/>
 <area shape="poly" title=" " alt="" coords="199,21,166,21,166,16,199,16"/>
@@ -585,6 +672,8 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="adc_8c_source.html#l00033">33</a> of file <a class="el" href="adc_8c_source.html">adc.c</a>.</p>
+
 </div>
 </div>
 <a id="a8bc808c31f1dff2e77d2867925587d21" name="a8bc808c31f1dff2e77d2867925587d21"></a>
@@ -598,6 +687,8 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="adc_8c_source.html#l00030">30</a> of file <a class="el" href="adc_8c_source.html">adc.c</a>.</p>
 
 </div>
 </div>
@@ -613,6 +704,8 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="adc_8c_source.html#l00024">24</a> of file <a class="el" href="adc_8c_source.html">adc.c</a>.</p>
+
 </div>
 </div>
 <a id="ad15049e7e2308dfa1c15fc2b14e4da20" name="ad15049e7e2308dfa1c15fc2b14e4da20"></a>
@@ -627,6 +720,8 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="adc_8c_source.html#l00027">27</a> of file <a class="el" href="adc_8c_source.html">adc.c</a>.</p>
+
 </div>
 </div>
 <a id="ac5887a7f2278e53b0982e2b85c895354" name="ac5887a7f2278e53b0982e2b85c895354"></a>
@@ -636,10 +731,13 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="adc128_8h.html#ac32361514caac7004e24c4fe65867769">resistanceTable_t</a> RT_table[]</td>
+          <td class="memname"><a class="el" href="adc_8h.html#ac32361514caac7004e24c4fe65867769">resistanceTable_t</a> RT_table[]</td>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Table of the typedef struct resistanceTable_t </p>
+
+<p class="definition">Definition at line <a class="el" href="adc_8c_source.html#l00037">37</a> of file <a class="el" href="adc_8c_source.html">adc.c</a>.</p>
 
 </div>
 </div>

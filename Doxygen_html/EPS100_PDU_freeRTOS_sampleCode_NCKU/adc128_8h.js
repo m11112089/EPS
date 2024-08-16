@@ -1,6 +1,5 @@
 var adc128_8h =
 [
-    [ "RESISTANCE_TABLE", "struct_r_e_s_i_s_t_a_n_c_e___t_a_b_l_e.html", "struct_r_e_s_i_s_t_a_n_c_e___t_a_b_l_e" ],
     [ "ADC128_0_ADDR", "adc128_8h.html#ab4bfe98c68e90f4184206a11d2b32c5f", null ],
     [ "ADC128_1_ADDR", "adc128_8h.html#a904c51c7e3fcc03ff5d12c8f3739958d", null ],
     [ "ADC128_2_ADDR", "adc128_8h.html#a380e7b8aa31ad673182d9d9cae56b3da", null ],
@@ -70,7 +69,6 @@ var adc128_8h =
     [ "VREF_LT3120_PROG", "adc128_8h.html#a612cac670de92653ba66d5fa042f5558", null ],
     [ "adc128_channel_t", "adc128_8h.html#ac25e52c6bb8d8ffc055ec46650697095", null ],
     [ "adc128_device_t", "adc128_8h.html#ae61dc4e4ab53e958ce5e1e3d043a33c2", null ],
-    [ "resistanceTable_t", "adc128_8h.html#ac32361514caac7004e24c4fe65867769", null ],
     [ "ADC128_CHANNELS", "adc128_8h.html#aaca529831e9f36275d1400209637d0c2", [
       [ "adc128_channel0", "adc128_8h.html#aaca529831e9f36275d1400209637d0c2a01ad90ab154bbfbdb1ce9d088b640f6f", null ],
       [ "adc128_channel1", "adc128_8h.html#aaca529831e9f36275d1400209637d0c2a909d1af2b6baa3fb05ad4a856adc9d6d", null ],

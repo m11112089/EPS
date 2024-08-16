@@ -100,9 +100,9 @@ $(document).ready(function(){initNavTree('group__x_task_create_restricted.html',
 </div><!--header-->
 <div class="contents">
 <p>task. h </p><div class="fragment"><div class="line"><a class="code hl_typedef" href="portmacro_8h.html#ac826f39420fcf5b32ba7123a1d243f99">BaseType_t</a> xTaskCreateRestricted( <a class="code hl_struct" href="structx_t_a_s_k___p_a_r_a_m_e_t_e_r_s.html">TaskParameters_t</a> *pxTaskDefinition, <a class="code hl_struct" href="structtsk_task_control_block.html">TaskHandle_t</a> *pxCreatedTask );</div>
-<div class="ttc" id="aportmacro_8h_html_ac826f39420fcf5b32ba7123a1d243f99"><div class="ttname"><a href="portmacro_8h.html#ac826f39420fcf5b32ba7123a1d243f99">BaseType_t</a></div><div class="ttdeci">short BaseType_t</div><div class="ttdef"><b>Definition</b> portmacro.h:62</div></div>
-<div class="ttc" id="astructtsk_task_control_block_html"><div class="ttname"><a href="structtsk_task_control_block.html">tskTaskControlBlock</a></div><div class="ttdef"><b>Definition</b> tasks.c:255</div></div>
-<div class="ttc" id="astructx_t_a_s_k___p_a_r_a_m_e_t_e_r_s_html"><div class="ttname"><a href="structx_t_a_s_k___p_a_r_a_m_e_t_e_r_s.html">xTASK_PARAMETERS</a></div><div class="ttdef"><b>Definition</b> task.h:139</div></div>
+<div class="ttc" id="aportmacro_8h_html_ac826f39420fcf5b32ba7123a1d243f99"><div class="ttname"><a href="portmacro_8h.html#ac826f39420fcf5b32ba7123a1d243f99">BaseType_t</a></div><div class="ttdeci">short BaseType_t</div><div class="ttdef"><b>Definition</b> <a href="portmacro_8h_source.html#l00062">portmacro.h:62</a></div></div>
+<div class="ttc" id="astructtsk_task_control_block_html"><div class="ttname"><a href="structtsk_task_control_block.html">tskTaskControlBlock</a></div><div class="ttdef"><b>Definition</b> <a href="tasks_8c_source.html#l00254">tasks.c:255</a></div></div>
+<div class="ttc" id="astructx_t_a_s_k___p_a_r_a_m_e_t_e_r_s_html"><div class="ttname"><a href="structx_t_a_s_k___p_a_r_a_m_e_t_e_r_s.html">xTASK_PARAMETERS</a></div><div class="ttdef"><b>Definition</b> <a href="task_8h_source.html#l00138">task.h:139</a></div></div>
 </div><!-- fragment --><p>Only available when configSUPPORT_DYNAMIC_ALLOCATION is set to 1.</p>
 <p>xTaskCreateRestricted() should only be used in systems that include an MPU implementation.</p>
 <p>Create a new task and add it to the list of tasks that are ready to run. The function parameters define the memory regions and associated access permissions allocated to the task.</p>
@@ -153,9 +153,9 @@ $(document).ready(function(){initNavTree('group__x_task_create_restricted.html',
 <div class="line"> <span class="comment">// and/or timer task.</span></div>
 <div class="line"> <span class="keywordflow">for</span>( ;; );</div>
 <div class="line">}</div>
-<div class="ttc" id="a_free_r_t_o_s_8h_html_a27b7e11718b2ec5b5217e60f3b9e8aec"><div class="ttname"><a href="_free_r_t_o_s_8h.html#a27b7e11718b2ec5b5217e60f3b9e8aec">portPRIVILEGE_BIT</a></div><div class="ttdeci">#define portPRIVILEGE_BIT</div><div class="ttdef"><b>Definition</b> FreeRTOS.h:837</div></div>
-<div class="ttc" id="amain_8c_html_a840291bc02cba5474a4cb46a9b9566fe"><div class="ttname"><a href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe">main</a></div><div class="ttdeci">int main(void)</div><div class="ttdef"><b>Definition</b> main.c:61</div></div>
-<div class="ttc" id="atasks_8c_html_a598661cdd2a6af95a077245d11e3d142"><div class="ttname"><a href="tasks_8c.html#a598661cdd2a6af95a077245d11e3d142">vTaskStartScheduler</a></div><div class="ttdeci">void vTaskStartScheduler(void)</div><div class="ttdef"><b>Definition</b> tasks.c:1953</div></div>
+<div class="ttc" id="a_free_r_t_o_s_8h_html_a27b7e11718b2ec5b5217e60f3b9e8aec"><div class="ttname"><a href="_free_r_t_o_s_8h.html#a27b7e11718b2ec5b5217e60f3b9e8aec">portPRIVILEGE_BIT</a></div><div class="ttdeci">#define portPRIVILEGE_BIT</div><div class="ttdef"><b>Definition</b> <a href="_free_r_t_o_s_8h_source.html#l00837">FreeRTOS.h:837</a></div></div>
+<div class="ttc" id="amain_8c_html_a840291bc02cba5474a4cb46a9b9566fe"><div class="ttname"><a href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe">main</a></div><div class="ttdeci">int main(void)</div><div class="ttdef"><b>Definition</b> <a href="main_8c_source.html#l00061">main.c:61</a></div></div>
+<div class="ttc" id="atasks_8c_html_a598661cdd2a6af95a077245d11e3d142"><div class="ttname"><a href="tasks_8c.html#a598661cdd2a6af95a077245d11e3d142">vTaskStartScheduler</a></div><div class="ttdeci">void vTaskStartScheduler(void)</div><div class="ttdef"><b>Definition</b> <a href="tasks_8c_source.html#l01953">tasks.c:1953</a></div></div>
 </div><!-- fragment --> </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

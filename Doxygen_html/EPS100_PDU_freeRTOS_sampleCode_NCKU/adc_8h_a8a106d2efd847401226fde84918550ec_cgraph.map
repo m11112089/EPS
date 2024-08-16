@@ -1,5 +1,5 @@
 <map id="adcToMiliVolts_12bits_RT" name="adcToMiliVolts_12bits_RT">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,177,32"/>
-<area shape="rect" id="Node000002" href="$adc_8c.html#a1f50376ede4a7364ccb621bcd10cef0b" title="Estimate the temperature." alt="" coords="225,5,382,32"/>
+<area shape="rect" id="Node000001" title="Calculate the temperature based on the RT resistance." alt="" coords="5,5,177,32"/>
+<area shape="rect" id="Node000002" href="$adc_8c.html#a1f50376ede4a7364ccb621bcd10cef0b" title="Calculate the temperature based on the RT resistance." alt="" coords="225,5,382,32"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,16,209,16,209,21,177,21"/>
 </map>

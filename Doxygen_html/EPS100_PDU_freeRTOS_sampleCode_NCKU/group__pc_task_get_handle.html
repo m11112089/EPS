@@ -100,7 +100,7 @@ $(document).ready(function(){initNavTree('group__pc_task_get_handle.html',''); i
 </div><!--header-->
 <div class="contents">
 <p>task. h </p><div class="fragment"><div class="line"><a class="code hl_struct" href="structtsk_task_control_block.html">TaskHandle_t</a> <a class="code hl_function" href="task_8h.html#a45b3b1cd0227269609499beeeb8c5c26">xTaskGetHandle</a>( <span class="keyword">const</span> <span class="keywordtype">char</span> *pcNameToQuery );</div>
-<div class="ttc" id="astructtsk_task_control_block_html"><div class="ttname"><a href="structtsk_task_control_block.html">tskTaskControlBlock</a></div><div class="ttdef"><b>Definition</b> tasks.c:255</div></div>
+<div class="ttc" id="astructtsk_task_control_block_html"><div class="ttname"><a href="structtsk_task_control_block.html">tskTaskControlBlock</a></div><div class="ttdef"><b>Definition</b> <a href="tasks_8c_source.html#l00254">tasks.c:255</a></div></div>
 <div class="ttc" id="atask_8h_html_a45b3b1cd0227269609499beeeb8c5c26"><div class="ttname"><a href="task_8h.html#a45b3b1cd0227269609499beeeb8c5c26">xTaskGetHandle</a></div><div class="ttdeci">TaskHandle_t xTaskGetHandle(const char *pcNameToQuery) PRIVILEGED_FUNCTION</div></div>
 </div><!-- fragment --><p>NOTE: This function takes a relatively long time to complete and should be used sparingly.</p>
 <dl class="section return"><dt>Returns</dt><dd>The handle of the task that has the human readable name pcNameToQuery. NULL is returned if no matching name is found. INCLUDE_xTaskGetHandle must be set to 1 in <a class="el" href="_free_r_t_o_s_config_8h.html">FreeRTOSConfig.h</a> for pcTaskGetHandle() to be available. </dd></dl>

@@ -2,9 +2,10 @@ var global_8h =
 [
     [ "CONSOLE_PORT", "global_8h.html#a0859abd84f64f7f09ad95a4079b06f41", null ],
     [ "MAX_BUFFER_SIZE", "global_8h.html#ad4d796b98c583d49e83adabd74a63bf6", null ],
-    [ "cmdExeStatList_t", "global_8h.html#a22b0e73d4c72bbfe9c09cd79bcae2534", [
-      [ "SUCCESSFUL", "global_8h.html#a22b0e73d4c72bbfe9c09cd79bcae2534a0c677fdda6b6e8ddc7a7c760b22ab6d2", null ],
-      [ "FAILED", "global_8h.html#a22b0e73d4c72bbfe9c09cd79bcae2534aecedb56d1405a60c6069f4a0139bdec5", null ]
+    [ "cmdExeStatList_t", "global_8h.html#a0ca55f5122518cb91572d42585174126", null ],
+    [ "CMD_EXE_STAT", "global_8h.html#a7db321877260f6dd1e25b24d625dde64", [
+      [ "SUCCESSFUL", "global_8h.html#a7db321877260f6dd1e25b24d625dde64a0c677fdda6b6e8ddc7a7c760b22ab6d2", null ],
+      [ "FAILED", "global_8h.html#a7db321877260f6dd1e25b24d625dde64aecedb56d1405a60c6069f4a0139bdec5", null ]
     ] ],
     [ "int16ToInt8", "global_8h.html#aa585618bfedd42b815f728391f4f0c10", null ],
     [ "wait_ms", "global_8h.html#ae51710cbd0faef7db7a034dccb4587b3", null ],

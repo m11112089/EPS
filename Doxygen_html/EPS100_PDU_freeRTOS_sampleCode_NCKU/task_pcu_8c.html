@@ -102,35 +102,42 @@ $(document).ready(function(){initNavTree('task_pcu_8c.html',''); initResizable()
   <div class="headertitle"><div class="title">taskPcu.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;<a class="el" href="task_pcu_8h_source.html">source/taskPcu.h</a>&gt;</code><br />
+
+<p>This file contains the implementation of the interrupt service routine (ISR) for the PDU-PCU UART communication.  
+<a href="#details">More...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="task_pcu_8h_source.html">source/taskPcu.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for taskPcu.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="task_pcu_8c__incl.png" border="0" usemap="#asource_2task_pcu_8c" alt=""/></div>
 <map name="asource_2task_pcu_8c" id="asource_2task_pcu_8c">
-<area shape="rect" title=" " alt="" coords="101,5,224,32"/>
-<area shape="rect" href="task_pcu_8h.html" title=" " alt="" coords="101,80,224,107"/>
-<area shape="poly" title=" " alt="" coords="165,33,165,64,160,64,160,33"/>
-<area shape="rect" href="msp430__uart_8h.html" title="Tihs file contains functions of controlling the UART interface in msp430fr5994." alt="" coords="58,155,166,181"/>
-<area shape="poly" title=" " alt="" coords="156,109,131,144,127,141,152,106"/>
-<area shape="rect" href="global_8h.html" title=" " alt="" coords="5,229,115,256"/>
-<area shape="poly" title=" " alt="" coords="114,110,78,128,62,140,49,156,44,170,43,185,50,215,45,216,38,185,39,169,44,153,58,137,75,123,112,105"/>
-<area shape="rect" href="send_telecmd_8h.html" title=" " alt="" coords="97,304,207,331"/>
-<area shape="poly" title=" " alt="" coords="160,106,168,154,169,191,166,228,155,289,150,288,161,227,164,191,163,155,155,107"/>
-<area shape="poly" title=" " alt="" coords="105,183,80,218,76,215,101,180"/>
-<area shape="poly" title=" " alt="" coords="71,254,118,292,115,297,67,259"/>
-<area shape="poly" title=" " alt="" coords="160,302,171,276,181,239,187,197,187,155,179,122,184,120,192,154,193,198,187,240,176,278,165,305"/>
-<area shape="poly" title=" " alt="" coords="146,304,117,197,122,196,151,303"/>
-<area shape="poly" title=" " alt="" coords="141,306,93,267,97,263,145,302"/>
+<area shape="rect" title="This file contains the implementation of the interrupt service routine (ISR) for the PDU&#45;PCU UART com..." alt="" coords="96,5,219,32"/>
+<area shape="rect" href="task_pcu_8h.html" title="This file contains the management of the interrupt service routine (ISR) for the PDU&#45;PCU UART communi..." alt="" coords="96,80,219,107"/>
+<area shape="poly" title=" " alt="" coords="160,33,160,64,155,64,155,33"/>
+<area shape="rect" href="msp430__uart_8h.html" title="Tihs file contains functions of controlling the UART interface in msp430fr5994." alt="" coords="35,155,165,197"/>
+<area shape="poly" title=" " alt="" coords="151,109,125,144,121,141,146,106"/>
+<area shape="rect" href="global_8h.html" title="This file contains the global settings, variables, and function of the PDU firmware." alt="" coords="5,245,115,272"/>
+<area shape="poly" title=" " alt="" coords="96,109,56,127,39,140,25,156,19,174,22,194,30,214,42,232,37,235,25,216,17,196,14,174,20,153,35,136,53,122,94,104"/>
+<area shape="rect" href="send_telecmd_8h.html" title="This file contains functions of the UART debug utility." alt="" coords="97,320,207,347"/>
+<area shape="poly" title=" " alt="" coords="156,107,168,154,171,196,167,237,155,305,150,304,162,236,165,196,163,155,151,108"/>
+<area shape="poly" title=" " alt="" coords="92,199,75,233,71,230,87,197"/>
+<area shape="poly" title=" " alt="" coords="71,270,118,308,115,313,67,275"/>
+<area shape="poly" title=" " alt="" coords="160,318,172,289,183,249,189,202,187,155,177,121,182,120,192,154,194,202,188,250,177,291,165,321"/>
+<area shape="poly" title=" " alt="" coords="146,320,124,246,112,213,117,211,129,244,151,319"/>
+<area shape="poly" title=" " alt="" coords="141,322,93,283,97,279,145,318"/>
 </map>
 </div>
-</div><table class="memberdecls">
+</div>
+<p><a href="task_pcu_8c_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:aa427f0eddf9e5b4513af428d418e352a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_pcu_8c.html#aa427f0eddf9e5b4513af428d418e352a">initPcuPacket</a> (<a class="el" href="structpcu_packet__t.html">pcuPacket_t</a> *pcuPacket)</td></tr>
+<tr class="memdesc:aa427f0eddf9e5b4513af428d418e352a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the PCU packet with 0x00s.  <br /></td></tr>
 <tr class="separator:aa427f0eddf9e5b4513af428d418e352a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a026a1da64f46c3276584c2f08d0a600b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_pcu_8c.html#a026a1da64f46c3276584c2f08d0a600b">USCI_A2_ISR</a> (void)</td></tr>
-<tr class="separator:a026a1da64f46c3276584c2f08d0a600b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abbf01de8938a69b07ce321d6c45f4005"><td class="memItemLeft" align="right" valign="top">__interrupt void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_pcu_8c.html#abbf01de8938a69b07ce321d6c45f4005">USCI_A2_ISR</a> (void)</td></tr>
+<tr class="memdesc:abbf01de8938a69b07ce321d6c45f4005"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interrupt Service Routine for handling UART communication via USCI_A2.  <br /></td></tr>
+<tr class="separator:abbf01de8938a69b07ce321d6c45f4005"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -147,7 +154,18 @@ Variables</h2></td></tr>
 <tr class="memitem:a3cc50a2016fb3be3206eb295cbd2e005"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structpcu_packet__t.html">pcuPacket_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_pcu_8c.html#a3cc50a2016fb3be3206eb295cbd2e005">pcuPacketBuffer</a> = {0x00}</td></tr>
 <tr class="separator:a3cc50a2016fb3be3206eb295cbd2e005"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Function Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>This file contains the implementation of the interrupt service routine (ISR) for the PDU-PCU UART communication. </p>
+<hr  />
+<p>For the use of functions, please also see <a class="el" href="task_pcu_8h.html" title="This file contains the management of the interrupt service routine (ISR) for the PDU-PCU UART communi...">taskPcu.h</a>. </p><dl class="section author"><dt>Author</dt><dd>bensh / Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024-08-16 (Created: 2023-12-04) </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>0.1</dd></dl>
+<hr  />
+ <dl class="section copyright"><dt>Copyright</dt><dd>Copyright (c) 2024 Liscotech. All rights reserved. <hr  />
+ </dd></dl>
+
+<p class="definition">Definition in file <a class="el" href="task_pcu_8c_source.html">taskPcu.c</a>.</p>
+</div><h2 class="groupheader">Function Documentation</h2>
 <a id="aa427f0eddf9e5b4513af428d418e352a" name="aa427f0eddf9e5b4513af428d418e352a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa427f0eddf9e5b4513af428d418e352a">&#9670;&#160;</a></span>initPcuPacket()</h2>
 
@@ -164,16 +182,32 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Initialize the PCU packet with 0x00s. </p>
+<hr  />
+ <dl class="section author"><dt>Author</dt><dd>bensh </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-12-04</dd></dl>
+<hr  />
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pcuPacket</td><td>: pointer to the PCU packet.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>none</dd></dl>
+<hr  />
+ 
+<p class="definition">Definition at line <a class="el" href="task_pcu_8c_source.html#l00052">52</a> of file <a class="el" href="task_pcu_8c_source.html">taskPcu.c</a>.</p>
+
 </div>
 </div>
-<a id="a026a1da64f46c3276584c2f08d0a600b" name="a026a1da64f46c3276584c2f08d0a600b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a026a1da64f46c3276584c2f08d0a600b">&#9670;&#160;</a></span>USCI_A2_ISR()</h2>
+<a id="abbf01de8938a69b07ce321d6c45f4005" name="abbf01de8938a69b07ce321d6c45f4005"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbf01de8938a69b07ce321d6c45f4005">&#9670;&#160;</a></span>USCI_A2_ISR()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void USCI_A2_ISR </td>
+          <td class="memname">__interrupt void USCI_A2_ISR </td>
           <td>(</td>
           <td class="paramtype">void&#160;</td>
           <td class="paramname"></td><td>)</td>
@@ -181,13 +215,23 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Interrupt Service Routine for handling UART communication via USCI_A2. </p>
+<hr  />
+<dl class="section author"><dt>Author</dt><dd>bensh </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-12-04</dd></dl>
+<hr  />
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000036">Todo:</a></b></dt><dd>Complete the implementation and documentation of the ISR.</dd></dl>
+<hr  />
+ 
+<p class="definition">Definition at line <a class="el" href="task_pcu_8c_source.html#l00188">188</a> of file <a class="el" href="task_pcu_8c_source.html">taskPcu.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="task_pcu_8c_a026a1da64f46c3276584c2f08d0a600b_cgraph.png" border="0" usemap="#atask_pcu_8c_a026a1da64f46c3276584c2f08d0a600b_cgraph" alt=""/></div>
-<map name="atask_pcu_8c_a026a1da64f46c3276584c2f08d0a600b_cgraph" id="atask_pcu_8c_a026a1da64f46c3276584c2f08d0a600b_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,108,32"/>
-<area shape="rect" href="task_check_8c.html#a8b076e0d59cf3b9974109b872a1a4e12" title=" " alt="" coords="156,5,293,32"/>
+<div class="center"><img src="task_pcu_8c_abbf01de8938a69b07ce321d6c45f4005_cgraph.png" border="0" usemap="#atask_pcu_8c_abbf01de8938a69b07ce321d6c45f4005_cgraph" alt=""/></div>
+<map name="atask_pcu_8c_abbf01de8938a69b07ce321d6c45f4005_cgraph" id="atask_pcu_8c_abbf01de8938a69b07ce321d6c45f4005_cgraph">
+<area shape="rect" title="Interrupt Service Routine for handling UART communication via USCI_A2." alt="" coords="5,5,108,32"/>
+<area shape="rect" href="task_check_8c.html#ab043f48978765b20780225a0ef79e973" title="Calculate the checksum of a packet." alt="" coords="156,5,293,32"/>
 <area shape="poly" title=" " alt="" coords="108,16,140,16,140,21,108,21"/>
 </map>
 </div>
@@ -207,6 +251,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="task_pcu_8c_source.html#l00025">25</a> of file <a class="el" href="task_pcu_8c_source.html">taskPcu.c</a>.</p>
+
 </div>
 </div>
 <a id="a3cc50a2016fb3be3206eb295cbd2e005" name="a3cc50a2016fb3be3206eb295cbd2e005"></a>
@@ -220,6 +266,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="task_pcu_8c_source.html#l00037">37</a> of file <a class="el" href="task_pcu_8c_source.html">taskPcu.c</a>.</p>
 
 </div>
 </div>
@@ -235,6 +283,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="task_pcu_8c_source.html#l00028">28</a> of file <a class="el" href="task_pcu_8c_source.html">taskPcu.c</a>.</p>
+
 </div>
 </div>
 <a id="a597e1f6f5b8d74505cbb229cdb7e3c81" name="a597e1f6f5b8d74505cbb229cdb7e3c81"></a>
@@ -248,6 +298,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="task_pcu_8c_source.html#l00034">34</a> of file <a class="el" href="task_pcu_8c_source.html">taskPcu.c</a>.</p>
 
 </div>
 </div>
@@ -263,6 +315,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="task_pcu_8c_source.html#l00030">30</a> of file <a class="el" href="task_pcu_8c_source.html">taskPcu.c</a>.</p>
+
 </div>
 </div>
 <a id="a301e7d81610d3d9d16247f3bd1701c66" name="a301e7d81610d3d9d16247f3bd1701c66"></a>
@@ -276,6 +330,8 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="task_pcu_8c_source.html#l00032">32</a> of file <a class="el" href="task_pcu_8c_source.html">taskPcu.c</a>.</p>
 
 </div>
 </div>

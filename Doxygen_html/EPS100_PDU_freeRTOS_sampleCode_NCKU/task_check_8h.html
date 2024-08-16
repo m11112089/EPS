@@ -97,49 +97,59 @@ $(document).ready(function(){initNavTree('task_check_8h.html',''); initResizable
 
 <div class="header">
   <div class="summary">
-<a href="#nested-classes">Classes</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
 <a href="#enum-members">Enumerations</a> &#124;
 <a href="#func-members">Functions</a> &#124;
 <a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">taskCheck.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;<a class="el" href="msp430__i2c_8h_source.html">msp430_i2c.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="msp430__uart_8h_source.html">msp430_uart.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="global_8h_source.html">source/global.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="send_telecmd_8h_source.html">source/sendTelecmd.h</a>&gt;</code><br />
+
+<p>This file contains the routines to handle the UART communication and command execution.  
+<a href="#details">More...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="msp430__i2c_8h_source.html">liscoDriver/msp430_i2c.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="msp430__uart_8h_source.html">liscoDriver/msp430_uart.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="global_8h_source.html">source/global.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="send_telecmd_8h_source.html">source/sendTelecmd.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for taskCheck.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="task_check_8h__incl.png" border="0" usemap="#asource_2task_check_8h" alt=""/></div>
 <map name="asource_2task_check_8h" id="asource_2task_check_8h">
-<area shape="rect" title=" " alt="" coords="39,5,177,32"/>
-<area shape="rect" href="msp430__i2c_8h.html" title="This file contains functions of controlling the i2c interface in msp430fr5994." alt="" coords="101,80,203,107"/>
-<area shape="poly" title=" " alt="" coords="118,31,139,65,134,68,113,34"/>
-<area shape="rect" href="msp430__uart_8h.html" title="Tihs file contains functions of controlling the UART interface in msp430fr5994." alt="" coords="72,155,179,181"/>
-<area shape="poly" title=" " alt="" coords="104,33,92,67,90,86,92,106,109,141,104,143,87,107,84,86,87,66,99,32"/>
-<area shape="rect" href="global_8h.html" title=" " alt="" coords="151,229,260,256"/>
-<area shape="poly" title=" " alt="" coords="142,30,176,49,192,62,205,79,217,113,219,150,210,214,205,214,214,150,212,114,200,81,188,66,173,53,140,35"/>
-<area shape="rect" href="send_telecmd_8h.html" title=" " alt="" coords="5,304,115,331"/>
-<area shape="poly" title=" " alt="" coords="95,34,62,86,47,120,35,155,25,205,29,255,40,289,35,291,24,257,19,205,29,154,42,118,58,83,91,31"/>
-<area shape="poly" title=" " alt="" coords="150,108,138,141,133,139,145,106"/>
-<area shape="poly" title=" " alt="" coords="164,106,179,127,193,154,202,185,206,214,201,215,197,186,188,156,175,130,160,109"/>
-<area shape="poly" title=" " alt="" coords="141,180,182,217,179,221,137,184"/>
-<area shape="poly" title=" " alt="" coords="214,228,227,200,236,162,237,120,233,100,224,81,203,58,175,41,177,36,206,54,229,79,238,98,242,120,241,162,232,201,219,230"/>
-<area shape="poly" title=" " alt="" coords="174,259,93,299,91,294,172,254"/>
-<area shape="poly" title=" " alt="" coords="61,304,48,256,43,205,53,154,75,94,99,45,103,47,80,96,59,155,49,205,53,256,66,303"/>
-<area shape="poly" title=" " alt="" coords="54,304,47,276,42,237,44,194,58,153,77,129,103,112,106,116,81,133,62,156,50,195,48,237,52,275,59,303"/>
-<area shape="poly" title=" " alt="" coords="63,302,111,195,116,197,68,305"/>
-<area shape="poly" title=" " alt="" coords="91,301,172,261,175,266,94,306"/>
+<area shape="rect" title="This file contains the routines to handle the UART communication and command execution." alt="" coords="21,5,158,32"/>
+<area shape="rect" href="msp430__i2c_8h.html" title="This file contains functions of controlling the i2c interface in msp430fr5994." alt="" coords="76,80,206,123"/>
+<area shape="poly" title=" " alt="" coords="100,31,122,66,118,69,95,34"/>
+<area shape="rect" href="msp430__uart_8h.html" title="Tihs file contains functions of controlling the UART interface in msp430fr5994." alt="" coords="62,171,170,197"/>
+<area shape="poly" title=" " alt="" coords="84,33,67,74,63,98,67,122,77,141,92,159,88,162,73,144,61,124,58,98,62,72,79,31"/>
+<area shape="rect" href="global_8h.html" title="This file contains the global settings, variables, and function of the PDU firmware." alt="" coords="141,245,251,272"/>
+<area shape="poly" title=" " alt="" coords="139,30,177,48,195,62,209,79,218,97,223,118,223,159,214,199,204,232,199,230,209,198,217,159,217,118,213,99,204,81,191,66,175,53,137,35"/>
+<area shape="rect" href="send_telecmd_8h.html" title="This file contains functions of the UART debug utility." alt="" coords="5,320,115,347"/>
+<area shape="poly" title=" " alt="" coords="74,34,58,55,45,81,31,125,25,161,24,245,24,272,37,306,32,308,19,272,19,245,20,161,26,124,40,79,53,53,69,31"/>
+<area shape="poly" title=" " alt="" coords="137,124,127,156,122,155,132,122"/>
+<area shape="poly" title=" " alt="" coords="158,122,184,170,192,200,197,230,191,230,187,202,179,172,154,124"/>
+<area shape="poly" title=" " alt="" coords="132,196,173,233,169,237,128,200"/>
+<area shape="poly" title=" " alt="" coords="206,244,223,213,238,170,242,124,238,102,228,82,204,56,171,39,174,35,207,52,233,78,243,100,247,124,243,172,228,215,211,246"/>
+<area shape="poly" title=" " alt="" coords="167,275,91,314,88,310,164,270"/>
+<area shape="poly" title=" " alt="" coords="59,321,43,272,43,245,44,161,50,124,64,79,81,45,86,47,69,81,55,125,49,161,48,245,48,272,64,319"/>
+<area shape="poly" title=" " alt="" coords="53,320,44,292,37,253,37,211,41,190,48,169,64,147,85,129,88,133,68,151,53,172,46,191,42,211,43,253,49,291,58,319"/>
+<area shape="poly" title=" " alt="" coords="62,319,103,211,108,213,67,320"/>
+<area shape="poly" title=" " alt="" coords="90,317,165,278,168,282,92,322"/>
 </map>
 </div>
 </div>
 <p><a href="task_check_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
-Classes</h2></td></tr>
+Data Structures</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcmd_packet__t.html">cmdPacket_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define the structure of a command packet.  <a href="structcmd_packet__t.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:a530eabb044d5237f5da836984435c31d"><td class="memItemLeft" align="right" valign="top">typedef enum <a class="el" href="msp430__uart_8h.html#ad02054bf217d55685ba6cac441fd2a78">UART_RESULT</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_check_8h.html#a530eabb044d5237f5da836984435c31d">uart_result_t</a></td></tr>
+<tr class="separator:a530eabb044d5237f5da836984435c31d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -147,6 +157,7 @@ Enumerations</h2></td></tr>
 , <a class="el" href="task_check_8h.html#a7a7d2461ddf432415a4ce753cd7ab331aea623d9ff2b32cea11452ad97355963a">DATA_BYTE</a> = 2
 , <a class="el" href="task_check_8h.html#a7a7d2461ddf432415a4ce753cd7ab331ac8074f9547f93dae8d8661174273b5ed">CHECKSUM_BYTE</a> = 3
  }</td></tr>
+<tr class="memdesc:a7a7d2461ddf432415a4ce753cd7ab331"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enumerate the components of a packet.  <a href="task_check_8h.html#a7a7d2461ddf432415a4ce753cd7ab331">More...</a><br /></td></tr>
 <tr class="separator:a7a7d2461ddf432415a4ce753cd7ab331"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4b155ff6b20fbc05bee9b7d131723254"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_check_8h.html#a4b155ff6b20fbc05bee9b7d131723254">cmdList_t</a> { <br />
 &#160;&#160;<a class="el" href="task_check_8h.html#a4b155ff6b20fbc05bee9b7d131723254a2162dbe0c3006e6b1cd197686f3677c3">SW_RST</a> = 0xA1
@@ -170,24 +181,29 @@ Enumerations</h2></td></tr>
 , <a class="el" href="task_check_8h.html#a4b155ff6b20fbc05bee9b7d131723254a4598faec313ea33707c28e418afdda9c">GET_EPS_VERSION</a> = 0xE3
 <br />
  }</td></tr>
+<tr class="memdesc:a4b155ff6b20fbc05bee9b7d131723254"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enumerate the command list.  <a href="task_check_8h.html#a4b155ff6b20fbc05bee9b7d131723254">More...</a><br /></td></tr>
 <tr class="separator:a4b155ff6b20fbc05bee9b7d131723254"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a04efe6a8b2972f1390f53bcead5bff21"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_check_8h.html#a04efe6a8b2972f1390f53bcead5bff21">checksumModeList_t</a> { <a class="el" href="task_check_8h.html#a04efe6a8b2972f1390f53bcead5bff21aec7512bd69209763051ebf3b3e56ca22">XOR_MODE</a>
 , <a class="el" href="task_check_8h.html#a04efe6a8b2972f1390f53bcead5bff21a05ecd5ac732d3e4547225e66e7926619">SUM_MODE</a>
 , <a class="el" href="task_check_8h.html#a04efe6a8b2972f1390f53bcead5bff21addaebbd50b37b5234a944bb5271ae33c">CRC_MODE</a>
  }</td></tr>
+<tr class="memdesc:a04efe6a8b2972f1390f53bcead5bff21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enumerate the possible checksum modes.  <a href="task_check_8h.html#a04efe6a8b2972f1390f53bcead5bff21">More...</a><br /></td></tr>
 <tr class="separator:a04efe6a8b2972f1390f53bcead5bff21"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a3e7be9a90bb1fd0eb48a1c6b210204d5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_check_8h.html#a3e7be9a90bb1fd0eb48a1c6b210204d5">exeCmd</a> (uint8_t opCode)</td></tr>
 <tr class="separator:a3e7be9a90bb1fd0eb48a1c6b210204d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8b076e0d59cf3b9974109b872a1a4e12"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_check_8h.html#a8b076e0d59cf3b9974109b872a1a4e12">checksumOperation</a> (uint8_t checksumData, uint8_t <a class="el" href="task_check_8c.html#a96f44d20f1dbf1c8785a7bc99a46164c">byte</a>, uint8_t checksumMode)</td></tr>
-<tr class="separator:a8b076e0d59cf3b9974109b872a1a4e12"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab043f48978765b20780225a0ef79e973"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_check_8h.html#ab043f48978765b20780225a0ef79e973">checksumOperation</a> (uint8_t checksumData, uint8_t <a class="el" href="task_check_8c.html#a96f44d20f1dbf1c8785a7bc99a46164c">byte</a>, <a class="el" href="task_check_8h.html#a04efe6a8b2972f1390f53bcead5bff21">checksumModeList_t</a> checksumMode)</td></tr>
+<tr class="memdesc:ab043f48978765b20780225a0ef79e973"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculate the checksum of a packet.  <br /></td></tr>
+<tr class="separator:ab043f48978765b20780225a0ef79e973"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad641c9d70c6b3cb18451f45e3415cad2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_check_8h.html#ad641c9d70c6b3cb18451f45e3415cad2">cmdUartChecker</a> (<a class="el" href="structcmd_packet__t.html">cmdPacket_t</a> *cmdPacket, uint8_t <a class="el" href="task_check_8c.html#a96f44d20f1dbf1c8785a7bc99a46164c">byte</a>)</td></tr>
 <tr class="separator:ad641c9d70c6b3cb18451f45e3415cad2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2a2e84109988dbdb557deb976dbc3195"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_check_8h.html#a2a2e84109988dbdb557deb976dbc3195">cmdUartGetByte</a> (uint8_t *<a class="el" href="task_check_8c.html#a96f44d20f1dbf1c8785a7bc99a46164c">byte</a>)</td></tr>
-<tr class="separator:a2a2e84109988dbdb557deb976dbc3195"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a65da99c338402129119f2efd972482fc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="msp430__uart_8h.html#a530eabb044d5237f5da836984435c31d">uart_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_check_8h.html#a65da99c338402129119f2efd972482fc">cmdUartGetByte</a> (uint8_t *<a class="el" href="task_check_8c.html#a96f44d20f1dbf1c8785a7bc99a46164c">byte</a>)</td></tr>
+<tr class="memdesc:a65da99c338402129119f2efd972482fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check the UART queue receive data or not.  <br /></td></tr>
+<tr class="separator:a65da99c338402129119f2efd972482fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8aafb22e17a0bae31825c33c99e9de2a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_check_8h.html#a8aafb22e17a0bae31825c33c99e9de2a">taskCmdCheck</a> (void *pvParameters)</td></tr>
+<tr class="memdesc:a8aafb22e17a0bae31825c33c99e9de2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check the UART communication and execute the command.  <br /></td></tr>
 <tr class="separator:a8aafb22e17a0bae31825c33c99e9de2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
@@ -205,6 +221,34 @@ Variables</h2></td></tr>
 <tr class="memitem:a276dc46913eab48b8086b9e3f2c17e14"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structcmd_packet__t.html">cmdPacket_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_check_8h.html#a276dc46913eab48b8086b9e3f2c17e14">packetBuffer</a></td></tr>
 <tr class="separator:a276dc46913eab48b8086b9e3f2c17e14"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>This file contains the routines to handle the UART communication and command execution. </p>
+<hr  />
+<dl class="section author"><dt>Author</dt><dd>bensh / Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024-08-16 (Created: 2023-10-18) </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>0.1</dd></dl>
+<hr  />
+ <dl class="section copyright"><dt>Copyright</dt><dd>Copyright (c) 2024 Liscotech. All rights reserved. <hr  />
+ </dd></dl>
+
+<p class="definition">Definition in file <a class="el" href="task_check_8h_source.html">taskCheck.h</a>.</p>
+</div><h2 class="groupheader">Typedef Documentation</h2>
+<a id="a530eabb044d5237f5da836984435c31d" name="a530eabb044d5237f5da836984435c31d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a530eabb044d5237f5da836984435c31d">&#9670;&#160;</a></span>uart_result_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="msp430__uart_8h.html#ad02054bf217d55685ba6cac441fd2a78">UART_RESULT</a> <a class="el" href="msp430__uart_8h.html#a530eabb044d5237f5da836984435c31d">uart_result_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="task_check_8h_source.html#l00031">31</a> of file <a class="el" href="task_check_8h_source.html">taskCheck.h</a>.</p>
+
+</div>
+</div>
 <h2 class="groupheader">Enumeration Type Documentation</h2>
 <a id="a7a7d2461ddf432415a4ce753cd7ab331" name="a7a7d2461ddf432415a4ce753cd7ab331"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7a7d2461ddf432415a4ce753cd7ab331">&#9670;&#160;</a></span>byteControl_t</h2>
@@ -217,11 +261,19 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<table class="fieldtable">
+
+<p>Enumerate the components of a packet. </p>
+<hr  />
+<p>This enumeration specifies the components of a packet, including the length, data, and checksum. </p><dl class="section author"><dt>Author</dt><dd>bensh </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-10-18</dd></dl>
+<hr  />
+ <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a7a7d2461ddf432415a4ce753cd7ab331a1bed909472c791ef399b34d739b1d7e3" name="a7a7d2461ddf432415a4ce753cd7ab331a1bed909472c791ef399b34d739b1d7e3"></a>LENGTH_BYTE&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a7a7d2461ddf432415a4ce753cd7ab331aea623d9ff2b32cea11452ad97355963a" name="a7a7d2461ddf432415a4ce753cd7ab331aea623d9ff2b32cea11452ad97355963a"></a>DATA_BYTE&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a7a7d2461ddf432415a4ce753cd7ab331ac8074f9547f93dae8d8661174273b5ed" name="a7a7d2461ddf432415a4ce753cd7ab331ac8074f9547f93dae8d8661174273b5ed"></a>CHECKSUM_BYTE&#160;</td><td class="fielddoc"></td></tr>
 </table>
+
+<p class="definition">Definition at line <a class="el" href="task_check_8h_source.html#l00044">44</a> of file <a class="el" href="task_check_8h_source.html">taskCheck.h</a>.</p>
 
 </div>
 </div>
@@ -236,11 +288,22 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<table class="fieldtable">
+
+<p>Enumerate the possible checksum modes. </p>
+<hr  />
+ <dl class="section author"><dt>Author</dt><dd>bensh </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-10-18</dd></dl>
+<hr  />
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000030">Todo:</a></b></dt><dd>Seems not be implemented.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Is the other checksum modes in the plan?</dd></dl>
+<hr  />
+ <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a04efe6a8b2972f1390f53bcead5bff21aec7512bd69209763051ebf3b3e56ca22" name="a04efe6a8b2972f1390f53bcead5bff21aec7512bd69209763051ebf3b3e56ca22"></a>XOR_MODE&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a04efe6a8b2972f1390f53bcead5bff21a05ecd5ac732d3e4547225e66e7926619" name="a04efe6a8b2972f1390f53bcead5bff21a05ecd5ac732d3e4547225e66e7926619"></a>SUM_MODE&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a04efe6a8b2972f1390f53bcead5bff21addaebbd50b37b5234a944bb5271ae33c" name="a04efe6a8b2972f1390f53bcead5bff21addaebbd50b37b5234a944bb5271ae33c"></a>CRC_MODE&#160;</td><td class="fielddoc"></td></tr>
 </table>
+
+<p class="definition">Definition at line <a class="el" href="task_check_8h_source.html#l00094">94</a> of file <a class="el" href="task_check_8h_source.html">taskCheck.h</a>.</p>
 
 </div>
 </div>
@@ -255,7 +318,13 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<table class="fieldtable">
+
+<p>Enumerate the command list. </p>
+<hr  />
+<p>This enumeration specifies the available commands that can be executed by the EPS. </p><dl class="section author"><dt>Author</dt><dd>bensh </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-10-18</dd></dl>
+<hr  />
+ <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a4b155ff6b20fbc05bee9b7d131723254a2162dbe0c3006e6b1cd197686f3677c3" name="a4b155ff6b20fbc05bee9b7d131723254a2162dbe0c3006e6b1cd197686f3677c3"></a>SW_RST&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a4b155ff6b20fbc05bee9b7d131723254a0725ae3e62d39d76b93a9f9045bfbbcd" name="a4b155ff6b20fbc05bee9b7d131723254a0725ae3e62d39d76b93a9f9045bfbbcd"></a>HW_RST&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a4b155ff6b20fbc05bee9b7d131723254a10d72bf1ec9ce8ac0de427ec3f5e3253" name="a4b155ff6b20fbc05bee9b7d131723254a10d72bf1ec9ce8ac0de427ec3f5e3253"></a>CLEAR_HK&#160;</td><td class="fielddoc"></td></tr>
@@ -274,11 +343,13 @@ Variables</h2></td></tr>
 <tr><td class="fieldname"><a id="a4b155ff6b20fbc05bee9b7d131723254a4598faec313ea33707c28e418afdda9c" name="a4b155ff6b20fbc05bee9b7d131723254a4598faec313ea33707c28e418afdda9c"></a>GET_EPS_VERSION&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
+<p class="definition">Definition at line <a class="el" href="task_check_8h_source.html#l00061">61</a> of file <a class="el" href="task_check_8h_source.html">taskCheck.h</a>.</p>
+
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="a8b076e0d59cf3b9974109b872a1a4e12" name="a8b076e0d59cf3b9974109b872a1a4e12"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8b076e0d59cf3b9974109b872a1a4e12">&#9670;&#160;</a></span>checksumOperation()</h2>
+<a id="ab043f48978765b20780225a0ef79e973" name="ab043f48978765b20780225a0ef79e973"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab043f48978765b20780225a0ef79e973">&#9670;&#160;</a></span>checksumOperation()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -298,7 +369,7 @@ Variables</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramtype"><a class="el" href="task_check_8h.html#a04efe6a8b2972f1390f53bcead5bff21">checksumModeList_t</a>&#160;</td>
           <td class="paramname"><em>checksumMode</em>&#160;</td>
         </tr>
         <tr>
@@ -308,19 +379,38 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Calculate the checksum of a packet. </p>
+<hr  />
+<p>This function calculates the checksum of a packet based on the given data and the checksum mode. The checksum mode can be XOR, SUM, or CRC. The function returns the checksum of the packet. </p><dl class="section author"><dt>Author</dt><dd>Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-10-18</dd></dl>
+<hr  />
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">checksumData</td><td>: current checksum of the packet. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">byte</td><td>: byte to be added to the checksum. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">checksumMode</td><td>: mode of the checksum.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>checksum of the packet.</dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000031">Todo:</a></b></dt><dd>Implement the other checksum calculations (SUM and CRC).</dd></dl>
+<hr  />
+ 
+<p class="definition">Definition at line <a class="el" href="task_check_8c_source.html#l00114">114</a> of file <a class="el" href="task_check_8c_source.html">taskCheck.c</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="task_check_8h_a8b076e0d59cf3b9974109b872a1a4e12_icgraph.png" border="0" usemap="#atask_check_8h_a8b076e0d59cf3b9974109b872a1a4e12_icgraph" alt=""/></div>
-<map name="atask_check_8h_a8b076e0d59cf3b9974109b872a1a4e12_icgraph" id="atask_check_8h_a8b076e0d59cf3b9974109b872a1a4e12_icgraph">
-<area shape="rect" title=" " alt="" coords="330,56,467,83"/>
+<div class="center"><img src="task_check_8h_ab043f48978765b20780225a0ef79e973_icgraph.png" border="0" usemap="#atask_check_8h_ab043f48978765b20780225a0ef79e973_icgraph" alt=""/></div>
+<map name="atask_check_8h_ab043f48978765b20780225a0ef79e973_icgraph" id="atask_check_8h_ab043f48978765b20780225a0ef79e973_icgraph">
+<area shape="rect" title="Calculate the checksum of a packet." alt="" coords="330,56,467,83"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="164,5,282,32"/>
 <area shape="poly" title=" " alt="" coords="334,54,271,35,273,30,336,48"/>
-<area shape="rect" href="task_bmu_8c.html#a098779423feaafecef0cb899bee0ff9a" title=" " alt="" coords="172,56,274,83"/>
+<area shape="rect" href="task_bmu_8c.html#abfb9cd451ecd8be1dd4cd8404ab18d62" title="Interrupt Service Routine for handling UART communication via USCI_A1." alt="" coords="172,56,274,83"/>
 <area shape="poly" title=" " alt="" coords="314,72,274,72,274,67,314,67"/>
-<area shape="rect" href="task_pcu_8c.html#a026a1da64f46c3276584c2f08d0a600b" title=" " alt="" coords="172,107,274,133"/>
+<area shape="rect" href="task_pcu_8c.html#abbf01de8938a69b07ce321d6c45f4005" title="Interrupt Service Routine for handling UART communication via USCI_A2." alt="" coords="172,107,274,133"/>
 <area shape="poly" title=" " alt="" coords="336,90,273,109,271,104,334,85"/>
-<area shape="rect" href="task_check_8c.html#a8aafb22e17a0bae31825c33c99e9de2a" title=" " alt="" coords="5,5,116,32"/>
+<area shape="rect" href="task_check_8c.html#a8aafb22e17a0bae31825c33c99e9de2a" title="Check the UART communication and execute the command." alt="" coords="5,5,116,32"/>
 <area shape="poly" title=" " alt="" coords="148,21,116,21,116,16,148,16"/>
 </map>
 </div>
@@ -352,13 +442,15 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="task_check_8c_source.html#l00139">139</a> of file <a class="el" href="task_check_8c_source.html">taskCheck.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="task_check_8h_ad641c9d70c6b3cb18451f45e3415cad2_cgraph.png" border="0" usemap="#atask_check_8h_ad641c9d70c6b3cb18451f45e3415cad2_cgraph" alt=""/></div>
 <map name="atask_check_8h_ad641c9d70c6b3cb18451f45e3415cad2_cgraph" id="atask_check_8h_ad641c9d70c6b3cb18451f45e3415cad2_cgraph">
 <area shape="rect" title=" " alt="" coords="5,31,124,57"/>
-<area shape="rect" href="task_check_8c.html#a8b076e0d59cf3b9974109b872a1a4e12" title=" " alt="" coords="172,5,309,32"/>
+<area shape="rect" href="task_check_8c.html#ab043f48978765b20780225a0ef79e973" title="Calculate the checksum of a packet." alt="" coords="172,5,309,32"/>
 <area shape="poly" title=" " alt="" coords="124,33,156,28,156,33,124,38"/>
 <area shape="rect" href="task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="206,56,275,83"/>
 <area shape="poly" title=" " alt="" coords="124,50,191,60,190,65,124,55"/>
@@ -374,21 +466,21 @@ Here is the caller graph for this function:</div>
 <div class="center"><img src="task_check_8h_ad641c9d70c6b3cb18451f45e3415cad2_icgraph.png" border="0" usemap="#atask_check_8h_ad641c9d70c6b3cb18451f45e3415cad2_icgraph" alt=""/></div>
 <map name="atask_check_8h_ad641c9d70c6b3cb18451f45e3415cad2_icgraph" id="atask_check_8h_ad641c9d70c6b3cb18451f45e3415cad2_icgraph">
 <area shape="rect" title=" " alt="" coords="164,5,282,32"/>
-<area shape="rect" href="task_check_8c.html#a8aafb22e17a0bae31825c33c99e9de2a" title=" " alt="" coords="5,5,116,32"/>
+<area shape="rect" href="task_check_8c.html#a8aafb22e17a0bae31825c33c99e9de2a" title="Check the UART communication and execute the command." alt="" coords="5,5,116,32"/>
 <area shape="poly" title=" " alt="" coords="148,21,116,21,116,16,148,16"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="a2a2e84109988dbdb557deb976dbc3195" name="a2a2e84109988dbdb557deb976dbc3195"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2a2e84109988dbdb557deb976dbc3195">&#9670;&#160;</a></span>cmdUartGetByte()</h2>
+<a id="a65da99c338402129119f2efd972482fc" name="a65da99c338402129119f2efd972482fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65da99c338402129119f2efd972482fc">&#9670;&#160;</a></span>cmdUartGetByte()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int cmdUartGetByte </td>
+          <td class="memname"><a class="el" href="msp430__uart_8h.html#a530eabb044d5237f5da836984435c31d">uart_result_t</a> cmdUartGetByte </td>
           <td>(</td>
           <td class="paramtype">uint8_t *&#160;</td>
           <td class="paramname"><em>byte</em></td><td>)</td>
@@ -396,12 +488,28 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Check the UART queue receive data or not. </p>
+<hr  />
+ <dl class="section author"><dt>Author</dt><dd>bensh </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-10-18</dd></dl>
+<hr  />
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">byte</td><td>: pointer to the byte to be received.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>SUCCESS on success; otherwise, FAIL. (uart_result_t)</dd></dl>
+<hr  />
+ 
+<p class="definition">Definition at line <a class="el" href="task_check_8c_source.html#l00130">130</a> of file <a class="el" href="task_check_8c_source.html">taskCheck.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="task_check_8h_a2a2e84109988dbdb557deb976dbc3195_cgraph.png" border="0" usemap="#atask_check_8h_a2a2e84109988dbdb557deb976dbc3195_cgraph" alt=""/></div>
-<map name="atask_check_8h_a2a2e84109988dbdb557deb976dbc3195_cgraph" id="atask_check_8h_a2a2e84109988dbdb557deb976dbc3195_cgraph">
-<area shape="rect" title=" " alt="" coords="5,56,124,83"/>
+<div class="center"><img src="task_check_8h_a65da99c338402129119f2efd972482fc_cgraph.png" border="0" usemap="#atask_check_8h_a65da99c338402129119f2efd972482fc_cgraph" alt=""/></div>
+<map name="atask_check_8h_a65da99c338402129119f2efd972482fc_cgraph" id="atask_check_8h_a65da99c338402129119f2efd972482fc_cgraph">
+<area shape="rect" title="Check the UART queue receive data or not." alt="" coords="5,56,124,83"/>
 <area shape="rect" href="queue_8c.html#ad0a166f3b1219a5e37e31f8090d4800d" title=" " alt="" coords="172,56,283,83"/>
 <area shape="poly" title=" " alt="" coords="124,67,156,67,156,72,124,72"/>
 <area shape="rect" href="tasks_8c.html#a91fbc7c4b65e32fae51b7d43ebdcb131" title=" " alt="" coords="331,5,527,32"/>
@@ -415,10 +523,10 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="task_check_8h_a2a2e84109988dbdb557deb976dbc3195_icgraph.png" border="0" usemap="#atask_check_8h_a2a2e84109988dbdb557deb976dbc3195_icgraph" alt=""/></div>
-<map name="atask_check_8h_a2a2e84109988dbdb557deb976dbc3195_icgraph" id="atask_check_8h_a2a2e84109988dbdb557deb976dbc3195_icgraph">
-<area shape="rect" title=" " alt="" coords="164,5,282,32"/>
-<area shape="rect" href="task_check_8c.html#a8aafb22e17a0bae31825c33c99e9de2a" title=" " alt="" coords="5,5,116,32"/>
+<div class="center"><img src="task_check_8h_a65da99c338402129119f2efd972482fc_icgraph.png" border="0" usemap="#atask_check_8h_a65da99c338402129119f2efd972482fc_icgraph" alt=""/></div>
+<map name="atask_check_8h_a65da99c338402129119f2efd972482fc_icgraph" id="atask_check_8h_a65da99c338402129119f2efd972482fc_icgraph">
+<area shape="rect" title="Check the UART queue receive data or not." alt="" coords="164,5,282,32"/>
+<area shape="rect" href="task_check_8c.html#a8aafb22e17a0bae31825c33c99e9de2a" title="Check the UART communication and execute the command." alt="" coords="5,5,116,32"/>
 <area shape="poly" title=" " alt="" coords="148,21,116,21,116,16,148,16"/>
 </map>
 </div>
@@ -440,6 +548,8 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="task_check_8c_source.html#l00042">42</a> of file <a class="el" href="task_check_8c_source.html">taskCheck.c</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -448,7 +558,7 @@ Here is the caller graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="330,5,399,32"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="164,5,282,32"/>
 <area shape="poly" title=" " alt="" coords="315,21,283,21,283,16,315,16"/>
-<area shape="rect" href="task_check_8c.html#a8aafb22e17a0bae31825c33c99e9de2a" title=" " alt="" coords="5,5,116,32"/>
+<area shape="rect" href="task_check_8c.html#a8aafb22e17a0bae31825c33c99e9de2a" title="Check the UART communication and execute the command." alt="" coords="5,5,116,32"/>
 <area shape="poly" title=" " alt="" coords="148,21,116,21,116,16,148,16"/>
 </map>
 </div>
@@ -470,15 +580,24 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Check the UART communication and execute the command. </p>
+<hr  />
+<dl class="section author"><dt>Author</dt><dd>Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-10-18</dd></dl>
+<hr  />
+<hr  />
+ 
+<p class="definition">Definition at line <a class="el" href="task_check_8c_source.html#l00193">193</a> of file <a class="el" href="task_check_8c_source.html">taskCheck.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="task_check_8h_a8aafb22e17a0bae31825c33c99e9de2a_cgraph.png" border="0" usemap="#atask_check_8h_a8aafb22e17a0bae31825c33c99e9de2a_cgraph" alt=""/></div>
 <map name="atask_check_8h_a8aafb22e17a0bae31825c33c99e9de2a_cgraph" id="atask_check_8h_a8aafb22e17a0bae31825c33c99e9de2a_cgraph">
-<area shape="rect" title=" " alt="" coords="5,81,116,108"/>
+<area shape="rect" title="Check the UART communication and execute the command." alt="" coords="5,81,116,108"/>
 <area shape="rect" href="task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="164,5,282,32"/>
 <area shape="poly" title=" " alt="" coords="88,78,163,42,174,36,176,41,165,46,90,83"/>
-<area shape="rect" href="task_check_8c.html#a2a2e84109988dbdb557deb976dbc3195" title=" " alt="" coords="164,56,282,83"/>
+<area shape="rect" href="task_check_8c.html#a65da99c338402129119f2efd972482fc" title="Check the UART queue receive data or not." alt="" coords="164,56,282,83"/>
 <area shape="poly" title=" " alt="" coords="115,83,148,78,148,84,116,89"/>
 <area shape="rect" href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="179,107,266,133"/>
 <area shape="poly" title=" " alt="" coords="116,101,164,108,163,113,115,106"/>
@@ -510,6 +629,8 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="task_check_8c_source.html#l00026">26</a> of file <a class="el" href="task_check_8c_source.html">taskCheck.c</a>.</p>
+
 </div>
 </div>
 <a id="abe0fa58efe8f9fbb8e2a47cb17312a46" name="abe0fa58efe8f9fbb8e2a47cb17312a46"></a>
@@ -531,6 +652,8 @@ Here is the call graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="task_check_8c_source.html#l00029">29</a> of file <a class="el" href="task_check_8c_source.html">taskCheck.c</a>.</p>
 
 </div>
 </div>
@@ -554,6 +677,8 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="task_check_8c_source.html#l00035">35</a> of file <a class="el" href="task_check_8c_source.html">taskCheck.c</a>.</p>
+
 </div>
 </div>
 <a id="a4d4febf6615cf1d80781a06f3b7d6ab6" name="a4d4febf6615cf1d80781a06f3b7d6ab6"></a>
@@ -575,6 +700,8 @@ Here is the call graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="task_check_8c_source.html#l00031">31</a> of file <a class="el" href="task_check_8c_source.html">taskCheck.c</a>.</p>
 
 </div>
 </div>
@@ -598,6 +725,8 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="task_check_8c_source.html#l00033">33</a> of file <a class="el" href="task_check_8c_source.html">taskCheck.c</a>.</p>
+
 </div>
 </div>
 <a id="a276dc46913eab48b8086b9e3f2c17e14" name="a276dc46913eab48b8086b9e3f2c17e14"></a>
@@ -619,6 +748,8 @@ Here is the call graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="task_check_8c_source.html#l00038">38</a> of file <a class="el" href="task_check_8c_source.html">taskCheck.c</a>.</p>
 
 </div>
 </div>

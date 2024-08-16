@@ -1,7 +1,7 @@
 var adc_8c =
 [
-    [ "adc128Read", "adc_8c.html#a04f4afd6dca645b31051c17b8f30ea97", null ],
-    [ "adc12Read", "adc_8c.html#ab932747bd306717ad20cf391af889dd6", null ],
+    [ "adc128Read", "adc_8c.html#a4f14728a9337b2f9c2cd11d1ea9d70f8", null ],
+    [ "adc12Read", "adc_8c.html#afe86c7bcab57da473736167952013852", null ],
     [ "adcToMiliAmperes", "adc_8c.html#ab4a6c7799830cb9763f101001c304050", null ],
     [ "adcToMiliVolts", "adc_8c.html#a46316e12affef863ef53fdd52ffb66c5", null ],
     [ "adcToMiliVolts_12bits_RT", "adc_8c.html#a8a106d2efd847401226fde84918550ec", null ],

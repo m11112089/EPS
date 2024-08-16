@@ -1,9 +1,10 @@
 <map id="getConfigData" name="getConfigData">
 <area shape="rect" id="Node000001" title=" " alt="" coords="5,31,108,57"/>
-<area shape="rect" id="Node000002" href="$send_telecmd_8c.html#a926988ed11c4c5bd284a94c8d5b31332" title=" " alt="" coords="161,5,238,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,32,145,25,146,31,109,38"/>
-<area shape="rect" id="Node000004" href="$task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="156,56,243,83"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="109,50,141,56,140,62,108,56"/>
-<area shape="rect" id="Node000003" href="$msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec" title="Transmit an array through the target UART interface." alt="" coords="291,5,411,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="238,16,275,16,275,21,238,21"/>
+<area shape="rect" id="Node000002" href="$send_telecmd_8c.html#a2abf582bfe6f4b4914772a106203dfb8" title="Send command or data package. It includes error detection computation." alt="" coords="156,5,232,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,32,140,26,141,31,108,37"/>
+<area shape="rect" id="Node000004" href="$task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="448,31,536,57"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="108,41,433,41,433,47,108,47"/>
+<area shape="rect" id="Node000003" href="$msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="280,5,400,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="233,16,264,16,264,21,233,21"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="401,26,433,32,433,37,400,31"/>
 </map>

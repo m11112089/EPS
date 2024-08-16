@@ -1,12 +1,12 @@
 <map id="getAllAdcData" name="getAllAdcData">
 <area shape="rect" id="Node000001" title="Reads all ADC measurements." alt="" coords="5,31,110,57"/>
-<area shape="rect" id="Node000002" href="$adc_8c.html#a04f4afd6dca645b31051c17b8f30ea97" title=" " alt="" coords="158,5,251,32"/>
+<area shape="rect" id="Node000002" href="$adc_8c.html#a4f14728a9337b2f9c2cd11d1ea9d70f8" title=" " alt="" coords="158,5,251,32"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,32,142,27,143,32,111,38"/>
-<area shape="rect" id="Node000011" href="$adc_8c.html#ab932747bd306717ad20cf391af889dd6" title="Read ADC measured values from adc12." alt="" coords="161,56,248,83"/>
+<area shape="rect" id="Node000011" href="$adc_8c.html#afe86c7bcab57da473736167952013852" title="Read ADC measured values from adc12." alt="" coords="161,56,248,83"/>
 <area shape="poly" id="edge4_Node000001_Node000011" title=" " alt="" coords="111,50,146,57,145,62,110,56"/>
-<area shape="rect" id="Node000003" href="$adc_8c.html#ab4a6c7799830cb9763f101001c304050" title=" " alt="" coords="299,5,427,32"/>
+<area shape="rect" id="Node000003" href="$adc_8c.html#ab4a6c7799830cb9763f101001c304050" title="Convert the ADC value to current (mA)." alt="" coords="299,5,427,32"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="251,16,283,16,283,21,251,21"/>
-<area shape="rect" id="Node000004" href="$adc_8c.html#a46316e12affef863ef53fdd52ffb66c5" title=" " alt="" coords="310,56,416,83"/>
+<area shape="rect" id="Node000004" href="$adc_8c.html#a46316e12affef863ef53fdd52ffb66c5" title="Convert the ADC value to voltage (mV)." alt="" coords="310,56,416,83"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="250,30,305,48,304,53,248,35"/>
 <area shape="poly" id="edge5_Node000011_Node000003" title=" " alt="" coords="247,53,304,35,305,40,249,58"/>
 <area shape="poly" id="edge6_Node000011_Node000004" title=" " alt="" coords="248,67,295,67,295,72,248,72"/>

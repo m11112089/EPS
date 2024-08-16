@@ -35,7 +35,7 @@ var send_telecmd_8h =
     [ "resetCmd", "send_telecmd_8h.html#a6ce5374aa990fb06f97805b80a21d4aa", null ],
     [ "restoreConfig", "send_telecmd_8h.html#ae8367a5839c98538ad0a25f3520acd07", null ],
     [ "sendAnalogHkData", "send_telecmd_8h.html#aef9c10adf34b02cd2f646fe916daa70b", null ],
-    [ "sendData", "send_telecmd_8h.html#ac819a233c9ceb6599e47eac4899b8a36", null ],
+    [ "sendData", "send_telecmd_8h.html#a1efc4d4052736d07087ccce26b1714c9", null ],
     [ "setAllOutputCmd", "send_telecmd_8h.html#a6e66be0ce29dfc81edf1da78bb3f601d", null ],
     [ "setChargingConfig", "send_telecmd_8h.html#a3f0dce2edf19831645a79d335520fec2", null ],
     [ "setHeaterCmd", "send_telecmd_8h.html#a6f78237486ae9076b0b60da50dae2e60", null ],

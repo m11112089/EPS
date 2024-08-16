@@ -1,0 +1,9 @@
+<map id="I2C_Master_WriteReg" name="I2C_Master_WriteReg">
+<area shape="rect" id="Node000001" title="Write a value to the target register of the slave device via i2c." alt="" coords="355,5,504,32"/>
+<area shape="rect" id="Node000002" href="$adc128_8c.html#a43964d5288428381caea33b8edb69876" title="Initialize adc128 devices." alt="" coords="227,5,307,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="340,21,308,21,308,16,340,16"/>
+<area shape="rect" id="Node000003" href="$sys_setup_8c.html#a0a77f0bddc608c6858a96a323fcebdaa" title="Start up the system." alt="" coords="103,5,179,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="211,21,180,21,180,16,211,16"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,55,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="87,21,55,21,55,16,87,16"/>
+</map>

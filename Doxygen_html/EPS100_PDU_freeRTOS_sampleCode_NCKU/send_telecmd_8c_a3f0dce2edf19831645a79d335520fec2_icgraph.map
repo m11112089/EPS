@@ -2,10 +2,10 @@
 <area shape="rect" id="Node000001" title=" " alt="" coords="402,31,528,57"/>
 <area shape="rect" id="Node000002" href="$task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="228,5,298,32"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="387,37,297,26,298,20,387,32"/>
-<area shape="rect" id="Node000005" href="$task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title=" " alt="" coords="172,56,354,83"/>
+<area shape="rect" id="Node000005" href="$task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title="Execute the corresponding operations when receiving the data." alt="" coords="172,56,354,83"/>
 <area shape="poly" id="edge3_Node000001_Node000005" title=" " alt="" coords="387,56,355,61,354,55,386,51"/>
 <area shape="rect" id="Node000003" href="$task_check_8c.html#ad641c9d70c6b3cb18451f45e3415cad2" title=" " alt="" coords="5,5,124,32"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="213,21,124,21,124,16,213,16"/>
-<area shape="rect" id="Node000006" href="$task_parse_8c.html#a06586a7fd6be240931b3251e6dedc1d4" title=" " alt="" coords="35,56,94,83"/>
-<area shape="poly" id="edge4_Node000005_Node000006" title=" " alt="" coords="156,72,94,72,94,67,156,67"/>
+<area shape="rect" id="Node000006" href="$task_parse_8c.html#aab9f165ccc847bba272c323992b054a2" title="Parse the command from the I2C master device and execute the corresponding command." alt="" coords="24,56,105,83"/>
+<area shape="poly" id="edge4_Node000005_Node000006" title=" " alt="" coords="156,72,105,72,105,67,156,67"/>
 </map>

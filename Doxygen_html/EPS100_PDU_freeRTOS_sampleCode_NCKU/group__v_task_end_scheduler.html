@@ -100,7 +100,7 @@ $(document).ready(function(){initNavTree('group__v_task_end_scheduler.html','');
 </div><!--header-->
 <div class="contents">
 <p>task. h </p><div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="tasks_8c.html#aeadc53d3d0d0ea3a6c7702a9eacbf452">vTaskEndScheduler</a>( <span class="keywordtype">void</span> );</div>
-<div class="ttc" id="atasks_8c_html_aeadc53d3d0d0ea3a6c7702a9eacbf452"><div class="ttname"><a href="tasks_8c.html#aeadc53d3d0d0ea3a6c7702a9eacbf452">vTaskEndScheduler</a></div><div class="ttdeci">void vTaskEndScheduler(void)</div><div class="ttdef"><b>Definition</b> tasks.c:2078</div></div>
+<div class="ttc" id="atasks_8c_html_aeadc53d3d0d0ea3a6c7702a9eacbf452"><div class="ttname"><a href="tasks_8c.html#aeadc53d3d0d0ea3a6c7702a9eacbf452">vTaskEndScheduler</a></div><div class="ttdeci">void vTaskEndScheduler(void)</div><div class="ttdef"><b>Definition</b> <a href="tasks_8c_source.html#l02078">tasks.c:2078</a></div></div>
 </div><!-- fragment --><p>NOTE: At the time of writing only the x86 real mode port, which runs on a PC in place of DOS, implements this function.</p>
 <p>Stops the real time kernel tick. All created tasks will be automatically deleted and multitasking (either preemptive or cooperative) will stop. Execution then resumes from the point where vTaskStartScheduler () was called, as if vTaskStartScheduler () had just returned.</p>
 <p>See the demo application file main. c in the demo/PC directory for an example that uses vTaskEndScheduler ().</p>
@@ -130,8 +130,8 @@ $(document).ready(function(){initNavTree('group__v_task_end_scheduler.html','');
 <div class="line">  <span class="comment">// vTaskEndScheduler ().  When we get here we are back to single task</span></div>
 <div class="line">  <span class="comment">// execution.</span></div>
 <div class="line">}</div>
-<div class="ttc" id="atask_8h_html_a94ed0b9b3b4e8ccc859c322f18583e67"><div class="ttname"><a href="task_8h.html#a94ed0b9b3b4e8ccc859c322f18583e67">tskIDLE_PRIORITY</a></div><div class="ttdeci">#define tskIDLE_PRIORITY</div><div class="ttdef"><b>Definition</b> task.h:186</div></div>
-<div class="ttc" id="atasks_8c_html_a598661cdd2a6af95a077245d11e3d142"><div class="ttname"><a href="tasks_8c.html#a598661cdd2a6af95a077245d11e3d142">vTaskStartScheduler</a></div><div class="ttdeci">void vTaskStartScheduler(void)</div><div class="ttdef"><b>Definition</b> tasks.c:1953</div></div>
+<div class="ttc" id="atask_8h_html_a94ed0b9b3b4e8ccc859c322f18583e67"><div class="ttname"><a href="task_8h.html#a94ed0b9b3b4e8ccc859c322f18583e67">tskIDLE_PRIORITY</a></div><div class="ttdeci">#define tskIDLE_PRIORITY</div><div class="ttdef"><b>Definition</b> <a href="task_8h_source.html#l00186">task.h:186</a></div></div>
+<div class="ttc" id="atasks_8c_html_a598661cdd2a6af95a077245d11e3d142"><div class="ttname"><a href="tasks_8c.html#a598661cdd2a6af95a077245d11e3d142">vTaskStartScheduler</a></div><div class="ttdeci">void vTaskStartScheduler(void)</div><div class="ttdef"><b>Definition</b> <a href="tasks_8c_source.html#l01953">tasks.c:1953</a></div></div>
 </div><!-- fragment --> </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

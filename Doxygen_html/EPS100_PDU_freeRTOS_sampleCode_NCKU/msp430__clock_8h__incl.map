@@ -1,6 +1,6 @@
 <map id="liscoDriver/msp430_clock.h" name="liscoDriver/msp430_clock.h">
 <area shape="rect" id="Node000001" title="This file contains functions of mantaining the clock in msp430fr5994." alt="" coords="70,5,200,48"/>
-<area shape="rect" id="Node000002" href="$global_8h.html" title=" " alt="" coords="80,96,190,123"/>
+<area shape="rect" id="Node000002" href="$global_8h.html" title="This file contains the global settings, variables, and function of the PDU firmware." alt="" coords="80,96,190,123"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="138,49,138,80,132,80,132,49"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="5,171,81,197"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="121,125,72,163,69,159,117,121"/>

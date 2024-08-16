@@ -19,5 +19,6 @@ var searchData=
   ['spz_5fcurrent_5flsb_16',['spz_current_Lsb',['../structanalog_hk_data__t.html#a3edec03f69e61e7702d2fa81d8771cb4',1,'analogHkData_t']]],
   ['spz_5fcurrent_5fmsb_17',['spz_current_Msb',['../structanalog_hk_data__t.html#aee8e97be7d039cd66109a4b1f3ff2069',1,'analogHkData_t']]],
   ['spz_5fvoltage_5flsb_18',['spz_voltage_Lsb',['../structanalog_hk_data__t.html#a4c7528239e3aa244ef0d47f7ce1fbf33',1,'analogHkData_t']]],
-  ['spz_5fvoltage_5fmsb_19',['spz_voltage_Msb',['../structanalog_hk_data__t.html#a04f7ebe43de30c4ea00bdb6845630d2c',1,'analogHkData_t']]]
+  ['spz_5fvoltage_5fmsb_19',['spz_voltage_Msb',['../structanalog_hk_data__t.html#a04f7ebe43de30c4ea00bdb6845630d2c',1,'analogHkData_t']]],
+  ['startadc_20',['startADC',['../adc128_8c.html#a251f9f5b09cb1514b1ebe898f4669e0d',1,'adc128.c']]]
 ];

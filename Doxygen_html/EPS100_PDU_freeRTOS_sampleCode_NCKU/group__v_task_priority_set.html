@@ -100,8 +100,8 @@ $(document).ready(function(){initNavTree('group__v_task_priority_set.html',''); 
 </div><!--header-->
 <div class="contents">
 <p>task. h </p><div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="task_8h.html#a1ee31be76e326e0644dbd6ac40a787b6">vTaskPrioritySet</a>( <a class="code hl_struct" href="structtsk_task_control_block.html">TaskHandle_t</a> xTask, <a class="code hl_typedef" href="portmacro_8h.html#a8e88a5e44a5243b3d1c29af17fd6b5bd">UBaseType_t</a> uxNewPriority );</div>
-<div class="ttc" id="aportmacro_8h_html_a8e88a5e44a5243b3d1c29af17fd6b5bd"><div class="ttname"><a href="portmacro_8h.html#a8e88a5e44a5243b3d1c29af17fd6b5bd">UBaseType_t</a></div><div class="ttdeci">unsigned short UBaseType_t</div><div class="ttdef"><b>Definition</b> portmacro.h:63</div></div>
-<div class="ttc" id="astructtsk_task_control_block_html"><div class="ttname"><a href="structtsk_task_control_block.html">tskTaskControlBlock</a></div><div class="ttdef"><b>Definition</b> tasks.c:255</div></div>
+<div class="ttc" id="aportmacro_8h_html_a8e88a5e44a5243b3d1c29af17fd6b5bd"><div class="ttname"><a href="portmacro_8h.html#a8e88a5e44a5243b3d1c29af17fd6b5bd">UBaseType_t</a></div><div class="ttdeci">unsigned short UBaseType_t</div><div class="ttdef"><b>Definition</b> <a href="portmacro_8h_source.html#l00063">portmacro.h:63</a></div></div>
+<div class="ttc" id="astructtsk_task_control_block_html"><div class="ttname"><a href="structtsk_task_control_block.html">tskTaskControlBlock</a></div><div class="ttdef"><b>Definition</b> <a href="tasks_8c_source.html#l00254">tasks.c:255</a></div></div>
 <div class="ttc" id="atask_8h_html_a1ee31be76e326e0644dbd6ac40a787b6"><div class="ttname"><a href="task_8h.html#a1ee31be76e326e0644dbd6ac40a787b6">vTaskPrioritySet</a></div><div class="ttdeci">void vTaskPrioritySet(TaskHandle_t xTask, UBaseType_t uxNewPriority) PRIVILEGED_FUNCTION</div></div>
 </div><!-- fragment --><p>INCLUDE_vTaskPrioritySet must be defined as 1 for this function to be available. See the configuration section for more information.</p>
 <p>Set the priority of any task.</p>
@@ -130,7 +130,7 @@ $(document).ready(function(){initNavTree('group__v_task_priority_set.html',''); 
 <div class="line">  <span class="comment">// Use a NULL handle to raise our priority to the same value.</span></div>
 <div class="line">  <a class="code hl_function" href="task_8h.html#a1ee31be76e326e0644dbd6ac40a787b6">vTaskPrioritySet</a>( NULL, <a class="code hl_define" href="task_8h.html#a94ed0b9b3b4e8ccc859c322f18583e67">tskIDLE_PRIORITY</a> + 1 );</div>
 <div class="line">}</div>
-<div class="ttc" id="atask_8h_html_a94ed0b9b3b4e8ccc859c322f18583e67"><div class="ttname"><a href="task_8h.html#a94ed0b9b3b4e8ccc859c322f18583e67">tskIDLE_PRIORITY</a></div><div class="ttdeci">#define tskIDLE_PRIORITY</div><div class="ttdef"><b>Definition</b> task.h:186</div></div>
+<div class="ttc" id="atask_8h_html_a94ed0b9b3b4e8ccc859c322f18583e67"><div class="ttname"><a href="task_8h.html#a94ed0b9b3b4e8ccc859c322f18583e67">tskIDLE_PRIORITY</a></div><div class="ttdeci">#define tskIDLE_PRIORITY</div><div class="ttdef"><b>Definition</b> <a href="task_8h_source.html#l00186">task.h:186</a></div></div>
 </div><!-- fragment --> </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

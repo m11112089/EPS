@@ -97,39 +97,42 @@ $(document).ready(function(){initNavTree('task_bmu_8h.html',''); initResizable()
 
 <div class="header">
   <div class="summary">
-<a href="#nested-classes">Classes</a> &#124;
+<a href="#nested-classes">Data Structures</a> &#124;
 <a href="#func-members">Functions</a> &#124;
 <a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">taskBmu.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;<a class="el" href="msp430__uart_8h_source.html">msp430_uart.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="global_8h_source.html">global.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="send_telecmd_8h_source.html">sendTelecmd.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="task_check_8h_source.html">taskCheck.h</a>&gt;</code><br />
+
+<p>This file contains the management of the interrupt service routine (ISR) for the PDU-BMU UART communication.  
+<a href="#details">More...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="msp430__uart_8h_source.html">liscoDriver/msp430_uart.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="global_8h_source.html">source/global.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="send_telecmd_8h_source.html">source/sendTelecmd.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="task_check_8h_source.html">source/taskCheck.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for taskBmu.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="task_bmu_8h__incl.png" border="0" usemap="#asource_2task_bmu_8h" alt=""/></div>
 <map name="asource_2task_bmu_8h" id="asource_2task_bmu_8h">
-<area shape="rect" title=" " alt="" coords="58,5,186,32"/>
-<area shape="rect" href="msp430__uart_8h.html" title="Tihs file contains functions of controlling the UART interface in msp430fr5994." alt="" coords="115,80,222,107"/>
-<area shape="poly" title=" " alt="" coords="132,31,155,66,150,68,128,34"/>
-<area shape="rect" href="global_8h.html" title=" " alt="" coords="22,155,131,181"/>
-<area shape="poly" title=" " alt="" coords="121,33,106,81,88,141,82,139,101,79,116,32"/>
-<area shape="rect" href="send_telecmd_8h.html" title=" " alt="" coords="85,229,194,256"/>
-<area shape="poly" title=" " alt="" coords="170,30,207,49,223,62,236,79,244,98,244,119,239,139,229,158,201,193,171,221,167,217,197,190,224,155,234,137,239,118,239,99,232,81,219,66,204,53,168,35"/>
-<area shape="rect" href="task_check_8h.html" title=" " alt="" coords="40,304,135,331"/>
-<area shape="poly" title=" " alt="" coords="108,34,58,83,32,117,13,156,9,174,9,193,21,230,42,264,65,291,61,294,38,267,16,232,4,194,3,174,8,154,27,115,54,80,104,31"/>
-<area shape="poly" title=" " alt="" coords="154,109,106,147,103,143,151,105"/>
-<area shape="poly" title=" " alt="" coords="83,180,113,217,109,220,79,184"/>
-<area shape="poly" title=" " alt="" coords="69,182,63,216,63,256,71,289,66,290,58,256,58,215,64,181"/>
-<area shape="poly" title=" " alt="" coords="139,228,161,121,166,122,145,229"/>
-<area shape="poly" title=" " alt="" coords="134,231,103,194,107,191,138,227"/>
-<area shape="poly" title=" " alt="" coords="125,258,99,292,95,289,121,255"/>
-<area shape="poly" title=" " alt="" coords="134,302,173,284,190,271,204,255,211,238,214,221,210,185,198,150,183,121,188,119,203,148,216,184,219,221,216,240,208,257,194,275,176,289,136,307"/>
-<area shape="poly" title=" " alt="" coords="90,304,82,256,81,197,86,197,87,256,95,303"/>
-<area shape="poly" title=" " alt="" coords="101,302,128,268,132,271,105,305"/>
+<area shape="rect" title="This file contains the management of the interrupt service routine (ISR) for the PDU&#45;BMU UART communi..." alt="" coords="61,5,188,32"/>
+<area shape="rect" href="msp430__uart_8h.html" title="Tihs file contains functions of controlling the UART interface in msp430fr5994." alt="" coords="111,80,241,123"/>
+<area shape="poly" title=" " alt="" coords="135,31,157,66,153,69,130,34"/>
+<area shape="rect" href="global_8h.html" title="This file contains the global settings, variables, and function of the PDU firmware." alt="" coords="22,171,131,197"/>
+<area shape="poly" title=" " alt="" coords="121,34,101,81,83,156,78,155,96,79,116,32"/>
+<area shape="rect" href="send_telecmd_8h.html" title="This file contains functions of the UART debug utility." alt="" coords="86,245,195,272"/>
+<area shape="poly" title=" " alt="" coords="186,30,224,48,242,62,256,79,265,101,265,124,258,146,245,168,210,207,173,238,170,234,206,204,241,165,253,144,260,123,260,102,251,81,238,66,222,53,183,35"/>
+<area shape="rect" href="task_check_8h.html" title="This file contains the routines to handle the UART communication and command execution." alt="" coords="20,320,157,347"/>
+<area shape="poly" title=" " alt="" coords="112,34,60,90,32,128,12,172,8,190,9,209,22,246,43,280,66,307,62,310,39,283,17,249,4,210,3,190,7,170,28,126,56,86,108,30"/>
+<area shape="poly" title=" " alt="" coords="152,125,105,163,102,159,149,121"/>
+<area shape="poly" title=" " alt="" coords="82,196,113,233,109,236,78,200"/>
+<area shape="poly" title=" " alt="" coords="69,198,63,232,64,272,72,305,67,306,59,272,58,231,64,197"/>
+<area shape="poly" title=" " alt="" coords="141,244,166,137,171,138,146,245"/>
+<area shape="poly" title=" " alt="" coords="134,247,103,210,107,207,138,243"/>
+<area shape="poly" title=" " alt="" coords="126,274,100,308,96,305,122,271"/>
+<area shape="poly" title=" " alt="" coords="139,317,176,299,192,286,205,271,212,255,216,238,215,203,206,168,193,138,198,136,211,166,220,202,221,239,217,257,209,273,196,290,179,304,141,322"/>
+<area shape="poly" title=" " alt="" coords="91,320,83,272,81,213,86,213,88,272,96,319"/>
+<area shape="poly" title=" " alt="" coords="102,318,128,284,133,287,106,321"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -137,8 +140,8 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="task_bmu_8h__dep__incl.png" border="0" usemap="#asource_2task_bmu_8hdep" alt=""/></div>
 <map name="asource_2task_bmu_8hdep" id="asource_2task_bmu_8hdep">
-<area shape="rect" title=" " alt="" coords="5,5,133,32"/>
-<area shape="rect" href="task_bmu_8c.html" title=" " alt="" coords="5,80,133,107"/>
+<area shape="rect" title="This file contains the management of the interrupt service routine (ISR) for the PDU&#45;BMU UART communi..." alt="" coords="5,5,133,32"/>
+<area shape="rect" href="task_bmu_8c.html" title="This file contains the implementation of the interrupt service routine (ISR) for the PDU&#45;BMU UART com..." alt="" coords="5,80,133,107"/>
 <area shape="poly" title=" " alt="" coords="72,48,72,80,66,80,66,48"/>
 </map>
 </div>
@@ -146,13 +149,15 @@ This graph shows which files directly or indirectly include this file:</div>
 <p><a href="task_bmu_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
-Classes</h2></td></tr>
+Data Structures</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structbmu_packet__t.html">bmuPacket_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define the structure of a PDU-BMU UART packet.  <a href="structbmu_packet__t.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a5a90f725cd7edefdb45f75ac62c0b920"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_bmu_8h.html#a5a90f725cd7edefdb45f75ac62c0b920">initBmuPacket</a> (<a class="el" href="structbmu_packet__t.html">bmuPacket_t</a> *bmuPacket)</td></tr>
+<tr class="memdesc:a5a90f725cd7edefdb45f75ac62c0b920"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the PCU packet with 0x00s.  <br /></td></tr>
 <tr class="separator:a5a90f725cd7edefdb45f75ac62c0b920"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
@@ -170,7 +175,18 @@ Variables</h2></td></tr>
 <tr class="memitem:a05ff7711b5eb0b08b9bae547b7daa370"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structbmu_packet__t.html">bmuPacket_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task_bmu_8h.html#a05ff7711b5eb0b08b9bae547b7daa370">bmuPacketBuffer</a></td></tr>
 <tr class="separator:a05ff7711b5eb0b08b9bae547b7daa370"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Function Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>This file contains the management of the interrupt service routine (ISR) for the PDU-BMU UART communication. </p>
+<hr  />
+<dl class="section author"><dt>Author</dt><dd>bensh / Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024-08-16 (Created: 2023-12-19) </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>0.1</dd></dl>
+<hr  />
+ <dl class="section copyright"><dt>Copyright</dt><dd>Copyright (c) 2024 Liscotech. All rights reserved. <hr  />
+ </dd></dl>
+
+<p class="definition">Definition in file <a class="el" href="task_bmu_8h_source.html">taskBmu.h</a>.</p>
+</div><h2 class="groupheader">Function Documentation</h2>
 <a id="a5a90f725cd7edefdb45f75ac62c0b920" name="a5a90f725cd7edefdb45f75ac62c0b920"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5a90f725cd7edefdb45f75ac62c0b920">&#9670;&#160;</a></span>initBmuPacket()</h2>
 
@@ -186,6 +202,22 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Initialize the PCU packet with 0x00s. </p>
+<hr  />
+ <dl class="section author"><dt>Author</dt><dd>bensh </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-12-19</dd></dl>
+<hr  />
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pcuPacket</td><td>: pointer to the PCU packet.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>none</dd></dl>
+<hr  />
+ 
+<p class="definition">Definition at line <a class="el" href="task_bmu_8c_source.html#l00038">38</a> of file <a class="el" href="task_bmu_8c_source.html">taskBmu.c</a>.</p>
 
 </div>
 </div>
@@ -210,6 +242,8 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="task_bmu_8c_source.html#l00023">23</a> of file <a class="el" href="task_bmu_8c_source.html">taskBmu.c</a>.</p>
+
 </div>
 </div>
 <a id="a05ff7711b5eb0b08b9bae547b7daa370" name="a05ff7711b5eb0b08b9bae547b7daa370"></a>
@@ -231,6 +265,8 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="task_bmu_8c_source.html#l00035">35</a> of file <a class="el" href="task_bmu_8c_source.html">taskBmu.c</a>.</p>
 
 </div>
 </div>
@@ -254,6 +290,8 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="task_bmu_8c_source.html#l00026">26</a> of file <a class="el" href="task_bmu_8c_source.html">taskBmu.c</a>.</p>
+
 </div>
 </div>
 <a id="a4aa01a171f3f85adcc007ff7317dc762" name="a4aa01a171f3f85adcc007ff7317dc762"></a>
@@ -275,6 +313,8 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="task_bmu_8c_source.html#l00032">32</a> of file <a class="el" href="task_bmu_8c_source.html">taskBmu.c</a>.</p>
 
 </div>
 </div>
@@ -298,6 +338,8 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="task_bmu_8c_source.html#l00028">28</a> of file <a class="el" href="task_bmu_8c_source.html">taskBmu.c</a>.</p>
+
 </div>
 </div>
 <a id="ae278cf086427dc8ae33ddc67902ce655" name="ae278cf086427dc8ae33ddc67902ce655"></a>
@@ -319,6 +361,8 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="task_bmu_8c_source.html#l00030">30</a> of file <a class="el" href="task_bmu_8c_source.html">taskBmu.c</a>.</p>
 
 </div>
 </div>

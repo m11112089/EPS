@@ -1,6 +1,7 @@
 var task_check_8h =
 [
     [ "cmdPacket_t", "structcmd_packet__t.html", "structcmd_packet__t" ],
+    [ "uart_result_t", "task_check_8h.html#a530eabb044d5237f5da836984435c31d", null ],
     [ "byteControl_t", "task_check_8h.html#a7a7d2461ddf432415a4ce753cd7ab331", [
       [ "LENGTH_BYTE", "task_check_8h.html#a7a7d2461ddf432415a4ce753cd7ab331a1bed909472c791ef399b34d739b1d7e3", null ],
       [ "DATA_BYTE", "task_check_8h.html#a7a7d2461ddf432415a4ce753cd7ab331aea623d9ff2b32cea11452ad97355963a", null ],
@@ -29,9 +30,9 @@ var task_check_8h =
       [ "GET_EPS_CONFIG", "task_check_8h.html#a4b155ff6b20fbc05bee9b7d131723254a0de3b7eb33620f06ffc74a5004a371c7", null ],
       [ "GET_EPS_VERSION", "task_check_8h.html#a4b155ff6b20fbc05bee9b7d131723254a4598faec313ea33707c28e418afdda9c", null ]
     ] ],
-    [ "checksumOperation", "task_check_8h.html#a8b076e0d59cf3b9974109b872a1a4e12", null ],
+    [ "checksumOperation", "task_check_8h.html#ab043f48978765b20780225a0ef79e973", null ],
     [ "cmdUartChecker", "task_check_8h.html#ad641c9d70c6b3cb18451f45e3415cad2", null ],
-    [ "cmdUartGetByte", "task_check_8h.html#a2a2e84109988dbdb557deb976dbc3195", null ],
+    [ "cmdUartGetByte", "task_check_8h.html#a65da99c338402129119f2efd972482fc", null ],
     [ "exeCmd", "task_check_8h.html#a3e7be9a90bb1fd0eb48a1c6b210204d5", null ],
     [ "taskCmdCheck", "task_check_8h.html#a8aafb22e17a0bae31825c33c99e9de2a", null ],
     [ "byte", "task_check_8h.html#a96f44d20f1dbf1c8785a7bc99a46164c", null ],

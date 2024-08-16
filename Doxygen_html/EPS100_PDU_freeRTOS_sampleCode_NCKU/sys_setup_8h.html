@@ -101,25 +101,28 @@ $(document).ready(function(){initNavTree('sys_setup_8h.html',''); initResizable(
   <div class="headertitle"><div class="title">sysSetup.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;<a class="el" href="global_8h_source.html">global.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="adc128_8h_source.html">adc128.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="msp430__adc12_8h_source.html">msp430_adc12.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="msp430__clock_8h_source.html">msp430_clock.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="msp430__i2c_8h_source.html">msp430_i2c.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="msp430__uart_8h_source.html">msp430_uart.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="task_soh_8h_source.html">taskSoh.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="pdu_uart_8h_source.html">pduUart.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="pdu_i2c_8h_source.html">pduI2c.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="pdu_power_distribution_control_8h_source.html">pduPowerDistributionControl.h</a>&gt;</code><br />
+
+<p>This file starts up the system and set up the unused pins.  
+<a href="#details">More...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="global_8h_source.html">source/global.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="task_soh_8h_source.html">source/taskSoh.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="pdu_uart_8h_source.html">source/pduUart.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="pdu_i2c_8h_source.html">source/pduI2c.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="pdu_power_distribution_control_8h_source.html">source/pduPowerDistributionControl.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="msp430__adc12_8h_source.html">liscoDriver/msp430_adc12.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="msp430__clock_8h_source.html">liscoDriver/msp430_clock.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="msp430__i2c_8h_source.html">liscoDriver/msp430_i2c.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="msp430__uart_8h_source.html">liscoDriver/msp430_uart.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="adc128_8h_source.html">liscoDriver/adc128/adc128.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="sys_setup_8h__dep__incl.png" border="0" usemap="#asource_2sys_setup_8hdep" alt=""/></div>
 <map name="asource_2sys_setup_8hdep" id="asource_2sys_setup_8hdep">
-<area shape="rect" title=" " alt="" coords="30,5,161,32"/>
+<area shape="rect" title="This file starts up the system and set up the unused pins." alt="" coords="30,5,161,32"/>
 <area shape="rect" href="main_8c.html" title=" " alt="" coords="5,80,66,107"/>
 <area shape="poly" title=" " alt="" coords="78,46,48,81,44,78,73,42"/>
-<area shape="rect" href="sys_setup_8c.html" title=" " alt="" coords="90,80,221,107"/>
+<area shape="rect" href="sys_setup_8c.html" title="This file contains the implementataion of system setup for the further application on MSP430FR5994." alt="" coords="90,80,221,107"/>
 <area shape="poly" title=" " alt="" coords="118,42,147,78,143,81,113,46"/>
 </map>
 </div>
@@ -129,11 +132,24 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a0a77f0bddc608c6858a96a323fcebdaa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sys_setup_8h.html#a0a77f0bddc608c6858a96a323fcebdaa">sysSetup</a> (void)</td></tr>
+<tr class="memdesc:a0a77f0bddc608c6858a96a323fcebdaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start up the system.  <br /></td></tr>
 <tr class="separator:a0a77f0bddc608c6858a96a323fcebdaa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac11fd4b14f7ee415df72d5e727fc01e7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sys_setup_8h.html#ac11fd4b14f7ee415df72d5e727fc01e7">setUnusedPins</a> (void)</td></tr>
+<tr class="memdesc:ac11fd4b14f7ee415df72d5e727fc01e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set all unused gpio pins.  <br /></td></tr>
 <tr class="separator:ac11fd4b14f7ee415df72d5e727fc01e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Function Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>This file starts up the system and set up the unused pins. </p>
+<hr  />
+<p>This file contains functions of starting up the system and setting up the unused pins on MSP430FR5994. </p><dl class="section author"><dt>Author</dt><dd>Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024-08-15 (Created: 2023-10-17) </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>0.1</dd></dl>
+<hr  />
+ <dl class="section copyright"><dt>Copyright</dt><dd>Copyright (c) 2024 Liscotech. All rights reserved. <hr  />
+ </dd></dl>
+
+<p class="definition">Definition in file <a class="el" href="sys_setup_8h_source.html">sysSetup.h</a>.</p>
+</div><h2 class="groupheader">Function Documentation</h2>
 <a id="ac11fd4b14f7ee415df72d5e727fc01e7" name="ac11fd4b14f7ee415df72d5e727fc01e7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac11fd4b14f7ee415df72d5e727fc01e7">&#9670;&#160;</a></span>setUnusedPins()</h2>
 
@@ -149,13 +165,29 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Set all unused gpio pins. </p>
+<hr  />
+ <dl class="section author"><dt>Author</dt><dd>Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-10-17</dd></dl>
+<hr  />
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">none</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000028">Todo:</a></b></dt><dd>Please double check the unused pins and set them to the correct.</dd></dl>
+<hr  />
+ 
+<p class="definition">Definition at line <a class="el" href="sys_setup_8c_source.html#l00105">105</a> of file <a class="el" href="sys_setup_8c_source.html">sysSetup.c</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="sys_setup_8h_ac11fd4b14f7ee415df72d5e727fc01e7_icgraph.png" border="0" usemap="#asys_setup_8h_ac11fd4b14f7ee415df72d5e727fc01e7_icgraph" alt=""/></div>
 <map name="asys_setup_8h_ac11fd4b14f7ee415df72d5e727fc01e7_icgraph" id="asys_setup_8h_ac11fd4b14f7ee415df72d5e727fc01e7_icgraph">
-<area shape="rect" title=" " alt="" coords="227,5,336,32"/>
-<area shape="rect" href="sys_setup_8c.html#a0a77f0bddc608c6858a96a323fcebdaa" title=" " alt="" coords="103,5,179,32"/>
+<area shape="rect" title="Set all unused gpio pins." alt="" coords="227,5,336,32"/>
+<area shape="rect" href="sys_setup_8c.html#a0a77f0bddc608c6858a96a323fcebdaa" title="Start up the system." alt="" coords="103,5,179,32"/>
 <area shape="poly" title=" " alt="" coords="212,21,179,21,179,16,212,16"/>
 <area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,55,32"/>
 <area shape="poly" title=" " alt="" coords="87,21,55,21,55,16,87,16"/>
@@ -179,12 +211,20 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Start up the system. </p>
+<hr  />
+<p>This function will start up the system by stopping the watchdog timer, initializing the clock to 16 MHz, setting up the unused pins, enabling the always-on power outputs, disabling the switchable power outputs, and initializing the SOH packet. The details of each function can be found in the respective files. </p><dl class="section author"><dt>Author</dt><dd>Wayne Lee </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-10-17</dd></dl>
+<hr  />
+ 
+<p class="definition">Definition at line <a class="el" href="sys_setup_8c_source.html#l00022">22</a> of file <a class="el" href="sys_setup_8c_source.html">sysSetup.c</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="sys_setup_8h_a0a77f0bddc608c6858a96a323fcebdaa_icgraph.png" border="0" usemap="#asys_setup_8h_a0a77f0bddc608c6858a96a323fcebdaa_icgraph" alt=""/></div>
 <map name="asys_setup_8h_a0a77f0bddc608c6858a96a323fcebdaa_icgraph" id="asys_setup_8h_a0a77f0bddc608c6858a96a323fcebdaa_icgraph">
-<area shape="rect" title=" " alt="" coords="103,5,179,32"/>
+<area shape="rect" title="Start up the system." alt="" coords="103,5,179,32"/>
 <area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,55,32"/>
 <area shape="poly" title=" " alt="" coords="87,21,55,21,55,16,87,16"/>
 </map>

@@ -1,7 +1,9 @@
 <map id="setSohPeriod" name="setSohPeriod">
 <area shape="rect" id="Node000001" title=" " alt="" coords="5,5,105,32"/>
-<area shape="rect" id="Node000002" href="$send_telecmd_8c.html#a926988ed11c4c5bd284a94c8d5b31332" title=" " alt="" coords="153,5,229,32"/>
+<area shape="rect" id="Node000002" href="$send_telecmd_8c.html#a2abf582bfe6f4b4914772a106203dfb8" title="Send command or data package. It includes error detection computation." alt="" coords="153,5,229,32"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,16,137,16,137,21,105,21"/>
-<area shape="rect" id="Node000003" href="$msp430__uart_8h.html#a9c757c603f33d60c6f362ffe27bbd3ec" title="Transmit an array through the target UART interface." alt="" coords="277,5,397,32"/>
+<area shape="rect" id="Node000003" href="$msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="277,5,397,32"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="230,16,261,16,261,21,230,21"/>
+<area shape="rect" id="Node000004" href="$task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="445,5,533,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="398,16,430,16,430,21,398,21"/>
 </map>

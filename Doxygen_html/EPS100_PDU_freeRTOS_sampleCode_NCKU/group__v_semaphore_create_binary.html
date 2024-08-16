@@ -100,7 +100,7 @@ $(document).ready(function(){initNavTree('group__v_semaphore_create_binary.html'
 </div><!--header-->
 <div class="contents">
 <p>semphr. h </p><div class="fragment"><div class="line">vSemaphoreCreateBinary( <a class="code hl_struct" href="struct_queue_definition.html">SemaphoreHandle_t</a> xSemaphore );</div>
-<div class="ttc" id="astruct_queue_definition_html"><div class="ttname"><a href="struct_queue_definition.html">QueueDefinition</a></div><div class="ttdef"><b>Definition</b> queue.c:101</div></div>
+<div class="ttc" id="astruct_queue_definition_html"><div class="ttname"><a href="struct_queue_definition.html">QueueDefinition</a></div><div class="ttdef"><b>Definition</b> <a href="queue_8c_source.html#l00100">queue.c:101</a></div></div>
 </div><!-- fragment --><p>In many usage scenarios it is faster and more memory efficient to use a direct to task notification in place of a binary semaphore! <a href="https://www.FreeRTOS.org/RTOS-task-notifications.html">https://www.FreeRTOS.org/RTOS-task-notifications.html</a></p>
 <p>This old vSemaphoreCreateBinary() macro is now deprecated in favour of the xSemaphoreCreateBinary() function. Note that binary semaphores created using the vSemaphoreCreateBinary() macro are created in a state such that the first call to 'take' the semaphore would pass, whereas binary semaphores created using xSemaphoreCreateBinary() are created in a state such that the the semaphore must first be 'given' before it can be 'taken'.</p>
 <p><em>Macro</em> that implements a semaphore by using the existing queue mechanism. The queue length is 1 as this is a binary semaphore. The data size is 0 as we don't want to actually store any data - we just want to know if the queue is empty or full.</p>

@@ -100,7 +100,7 @@ $(document).ready(function(){initNavTree('group__v_task_delay.html',''); initRes
 </div><!--header-->
 <div class="contents">
 <p>task. h </p><div class="fragment"><div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3">vTaskDelay</a>( <span class="keyword">const</span> <a class="code hl_typedef" href="portmacro_8h.html#aa69c48c6e902ce54f70886e6573c92a9">TickType_t</a> xTicksToDelay );</div>
-<div class="ttc" id="aportmacro_8h_html_aa69c48c6e902ce54f70886e6573c92a9"><div class="ttname"><a href="portmacro_8h.html#aa69c48c6e902ce54f70886e6573c92a9">TickType_t</a></div><div class="ttdeci">uint32_t TickType_t</div><div class="ttdef"><b>Definition</b> portmacro.h:69</div></div>
+<div class="ttc" id="aportmacro_8h_html_aa69c48c6e902ce54f70886e6573c92a9"><div class="ttname"><a href="portmacro_8h.html#aa69c48c6e902ce54f70886e6573c92a9">TickType_t</a></div><div class="ttdeci">uint32_t TickType_t</div><div class="ttdef"><b>Definition</b> <a href="portmacro_8h_source.html#l00069">portmacro.h:69</a></div></div>
 <div class="ttc" id="atask_8h_html_aa154068cecd7f31446a7a84af44ab1a3"><div class="ttname"><a href="task_8h.html#aa154068cecd7f31446a7a84af44ab1a3">vTaskDelay</a></div><div class="ttdeci">void vTaskDelay(const TickType_t xTicksToDelay) PRIVILEGED_FUNCTION</div></div>
 </div><!-- fragment --><p>Delay a task for a given number of ticks. The actual time that the task remains blocked depends on the tick rate. The constant portTICK_PERIOD_MS can be used to calculate real time from the tick rate - with the resolution of one tick period.</p>
 <p>INCLUDE_vTaskDelay must be defined as 1 for this function to be available. See the configuration section for more information.</p>

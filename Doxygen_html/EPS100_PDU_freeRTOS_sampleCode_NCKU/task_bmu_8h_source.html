@@ -99,68 +99,52 @@ $(document).ready(function(){initNavTree('task_bmu_8h_source.html',''); initResi
   <div class="headertitle"><div class="title">taskBmu.h</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="task_bmu_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> * taskBmu.h</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> *  Created on: Dec 19, 2023</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> *      Author: bensh</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#ifndef SOURCE_TASKBMU_H_</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#define SOURCE_TASKBMU_H_</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">// ****************************************************************************</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">// INCLUDES</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">// ****************************************************************************</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;<a class="code" href="msp430__uart_8h.html">msp430_uart.h</a>&gt;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;<a class="code" href="global_8h.html">global.h</a>&gt;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;<a class="code" href="send_telecmd_8h.html">sendTelecmd.h</a>&gt;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;<a class="code" href="task_check_8h.html">taskCheck.h</a>&gt;</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment">// ****************************************************************************</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">// STRUCTS</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">// ****************************************************************************</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="structbmu_packet__t.html">   22</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structbmu_packet__t.html#af4c9b2d9d6e6f2fa069d4b2d0a4bdde1">   23</a></span>    uint8_t <a class="code hl_variable" href="structbmu_packet__t.html#af4c9b2d9d6e6f2fa069d4b2d0a4bdde1">packetLen</a>;</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="structbmu_packet__t.html#ae1193e6edcdfe3ad730a45d2a56b991e">   24</a></span>    uint8_t data[126];</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="structbmu_packet__t.html#a99b0d2febcc2a3af1669671536d03ef7">   25</a></span>    uint8_t <a class="code hl_variable" href="structbmu_packet__t.html#a99b0d2febcc2a3af1669671536d03ef7">checksum</a>;</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>} <a class="code hl_struct" href="structbmu_packet__t.html">bmuPacket_t</a>;</div>
+<a href="task_bmu_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#ifndef SOURCE_TASKBMU_H_</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#define SOURCE_TASKBMU_H_</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">// List of Includes</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &quot;<a class="code" href="msp430__uart_8h.html">liscoDriver/msp430_uart.h</a>&quot;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#include &quot;<a class="code" href="global_8h.html">source/global.h</a>&quot;</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &quot;<a class="code" href="send_telecmd_8h.html">source/sendTelecmd.h</a>&quot;</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#include &quot;<a class="code" href="task_check_8h.html">source/taskCheck.h</a>&quot;</span></div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">// ****************************************************************************</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">// @brief initializes BMU data packet</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">// @param [bmuPacket] the packet to be sent</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment">// @return none</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment">// ****************************************************************************</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keywordtype">void</span> <a class="code hl_function" href="task_bmu_8h.html#a5a90f725cd7edefdb45f75ac62c0b920">initBmuPacket</a></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>(</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <a class="code hl_struct" href="structbmu_packet__t.html">bmuPacket_t</a>* bmuPacket</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>);</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment">// ****************************************************************************</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment">// EXTERNS</span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment">// ****************************************************************************</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keyword">extern</span> uint8_t <a class="code hl_variable" href="task_bmu_8h.html#a7a0d97cae23f096c0658b21206942de6">bmuByte</a>;</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">extern</span> uint8_t <a class="code hl_variable" href="task_bmu_8h.html#aec34bde0e51825d73ac9efbf66646e6b">bmuUartByteCtrl</a>;</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">extern</span> uint8_t <a class="code hl_variable" href="task_bmu_8h.html#ac7858224faa47b6ef92b39e8a99c073d">bmuUartLenCtrl</a>;</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keyword">extern</span> uint8_t <a class="code hl_variable" href="task_bmu_8h.html#ae278cf086427dc8ae33ddc67902ce655">bmuUartPcktChecksum</a>;</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keyword">extern</span> uint8_t <a class="code hl_variable" href="task_bmu_8h.html#a4aa01a171f3f85adcc007ff7317dc762">bmuUartDataIndex</a>;</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="keyword">extern</span> <a class="code hl_struct" href="structbmu_packet__t.html">bmuPacket_t</a> <a class="code hl_variable" href="task_bmu_8h.html#a05ff7711b5eb0b08b9bae547b7daa370">bmuPacketBuffer</a>;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="preprocessor">#endif </span><span class="comment">/* SOURCE_TASKBMU_H_ */</span><span class="preprocessor"></span></div>
-<div class="ttc" id="aglobal_8h_html"><div class="ttname"><a href="global_8h.html">global.h</a></div></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structbmu_packet__t.html">   37</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structbmu_packet__t.html#af4c9b2d9d6e6f2fa069d4b2d0a4bdde1">   38</a></span>    uint8_t <a class="code hl_variable" href="structbmu_packet__t.html#af4c9b2d9d6e6f2fa069d4b2d0a4bdde1">packetLen</a>;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structbmu_packet__t.html#ae1193e6edcdfe3ad730a45d2a56b991e">   39</a></span>    uint8_t data[126];</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structbmu_packet__t.html#a99b0d2febcc2a3af1669671536d03ef7">   40</a></span>    uint8_t <a class="code hl_variable" href="structbmu_packet__t.html#a99b0d2febcc2a3af1669671536d03ef7">checksum</a>;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>} <a class="code hl_struct" href="structbmu_packet__t.html">bmuPacket_t</a>;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="keywordtype">void</span> <a class="code hl_function" href="task_bmu_8h.html#a5a90f725cd7edefdb45f75ac62c0b920">initBmuPacket</a>(<a class="code hl_struct" href="structbmu_packet__t.html">bmuPacket_t</a>* bmuPacket);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="comment">// List of Variables</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="keyword">extern</span> uint8_t <a class="code hl_variable" href="task_bmu_8h.html#a7a0d97cae23f096c0658b21206942de6">bmuByte</a>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="keyword">extern</span> uint8_t <a class="code hl_variable" href="task_bmu_8h.html#aec34bde0e51825d73ac9efbf66646e6b">bmuUartByteCtrl</a>;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="keyword">extern</span> uint8_t <a class="code hl_variable" href="task_bmu_8h.html#ac7858224faa47b6ef92b39e8a99c073d">bmuUartLenCtrl</a>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="keyword">extern</span> uint8_t <a class="code hl_variable" href="task_bmu_8h.html#ae278cf086427dc8ae33ddc67902ce655">bmuUartPcktChecksum</a>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="keyword">extern</span> uint8_t <a class="code hl_variable" href="task_bmu_8h.html#a4aa01a171f3f85adcc007ff7317dc762">bmuUartDataIndex</a>;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="keyword">extern</span> <a class="code hl_struct" href="structbmu_packet__t.html">bmuPacket_t</a> <a class="code hl_variable" href="task_bmu_8h.html#a05ff7711b5eb0b08b9bae547b7daa370">bmuPacketBuffer</a>;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aglobal_8h_html"><div class="ttname"><a href="global_8h.html">global.h</a></div><div class="ttdoc">This file contains the global settings, variables, and function of the PDU firmware.</div></div>
 <div class="ttc" id="amsp430__uart_8h_html"><div class="ttname"><a href="msp430__uart_8h.html">msp430_uart.h</a></div><div class="ttdoc">Tihs file contains functions of controlling the UART interface in msp430fr5994.</div></div>
-<div class="ttc" id="asend_telecmd_8h_html"><div class="ttname"><a href="send_telecmd_8h.html">sendTelecmd.h</a></div></div>
-<div class="ttc" id="astructbmu_packet__t_html"><div class="ttname"><a href="structbmu_packet__t.html">bmuPacket_t</a></div><div class="ttdef"><b>Definition</b> taskBmu.h:22</div></div>
-<div class="ttc" id="astructbmu_packet__t_html_a99b0d2febcc2a3af1669671536d03ef7"><div class="ttname"><a href="structbmu_packet__t.html#a99b0d2febcc2a3af1669671536d03ef7">bmuPacket_t::checksum</a></div><div class="ttdeci">uint8_t checksum</div><div class="ttdef"><b>Definition</b> taskBmu.h:25</div></div>
-<div class="ttc" id="astructbmu_packet__t_html_af4c9b2d9d6e6f2fa069d4b2d0a4bdde1"><div class="ttname"><a href="structbmu_packet__t.html#af4c9b2d9d6e6f2fa069d4b2d0a4bdde1">bmuPacket_t::packetLen</a></div><div class="ttdeci">uint8_t packetLen</div><div class="ttdef"><b>Definition</b> taskBmu.h:23</div></div>
-<div class="ttc" id="atask_bmu_8h_html_a05ff7711b5eb0b08b9bae547b7daa370"><div class="ttname"><a href="task_bmu_8h.html#a05ff7711b5eb0b08b9bae547b7daa370">bmuPacketBuffer</a></div><div class="ttdeci">bmuPacket_t bmuPacketBuffer</div><div class="ttdef"><b>Definition</b> taskBmu.c:29</div></div>
-<div class="ttc" id="atask_bmu_8h_html_a4aa01a171f3f85adcc007ff7317dc762"><div class="ttname"><a href="task_bmu_8h.html#a4aa01a171f3f85adcc007ff7317dc762">bmuUartDataIndex</a></div><div class="ttdeci">uint8_t bmuUartDataIndex</div><div class="ttdef"><b>Definition</b> taskBmu.c:26</div></div>
-<div class="ttc" id="atask_bmu_8h_html_a5a90f725cd7edefdb45f75ac62c0b920"><div class="ttname"><a href="task_bmu_8h.html#a5a90f725cd7edefdb45f75ac62c0b920">initBmuPacket</a></div><div class="ttdeci">void initBmuPacket(bmuPacket_t *bmuPacket)</div><div class="ttdef"><b>Definition</b> taskBmu.c:34</div></div>
-<div class="ttc" id="atask_bmu_8h_html_a7a0d97cae23f096c0658b21206942de6"><div class="ttname"><a href="task_bmu_8h.html#a7a0d97cae23f096c0658b21206942de6">bmuByte</a></div><div class="ttdeci">uint8_t bmuByte</div><div class="ttdef"><b>Definition</b> taskBmu.c:17</div></div>
-<div class="ttc" id="atask_bmu_8h_html_ac7858224faa47b6ef92b39e8a99c073d"><div class="ttname"><a href="task_bmu_8h.html#ac7858224faa47b6ef92b39e8a99c073d">bmuUartLenCtrl</a></div><div class="ttdeci">uint8_t bmuUartLenCtrl</div><div class="ttdef"><b>Definition</b> taskBmu.c:22</div></div>
-<div class="ttc" id="atask_bmu_8h_html_ae278cf086427dc8ae33ddc67902ce655"><div class="ttname"><a href="task_bmu_8h.html#ae278cf086427dc8ae33ddc67902ce655">bmuUartPcktChecksum</a></div><div class="ttdeci">uint8_t bmuUartPcktChecksum</div><div class="ttdef"><b>Definition</b> taskBmu.c:24</div></div>
-<div class="ttc" id="atask_bmu_8h_html_aec34bde0e51825d73ac9efbf66646e6b"><div class="ttname"><a href="task_bmu_8h.html#aec34bde0e51825d73ac9efbf66646e6b">bmuUartByteCtrl</a></div><div class="ttdeci">uint8_t bmuUartByteCtrl</div><div class="ttdef"><b>Definition</b> taskBmu.c:20</div></div>
-<div class="ttc" id="atask_check_8h_html"><div class="ttname"><a href="task_check_8h.html">taskCheck.h</a></div></div>
+<div class="ttc" id="asend_telecmd_8h_html"><div class="ttname"><a href="send_telecmd_8h.html">sendTelecmd.h</a></div><div class="ttdoc">This file contains functions of the UART debug utility.</div></div>
+<div class="ttc" id="astructbmu_packet__t_html"><div class="ttname"><a href="structbmu_packet__t.html">bmuPacket_t</a></div><div class="ttdoc">Define the structure of a PDU-BMU UART packet.</div><div class="ttdef"><b>Definition</b> <a href="task_bmu_8h_source.html#l00037">taskBmu.h:37</a></div></div>
+<div class="ttc" id="astructbmu_packet__t_html_a99b0d2febcc2a3af1669671536d03ef7"><div class="ttname"><a href="structbmu_packet__t.html#a99b0d2febcc2a3af1669671536d03ef7">bmuPacket_t::checksum</a></div><div class="ttdeci">uint8_t checksum</div><div class="ttdef"><b>Definition</b> <a href="task_bmu_8h_source.html#l00040">taskBmu.h:40</a></div></div>
+<div class="ttc" id="astructbmu_packet__t_html_af4c9b2d9d6e6f2fa069d4b2d0a4bdde1"><div class="ttname"><a href="structbmu_packet__t.html#af4c9b2d9d6e6f2fa069d4b2d0a4bdde1">bmuPacket_t::packetLen</a></div><div class="ttdeci">uint8_t packetLen</div><div class="ttdef"><b>Definition</b> <a href="task_bmu_8h_source.html#l00038">taskBmu.h:38</a></div></div>
+<div class="ttc" id="atask_bmu_8h_html_a05ff7711b5eb0b08b9bae547b7daa370"><div class="ttname"><a href="task_bmu_8h.html#a05ff7711b5eb0b08b9bae547b7daa370">bmuPacketBuffer</a></div><div class="ttdeci">bmuPacket_t bmuPacketBuffer</div><div class="ttdef"><b>Definition</b> <a href="task_bmu_8c_source.html#l00035">taskBmu.c:35</a></div></div>
+<div class="ttc" id="atask_bmu_8h_html_a4aa01a171f3f85adcc007ff7317dc762"><div class="ttname"><a href="task_bmu_8h.html#a4aa01a171f3f85adcc007ff7317dc762">bmuUartDataIndex</a></div><div class="ttdeci">uint8_t bmuUartDataIndex</div><div class="ttdef"><b>Definition</b> <a href="task_bmu_8c_source.html#l00032">taskBmu.c:32</a></div></div>
+<div class="ttc" id="atask_bmu_8h_html_a5a90f725cd7edefdb45f75ac62c0b920"><div class="ttname"><a href="task_bmu_8h.html#a5a90f725cd7edefdb45f75ac62c0b920">initBmuPacket</a></div><div class="ttdeci">void initBmuPacket(bmuPacket_t *bmuPacket)</div><div class="ttdoc">Initialize the PCU packet with 0x00s.</div><div class="ttdef"><b>Definition</b> <a href="task_bmu_8c_source.html#l00038">taskBmu.c:38</a></div></div>
+<div class="ttc" id="atask_bmu_8h_html_a7a0d97cae23f096c0658b21206942de6"><div class="ttname"><a href="task_bmu_8h.html#a7a0d97cae23f096c0658b21206942de6">bmuByte</a></div><div class="ttdeci">uint8_t bmuByte</div><div class="ttdef"><b>Definition</b> <a href="task_bmu_8c_source.html#l00023">taskBmu.c:23</a></div></div>
+<div class="ttc" id="atask_bmu_8h_html_ac7858224faa47b6ef92b39e8a99c073d"><div class="ttname"><a href="task_bmu_8h.html#ac7858224faa47b6ef92b39e8a99c073d">bmuUartLenCtrl</a></div><div class="ttdeci">uint8_t bmuUartLenCtrl</div><div class="ttdef"><b>Definition</b> <a href="task_bmu_8c_source.html#l00028">taskBmu.c:28</a></div></div>
+<div class="ttc" id="atask_bmu_8h_html_ae278cf086427dc8ae33ddc67902ce655"><div class="ttname"><a href="task_bmu_8h.html#ae278cf086427dc8ae33ddc67902ce655">bmuUartPcktChecksum</a></div><div class="ttdeci">uint8_t bmuUartPcktChecksum</div><div class="ttdef"><b>Definition</b> <a href="task_bmu_8c_source.html#l00030">taskBmu.c:30</a></div></div>
+<div class="ttc" id="atask_bmu_8h_html_aec34bde0e51825d73ac9efbf66646e6b"><div class="ttname"><a href="task_bmu_8h.html#aec34bde0e51825d73ac9efbf66646e6b">bmuUartByteCtrl</a></div><div class="ttdeci">uint8_t bmuUartByteCtrl</div><div class="ttdef"><b>Definition</b> <a href="task_bmu_8c_source.html#l00026">taskBmu.c:26</a></div></div>
+<div class="ttc" id="atask_check_8h_html"><div class="ttname"><a href="task_check_8h.html">taskCheck.h</a></div><div class="ttdoc">This file contains the routines to handle the UART communication and command execution.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

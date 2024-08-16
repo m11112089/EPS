@@ -99,40 +99,37 @@ $(document).ready(function(){initNavTree('task_parse_8h_source.html',''); initRe
   <div class="headertitle"><div class="title">taskParse.h</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="task_parse_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> * taskParse.h</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> *  Created on: Apr 2, 2024</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> *      Author: bensh</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#ifndef SOURCE_TASKPARSE_H_</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#define SOURCE_TASKPARSE_H_</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;<a class="code" href="global_8h.html">global.h</a>&gt;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;<a class="code" href="msp430__i2c_8h.html">msp430_i2c.h</a>&gt;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keywordtype">void</span> <a class="code hl_function" href="task_parse_8h.html#aab9f165ccc847bba272c323992b054a2">taskParse</a>(<span class="keywordtype">void</span> *pvParameters);</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>uint8_t <a class="code hl_function" href="task_parse_8h.html#a972a568ade474ebe1bcdb868b488fce5">computeTmChecksum</a></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>(</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>     uint8_t* pcktData,</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>     uint8_t pcktLen</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>);</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keywordtype">void</span> <a class="code hl_function" href="task_parse_8h.html#a0cf2fa13ae4355a7af09d106948794ba">I2C_Slave_ProcessCMD</a>(uint8_t cmd);</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keywordtype">void</span> <a class="code hl_function" href="task_parse_8h.html#af2c6b50d989ccce7bb930d3a3557921c">CopyArray_B1</a>(uint8_t *source, uint8_t *dest, uint8_t count);</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keywordtype">void</span> <a class="code hl_function" href="task_parse_8h.html#a650739419b084032bfc17a8fd81d66a6">I2C_Slave_TransactionDone</a>(uint8_t cmd);</div>
+<a href="task_parse_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#ifndef SOURCE_TASKPARSE_H_</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#define SOURCE_TASKPARSE_H_</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">// List of Includes</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &quot;<a class="code" href="global_8h.html">source/global.h</a>&quot;</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &quot;<a class="code" href="msp430__i2c_8h.html">liscoDriver/msp430_i2c.h</a>&quot;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#endif </span><span class="comment">/* SOURCE_TASKPARSE_H_ */</span><span class="preprocessor"></span></div>
-<div class="ttc" id="aglobal_8h_html"><div class="ttname"><a href="global_8h.html">global.h</a></div></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keywordtype">void</span> <a class="code hl_function" href="task_parse_8h.html#aab9f165ccc847bba272c323992b054a2">taskParse</a>(<span class="keywordtype">void</span> *pvParameters);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>uint8_t <a class="code hl_function" href="task_parse_8h.html#a972a568ade474ebe1bcdb868b488fce5">computeTmChecksum</a>(uint8_t* pcktData, uint8_t pcktLen);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="keywordtype">void</span> <a class="code hl_function" href="task_parse_8h.html#a0cf2fa13ae4355a7af09d106948794ba">I2C_Slave_ProcessCMD</a>(uint8_t cmd);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span><span class="keywordtype">void</span> <a class="code hl_function" href="task_parse_8h.html#af2c6b50d989ccce7bb930d3a3557921c">CopyArray_B1</a>(uint8_t *source, uint8_t *dest, uint8_t count);</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span><span class="keywordtype">void</span> <a class="code hl_function" href="task_parse_8h.html#a650739419b084032bfc17a8fd81d66a6">I2C_Slave_TransactionDone</a>(uint8_t cmd);</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span> </div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> </div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aglobal_8h_html"><div class="ttname"><a href="global_8h.html">global.h</a></div><div class="ttdoc">This file contains the global settings, variables, and function of the PDU firmware.</div></div>
 <div class="ttc" id="amsp430__i2c_8h_html"><div class="ttname"><a href="msp430__i2c_8h.html">msp430_i2c.h</a></div><div class="ttdoc">This file contains functions of controlling the i2c interface in msp430fr5994.</div></div>
-<div class="ttc" id="atask_parse_8h_html_a0cf2fa13ae4355a7af09d106948794ba"><div class="ttname"><a href="task_parse_8h.html#a0cf2fa13ae4355a7af09d106948794ba">I2C_Slave_ProcessCMD</a></div><div class="ttdeci">void I2C_Slave_ProcessCMD(uint8_t cmd)</div><div class="ttdef"><b>Definition</b> taskParse.c:101</div></div>
-<div class="ttc" id="atask_parse_8h_html_a650739419b084032bfc17a8fd81d66a6"><div class="ttname"><a href="task_parse_8h.html#a650739419b084032bfc17a8fd81d66a6">I2C_Slave_TransactionDone</a></div><div class="ttdeci">void I2C_Slave_TransactionDone(uint8_t cmd)</div><div class="ttdef"><b>Definition</b> taskParse.c:260</div></div>
-<div class="ttc" id="atask_parse_8h_html_a972a568ade474ebe1bcdb868b488fce5"><div class="ttname"><a href="task_parse_8h.html#a972a568ade474ebe1bcdb868b488fce5">computeTmChecksum</a></div><div class="ttdeci">uint8_t computeTmChecksum(uint8_t *pcktData, uint8_t pcktLen)</div><div class="ttdef"><b>Definition</b> taskParse.c:37</div></div>
-<div class="ttc" id="atask_parse_8h_html_aab9f165ccc847bba272c323992b054a2"><div class="ttname"><a href="task_parse_8h.html#aab9f165ccc847bba272c323992b054a2">taskParse</a></div><div class="ttdeci">void taskParse(void *pvParameters)</div><div class="ttdef"><b>Definition</b> taskParse.c:55</div></div>
-<div class="ttc" id="atask_parse_8h_html_af2c6b50d989ccce7bb930d3a3557921c"><div class="ttname"><a href="task_parse_8h.html#af2c6b50d989ccce7bb930d3a3557921c">CopyArray_B1</a></div><div class="ttdeci">void CopyArray_B1(uint8_t *source, uint8_t *dest, uint8_t count)</div><div class="ttdef"><b>Definition</b> taskParse.c:248</div></div>
+<div class="ttc" id="atask_parse_8h_html_a0cf2fa13ae4355a7af09d106948794ba"><div class="ttname"><a href="task_parse_8h.html#a0cf2fa13ae4355a7af09d106948794ba">I2C_Slave_ProcessCMD</a></div><div class="ttdeci">void I2C_Slave_ProcessCMD(uint8_t cmd)</div><div class="ttdoc">Process the command received from the I2C master device.</div><div class="ttdef"><b>Definition</b> <a href="task_parse_8c_source.html#l00085">taskParse.c:85</a></div></div>
+<div class="ttc" id="atask_parse_8h_html_a650739419b084032bfc17a8fd81d66a6"><div class="ttname"><a href="task_parse_8h.html#a650739419b084032bfc17a8fd81d66a6">I2C_Slave_TransactionDone</a></div><div class="ttdeci">void I2C_Slave_TransactionDone(uint8_t cmd)</div><div class="ttdoc">Execute the corresponding operations when receiving the data.</div><div class="ttdef"><b>Definition</b> <a href="task_parse_8c_source.html#l00238">taskParse.c:238</a></div></div>
+<div class="ttc" id="atask_parse_8h_html_a972a568ade474ebe1bcdb868b488fce5"><div class="ttname"><a href="task_parse_8h.html#a972a568ade474ebe1bcdb868b488fce5">computeTmChecksum</a></div><div class="ttdeci">uint8_t computeTmChecksum(uint8_t *pcktData, uint8_t pcktLen)</div><div class="ttdoc">Computes the checksum for a given packet of data.</div><div class="ttdef"><b>Definition</b> <a href="task_parse_8c_source.html#l00032">taskParse.c:32</a></div></div>
+<div class="ttc" id="atask_parse_8h_html_aab9f165ccc847bba272c323992b054a2"><div class="ttname"><a href="task_parse_8h.html#aab9f165ccc847bba272c323992b054a2">taskParse</a></div><div class="ttdeci">void taskParse(void *pvParameters)</div><div class="ttdoc">Parse the command from the I2C master device and execute the corresponding command.</div><div class="ttdef"><b>Definition</b> <a href="task_parse_8c_source.html#l00044">taskParse.c:44</a></div></div>
+<div class="ttc" id="atask_parse_8h_html_af2c6b50d989ccce7bb930d3a3557921c"><div class="ttname"><a href="task_parse_8h.html#af2c6b50d989ccce7bb930d3a3557921c">CopyArray_B1</a></div><div class="ttdeci">void CopyArray_B1(uint8_t *source, uint8_t *dest, uint8_t count)</div><div class="ttdoc">Copy the data array from the source (buffer) to the destination.</div><div class="ttdef"><b>Definition</b> <a href="task_parse_8c_source.html#l00229">taskParse.c:229</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

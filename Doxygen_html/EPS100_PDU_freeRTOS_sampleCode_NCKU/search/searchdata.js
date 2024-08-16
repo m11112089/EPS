@@ -11,7 +11,7 @@ var indexSectionsWithContent =
   8: "abcdefghilmnoprstvx",
   9: "abcdefghilmnopqrstuvx",
   10: "ceptuvx",
-  11: "dt"
+  11: "bdit"
 };
 
 var indexSectionNames =
@@ -33,7 +33,7 @@ var indexSectionNames =
 var indexSectionLabels =
 {
   0: "All",
-  1: "Classes",
+  1: "Data Structures",
   2: "Namespaces",
   3: "Files",
   4: "Functions",

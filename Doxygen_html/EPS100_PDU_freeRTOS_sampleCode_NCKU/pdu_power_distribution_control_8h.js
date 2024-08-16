@@ -25,6 +25,6 @@ var pdu_power_distribution_control_8h =
       [ "CN33_12VSW1", "pdu_power_distribution_control_8h.html#ae9536d5986a0afe9e4a7b7bb8152cfb3afefd4ebd4f42b1001879a70385bd6848", null ],
       [ "CN35_12VSW2", "pdu_power_distribution_control_8h.html#ae9536d5986a0afe9e4a7b7bb8152cfb3a404e907ed0cc2ddd12015c5782ac6df7", null ]
     ] ],
-    [ "enableAlwaysonOutput", "pdu_power_distribution_control_8h.html#a14c53a1eb9124766c534a1b35d25e37c", null ],
-    [ "enableSwitchableOutput", "pdu_power_distribution_control_8h.html#a29508febf31ec33833e37ec8394d2af5", null ]
+    [ "enableAlwaysonOutput", "pdu_power_distribution_control_8h.html#ada5be3ed6de61d6286e88e9cf401ff44", null ],
+    [ "enableSwitchableOutput", "pdu_power_distribution_control_8h.html#af6b201cedea46403f2e46a3aec79fecf", null ]
 ];

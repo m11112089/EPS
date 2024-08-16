@@ -1,15 +1,15 @@
 <map id="source/sendTelecmd.c" name="source/sendTelecmd.c">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,158,32"/>
-<area shape="rect" id="Node000002" href="$send_telecmd_8h.html" title=" " alt="" coords="27,80,136,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,33,84,64,79,64,79,33"/>
-<area shape="rect" id="Node000003" href="$global_8h.html" title=" " alt="" coords="30,304,96,331"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="72,108,60,155,55,227,57,288,51,288,50,227,55,154,67,106"/>
-<area shape="rect" id="Node000024" href="$msp430__i2c_8h.html" title="This file contains functions of controlling the i2c interface in msp430fr5994." alt="" coords="81,155,183,181"/>
-<area shape="poly" id="edge4_Node000002_Node000024" title=" " alt="" coords="93,106,117,141,113,144,88,109"/>
-<area shape="rect" id="Node000025" href="$msp430__uart_8h.html" title="Tihs file contains functions of controlling the UART interface in msp430fr5994." alt="" coords="132,229,239,256"/>
-<area shape="poly" id="edge8_Node000002_Node000025" title=" " alt="" coords="131,105,167,123,184,137,197,153,203,169,204,185,199,215,194,214,199,185,198,170,193,156,180,140,164,128,128,110"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="66,303,72,239,79,154,84,122,89,123,84,155,78,240,72,304"/>
-<area shape="poly" id="edge7_Node000024_Node000003" title=" " alt="" coords="129,183,78,291,73,289,124,181"/>
-<area shape="poly" id="edge5_Node000024_Node000025" title=" " alt="" coords="144,180,169,215,165,218,139,183"/>
-<area shape="poly" id="edge6_Node000025_Node000003" title=" " alt="" coords="165,259,99,298,96,293,163,254"/>
+<area shape="rect" id="Node000001" title="This file contains the implementation of the UART debug utility." alt="" coords="79,5,231,32"/>
+<area shape="rect" id="Node000002" href="$send_telecmd_8h.html" title="This file contains functions of the UART debug utility." alt="" coords="79,80,231,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,33,158,64,152,64,152,33"/>
+<area shape="rect" id="Node000003" href="$msp430__i2c_8h.html" title="This file contains functions of controlling the i2c interface in msp430fr5994." alt="" coords="32,155,163,197"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="148,109,123,144,119,141,144,106"/>
+<area shape="rect" id="Node000004" href="$msp430__uart_8h.html" title="Tihs file contains functions of controlling the UART interface in msp430fr5994." alt="" coords="5,245,113,272"/>
+<area shape="poly" id="edge7_Node000002_Node000004" title=" " alt="" coords="91,110,53,127,36,140,23,156,17,175,20,195,29,214,41,232,36,235,24,217,15,196,11,174,18,153,32,136,50,123,89,105"/>
+<area shape="rect" id="Node000005" href="$global_8h.html" title="This file contains the global settings, variables, and function of the PDU firmware." alt="" coords="126,320,235,347"/>
+<area shape="poly" id="edge8_Node000002_Node000005" title=" " alt="" coords="154,107,166,154,174,236,176,304,171,305,168,236,160,155,149,108"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="90,199,74,232,69,230,85,197"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="111,196,169,305,164,307,106,199"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="81,270,147,309,145,314,79,275"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="185,319,191,249,190,202,184,155,174,122,179,120,190,154,195,202,197,249,190,320"/>
 </map>
