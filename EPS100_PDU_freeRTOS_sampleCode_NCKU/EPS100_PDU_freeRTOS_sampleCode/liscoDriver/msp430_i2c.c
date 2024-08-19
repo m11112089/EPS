@@ -408,7 +408,62 @@ void __attribute__ ((interrupt(EUSCI_B1_VECTOR))) USCI_B1_ISR (void)
 }*/
 
 
-// I2C Interrupt ***************************************************************
+// Interrupt Service Routine (I2C)
+/**
+ * ************************************************************************ 
+ * @brief Interrupt Service Routine for handling I2C communication via 
+ *  USCI_B0.
+ * @details
+ *  This ISR handles various I2C events in master mode for the USCI_B0 module
+ *  on the MSP430FR5994 microcontroller. \n
+ *  It processes interrupts such as data reception, data transmission, and 
+ *  stop condition detection. \n
+ *  The ISR is integrated with FreeRTOS, using a queue to send received data 
+ *  and managing task priority.
+ * 
+ * - The interrupt vector is specified using compiler-specific directives to ensure compatibility with different compilers.
+ * - The interrupt events are identified by reading the UCB1IV register, and appropriate actions are taken for each event.
+ * - When a byte is received (RXIFG0), it is read from the UCB1RXBUF register, sent over UART, and queued to the FreeRTOS queue.
+ * - When in data transmission mode (TXIFG0), the ISR handles the transmission of the next byte in the buffer.
+ * - After completing the transmission, the ISR switches modes and disables the transmit interrupt while enabling the receive interrupt.
+ * - The ISR ends by checking if a context switch is needed using the FreeRTOS portYIELD_FROM_ISR() function.
+ * 
+ * - USCI_NONE (0): No interrupts
+ * - USCI_I2C_UCALIFG (2): Arbitration lost
+ * - USCI_I2C_UCNACKIFG (4): NACK received
+ * - USCI_I2C_UCSTTIFG (6): Start condition detected
+ * - USCI_I2C_UCSTPIFG (8): Stop condition detected
+ * - USCI_I2C_UCRXIFG3 (10): Byte received (I2C slave mode 3)
+ * - USCI_I2C_UCTXIFG3 (12): Byte transmitted (I2C slave mode 3)
+ * - USCI_I2C_UCRXIFG2 (14): Byte received (I2C slave mode 2)
+ * - USCI_I2C_UCTXIFG2 (16): Byte transmitted (I2C slave mode 2)
+ * - USCI_I2C_UCRXIFG1 (18): Byte received (I2C slave mode 1)
+ * - USCI_I2C_UCTXIFG1 (20): Byte transmitted (I2C slave mode 1)
+ * - USCI_I2C_UCRXIFG0 (22): Byte received (I2C slave mode 0)
+ * - USCI_I2C_UCTXIFG0 (24): Byte transmitted (I2C slave mode 0)
+ * - USCI_I2C_UCBCNTIFG (26): Byte count limit reached
+ * - USCI_I2C_UCCLTOIFG (28): Clock low timeout 
+ * - USCI_I2C_UCBIT9IFG (30): Bit 9 received/transmitted (10-bit mode)
+ * 
+ * 
+ * @author bensh
+ * @date 2023-07-21
+ * 
+ * ************************************************************************
+ *
+ *  @param[in] none
+ * 
+ * @return none
+ * 
+ * @note The ISR is designed to handle the specific requirements of I2C 
+ *  communication in slave mode and assumes integration with FreeRTOS for 
+ *  task management.
+ * 
+ * @warning Ensure that the relevant interrupts are enabled/disabled 
+ *  appropriately to avoid unexpected behavior.
+ * 
+ * ************************************************************************
+ */
 #if defined(__TI_COMPILER_VERSION__) || defined(__IAR_SYSTEMS_ICC__)
 #pragma vector = USCI_B0_VECTOR
 __interrupt void USCI_B0_ISR(void)
