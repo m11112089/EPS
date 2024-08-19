@@ -147,6 +147,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:ae99c12c9dd11fd1a92daeaaed7986ee7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy/Paste array contents.  <br /></td></tr>
 <tr class="separator:ae99c12c9dd11fd1a92daeaaed7986ee7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a336fd67689afd05ad710c7f6f94147f7"><td class="memItemLeft" align="right" valign="top">__interrupt void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="msp430__i2c_8c.html#a336fd67689afd05ad710c7f6f94147f7">USCI_B0_ISR</a> (void)</td></tr>
+<tr class="memdesc:a336fd67689afd05ad710c7f6f94147f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interrupt Service Routine for handling I2C communication via USCI_B0.  <br /></td></tr>
 <tr class="separator:a336fd67689afd05ad710c7f6f94147f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
@@ -510,7 +511,50 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="msp430__i2c_8c_source.html#l00414">414</a> of file <a class="el" href="msp430__i2c_8c_source.html">msp430_i2c.c</a>.</p>
+<p>Interrupt Service Routine for handling I2C communication via USCI_B0. </p>
+<hr  />
+<p>This ISR handles various I2C events in master mode for the USCI_B0 module on the MSP430FR5994 microcontroller. <br  />
+ It processes interrupts such as data reception, data transmission, and stop condition detection. <br  />
+ The ISR is integrated with FreeRTOS, using a queue to send received data and managing task priority.</p>
+<ul>
+<li>The interrupt vector is specified using compiler-specific directives to ensure compatibility with different compilers.</li>
+<li>The interrupt events are identified by reading the UCB1IV register, and appropriate actions are taken for each event.</li>
+<li>When a byte is received (RXIFG0), it is read from the UCB1RXBUF register, sent over UART, and queued to the FreeRTOS queue.</li>
+<li>When in data transmission mode (TXIFG0), the ISR handles the transmission of the next byte in the buffer.</li>
+<li>After completing the transmission, the ISR switches modes and disables the transmit interrupt while enabling the receive interrupt.</li>
+<li>The ISR ends by checking if a context switch is needed using the FreeRTOS <a class="el" href="portmacro_8h.html#aac6850c66595efdc02a8bbb95fb4648e">portYIELD_FROM_ISR()</a> function.</li>
+<li>USCI_NONE (0): No interrupts</li>
+<li>USCI_I2C_UCALIFG (2): Arbitration lost</li>
+<li>USCI_I2C_UCNACKIFG (4): NACK received</li>
+<li>USCI_I2C_UCSTTIFG (6): Start condition detected</li>
+<li>USCI_I2C_UCSTPIFG (8): Stop condition detected</li>
+<li>USCI_I2C_UCRXIFG3 (10): Byte received (I2C slave mode 3)</li>
+<li>USCI_I2C_UCTXIFG3 (12): Byte transmitted (I2C slave mode 3)</li>
+<li>USCI_I2C_UCRXIFG2 (14): Byte received (I2C slave mode 2)</li>
+<li>USCI_I2C_UCTXIFG2 (16): Byte transmitted (I2C slave mode 2)</li>
+<li>USCI_I2C_UCRXIFG1 (18): Byte received (I2C slave mode 1)</li>
+<li>USCI_I2C_UCTXIFG1 (20): Byte transmitted (I2C slave mode 1)</li>
+<li>USCI_I2C_UCRXIFG0 (22): Byte received (I2C slave mode 0)</li>
+<li>USCI_I2C_UCTXIFG0 (24): Byte transmitted (I2C slave mode 0)</li>
+<li>USCI_I2C_UCBCNTIFG (26): Byte count limit reached</li>
+<li>USCI_I2C_UCCLTOIFG (28): Clock low timeout</li>
+<li>USCI_I2C_UCBIT9IFG (30): Bit 9 received/transmitted (10-bit mode)</li>
+</ul>
+<dl class="section author"><dt>Author</dt><dd>bensh </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2023-07-21</dd></dl>
+<hr  />
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">none</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>none</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>The ISR is designed to handle the specific requirements of I2C communication in slave mode and assumes integration with FreeRTOS for task management.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Ensure that the relevant interrupts are enabled/disabled appropriately to avoid unexpected behavior.</dd></dl>
+<hr  />
+ 
+<p class="definition">Definition at line <a class="el" href="msp430__i2c_8c_source.html#l00469">469</a> of file <a class="el" href="msp430__i2c_8c_source.html">msp430_i2c.c</a>.</p>
 
 </div>
 </div>
