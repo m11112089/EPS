@@ -330,6 +330,10 @@ void I2C_Slave_TransactionDone(uint8_t cmd)
  * - USCI_I2C_UCTXIFG1 (20): Byte transmitted (I2C slave mode 1)
  * - USCI_I2C_UCRXIFG0 (22): Byte received (I2C slave mode 0)
  * - USCI_I2C_UCTXIFG0 (24): Byte transmitted (I2C slave mode 0)
+ * - USCI_I2C_UCBCNTIFG (26): Byte count limit reached
+ * - USCI_I2C_UCCLTOIFG (28): Clock low timeout 
+ * - USCI_I2C_UCBIT9IFG (30): Bit 9 received/transmitted (10-bit mode)
+ * 
  * 
  * @author bensh
  * @date 2024-04-02
