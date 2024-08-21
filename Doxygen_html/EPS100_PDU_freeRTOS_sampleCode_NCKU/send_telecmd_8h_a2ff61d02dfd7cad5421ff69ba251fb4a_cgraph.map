@@ -1,0 +1,10 @@
+<map id="getAdcData" name="getAdcData">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,95,57"/>
+<area shape="rect" id="Node000002" href="$send_telecmd_8c.html#a2abf582bfe6f4b4914772a106203dfb8" title="Send command or data package. It includes error detection computation." alt="" coords="143,5,219,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,33,127,26,128,32,96,38"/>
+<area shape="rect" id="Node000004" href="$task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="435,31,523,57"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="95,41,420,41,420,47,95,47"/>
+<area shape="rect" id="Node000003" href="$msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="267,5,387,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="220,16,251,16,251,21,220,21"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="388,26,420,32,420,37,387,31"/>
+</map>

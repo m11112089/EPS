@@ -1,18 +1,26 @@
-/*
- * pcu_uart.c
- *
- *  Created on: Jul 20, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file msp430_uart.c
+ * @brief This file contains the implement of operating the msp430fr5994
+ *  UART bus.
+ * @details For the use of functions, please see msp430_uart.h.
+ * @author bensh / Wayne Lee
+ * @date 2024-08-13
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
 
-//*****************************************************************************
-// List of Includes
-//*****************************************************************************
-#include <msp430_uart.h>
 
-//*****************************************************************************
+// List of Includes
+#include "msp430_uart.h"
+
+
 // List of Variables
-//*****************************************************************************
 uint16_t i = 0;
 uint8_t uartA0RxBuffer[] = {};
 uint8_t uartA0RxCtrl = 0;
@@ -21,15 +29,12 @@ uint8_t uartA0RxIndex = 0;
 //uint8_t RXData = 0;
 //uint8_t TXData = 0;
 
-//*****************************************************************************
-// See lpdu_uart.h for details of how to use this function.
-//*****************************************************************************
-int uartInit
-(
-    uint8_t uartBaseAddress,
-    uint8_t uartBaudrate,
-    uint8_t uartParity,
-    uint8_t uartNumberStopBits
+
+uart_result_t uartInit(
+    uart_Base_Address_t uartBaseAddress, // original: uint8_t
+    uart_Baudrate_Value_t uartBaudrate, // original: uint8_t
+    uart_parity_mode_t uartParity, // original: uint8_t
+    uart_stop_bits_t uartNumberStopBits // original: uint8_t
 )
 {
     EUSCI_A_UART_initParam param = {0};
@@ -162,13 +167,8 @@ int uartInit
     return SUCCESS;
 }
 
-//*****************************************************************************
-// See lpdu_uart.h for details of how to use this function.
-//*****************************************************************************
-int printk
-(
-    const char *str
-)
+
+uart_result_t printk(const char *str)
 {
     int status = FAIL;
 
@@ -218,11 +218,7 @@ int printk
     return status;
 }
 
-//*****************************************************************************
-// See lpdu_uart.h for details of how to use this function.
-//*****************************************************************************
-void uartTransmitData
-(
+void uartTransmitData(
     uint16_t baseAddress,
     uint8_t *buf,
     uint8_t size

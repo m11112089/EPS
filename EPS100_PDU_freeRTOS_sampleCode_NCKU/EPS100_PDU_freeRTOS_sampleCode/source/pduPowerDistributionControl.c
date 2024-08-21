@@ -1,22 +1,28 @@
-/*
- * pduPowerDistributionControl.c
- *
- *  Created on: Jul 19, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file pduPowerDistributionControl.c
+ * @brief This file contains the implementataion of controlling the on/off
+ *  state of the power distribution channels via GPIOs on MSP430FR5994.
+ * @details For the use of functions, please see pduPowerDistributionControl.h.
+ * @author Wayne Lee
+ * @date 2024-08-15 (Created: 2023-07-19)
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
 
-//*****************************************************************************
-// List of Includes
-//*****************************************************************************
-#include <pduPowerDistributionControl.h>
 
-//*****************************************************************************
-// See pduPowerDistributionControl.h for details of how to use this function.
-//*****************************************************************************
-uint8_t enableSwitchableOutput
-(
-    uint8_t outputChannel,
-    uint8_t switchState
+// List of Includes
+#include "source/pduPowerDistributionControl.h"
+
+
+uint8_t enableSwitchableOutput(
+    switchable_channel_t outputChannel,
+    switch_status_t switchState
 )
 {
     uint8_t gpio_port;
@@ -79,13 +85,10 @@ uint8_t enableSwitchableOutput
     return 0;
 }
 
-//*****************************************************************************
-// See pduPowerDistributionControl.h for details of how to use this function.
-//*****************************************************************************
-int enableAlwaysonOutput
-(
-    uint8_t outputChannel,
-    uint8_t switchState
+
+uint8_t enableAlwaysonOutput(
+    alwayson_channel_t outputChannel,
+    switch_status_t switchState
 )
 {
     uint8_t gpio_port;

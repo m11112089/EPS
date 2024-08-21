@@ -1,0 +1,11 @@
+<map id="adc12Read" name="adc12Read">
+<area shape="rect" id="Node000001" title=" " alt="" coords="484,5,570,32"/>
+<area shape="rect" id="Node000002" href="$adc_8c.html#a5242c9a9defa6549dea78ce256dadf06" title="Reads all ADC measurements." alt="" coords="331,5,436,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="468,21,436,21,436,16,468,16"/>
+<area shape="rect" id="Node000003" href="$task_soh_8c.html#a0ba8c3538f0fff7a024671a7cc71f268" title=" " alt="" coords="214,5,283,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="316,21,284,21,284,16,316,16"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a01dbc4f6972ee5b9dab70b676389b316" title=" " alt="" coords="103,5,166,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="199,21,166,21,166,16,199,16"/>
+<area shape="rect" id="Node000005" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,55,32"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="87,21,55,21,55,16,87,16"/>
+</map>

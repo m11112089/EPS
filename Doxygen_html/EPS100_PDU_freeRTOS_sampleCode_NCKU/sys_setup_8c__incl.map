@@ -1,0 +1,13 @@
+<map id="source/sysSetup.c" name="source/sysSetup.c">
+<area shape="rect" id="Node000001" title="This file contains the implementataion of system setup for the further application on MSP430FR5994." alt="" coords="17,5,148,32"/>
+<area shape="rect" id="Node000002" href="$sys_setup_8h.html" title="This file starts up the system and set up the unused pins." alt="" coords="17,80,148,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,33,85,64,80,64,80,33"/>
+<area shape="rect" id="Node000003" href="$global_8h.html" title="This file contains the global settings, variables, and function of the PDU firmware." alt="" coords="28,229,137,256"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="59,109,33,129,12,156,9,173,16,190,30,205,47,219,44,223,26,209,11,193,4,174,7,154,29,125,56,105"/>
+<area shape="rect" id="Node000022" href="$pdu_uart_8h.html" title="This file contains the UART port definition of the PDU firmware." alt="" coords="93,304,170,331"/>
+<area shape="poly" id="edge6_Node000002_Node000022" title=" " alt="" coords="109,105,136,125,158,153,167,190,166,227,158,262,147,291,142,289,153,260,161,226,162,190,153,156,132,129,106,109"/>
+<area shape="rect" id="Node000034" href="$task_soh_8h.html" title="This file defines a FreeRTOS task to handle the State of Health (SOH) routine." alt="" coords="21,155,144,181"/>
+<area shape="poly" id="edge4_Node000002_Node000034" title=" " alt="" coords="85,107,85,139,80,139,80,107"/>
+<area shape="poly" id="edge3_Node000003_Node000022" title=" " alt="" coords="93,255,117,290,112,293,89,258"/>
+<area shape="poly" id="edge5_Node000034_Node000003" title=" " alt="" coords="85,182,85,214,80,214,80,182"/>
+</map>

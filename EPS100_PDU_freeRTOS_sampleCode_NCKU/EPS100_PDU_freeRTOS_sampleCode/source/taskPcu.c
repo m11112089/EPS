@@ -1,18 +1,26 @@
-/*
- * taskPcu.c
- *
- *  Created on: Dec 4, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file taskPcu.c
+ * @brief This file contains the implementation of the interrupt service 
+ *  routine (ISR) for the PDU-PCU UART communication.
+ * @details For the use of functions, please also see taskPcu.h.
+ * @author bensh / Wayne Lee
+ * @date 2024-08-16 (Created: 2023-12-04)
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
 
-// ****************************************************************************
-// INCLUDES
-// ****************************************************************************
-#include <source/taskPcu.h>
 
-// ****************************************************************************
-// VARIABLES
-// ****************************************************************************
+// List of Includes
+#include "source/taskPcu.h"
+
+
+// List of Variables
 #pragma PERSISTENT( pcuByte )
 uint8_t pcuByte = 0;
 
@@ -40,9 +48,7 @@ pcuPacket_t pcuPacketBuffer = {0x00};
     initPcuPacket(&pcuPacketBuffer);
 }*/
 
-// ****************************************************************************
-// See taskCheck.h for details of how to use this function.
-// ****************************************************************************
+
 void initPcuPacket(pcuPacket_t* pcuPacket) {
     memset(&pcuPacket, 0x00, sizeof(pcuPacket_t));
 }
@@ -156,20 +162,39 @@ void USCI_A2_ISR(void)
     portYIELD_FROM_ISR( xHigherPriorityTaskWoken );
 }*/
 
-//******************************************************************************
-// UART A2 Interrupt - This port is used to interface with PCU *****************
-//******************************************************************************
+// Interrupt Service Routine (PCU UART)
+/**
+ * ************************************************************************
+ * @brief Interrupt Service Routine for handling UART communication via 
+ *  USCI_A2.
+ * @details 
+ * @author bensh
+ * @date 2023-12-04
+ * 
+ * ************************************************************************
+ * 
+ * @todo Complete the implementation and documentation of the ISR.
+ * 
+ * ************************************************************************
+ */
 #if defined(__TI_COMPILER_VERSION__) || defined(__IAR_SYSTEMS_ICC__)
 #pragma vector=USCI_A2_VECTOR
-__interrupt
+__interrupt 
 #elif defined(__GNUC__)
-__attribute__((interrupt(USCI_A2_VECTOR)))
+__attribute__((interrupt(USCI_A2_VECTOR))) 
+#else
+#error Compiler does not support!
 #endif
-void USCI_A2_ISR(void) {
+void USCI_A2_ISR(void)
+{   
+    /* Using __even_in_range is an optimization typically employed to help 
+     * the compiler optimize the generation of conditional branches. This 
+     * macro informs the compiler that the interrupt vector value will 
+     * always fall within a specified range and will be an even number. */
     switch(__even_in_range(UCA2IV,USCI_UART_UCTXCPTIFG)) {
         case USCI_NONE:
             break;
-        case USCI_UART_UCRXIFG:
+        case USCI_UART_UCRXIFG: // USCI Receive Interrupt Flag
             while(!(UCA2IFG & UCTXIFG));
             pcuByte = UCA2RXBUF;
             //EUSCI_A_UART_transmitData(EUSCI_A3_BASE, pcuByte);

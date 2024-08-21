@@ -1,0 +1,7 @@
+<map id="setAllOutputCmd" name="setAllOutputCmd">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,126,57"/>
+<area shape="rect" id="Node000002" href="$pdu_power_distribution_control_8c.html#ada5be3ed6de61d6286e88e9cf401ff44" title="Enable/Disable the always&#45;on power output channel." alt="" coords="177,5,332,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,33,161,28,162,34,127,39"/>
+<area shape="rect" id="Node000003" href="$pdu_power_distribution_control_8c.html#af6b201cedea46403f2e46a3aec79fecf" title="Switch ON/OFF switchable power output." alt="" coords="174,56,335,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="127,49,158,54,158,59,126,55"/>
+</map>

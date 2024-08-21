@@ -1,0 +1,12 @@
+<map id="liscoDriver/adc128/adc128.c" name="liscoDriver/adc128/adc128.c">
+<area shape="rect" id="Node000001" title="This file contains the implement of initializing the msp430fr5994 clock." alt="" coords="162,5,288,48"/>
+<area shape="rect" id="Node000002" href="$adc128_8h.html" title="This file contains functions of operating adc128d818." alt="" coords="188,96,262,123"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="228,49,228,80,222,80,222,49"/>
+<area shape="rect" id="Node000003" href="$msp430__adc12_8h.html" title="This file contains functions of operating adc12s in msp430fr5994." alt="" coords="5,171,136,213"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="202,126,125,166,122,161,200,121"/>
+<area shape="rect" id="Node000026" href="$msp430__i2c_8h.html" title="This file contains functions of controlling the i2c interface in msp430fr5994." alt="" coords="160,171,290,213"/>
+<area shape="poly" id="edge3_Node000002_Node000026" title=" " alt="" coords="228,123,228,155,222,155,222,123"/>
+<area shape="rect" id="Node000027" href="$msp430__uart_8h.html" title="Tihs file contains functions of controlling the UART interface in msp430fr5994." alt="" coords="222,261,330,288"/>
+<area shape="poly" id="edge5_Node000002_Node000027" title=" " alt="" coords="253,121,282,141,305,169,310,190,309,211,295,249,290,247,304,210,305,190,300,172,278,145,250,125"/>
+<area shape="poly" id="edge4_Node000026_Node000027" title=" " alt="" coords="240,213,262,247,258,250,236,215"/>
+</map>

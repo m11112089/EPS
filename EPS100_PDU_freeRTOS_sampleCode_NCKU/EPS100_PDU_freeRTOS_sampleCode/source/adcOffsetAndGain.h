@@ -1,17 +1,25 @@
-/*
- * adcOffsetAndGain.h
- *
- *  Created on: Apr 2, 2024
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file adcOffsetAndGain.h
+ * @brief This file lists all offset and gain values of each adc.
+ * @author Wayne Lee
+ * @date 2024-08-14 (Created: 2024-04-02)
+ * @version 0.1
+ * 
+ * @todo Complete the deterimination of the offset and gain values.
+ * @note The gain and offset values are not determined yet.
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
+
 
 #ifndef SOURCE_ADCOFFSETANDGAIN_H_
 #define SOURCE_ADCOFFSETANDGAIN_H_
 
-// ****************************************************************************
-// adcOffsetAndGain
-// This header file lists all offset and gain values of each adc.
-// ****************************************************************************
 
 // ****************************************************************************
 // [IN] CN22 (from solar panels or batteries)

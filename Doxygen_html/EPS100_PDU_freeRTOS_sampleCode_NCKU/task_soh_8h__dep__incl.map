@@ -1,0 +1,12 @@
+<map id="source/taskSoh.h" name="source/taskSoh.h">
+<area shape="rect" id="Node000001" title="This file defines a FreeRTOS task to handle the State of Health (SOH) routine." alt="" coords="76,5,200,32"/>
+<area shape="rect" id="Node000002" href="$main_8c.html" title=" " alt="" coords="5,155,66,181"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,43,82,60,63,81,46,120,39,155,34,154,41,119,59,79,78,56,101,39"/>
+<area shape="rect" id="Node000003" href="$sys_setup_8h.html" title="This file starts up the system and set up the unused pins." alt="" coords="73,80,203,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="141,48,141,80,136,80,136,48"/>
+<area shape="rect" id="Node000005" href="$task_soh_8c.html" title="This file contains the implementataion of the FreeRTOS task to schedule the State of Health (SOH) rou..." alt="" coords="227,80,350,107"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="179,37,264,77,261,82,177,41"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="109,118,55,156,52,152,106,114"/>
+<area shape="rect" id="Node000004" href="$sys_setup_8c.html" title="This file contains the implementataion of system setup for the further application on MSP430FR5994." alt="" coords="90,155,221,181"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="147,121,155,154,150,155,142,123"/>
+</map>

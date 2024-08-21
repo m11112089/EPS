@@ -1,0 +1,9 @@
+<map id="Minimal/serial.h" name="Minimal/serial.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="189,5,302,32"/>
+<area shape="rect" id="Node000002" href="$comtest_8c.html" title=" " alt="" coords="5,80,134,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,41,101,82,99,77,200,36"/>
+<area shape="rect" id="Node000003" href="$comtest__strings_8c.html" title=" " alt="" coords="158,80,333,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="248,48,248,80,243,80,243,48"/>
+<area shape="rect" id="Node000004" href="$serial_8c.html" title=" " alt="" coords="357,80,480,107"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="291,36,389,77,387,82,289,41"/>
+</map>

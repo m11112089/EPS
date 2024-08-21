@@ -1,15 +1,22 @@
-/*
- * sendTelecmd.c
- *
- *  Created on: Nov 14, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file sendTelecmd.c
+ * @brief This file contains the implementation of the UART debug utility.
+ * @details For the use of functions, please also see sendTelecmd.h.
+ * @author bensh / Wayne Lee
+ * @date 2024-08-16 (Created: 2023-11-14)
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
-
-// ****************************************************************************
 // List of Includes
-// ****************************************************************************
-#include <sendTelecmd.h>
+#include "source/sendTelecmd.h"
 
+// List of Variables
 #pragma PERSISTENT( analogHkDataPckt )
 analogHkData_t analogHkDataPckt = {0x00};
 
@@ -17,28 +24,34 @@ analogHkData_t analogHkDataPckt = {0x00};
 digitalHkData_t digitalHkDataPckt = {0x00};
 
 #pragma PERSISTENT( pduConfig )
-configData_t pduConfig = {CONFIG_DATA_PCKT_LEN,
-                          GET_EPS_CONFIG,
-                          0x00, 0x00, 0x00, 0x00,
-                          0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                          DEFAULT_NRML_MODE_VOLT_THRESHOLD_MSB,
-                          DEFAULT_NRML_MODE_VOLT_THRESHOLD_LSB,
-                          DEFAULT_SAFE_MODE_VOLT_THRESHOLD_MSB,
-                          DEFAULT_SAFE_MODE_VOLT_THRESHOLD_LSB,
-                          DEFAULT_CRTC_MODE_VOLT_THRESHOLD_MSB,
-                          DEFAULT_CRTC_MODE_VOLT_THRESHOLD_LSB,
-                          0x00,
-                          0x00,
-                          DEFAULT_FULL_MODE_CONFIG_MSB,
-                          DEFAULT_FULL_MODE_CONFIG_LSB,
-                          DEFAULT_NRML_MODE_CONFIG_MSB,
-                          DEFAULT_NRML_MODE_CONFIG_LSB,
-                          DEFAULT_SAFE_MODE_CONFIG_MSB,
-                          DEFAULT_SAFE_MODE_CONFIG_LSB,
-                          DEFAULT_CRTC_MODE_CONFIG_MSB,
-                          DEFAULT_CRTC_MODE_CONFIG_LSB,
-                          DEFAULT_INIT_MODE_CONFIG_MSB,
-                          DEFAULT_INIT_MODE_CONFIG_LSB,
+configData_t pduConfig = {CONFIG_DATA_PCKT_LEN,                     /* packet length */
+                          GET_EPS_CONFIG,                           /* execution code */
+                          0x00, 0x00,                               /* input power configuration */
+                          0x00,                                     /* power source configuration */
+                          0x00,                                     /* charging algorithm configuration*/
+                          0x00, 0x00,                               /* #1 charging current limit */
+                          0x00, 0x00,                               /* #2 charging current limit */
+                          0x00, 0x00,                               /* #3 charging current limit */
+                          0x00,                                     /* heater control configuration */
+                          0x00, 0x00,                               /* heater activation threshold temperature */
+                          0x00, 0x00,                               /* heater activation threshold temperature */
+                          DEFAULT_NRML_MODE_VOLT_THRESHOLD_MSB,     /* 0x3C */
+                          DEFAULT_NRML_MODE_VOLT_THRESHOLD_LSB,     /* 0xF0 */
+                          DEFAULT_SAFE_MODE_VOLT_THRESHOLD_MSB,     /* 0x35 */
+                          DEFAULT_SAFE_MODE_VOLT_THRESHOLD_LSB,     /* 0x20 */
+                          DEFAULT_CRTC_MODE_VOLT_THRESHOLD_MSB,     /* 0x2D */
+                          DEFAULT_CRTC_MODE_VOLT_THRESHOLD_LSB,     /* 0x50 */
+                          0x00, 0x00,                               /* reserved */
+                          DEFAULT_FULL_MODE_CONFIG_MSB,             /* 0xFF */
+                          DEFAULT_FULL_MODE_CONFIG_LSB,             /* 0xFF */
+                          DEFAULT_NRML_MODE_CONFIG_MSB,             /* 0xFF */
+                          DEFAULT_NRML_MODE_CONFIG_LSB,             /* 0xFF */
+                          DEFAULT_SAFE_MODE_CONFIG_MSB,             /* 0x00 */
+                          DEFAULT_SAFE_MODE_CONFIG_LSB,             /* 0x3C */
+                          DEFAULT_CRTC_MODE_CONFIG_MSB,             /* 0x00 */
+                          DEFAULT_CRTC_MODE_CONFIG_LSB,             /* 0x3C */
+                          DEFAULT_INIT_MODE_CONFIG_MSB,             /* 0x00 */
+                          DEFAULT_INIT_MODE_CONFIG_LSB,             /* 0x3C */
                          };
 
 #pragma PERSISTENT( epsVersion )
@@ -51,12 +64,9 @@ epsVersion_t epsVersion = {EPS_VERSION_PCKT_LEN,
 #pragma PERSISTENT( enSwitch )
 uint8_t enSwitch[2] = {0x00};
 
-// ****************************************************************************
-// See sendTelecmd.h for details of how to use this function.
-// ****************************************************************************
-uint8_t sendData
-(
-    uint8_t uartPort,
+// List of Functions
+void sendData(
+    uart_Base_Address_t uartPort,
     uint8_t* pcktData,
     uint8_t pcktLen
 )
@@ -69,13 +79,7 @@ uint8_t sendData
     uartTransmitData(uartPort, (uint8_t*)pcktData, pcktLen);
 }
 
-// ****************************************************************************
-// See sendTelecmd.h for details of how to use this function.
-// ****************************************************************************
-void resetCmd
-(
-    void
-)
+void resetCmd(void)
 {
     // Prepare packet
     uint8_t rstCmdPckt[3] = {0x01, 0xA1, 0xA0};
@@ -92,13 +96,7 @@ void resetCmd
     // TBD
 }
 
-// ****************************************************************************
-// See sendTelecmd.h for details of how to use this function.
-// ****************************************************************************
-void clearHkCmd
-(
-    void
-)
+void clearHkCmd(void)
 {
     // Prepare packet
     uint8_t clearHkCmdPckt[3] = {0x01, 0xB0, 0xB1};
@@ -116,13 +114,7 @@ void clearHkCmd
     // TBD
 }
 
-// ****************************************************************************
-// See sendTelecmd.h for details of how to use this function.
-// ****************************************************************************
-void restoreConfig
-(
-    void
-)
+void restoreConfig(void)
 {
     // Prepare the cmd packet
     uint8_t restoreConfig[3] = {0x01, 0xB1, 0xB0};
@@ -149,13 +141,7 @@ void restoreConfig
     pduConfig.ctrcModeOutputConfig_Lsb = DEFAULT_CRTC_MODE_CONFIG_LSB;
 }
 
-// ****************************************************************************
-// See sendTelecmd.h for details of how to use this function.
-// ****************************************************************************
-void setHeaterCmd
-(
-    void
-)
+void setHeaterCmd(void)
 {
     // Prepare packet
     setHeaterCmd_t setHeaterPckt;
@@ -176,13 +162,7 @@ void setHeaterCmd
     // TBD
 }
 
-// ****************************************************************************
-// See sendTelecmd.h for details of how to use this function.
-// ****************************************************************************
-void setInputCmd
-(
-    void
-)
+void setInputCmd(void)
 {
     // Prepare packet
     setInputCmd_t setInputPckt;
@@ -203,13 +183,7 @@ void setInputCmd
     // TBD
 }
 
-// ****************************************************************************
-// See sendTelecmd.h for details of how to use this function.
-// ****************************************************************************
-void setAllOutputCmd
-(
-    void
-)
+void setAllOutputCmd(void)
 {
     // Check the battery state to determine the outputs is allowed to switch.
     if (digitalHkDataPckt.epsMode == FULL_MODE) {
@@ -327,24 +301,12 @@ void setAllOutputCmd
     }
 }
 
-// ****************************************************************************
-// See sendTelecmd.h for details of how to use this function.
-// ****************************************************************************
-void setOutputCmd
-(
-    void
-)
+void setOutputCmd(void)
 {
     //printk("Set target output channels\n");
 }
 
-// ****************************************************************************
-// See sendTelemetry.h for details of how to use this function.
-// ****************************************************************************
-void setSohPeriod
-(
-    void
-)
+void setSohPeriod(void)
 {
     // Prepare packet
     setSohTimer_t setSohTimerPckt;
@@ -364,13 +326,7 @@ void setSohPeriod
     //printk("Set SOH Period\n");
 }
 
-// ****************************************************************************
-// See sendTelemetry.h for details of how to use this function.
-// ****************************************************************************
-void setHeaterConfig
-(
-    void
-)
+void setHeaterConfig(void)
 {
     // Prepare packet
     heaterConfig_t heaterConfigPckt;
@@ -390,13 +346,7 @@ void setHeaterConfig
     //printk("Set Heater Config\n");
 }
 
-// ****************************************************************************
-// See sendTelemetry.h for details of how to use this function.
-// ****************************************************************************
-void setOperationalMode
-(
-    void
-)
+void setOperationalMode(void)
 {
     // Update PDU configuration
     pduConfig.nrmlModeVoltageThreshold_Msb = packetBuffer.data[1];
@@ -419,13 +369,7 @@ void setOperationalMode
     //printk("Set op modes \n");
 }
 
-// ****************************************************************************
-// See sendTelemetry.h for details of how to use this function.
-// ****************************************************************************
-void setChargingConfig
-(
-    void
-)
+void setChargingConfig(void)
 {
     // Prepare packet
     chgConfig_t chgConfigPckt;
@@ -450,24 +394,12 @@ void setChargingConfig
     //printk("Set Heater Config\n");
 }
 
-// ****************************************************************************
-// See sendTelecmd.h for details of how to use this function.
-// ****************************************************************************
-void initAnalogHkPckt
-(
-    analogHkData_t* analogHk
-)
+void initAnalogHkPckt(analogHkData_t* analogHk)
 {
     memset(analogHk, 0x00, sizeof(analogHkData_t));
 }
 
-// ****************************************************************************
-// See sendTelecmd.h for details of how to use this function.
-// ****************************************************************************
-void getAdcData
-(
-    void
-)
+void getAdcData(void)
 {
     // Prepare the cmd packet
     uint8_t getAdcCmd[3] = {0x01, 0xE0, 0x00};
@@ -509,26 +441,14 @@ void getAdcData
     //printk("OK\n");
 }
 
-// ****************************************************************************
-// See sendTelecmd.h for details of how to use this function.
-// ****************************************************************************
-void initDigitalHkPckt
-(
-    digitalHkData_t* digitalHk
-)
+void initDigitalHkPckt(digitalHkData_t* digitalHk)
 {
     memset(digitalHk, 0x00, sizeof(digitalHkData_t));
 }
 
-// ****************************************************************************
-// See sendTelecmd.h for details of how to use this function.
-// ****************************************************************************
-void getDigitalHkdata
-(
-    void
-)
+void getDigitalHkdata(void)
 {
-    // Prepare the cmd packet
+    // Prepare the cmd packet (the checksum is weird)
     uint8_t getHkCmd[3] = {0x01, 0xE1, 0x00};
 
     // Send cmd to PCU board (via CN41) and to BMU board (via CN58)
@@ -548,15 +468,9 @@ void getDigitalHkdata
     //initDigitalHkPckt(&digitalHkDataPckt);
 }
 
-// ****************************************************************************
-// See taskCheck.h for details of how to use this function.
-// ****************************************************************************
-void getConfigData
-(
-    void
-)
+void getConfigData(void)
 {
-    // Prepare the cmd packet
+    // Prepare the cmd packet (the checksum is weird)
     uint8_t getConfig[3] = {0x01, 0xE2, 0x00};
 
     // Send cmd to PCU board (via CN41) and to BMU board (via CN58)
@@ -569,23 +483,16 @@ void getConfigData
 
     vTaskDelay(500);
 
+    // Send data to the dubug com port via RS-422
     sendData(CN59_A3_uart, (uint8_t*)&pduConfig, sizeof(configData_t));
     // print
     //printk("Send EPS Config\n");
 }
 
-// ****************************************************************************
-// See taskCheck.h for details of how to use this function.
-// ****************************************************************************
-void getVersion
-(
-    void
-)
+void getVersion(void)
 {
     // Send version to OBC
     uint8_t epsVersion[5] = {0x03, 0xE3, 0x01, 0x01, 0xE0};
+    // Sedn the version to debug UART port
     sendData(CN59_A3_uart, (uint8_t*)&epsVersion, sizeof(epsVersion));
-
-    // print
-    //printk("Send EPS version\n");
 }

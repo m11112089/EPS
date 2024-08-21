@@ -1,0 +1,11 @@
+<map id="initAnalogHkPckt" name="initAnalogHkPckt">
+<area shape="rect" id="Node000001" title=" " alt="" coords="376,56,497,83"/>
+<area shape="rect" id="Node000002" href="$send_telecmd_8c.html#a2b7296dc5600d02994e9a6aa40de790c" title=" " alt="" coords="236,31,328,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="360,60,328,54,329,49,361,54"/>
+<area shape="rect" id="Node000011" href="$sys_setup_8c.html#a0a77f0bddc608c6858a96a323fcebdaa" title="Start up the system." alt="" coords="244,81,320,108"/>
+<area shape="poly" id="edge4_Node000001_Node000011" title=" " alt="" coords="361,84,321,91,320,86,360,79"/>
+<area shape="rect" id="Node000003" href="$task_check_8c.html#a3e7be9a90bb1fd0eb48a1c6b210204d5" title=" " alt="" coords="62,5,131,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="220,38,131,26,132,21,221,33"/>
+<area shape="rect" id="Node000006" href="$task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title="Execute the corresponding operations when receiving the data." alt="" coords="5,56,188,83"/>
+<area shape="poly" id="edge3_Node000002_Node000006" title=" " alt="" coords="221,55,189,59,188,54,220,50"/>
+</map>

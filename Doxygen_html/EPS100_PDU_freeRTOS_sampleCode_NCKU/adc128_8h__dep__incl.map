@@ -1,0 +1,14 @@
+<map id="liscoDriver/adc128/adc128.h" name="liscoDriver/adc128/adc128.h">
+<area shape="rect" id="Node000001" title="This file contains functions of operating adc128d818." alt="" coords="184,5,310,48"/>
+<area shape="rect" id="Node000002" href="$adc128_8c.html" title="This file contains the implement of initializing the msp430fr5994 clock." alt="" coords="5,96,132,139"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,58,111,98,109,93,190,53"/>
+<area shape="rect" id="Node000003" href="$adc_8h.html" title="This file contains functions of adc measurements." alt="" coords="156,104,253,131"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="233,63,213,105,208,102,228,61"/>
+<area shape="rect" id="Node000006" href="$sys_setup_8h.html" title="This file starts up the system and set up the unused pins." alt="" coords="207,277,338,304"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="271,60,287,95,298,140,302,186,304,208,302,230,293,256,282,278,277,276,288,254,297,229,299,208,297,187,293,141,282,97,266,63"/>
+<area shape="rect" id="Node000004" href="$msp430__adc12_8h.html" title="This file contains functions of operating adc12s in msp430fr5994." alt="" coords="157,187,287,229"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="204,146,213,186,207,187,199,147"/>
+<area shape="poly" id="edge4_Node000004_Node000001" title=" " alt="" coords="245,173,262,138,265,115,264,91,253,49,258,48,269,90,271,115,267,139,250,175"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="221,172,211,132,216,131,226,171"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="245,241,267,275,262,278,241,244"/>
+</map>

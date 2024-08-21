@@ -1,27 +1,57 @@
-/*
- * pduPowerDistributionControl.h
- *
- *  Created on: Jul 19, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file pduPowerDistributionControl.h
+ * @brief This file contains functions of controlling the on/off state of 
+ *  the power distribution channels via GPIOs on MSP430FR5994.
+ * @author Wayne Lee
+ * @date 2024-08-15 (Created: 2023-07-19)
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
+
 
 #ifndef DRIVER_pduPowerDistributionControl_h
 #define DRIVER_pduPowerDistributionControl_h
 
-//*****************************************************************************
-// List of Includes
-//*****************************************************************************
-#include <global.h>
 
-//*****************************************************************************
-// Output power switch ON/OFF
-// @brief This enumeration specifies the state of each output power channel.
-//*****************************************************************************
+// List of Includes
+#include "global.h"
+
+
+/**
+ * ************************************************************************
+ * @brief Enumerate the state of the power output
+ * @details This enumeration specifies the state of each output power channel.
+ * @author Wayne Lee
+ * @date 2023-07-19
+ * 
+ * @todo Complete the documentation of the list
+ * 
+ * ************************************************************************
+ */
 typedef enum {
     SWITCH_ON = 1,
     SWITCH_OFF = 2,
 } switch_status_t;
 
+
+/**
+ * ************************************************************************
+ * @brief Enumerate the switchable channels of the power output
+ * @details This enumeration specifies the switchable channels of the power 
+ *  output.
+ * @author Wayne Lee
+ * @date 2023-07-19
+ * 
+ * @todo Complete the documentation of the list
+ * 
+ * ************************************************************************
+ */
 typedef enum {
     CN30_3V3SW1 = 1,
     CN30_3V3SW2 = 2,
@@ -35,6 +65,19 @@ typedef enum {
     CN35_12VSW2 = 10,
 } switchable_channel_t;
 
+
+/**
+ * ************************************************************************
+ * @brief Enumerate the always-on channels of the power output
+ * @details This enumeration specifies the always-on channels of the power 
+ *  output.
+ * @author Wayne Lee
+ * @date 2023-07-19
+ * 
+ * @todo Complete the documentation of the list
+ * 
+ * ************************************************************************
+ */
 typedef enum {
     CN26_VBAT = 1,
     CN31_VBAT = 2,
@@ -46,30 +89,49 @@ typedef enum {
 } alwayson_channel_t;
 
 
-//*****************************************************************************
-// @brief This functions allows to switch ON/OFF switchable power output. This
-// is done by setting GPIO pins related to each power output.
-// @param output_channel The target power output. (e.g. switchable_channel_t)
-// @param switch_state Turn ON/OFF the target output. (e.g. switch_status_t)
-// @return TBD
-//*****************************************************************************
-uint8_t enableSwitchableOutput
-(
-    uint8_t outputChannel,
-    uint8_t switchState
+/**
+ * ************************************************************************
+ * @brief Switch ON/OFF switchable power output. 
+ * @details This functions allows to switch ON/OFF switchable power output. 
+ *  It is done by setting GPIO pins related to each power output.
+ * @author Wayne Lee
+ * @date 2024-07-19
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] outputChannel : target power output channel (switchable_channel_t)
+ * @param[in] switchState : turn ON/OFF the target output (switch_status_t)
+ * 
+ * @return 0 on success; otherwise, to be defined.
+ * 
+ * ************************************************************************
+ */
+uint8_t enableSwitchableOutput(
+    switchable_channel_t outputChannel,
+    switch_status_t switchState
 );
 
-//*****************************************************************************
-// @brief This functions allows to switch ON/OFF always-ON power output. This
-// is done by setting GPIO pins related to each power output.
-// @param output_channel The target power output. (e.g. alwayson_channel_t)
-// @param switch_state Turn ON/OFF the target output. (e.g. switch_status_t)
-// @return TBD
-//*****************************************************************************
-int enableAlwaysonOutput
-(
-    uint8_t outputChannel,
-    uint8_t switchState
+
+/**
+ * ************************************************************************
+ * @brief Enable/Disable the always-on power output channel.
+ * @details This functions allows to switch ON/OFF always-ON power output. 
+ *  It is done by setting GPIO pins related to each power output.
+ * @author Wayne Lee
+ * @date 2024-07-19
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] outputChannel : target power output channel (alwayson_channel_t)
+ * @param[in] switchState : turn ON/OFF the target output (switch_status_t)
+ * 
+ * @return 0 on success; otherwise, to be defined.
+ * 
+ * ************************************************************************
+ */
+uint8_t enableAlwaysonOutput(
+    alwayson_channel_t outputChannel,
+    switch_status_t switchState
 );
 
-#endif /* DRIVER_pduPowerDistributionControl_h_ */
+#endif 

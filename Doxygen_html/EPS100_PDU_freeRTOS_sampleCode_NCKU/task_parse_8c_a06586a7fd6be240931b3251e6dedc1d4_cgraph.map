@@ -1,0 +1,12 @@
+<map id="switch" name="switch">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,56,64,83"/>
+<area shape="rect" id="Node000002" href="$task_parse_8c.html#a650739419b084032bfc17a8fd81d66a6" title=" " alt="" coords="112,56,294,83"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="64,67,96,67,96,72,64,72"/>
+<area shape="rect" id="Node000003" href="$send_telecmd_8c.html#a2b7296dc5600d02994e9a6aa40de790c" title=" " alt="" coords="344,5,437,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="255,53,329,33,330,38,256,58"/>
+<area shape="rect" id="Node000009" href="$send_telecmd_8c.html#a6ce5374aa990fb06f97805b80a21d4aa" title=" " alt="" coords="352,56,429,83"/>
+<area shape="poly" id="edge3_Node000002_Node000009" title=" " alt="" coords="295,67,336,67,336,72,295,72"/>
+<area shape="rect" id="Node000010" href="$send_telecmd_8c.html#ae8367a5839c98538ad0a25f3520acd07" title=" " alt="" coords="342,131,439,157"/>
+<area shape="poly" id="edge4_Node000002_Node000010" title=" " alt="" coords="240,81,342,122,340,127,238,86"/>
+<area shape="poly" id="edge5_Node000010_Node000010" title=" " alt="" coords="359,132,353,122,357,112,370,106,391,104,413,107,425,113,423,118,412,112,391,109,371,111,361,116,358,121,363,129"/>
+</map>

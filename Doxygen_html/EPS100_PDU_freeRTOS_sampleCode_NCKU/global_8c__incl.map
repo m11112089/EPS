@@ -1,0 +1,11 @@
+<map id="source/global.c" name="source/global.c">
+<area shape="rect" id="Node000001" title="This file contains the implement of global functions." alt="" coords="80,5,190,32"/>
+<area shape="rect" id="Node000002" href="$global_8h.html" title="This file contains the global settings, variables, and function of the PDU firmware." alt="" coords="80,80,190,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="138,33,138,64,132,64,132,33"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,155,81,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="121,109,72,147,69,143,117,105"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="105,155,165,181"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="138,107,138,139,132,139,132,107"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="190,155,254,181"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="152,105,197,143,194,147,148,109"/>
+</map>

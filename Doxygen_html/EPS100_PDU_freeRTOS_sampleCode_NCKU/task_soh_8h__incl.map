@@ -1,0 +1,15 @@
+<map id="source/taskSoh.h" name="source/taskSoh.h">
+<area shape="rect" id="Node000001" title="This file defines a FreeRTOS task to handle the State of Health (SOH) routine." alt="" coords="131,5,254,32"/>
+<area shape="rect" id="Node000002" href="$adc_8h.html" title="This file contains functions of adc measurements." alt="" coords="42,80,138,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,35,122,73,119,68,173,30"/>
+<area shape="rect" id="Node000003" href="$global_8h.html" title="This file contains the global settings, variables, and function of the PDU firmware." alt="" coords="86,245,195,272"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="195,33,188,103,181,151,170,198,156,232,151,230,165,197,176,150,183,103,189,32"/>
+<area shape="rect" id="Node000033" href="$msp430__timer_8h.html" title="This file contains functions of initializing/enabling timers." alt="" coords="230,155,360,197"/>
+<area shape="poly" id="edge7_Node000001_Node000033" title=" " alt="" coords="203,31,275,140,271,143,199,34"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="65,109,37,129,15,156,8,176,15,196,40,222,72,239,70,243,37,226,10,199,3,176,10,153,33,125,62,105"/>
+<area shape="rect" id="Node000031" href="$msp430__adc12_8h.html" title="This file contains functions of operating adc12s in msp430fr5994." alt="" coords="25,155,155,197"/>
+<area shape="poly" id="edge3_Node000002_Node000031" title=" " alt="" coords="86,107,84,140,78,139,80,107"/>
+<area shape="poly" id="edge4_Node000031_Node000002" title=" " alt="" coords="95,154,96,122,101,122,100,155"/>
+<area shape="poly" id="edge5_Node000031_Node000003" title=" " alt="" coords="105,197,127,231,122,234,101,199"/>
+<area shape="poly" id="edge8_Node000033_Node000003" title=" " alt="" coords="257,200,180,240,177,235,254,196"/>
+</map>

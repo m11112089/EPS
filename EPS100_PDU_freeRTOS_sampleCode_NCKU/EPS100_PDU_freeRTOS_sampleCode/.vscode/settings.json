@@ -1,0 +1,8 @@
+{
+    "files.associations": {
+        "adc.h": "c",
+        "taskcheck.h": "c",
+        "msp430_uart.h": "c",
+        "msp430_i2c.h": "c"
+    }
+}

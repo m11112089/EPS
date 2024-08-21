@@ -1,0 +1,11 @@
+<map id="main" name="main">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,56,55,83"/>
+<area shape="rect" id="Node000002" href="$sys_setup_8c.html#a0a77f0bddc608c6858a96a323fcebdaa" title="Start up the system." alt="" coords="135,5,211,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="54,58,119,35,121,40,56,63"/>
+<area shape="rect" id="Node000020" href="$main_8c.html#a01dbc4f6972ee5b9dab70b676389b316" title=" " alt="" coords="141,56,204,83"/>
+<area shape="poly" id="edge3_Node000001_Node000020" title=" " alt="" coords="55,67,126,67,126,72,55,72"/>
+<area shape="rect" id="Node000066" href="$tasks_8c.html#a598661cdd2a6af95a077245d11e3d142" title=" " alt="" coords="103,107,243,133"/>
+<area shape="poly" id="edge4_Node000001_Node000066" title=" " alt="" coords="56,75,120,99,118,104,54,80"/>
+<area shape="rect" id="Node000003" href="$adc128_8c.html#a43964d5288428381caea33b8edb69876" title="Initialize adc128 devices." alt="" coords="291,5,371,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="211,16,276,16,276,21,211,21"/>
+</map>

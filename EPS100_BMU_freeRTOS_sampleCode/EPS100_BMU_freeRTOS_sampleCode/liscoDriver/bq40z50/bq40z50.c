@@ -3,6 +3,7 @@
  *
  *  Created on: June 13, 2023
  *      Author: FreddieJ
+ *      Code formatting: Wayne
  */
 
 #include <bq40z50.h>
@@ -15,14 +16,14 @@ extern uint8_t ReceiveBuf[MAX_BUFFER_SIZE];
 /******************************************************************************
  * @brief Initialize TI bq40z50 battery manager
  */
-/*void battteryMonitorInit(void) {
-    UCB2CTLW0 = UCSWRST;                      // Enable SW reset
-    UCB2CTLW0 |= UCMODE_3 | UCMST | UCSSEL__SMCLK | UCSYNC; // I2C master mode, SMCLK
-    UCB2BRW = 160;                            // fSCL = SMCLK/160 = ~100kHz
-    UCB2I2CSA = BQ40Z50_ADDRESS;                   // Slave Address
-    UCB2CTLW0 &= ~UCSWRST;                    // Clear SW reset, resume operation
-    UCB2IE |= UCNACKIE;
-}*/
+// void battteryMonitorInit(void) {
+//     UCB2CTLW0 = UCSWRST;                      // Enable SW reset
+//     UCB2CTLW0 |= UCMODE_3 | UCMST | UCSSEL__SMCLK | UCSYNC; // I2C master mode, SMCLK
+//     UCB2BRW = 160;                            // fSCL = SMCLK/160 = ~100kHz
+//     UCB2I2CSA = BQ40Z50_ADDRESS;                   // Slave Address
+//     UCB2CTLW0 &= ~UCSWRST;                    // Clear SW reset, resume operation
+//     UCB2IE |= UCNACKIE;
+// }
 
 /******************************************************************************
  * @brief Reads a low capacity alarm threshold for the battery pack.
@@ -176,6 +177,14 @@ void batteryAtRate(void) {
     wait_ms(1000);
 }
 
+
+/******************************************************************************
+ *                                                                            *
+ *                           Callable API functions                           *
+ *                                                                            *
+ ******************************************************************************/
+
+
 /******************************************************************************
  * @brief Reads the remaining time-to-fully charge the battery pack. (in minutes)
  *
@@ -184,15 +193,19 @@ void batteryAtRate(void) {
 uint8_t rateTimeToFull[2] = {0, 0};
 
 void batteryRateTimeToFull(void) {
+    // Master reads the remaining time-to-fully charge the battery pack (minutes)
     I2C_Master_ReadReg(BQ40Z50_ADDRESS, AT_RATE_TIME_TO_FULL, sizeof(rateTimeToFull));
+    // Copy the received register value (stored in FRAM) to the rateTimeToFull array
     CopyArray(ReceiveBuf, rateTimeToFull, 2);
-#ifdef UART_transmitData
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, rateTimeToFull[1]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, rateTimeToFull[0]);
-#endif
-#ifdef ENABLE_PRINT
-    hex2dec("batteryRateTimeToFull",rateTimeToFull[1],rateTimeToFull[0],"min");
-#endif
+    // Transmit the data via UART (debugging mode)
+    #ifdef UART_transmitData
+        EUSCI_A_UART_transmitData(EUSCI_A0_BASE, rateTimeToFull[1]);
+        EUSCI_A_UART_transmitData(EUSCI_A0_BASE, rateTimeToFull[0]);
+    #endif
+    // Print the value if enabled
+    #ifdef ENABLE_PRINT
+        hex2dec("batteryRateTimeToFull",rateTimeToFull[1],rateTimeToFull[0],"min");
+    #endif
     wait_ms(1000);
 }
 
@@ -204,15 +217,19 @@ void batteryRateTimeToFull(void) {
 uint8_t rateTimeToEmpty[2] = {0, 0};
 
 void batteryRateTimeToEmpty(void) {
+    // Master reads the remaining time-to-fully discharge the battery pack (minutes)
     I2C_Master_ReadReg(BQ40Z50_ADDRESS, AT_RATE_TIME_TO_EMPTY, sizeof(rateTimeToEmpty));
+    // Copy the received register value (stored in FRAM) to the rateTimeToEmpty array
     CopyArray(ReceiveBuf, rateTimeToEmpty, 2);
-#ifdef UART_transmitData
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, rateTimeToEmpty[1]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, rateTimeToEmpty[0]);
-#endif
-#ifdef ENABLE_PRINT
-    hex2dec("rateTimeToEmpty",rateTimeToEmpty[1],rateTimeToEmpty[0],"min");
-#endif
+    // Transmit the data via UART (debugging mode)
+    #ifdef UART_transmitData
+        EUSCI_A_UART_transmitData(EUSCI_A0_BASE, rateTimeToEmpty[1]);
+        EUSCI_A_UART_transmitData(EUSCI_A0_BASE, rateTimeToEmpty[0]);
+    #endif
+    // Print the value if enabled
+    #ifdef ENABLE_PRINT
+        hex2dec("rateTimeToEmpty",rateTimeToEmpty[1],rateTimeToEmpty[0],"min");
+    #endif
     wait_ms(1000);
 }
 
@@ -225,21 +242,26 @@ void batteryRateTimeToEmpty(void) {
 uint8_t ic_temperature[2] = {0, 0};
 
 void batteryMonitorTemperature(void) {
+    // Master reads the temperature of the BQ40z50 IC
     I2C_Master_ReadReg(BQ40Z50_ADDRESS, TEMPERATURE, sizeof(ic_temperature));
+    // Copy the received register value (stored in FRAM) to the ic_temperature array
     CopyArray(ReceiveBuf, ic_temperature, 2);
-#ifdef UART_transmitData
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, ic_temperature[1]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, ic_temperature[0]);
-#endif
-#ifdef ENABLE_PRINT
-    //hex2dec
-    int decimalValue = (ic_temperature[1]) * 256 + (ic_temperature[0]);
-    float celsiusValue = decimalValue / 10.0 - 273.15;
-    char buffer[20];
-    sprintf(buffer, "%d", (int)celsiusValue);
-    printk(buffer);
-    printk(" degC\n");
-#endif
+    // Transmit the data via UART (debugging mode)
+    #ifdef UART_transmitData
+        EUSCI_A_UART_transmitData(EUSCI_A0_BASE, ic_temperature[1]);
+        EUSCI_A_UART_transmitData(EUSCI_A0_BASE, ic_temperature[0]);
+    #endif
+    // Print the value if enabled
+    #ifdef ENABLE_PRINT
+        // Hex2dec
+        int decimalValue = (ic_temperature[1]) * 256 + (ic_temperature[0]);
+        // Change to celsius and print
+        float celsiusValue = decimalValue / 10.0 - 273.15;
+        char buffer[20];
+        sprintf(buffer, "%d", (int)celsiusValue);
+        printk(buffer);
+        printk(" degC\n");
+    #endif
     wait_ms(1000);
 }
 
@@ -252,15 +274,20 @@ void batteryMonitorTemperature(void) {
 uint8_t pack_voltage[2] = {0, 0};
 
 uint8_t* batteryPackVoltage(void) {
+    // Master reads the battery pack voltage
     I2C_Master_ReadReg(BQ40Z50_ADDRESS, PACK_VOLTAGE, sizeof(pack_voltage));
+    // Copy the received register value (stored in FRAM) to the pack_voltage array
     CopyArray(ReceiveBuf, pack_voltage, 2);
-#ifdef UART_transmitData
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, pack_voltage[1]);
-    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, pack_voltage[0]);
-#endif
-#ifdef ENABLE_PRINT
-    hex2dec("pack_voltage",pack_voltage[1],pack_voltage[0],"mV");
-#endif
+    // Transmit the data via UART (debugging mode)
+    #ifdef UART_transmitData
+        EUSCI_A_UART_transmitData(EUSCI_A0_BASE, pack_voltage[1]);
+        EUSCI_A_UART_transmitData(EUSCI_A0_BASE, pack_voltage[0]);
+    #endif
+    // Print the value if enabled
+    #ifdef ENABLE_PRINT
+        hex2dec("pack_voltage",pack_voltage[1],pack_voltage[0],"mV");
+    #endif
+    // Delay for 50ms (why use vTaskDelay instead of wait_ms?)
     vTaskDelay(50);
     return pack_voltage;
 }
@@ -391,7 +418,6 @@ void batteryFullChargeCapacity(void) {
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, fullCharge_capacity[0]);
 #endif
 #ifdef ENABLE_PRINT
-
     if (CAPM_Flag == true) {
         hex2dec("RemainingCapacity",fullCharge_capacity[1],fullCharge_capacity[0],"cWh");
     } else {

@@ -1,0 +1,9 @@
+<map id="setInputCmd" name="setInputCmd">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,100,32"/>
+<area shape="rect" id="Node000002" href="$send_telecmd_8c.html#a2abf582bfe6f4b4914772a106203dfb8" title="Send command or data package. It includes error detection computation." alt="" coords="148,5,224,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,16,132,16,132,21,100,21"/>
+<area shape="rect" id="Node000003" href="$msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="272,5,392,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="225,16,256,16,256,21,225,21"/>
+<area shape="rect" id="Node000004" href="$task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="440,5,528,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="393,16,425,16,425,21,393,21"/>
+</map>

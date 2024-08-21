@@ -1,0 +1,16 @@
+<map id="liscoDriver/msp430_adc12.h" name="liscoDriver/msp430_adc12.h">
+<area shape="rect" id="Node000001" title="This file contains functions of operating adc12s in msp430fr5994." alt="" coords="62,5,192,48"/>
+<area shape="rect" id="Node000002" href="$adc_8h.html" title="This file contains functions of adc measurements." alt="" coords="79,96,175,123"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,49,121,81,116,80,116,49"/>
+<area shape="rect" id="Node000003" href="$global_8h.html" title="This file contains the global settings, variables, and function of the PDU firmware." alt="" coords="55,336,164,363"/>
+<area shape="poly" id="edge9_Node000001_Node000003" title=" " alt="" coords="152,47,172,69,189,95,217,147,237,192,242,215,242,238,236,262,222,289,200,314,171,332,169,327,196,310,218,287,231,261,236,237,237,215,232,194,212,149,185,97,168,72,148,50"/>
+<area shape="poly" id="edge3_Node000002_Node000001" title=" " alt="" coords="131,95,133,64,138,64,136,96"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="81,126,45,144,30,156,17,172,9,192,9,213,14,234,24,255,53,293,84,324,80,328,49,297,20,257,9,236,4,213,4,191,13,169,26,153,42,139,79,121"/>
+<area shape="rect" id="Node000024" href="$msp430__i2c_8h.html" title="This file contains functions of controlling the i2c interface in msp430fr5994." alt="" coords="27,171,157,213"/>
+<area shape="poly" id="edge4_Node000002_Node000024" title=" " alt="" coords="124,124,109,158,104,156,119,122"/>
+<area shape="rect" id="Node000025" href="$msp430__uart_8h.html" title="Tihs file contains functions of controlling the UART interface in msp430fr5994." alt="" coords="101,261,209,288"/>
+<area shape="poly" id="edge8_Node000002_Node000025" title=" " alt="" coords="141,122,158,143,172,170,176,190,175,211,168,247,162,246,170,210,170,190,167,172,154,146,137,125"/>
+<area shape="poly" id="edge7_Node000024_Node000003" title=" " alt="" coords="92,214,90,249,92,288,101,320,96,322,87,288,84,249,87,214"/>
+<area shape="poly" id="edge5_Node000024_Node000025" title=" " alt="" coords="110,212,138,247,134,250,106,216"/>
+<area shape="poly" id="edge6_Node000025_Node000003" title=" " alt="" coords="149,290,128,324,123,321,145,287"/>
+</map>

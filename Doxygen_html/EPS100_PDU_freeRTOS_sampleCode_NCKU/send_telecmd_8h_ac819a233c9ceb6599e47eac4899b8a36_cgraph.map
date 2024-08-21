@@ -1,0 +1,7 @@
+<map id="sendData" name="sendData">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,82,32"/>
+<area shape="rect" id="Node000002" href="$msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="130,5,250,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="82,16,114,16,114,21,82,21"/>
+<area shape="rect" id="Node000003" href="$task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="298,5,385,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="251,16,283,16,283,21,251,21"/>
+</map>

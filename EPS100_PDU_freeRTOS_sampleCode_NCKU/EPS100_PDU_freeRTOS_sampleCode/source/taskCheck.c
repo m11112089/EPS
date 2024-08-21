@@ -1,18 +1,25 @@
-/*
- * taskCheck.c
- *
- *  Created on: Oct 18, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file taskCheck.c
+ * @brief This file contains the implementataion of routines to handle the
+ *  UART communication and command execution.
+ * @details 
+ * @author bensh / Wayne Lee
+ * @date 2024-08-16 (Created: 2023-10-18)
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
 
-// ****************************************************************************
-// List of Includes
-// ****************************************************************************
-#include <source/taskCheck.h>
 
-// ****************************************************************************
-// List of Functions
-// ****************************************************************************
+// List of Includes
+#include "source/taskCheck.h"
+
+// List of Variables
 QueueHandle_t obcUartQueue;
 
 #pragma PERSISTENT( byte )
@@ -30,9 +37,8 @@ uint8_t obcUartDataIndex = 0;
 #pragma PERSISTENT( packetBuffer )
 cmdPacket_t packetBuffer = {0x00};
 
-// ****************************************************************************
-// See taskCheck.h for details of how to use this function.
-// ****************************************************************************
+
+// List of Functions
 bool exeCmd(uint8_t opCode) {
     bool result = FAILED;
 
@@ -105,10 +111,12 @@ bool exeCmd(uint8_t opCode) {
     return result;
 }
 
-// ****************************************************************************
-// See taskCheck.h for details of how to use this function.
-// ****************************************************************************
-uint8_t checksumOperation(uint8_t checksumData, uint8_t byte, uint8_t checksumMode) {
+uint8_t checksumOperation(
+    uint8_t checksumData, 
+    uint8_t byte, 
+    checksumModeList_t checksumMode
+) 
+{
     switch (checksumMode) {
         case XOR_MODE:
             checksumData ^= byte;
@@ -119,10 +127,7 @@ uint8_t checksumOperation(uint8_t checksumData, uint8_t byte, uint8_t checksumMo
     return checksumData;
 }
 
-// ****************************************************************************
-// See taskCheck.h for details of how to use this function.
-// ****************************************************************************
-int cmdUartGetByte(uint8_t *byte)
+uart_result_t cmdUartGetByte(uint8_t *byte)
 {
     if(xQueueReceive( obcUartQueue, &byte, ( TickType_t ) portMAX_DELAY ) == pdTRUE) {
         return SUCCESS;
@@ -131,9 +136,6 @@ int cmdUartGetByte(uint8_t *byte)
     }
 }
 
-// ****************************************************************************
-// See taskCheck.h for details of how to use this function.
-// ****************************************************************************
 void cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t byte)
 {
     if ((obcUartByteCtrl == 0) || (obcUartByteCtrl >= 0x04)) {
@@ -188,9 +190,6 @@ void cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t byte)
     }
 }
 
-// ****************************************************************************
-// See taskCheck.h for details of how to use this function.
-// ****************************************************************************
 void taskCmdCheck(void *pvParameters)
 {
     obcUartQueue = xQueueCreate(64, sizeof(uint8_t));
@@ -216,16 +215,41 @@ void taskCmdCheck(void *pvParameters)
     vTaskDelete(0);
 }
 
-//******************************************************************************
-// UART A3 Interrupt ***********************************************************
-//******************************************************************************
+// Interrupt Service Routine (Debug UART)
+/**
+ * ************************************************************************ 
+ * @brief Interrupt Service Routine for handling UART communication via USCI_A3.
+ *
+ *  This ISR handles various UART events for the USCI_A3 module on the 
+ *  MSP430FR5994 microcontroller. \n
+ *  It processes interrupts such as data reception and manages the 
+ *  transmission of received data to a FreeRTOS queue.
+ * @details
+ * - The interrupt vector is specified using compiler-specific directives to ensure compatibility with different compilers.
+ * - The interrupt events are identified by reading the UCA3IV register, and appropriate actions are taken for each event.
+ * - When a byte is received (UCRXIFG), it is read from the UCA3RXBUF register and then sent to a FreeRTOS queue (obcUartQueue).
+ * - The ISR ends by checking if a context switch is needed using the FreeRTOS portYIELD_FROM_ISR() function.
+ *
+ * - USCI_NONE: No interrupt pending
+ * - USCI_UART_UCRXIFG: USCI Receive Interrupt Flag
+ * - USCI_UART_UCTXIFG: USCI Transmit Interrupt Flag
+ * - USCI_UART_UCSTTIFG: USCI Start Bit Interrupt Flag
+ * - USCI_UART_UCTXCPTIFG: USCI Transmit Complete Interrupt Flag
+ * 
+ * @param None
+ * 
+ * @return None
+ * 
+ * @note The ISR is designed to handle the specific requirements of UART communication and assumes integration with FreeRTOS for task management.
+ * 
+ * @warning Ensure that the relevant interrupts are enabled/disabled appropriately to avoid unexpected behavior.
+ */
 #if defined(__TI_COMPILER_VERSION__) || defined(__IAR_SYSTEMS_ICC__)
 #pragma vector=USCI_A3_VECTOR
-__interrupt
+__interrupt void USCI_A3_ISR(void)
 #elif defined(__GNUC__)
-__attribute__((interrupt(USCI_A3_VECTOR)))
+void __attribute__((interrupt(USCI_A3_VECTOR))) USCI_A3_ISR(void)
 #endif
-void USCI_A3_ISR(void)
 {
     BaseType_t xHigherPriorityTaskWoken = pdFALSE;
     switch(__even_in_range(UCA3IV,USCI_UART_UCTXCPTIFG)) {

@@ -1,29 +1,35 @@
-/*
- * sendTelecmd.h
- *
- *  Created on: Nov 14, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file sendTelecmd.h
+ * @brief This file contains functions of the UART debug utility.
+ * @author Wayne Lee
+ * @date 2024-08-16 (Created: 2023-11-14)
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
+
 
 #ifndef SENDTELECMD_H_
 #define SENDTELECMD_H_
 
-//*****************************************************************************
+
 // List of Includes
-//*****************************************************************************
-#include <global.h>
+#include "liscoDriver/msp430_i2c.h"
+#include "liscoDriver/msp430_uart.h"
+#include "source/global.h"
+#include "source/adc.h"
+#include "source/pduPowerDistributionControl.h"
+#include "source/taskCheck.h"
+#include "source/taskPcu.h"
+#include "source/pduDefaultConfig.h"
 
-#include <msp430_i2c.h>
-#include <msp430_uart.h>
-#include <adc.h>
-#include <pduPowerDistributionControl.h>
-#include <taskCheck.h>
-#include <taskPcu.h>
-#include <pduDefaultConfig.h>
 
-//*****************************************************************************
 // List of Enumerations
-//*****************************************************************************
 typedef enum {
     CRITICAL_MODE = 0x00,
     SAFE_MODE     = 0x20,
@@ -32,16 +38,28 @@ typedef enum {
     INIT_MODE     = 0x80,
 } batteryModeList_t;
 
-// ****************************************************************************
-// (CODE 0xA1) Reset Boards
-// @brief performs SW reset of all boards.
-// @test_cmd
-// - {0x01, 0xA1, 0xA0}
-// ****************************************************************************
-void resetCmd
-(
-    void
-);
+/* Defined in msp430_uart.h */
+typedef enum UART_ADDRESS uart_Base_Address_t;
+
+// List of Functions
+/**
+ * ************************************************************************
+ * @brief Reset the boards. (code: 0xA1)
+ * @details This function performs SW reset of all boards.
+ * @author 
+ * @date 2024-08-16
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] none
+ * 
+ * @return none
+ * 
+ * @todo Implement the function.
+ * 
+ * ************************************************************************
+ */
+void resetCmd(void);
 
 // ****************************************************************************
 // (CODE 0xB0) Clear HK data
@@ -600,17 +618,28 @@ void getAdcData
     void
 );
 
-// ****************************************************************************
-// @brief Send command or data package. This also includes error detection
-// computation.
-// @param [uartPort] .:. the target uart port
-// @param [pcktdata] .:. the message to be sent
-// @param [pcktLen] .:. the message size
-// @return none
-// ****************************************************************************
-uint8_t sendData
-(
-    uint8_t uartPort,
+
+/**
+ * ************************************************************************
+ * @brief Send command or data package. It includes error detection 
+ *  computation.
+ * @author bensh / Wayne Lee
+ * @date 2024-08-16
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] uartPort : the target uart port
+ * @param[in] pcktdata : the message to be sent
+ * @param[in] pcktLen : the message size
+ * 
+ * @return none
+ * 
+ * @todo 
+ * 
+ * ************************************************************************
+ */
+void sendData(
+    uart_Base_Address_t uartPort,
     uint8_t* pcktdata,
     uint8_t pcktLen
 );
@@ -630,17 +659,14 @@ void initAnalogHkPckt
 // @param [digitalHk] .:. the housekeeping variable
 // @return none
 // ****************************************************************************
-void initDigitalHkPckt
-(
-    digitalHkData_t* digitalHk
-);
+void initDigitalHkPckt(digitalHkData_t* digitalHk);
 
-// ****************************************************************************
-// EXTERNS
-// ****************************************************************************
+
+// List of Variables
 extern analogHkData_t analogHkDataPckt;
 extern digitalHkData_t digitalHkDataPckt;
 extern configData_t pduConfig;
 extern epsVersion_t epsVersion;
 
-#endif /* SENDTELECMD_H_ */
+
+#endif 

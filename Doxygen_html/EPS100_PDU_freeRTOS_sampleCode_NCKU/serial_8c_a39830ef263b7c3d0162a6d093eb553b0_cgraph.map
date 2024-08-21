@@ -1,0 +1,11 @@
+<map id="xSerialGetChar" name="xSerialGetChar">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,56,115,83"/>
+<area shape="rect" id="Node000002" href="$queue_8c.html#ad0a166f3b1219a5e37e31f8090d4800d" title=" " alt="" coords="163,56,274,83"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,67,147,67,147,72,115,72"/>
+<area shape="rect" id="Node000003" href="$tasks_8c.html#a91fbc7c4b65e32fae51b7d43ebdcb131" title=" " alt="" coords="322,5,518,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="274,53,349,34,350,39,275,58"/>
+<area shape="rect" id="Node000004" href="$tasks_8c.html#adc9eb47ceecf7dd7ee325bebff9eafc5" title=" " alt="" coords="342,56,499,83"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="275,67,326,67,326,72,275,72"/>
+<area shape="rect" id="Node000006" href="$tasks_8c.html#a084d232640bd1d04bcac0b8784417015" title=" " alt="" coords="360,107,480,133"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="275,81,350,100,349,105,274,86"/>
+</map>

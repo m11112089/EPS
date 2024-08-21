@@ -1,0 +1,13 @@
+<map id="ECHO_MESSAGE_BUFFERS" name="ECHO_MESSAGE_BUFFERS">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,331,205,357"/>
+<area shape="rect" id="Node000002" href="$struct_stream_buffer_def__t.html" title=" " alt="" coords="42,224,168,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,266,108,330,102,330,102,266"/>
+<area shape="rect" id="Node000003" href="$structtsk_task_control_block.html" title=" " alt="" coords="34,117,176,144"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="108,159,108,224,102,224,102,159"/>
+<area shape="rect" id="Node000004" href="$structx_l_i_s_t___i_t_e_m.html" title=" " alt="" coords="179,8,271,35"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="166,36,142,47,122,63,114,76,110,90,107,117,102,116,104,89,109,73,118,60,139,42,163,31"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="288,11,297,21,289,31,272,34,271,29,287,27,292,21,284,15"/>
+<area shape="rect" id="Node000005" href="$structx_l_i_s_t.html" title=" " alt="" coords="239,117,294,144"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="220,50,218,71,223,92,232,105,245,115,241,119,228,108,218,94,213,72,215,50"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="275,102,279,82,275,62,264,48,249,37,253,33,268,45,279,60,284,82,280,103"/>
+</map>

@@ -1,13 +1,22 @@
-/*
- * clock.c
- *
- *  Created on: May 17, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file msp430_clock.c
+ * @brief This file contains the implement of initializing the msp430fr5994
+ *  clock.
+ * @details For the use of functions, please see msp430_clock.h.
+ * @author bensh / Wayne Lee
+ * @date 2024-08-12
+ * 
+ * ************************************************************************
+ * @copyright Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
 
+// Lists of includes
 #include <driverlib.h>
-#include <msp430_clock.h>
-#include <source/global.h>
+#include "msp430_clock.h"
+#include "source/global.h"
 
 
 void initClockTo16MHz(void)

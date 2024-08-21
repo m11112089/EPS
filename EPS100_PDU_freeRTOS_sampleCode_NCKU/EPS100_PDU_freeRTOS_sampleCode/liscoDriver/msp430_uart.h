@@ -1,132 +1,215 @@
-/*
- * pcu_uart.h
- *
- *  Created on: Jul 20, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file msp430_uart.h
+ * @brief Tihs file contains functions of controlling the UART interface in
+ *  msp430fr5994.
+ * @author Wayne Lee
+ * @date 2024-08-13
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
+
 
 #ifndef INTERFACEUART_H_
 #define INTERFACEUART_H_
 
-//*****************************************************************************
-// List of Includes
-//*****************************************************************************
-#include <source/global.h>
 
-//*****************************************************************************
-// Function result.
-// @brief This enumeration specifies the possible results of the UART functions
-//*****************************************************************************
-typedef enum {
+// List of Includes
+#include "source/global.h"
+
+
+/**
+ * ************************************************************************
+ * @brief Enumerate the results of UART operations
+ * @author bensh
+ * @date 2023-07-20
+ * 
+ * ************************************************************************
+ */
+typedef enum UART_RESULT{
+    /** Fail */
     FAIL = 0,
+    /** Success */
     SUCCESS = 1,
 } uart_result_t;
 
-//*****************************************************************************
-// UART Interface
-// @brief This enumeration specifies all selectable UART ports.
-//*****************************************************************************
-typedef enum {
+
+/**
+ * ************************************************************************
+ * @brief Enumerate the available UART ports
+ * @author bensh
+ * @date 2023-07-20
+ * 
+ * ************************************************************************
+ * 
+ * @todo Complete the documentation
+ * 
+ * ************************************************************************
+ */
+typedef enum UART_ADDRESS {
+    /** TBD */
     A0_uart = 0,
+    /** TBD */
     A1_uart = 1,
+    /** TBD */
     A2_uart = 2,
+    /** TBD */
     A3_uart = 3,
 } uart_Base_Address_t;
 
-//*****************************************************************************
-// UART Baudrate
-// @brief This enumeration specifies all selectable UART baudrate speeds.
-//
-// For baudrate calculation, use the following link
-// https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSP430BaudRateConverter/index.html
-//*****************************************************************************
-typedef enum {
+
+/**
+ * ************************************************************************
+ * @brief Enumerate the available UART baudrate speeds
+ * @details For baudrate calculation, use the following link
+ *  https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSP430BaudRateConverter/index.html
+ * @author bensh
+ * @date 2023-07-20
+ * 
+ * ************************************************************************
+ */
+typedef enum UART_BAUDRATE_SPEED{
+    /** 9600 baudrate */
     BAUDRATE_9600 = 0,
+    /** 19200 baudrate */
     BAUDRATE_19200 = 1,
+    /** 38400 baudrate */
     BAUDRATE_38400 = 2,
+    /** 57600 baudrate */
     BAUDRATE_57600 = 3,
+    /** 115200 baudrate */
     BAUDRATE_115200 = 4,
 } uart_Baudrate_Value_t;
 
-//*****************************************************************************
-// UART Parity
-// @brief This enumeration specifies all selectable UART ports.
-//*****************************************************************************
-typedef enum {
+
+/**
+ * ************************************************************************
+ * @brief Enumerate the parity of the UART communication
+ * @author bensh
+ * @date 2023-07-20
+ * 
+ * ************************************************************************
+ */
+typedef enum UART_PARITY_MODE {
+    /** No parity */
     NO_PARITY = 0,
+    /** Odd parity */
     ODD_PARITY = 1,
+    /** Even parity */
     EVEN_PARITY = 2,
 } uart_parity_mode_t;
 
-//*****************************************************************************
-// UART Stop Bits
-// @brief This enumeration specifies all selectable UART ports.
-//*****************************************************************************
-typedef enum {
+
+/**
+ * ************************************************************************
+ * @brief Enumerate the stop bit(s) of the UART communication
+ * @author bensh
+ * @date 2023-07-20
+ * 
+ * ************************************************************************
+ */
+typedef enum UART_STOP_BITS {
+    /** One stop bit */
     ONE_STOP_BIT = 0,
+    /** Two stop bits */
     TWO_STOP_BITS = 1,
 } uart_stop_bits_t;
 
-//*****************************************************************************
-// UART Initialization
-//
-// @brief This function initializes the target UART interface. The initialization
-// configures baudrate speed, parity mode and number of stop bits.
-// @param uartBaseAddress The board has four possible choices (uart_Base_Address_t)
-// @param uartBaudrate The baudrate speed (uart_Baudrate_Value_t)
-// @param uartParity The parity mode (uart_parity_mode_t)
-// @oaram uartNumberStopBits (uart_stop_bits_t)
-// @return TBD
-//*****************************************************************************
-int uartInit
-(
-    uint8_t uartBaseAddress,
-    uint8_t uartBaudrate,
-    uint8_t uartParity,
-    uint8_t uartNumberStopBits
+
+/**
+ * ************************************************************************
+ * @brief Initialize the UART interface
+ * @details This function initializes the target UART interface, including
+ *  the settings of baudrate speed, parity mode, and number of stop bits. 
+ * @author bensh
+ * @date 2023-07-20
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] uartBaseAddress : uart address
+ * @param[in] uartBaudrate : baudrate speed
+ * @param[in] uartParity : parity mode
+ * @param[in] uartNumberStopBits : number of stop bits
+ * 
+ * @return SUCCESS on success; otherwise, FAIL (uart_result_t)
+ * 
+ * ************************************************************************
+ */
+uart_result_t uartInit(
+    uart_Base_Address_t uartBaseAddress, // original: uint8_t
+    uart_Baudrate_Value_t uartBaudrate, // original: uint8_t
+    uart_parity_mode_t uartParity, // original: uint8_t
+    uart_stop_bits_t uartNumberStopBits // original: uint8_t
 );
 
-//*****************************************************************************
-// Print on the Console port
-//
-// @brief Print a message on the Console port.
-// @param str The target data
-// @return TBD
-//*****************************************************************************
-int printk
-(
-    const char *str
-);
 
-//*****************************************************************************
-// Transmit Data
-//
-// @brief Transmit an array through the target UART interface.
-// @param uartBaseAddress The board has four possible choices (uart_Base_Address_t)
-// @param buf The data to be transmitted
-// @param size The size of data.
-// @return TBD
-//*****************************************************************************
-void uartTransmitData
-(
-    uint16_t baseAddress,
+/**
+ * ************************************************************************
+ * @brief Print a message on the Console port
+ * @author bensh
+ * @date 2023-07-20
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] str : the pointer of the character array (string) to be printed
+ 
+ * @return SUCCESS on success; otherwise, FAIL (uart_result_t)
+ * 
+ * ************************************************************************
+ */
+uart_result_t printk(const char *str);
+
+
+/**
+ * ************************************************************************
+ * @brief Transmit an array through the target UART interface.
+ * @author bensh
+ * @date 2023-07-20
+ * 
+ * @note vTaskDelay(50) occurs in the function.
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] uartBaseAddress : uart address
+ * @param[in] buf : the pointer of the data array to be transmitted
+ * @param[in] size : the size of the data array (bytes)
+ * 
+ * @return none
+ * 
+ * ************************************************************************
+ */
+void uartTransmitData(
+    uart_Base_Address_t baseAddress, // original: uint16_t
     uint8_t *buf,
     uint8_t size
 );
 
-//*****************************************************************************
-// Receive Data
-//
-// @brief Transmit an array through the target UART interface.
-// @param uartBaseAddress The board has four possible choices (uart_Base_Address_t)
-// @param buf The data to be transmitted
-// @param size The size of data.
-// @return TBD
-//*****************************************************************************
-uint8_t uartReceiveData
-(
+
+/**
+ * ************************************************************************
+ * @brief Receive an array through the target UART interface.
+ * @author bensh
+ * @date 2023-07-20
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] buf : TBD
+ * @param[in] size : the size of the data array (bytes)
+ * 
+ * @return TBD
+ * 
+ * @todo The functions is not implemented yet.
+ * 
+ * ************************************************************************
+ */
+uint8_t uartReceiveData(
     uint8_t *buf,
     uint8_t size
 );
 
-#endif /* INTERFACEUART_H_ */
+#endif

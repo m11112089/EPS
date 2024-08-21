@@ -1,18 +1,25 @@
-/*
- * adc.c
- *
- *  Created on: Oct 11, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file adc.c
+ * @brief This file contains the implementation of adc measurements.
+ * @details For the use of functions, please also see adc.h.
+ * @author bensh / Wayne Lee
+ * @date 2024-08-16 (Created: 2023-10-11)
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
 
-//*****************************************************************************
-// List of Includes
-//*****************************************************************************
-#include <adc.h>
 
-//*****************************************************************************
+// List of Includes
+#include "source/adc.h"
+
+
 // List of Variables
-//*****************************************************************************
 #pragma PERSISTENT( adcValue )
 uint8_t adcValue[2] = {0x00, 0x00};
 
@@ -25,9 +32,9 @@ uint8_t adc8[2] = {0x00, 0x00};
 #pragma PERSISTENT( adc16 )
 uint16_t adc16 = {0x0000};
 
+/** Table of the typedef struct resistanceTable_t */
 #pragma PERSISTENT( RT_table )
-resistanceTable_t RT_table[] =
-{
+resistanceTable_t RT_table[] = {
     {-40,   203.96},
     {-39,   192.57},
     {-38,   181.94},
@@ -196,17 +203,9 @@ resistanceTable_t RT_table[] =
     {125,   0.53756},
 };
 
-//*****************************************************************************
-// List of Functions
-//*****************************************************************************
 
-//*****************************************************************************
-// See adc.h for details of how to use this function.
-//*****************************************************************************
-int getAllAdcData
-(
-    void
-)
+// List of Functions
+int getAllAdcData(void)
 {
     //uint8_t adcValue[2];
     //I2C_Master_WriteReg(ADC128_0_ADDR, CONFIG_REG, startADC, sizeof(startADC));
@@ -264,12 +263,8 @@ int getAllAdcData
     return 0;
 }
 
-//*****************************************************************************
-// See adc.h for details of how to use this function.
-//*****************************************************************************
-uint8_t* adc12Read
-(
-    uint8_t adc12Channel,
+uint8_t* adc12Read(
+    adcMeasurements_t adc12Channel,
     uint8_t *vol
 )
 {
@@ -494,12 +489,8 @@ uint8_t* adc12Read
     return vol;
 }
 
-//*****************************************************************************
-// See adc.h for details of how to use this function.
-//*****************************************************************************
-uint8_t* adc128Read
-(
-    uint8_t adcChannel,
+uint8_t* adc128Read(
+    adcMeasurements_t adcChannel,
     uint8_t *vol
 )
 {
@@ -767,11 +758,7 @@ uint8_t* adc128Read
     return receiverBuffer;
 }
 
-//*****************************************************************************
-// See adc.h for details of how to use this function.
-//*****************************************************************************
-uint16_t adcToMiliVolts
-(
+uint16_t adcToMiliVolts(
     uint8_t* adcData,
     uint16_t vref,
     uint8_t adcResolution
@@ -784,11 +771,7 @@ uint16_t adcToMiliVolts
     return value2;
 }
 
-//*****************************************************************************
-// See adc.h for details of how to use this function.
-//*****************************************************************************
-uint16_t adcToMiliAmperes
-(
+uint16_t adcToMiliAmperes(
     uint8_t* adcData,
     uint16_t vref,
     uint8_t adcResolution,
@@ -810,13 +793,7 @@ uint16_t adcToMiliAmperes
     return value2;
 }
 
-//*****************************************************************************
-// See adc.h for details of how to use this function.
-//*****************************************************************************
-int8_t findClosestTemperature
-(
-    float targetResistance
-)
+int8_t findClosestTemperature(float targetResistance)
 {
     int8_t closestTemp = RT_table[0].Temp;
     // fabs() returns the absolute value
@@ -833,11 +810,7 @@ int8_t findClosestTemperature
     return closestTemp;
 }
 
-//*****************************************************************************
-// See adc.h for details of how to use this function.
-//*****************************************************************************
-uint16_t adcToMiliVolts_12bits_RT
-(
+uint16_t adcToMiliVolts_12bits_RT(
     uint8_t* adcData,
     uint16_t vref,
     uint8_t adcResolution,

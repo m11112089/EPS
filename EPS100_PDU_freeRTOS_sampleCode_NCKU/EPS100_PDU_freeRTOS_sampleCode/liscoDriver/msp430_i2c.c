@@ -1,18 +1,26 @@
-/*
- * pcu_i2c.c
- *
- *  Created on: Jul 21, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file msp430_i2c.c
+ * @brief This file contains the implement of operating the msp430fr5994
+ *  i2c bus.
+ * @details For the use of functions, please see msp430_i2c.h.
+ * @author bensh / Wayne Lee
+ * @date 2024-08-13
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
 
-//*****************************************************************************
-// List of Includes
-//*****************************************************************************
-#include <msp430_i2c.h>
 
-//*****************************************************************************
+// List of Includes
+#include "msp430_i2c.h"
+
+
 // List of Variables
-//*****************************************************************************
 I2C_Mode MasterMode = IDLE_MODE;
 uint8_t TransmitRegAddr = {0};
 
@@ -28,6 +36,8 @@ uint8_t TransmitBuf[MAX_BUFFER_SIZE] = {0};
 uint8_t TXByteCtr = 0;
 uint8_t TransmitIndex = 0;
 uint8_t rx_val = 0;
+
+// I2C Slave Address
 #define SLAVE_ADDR 0x48
 
 // The Register Address/Command to use//
@@ -53,39 +63,40 @@ uint8_t ReceiveRegAddr = 0;
 //uint8_t TM_LENGTH = 0;
 //uint8_t TM_DATA[MAX_BUFFER_SIZE] = {0};
 
-//*****************************************************************************
-// See msp430_i2c.h for details of how to use this function.
-//*****************************************************************************
-void i2cInit
-(
-    uint16_t i2cBaseAddress,
-    uint8_t i2cBaudrate,
-    uint8_t i2cMode
+void i2cInit(
+    i2c_BaseAddress_t i2cBaseAddress,   // original:uint16_t
+    i2c_Baudrate_t i2cBaudrate,         // original: uint8_t
+    i2c_Mode_t i2cMode                  // original: uint8_t
 )
 {
-    switch(i2cBaseAddress)
-    {
+    switch(i2cBaseAddress){
         case B0_I2C:
             //  # B0 I2C pins configuration #  //
             P1SEL0 &= ~(BIT6 | BIT7);
             P1SEL1 |= (BIT6 | BIT7);
 
-            switch(i2cMode)
-            {
+            switch(i2cMode){
                 case MASTER_MODE:
-                    UCB0CTLW0 = UCSWRST;                      // Enable SW reset
-                    UCB0CTLW0 |= UCMODE_3 | UCMST | UCSSEL__SMCLK | UCSYNC; // I2C master mode, SMCLK
+                    // Enable SW reset
+                    UCB0CTLW0 = UCSWRST;
+                    // I2C master mode, SMCLK                  
+                    UCB0CTLW0 |= UCMODE_3 | UCMST | UCSSEL__SMCLK | UCSYNC; 
                     if (i2cBaudrate == I2C_BAUDRATE_100KHZ) {UCB0BRW = 160;}
                     if (i2cBaudrate == I2C_BAUDRATE_400KHZ) {UCB0BRW = 40;}
-                    UCB0CTLW0 &= ~UCSWRST;                    // Clear SW reset, resume operation
+                    // Clear SW reset, resume operation
+                    UCB0CTLW0 &= ~UCSWRST;                    
                     UCB0IE |= UCNACKIE;
                     //__enable_interrupt();
                     break;
                 case SLAVE_MODE:
-                    UCB0CTLW0 = UCSWRST;                      // Software reset enabled
-                    UCB0CTLW0 |= UCMODE_3 | UCSYNC;           // I2C mode, sync mode
-                    UCB0I2COA0 = SLAVE_ADDR | UCOAEN;        // Own Address and enable
-                    UCB0CTLW0 &= ~UCSWRST;                    // clear reset register
+                    // Software reset enabled
+                    UCB0CTLW0 = UCSWRST;
+                    // I2C mode, sync mode           
+                    UCB0CTLW0 |= UCMODE_3 | UCSYNC;
+                    // Own Address and enable          
+                    UCB0I2COA0 = SLAVE_ADDR | UCOAEN;
+                    // clear reset register       
+                    UCB0CTLW0 &= ~UCSWRST;                    
                     UCB0IE |= UCRXIE + UCSTPIE;
                     //__enable_interrupt();
                     break;
@@ -99,23 +110,37 @@ void i2cInit
             P5SEL0 |= BIT0 | BIT1;
             P5SEL1 &= ~(BIT0 | BIT1);
 
-            switch(i2cMode)
-            {
+            switch(i2cMode){
                 case MASTER_MODE:
-                    UCB1CTLW0 = UCSWRST;                      // Enable SW reset
-                    UCB1CTLW0 |= UCMODE_3 | UCMST | UCSSEL__SMCLK | UCSYNC; // I2C master mode, SMCLK
+                    // Enable SW reset
+                    UCB1CTLW0 = UCSWRST;
+                    // I2C master mode, SMCLK                     
+                    UCB1CTLW0 |= UCMODE_3 | UCMST | UCSSEL__SMCLK | UCSYNC; 
                     if (i2cBaudrate == I2C_BAUDRATE_100KHZ) {UCB1BRW = 160;}
                     if (i2cBaudrate == I2C_BAUDRATE_400KHZ) {UCB1BRW = 40;}
-                    UCB1CTLW0 &= ~UCSWRST;                    // Clear SW reset, resume operation
+                    // set SCL low level timeout (UCCLTO_0 = disable timeout detection)
+                    // UCB1CTLW1 |= UCCLTO_3; // timeout = 1024 (UCCLTO_1), 32768 SCL(UCCLTO_2), 65536 (UCCLTO_3)
+                    // Enable timeout interrupt
+                    // UCB1IE |= UCCLTOIE;
+                    // Clear SW reset, resume operation
+                    UCB1CTLW0 &= ~UCSWRST;                    
                     UCB1IE |= UCNACKIE;
                     //__enable_interrupt();
                     break;
                 case SLAVE_MODE:
-                    UCB1CTLW0 = UCSWRST;                      // Software reset enabled
-                    UCB1CTLW0 |= UCMODE_3 | UCSYNC;           // I2C mode, sync mode
-                    UCB1I2COA0 = SLAVE_ADDR | UCOAEN;        // Own Address and enable
-                    UCB1CTLW0 &= ~UCSWRST;                    // clear reset register
-                    UCB1IE |= UCRXIE + UCSTPIE;
+                    // Software reset enabled
+                    UCB1CTLW0 = UCSWRST; 
+                    // I2C mode, sync mode                     
+                    UCB1CTLW0 |= UCMODE_3 | UCSYNC;
+                    // Set SCL low level timeout (UCCLTO_0 = disable timeout detection)
+                    UCB1CTLW1 |= UCCLTO_0; // timeout = 1024 (UCCLTO_1), 32768 SCL(UCCLTO_2), 65536 (UCCLTO_3)
+                    // Enable timeout interrupt
+                    // UCB1IE |= UCCLTOIE;
+                    // Own Address and enable           
+                    UCB1I2COA0 = SLAVE_ADDR | UCOAEN;
+                    // clear reset register        
+                    UCB1CTLW0 &= ~UCSWRST;                    
+                    UCB1IE |= UCRXIE + UCSTPIE; // + UCCLTOIE;
                     //__enable_interrupt();
                     break;
                 default:
@@ -128,22 +153,28 @@ void i2cInit
             P7SEL0 |= BIT0 | BIT1;   //"bitwise inclusive OR" // "C|=2 == C = C|2" | is binary XOR
             P7SEL1 &= ~(BIT0 | BIT1);//"bitwise AND" // "C&=2 == C = C&2" & is binary AND
 
-            switch(i2cMode)
-            {
+            switch(i2cMode){
                 case MASTER_MODE:
-                    UCB2CTLW0 = UCSWRST;                      // Enable SW reset
-                    UCB2CTLW0 |= UCMODE_3 | UCMST | UCSSEL__SMCLK | UCSYNC; // I2C master mode, SMCLK
+                    // Enable SW reset
+                    UCB2CTLW0 = UCSWRST;
+                    // I2C master mode, SMCLK                      
+                    UCB2CTLW0 |= UCMODE_3 | UCMST | UCSSEL__SMCLK | UCSYNC; 
                     if (i2cBaudrate == I2C_BAUDRATE_100KHZ) {UCB2BRW = 160;}
                     if (i2cBaudrate == I2C_BAUDRATE_400KHZ) {UCB2BRW = 40;}
-                    UCB2CTLW0 &= ~UCSWRST;                    // Clear SW reset, resume operation
+                    // Clear SW reset, resume operation
+                    UCB2CTLW0 &= ~UCSWRST;                    
                     UCB2IE |= UCNACKIE;
                     //__enable_interrupt();
                     break;
                 case SLAVE_MODE:
-                    UCB2CTLW0 = UCSWRST;                      // Software reset enabled
-                    UCB2CTLW0 |= UCMODE_3 | UCSYNC;           // I2C mode, sync mode
-                    UCB2I2COA0 = SLAVE_ADDR | UCOAEN;        // Own Address and enable
-                    UCB2CTLW0 &= ~UCSWRST;                    // clear reset register
+                    // Software reset enabled
+                    UCB2CTLW0 = UCSWRST;
+                    // I2C mode, sync mode                
+                    UCB2CTLW0 |= UCMODE_3 | UCSYNC;
+                    // Own Address and enable           
+                    UCB2I2COA0 = SLAVE_ADDR | UCOAEN;
+                    // clear reset register       
+                    UCB2CTLW0 &= ~UCSWRST;                    
                     UCB2IE |= UCRXIE + UCSTPIE;
                     //__enable_interrupt();
                     break;
@@ -158,11 +189,8 @@ void i2cInit
     __enable_interrupt();
 }
 
-//*****************************************************************************
-// See msp430_i2c.h for details of how to use this function.
-//*****************************************************************************
-I2C_Mode I2C_Master_WriteReg
-(
+
+I2C_Mode I2C_Master_WriteReg(
         uint8_t dev_addr,   //slave_addr
         uint8_t reg_addr,   //reg_addr
         uint8_t *reg_data,  //txdata
@@ -193,9 +221,7 @@ I2C_Mode I2C_Master_WriteReg
     return MasterMode;
 }
 
-//*****************************************************************************
-// See msp430_i2c.h for details of how to use this function.
-//*****************************************************************************
+
 I2C_Mode I2C_Master_ReadReg_with_timeout
 (
         uint8_t dev_addr,
@@ -233,14 +259,8 @@ I2C_Mode I2C_Master_ReadReg_with_timeout
     return MasterMode;
 }
 
-//*****************************************************************************
-// See msp430_i2c.h for details of how to use this function.
-//*****************************************************************************
-uint8_t ReceiveBuffer[MAX_BUFFER_SIZE] = {0};
-uint8_t TransmitBuffer[MAX_BUFFER_SIZE] = {0};
 
-void CopyArray
-(
+void CopyArray(
     uint8_t *source,
     uint8_t *dest,
     uint8_t count
@@ -254,9 +274,8 @@ void CopyArray
     }
 }
 
-//******************************************************************************
+
 // I2C Interrupt ***************************************************************
-//******************************************************************************
 /*#if defined(__TI_COMPILER_VERSION__) || defined(__IAR_SYSTEMS_ICC__)
 #pragma vector = EUSCI_B1_VECTOR
 __interrupt void USCI_B1_ISR(void)
@@ -396,9 +415,63 @@ void __attribute__ ((interrupt(EUSCI_B1_VECTOR))) USCI_B1_ISR (void)
     portYIELD_FROM_ISR( xHigherPriorityTaskWoken );
 }*/
 
-//******************************************************************************
-// I2C Interrupt ***************************************************************
-//******************************************************************************
+
+// Interrupt Service Routine (I2C)
+/**
+ * ************************************************************************ 
+ * @brief Interrupt Service Routine for handling I2C communication via 
+ *  USCI_B0.
+ * @details
+ *  This ISR handles various I2C events in master mode for the USCI_B0 module
+ *  on the MSP430FR5994 microcontroller. \n
+ *  It processes interrupts such as data reception, data transmission, and 
+ *  stop condition detection. \n
+ *  The ISR is integrated with FreeRTOS, using a queue to send received data 
+ *  and managing task priority.
+ * 
+ * - The interrupt vector is specified using compiler-specific directives to ensure compatibility with different compilers.
+ * - The interrupt events are identified by reading the UCB1IV register, and appropriate actions are taken for each event.
+ * - When a byte is received (RXIFG0), it is read from the UCB1RXBUF register, sent over UART, and queued to the FreeRTOS queue.
+ * - When in data transmission mode (TXIFG0), the ISR handles the transmission of the next byte in the buffer.
+ * - After completing the transmission, the ISR switches modes and disables the transmit interrupt while enabling the receive interrupt.
+ * - The ISR ends by checking if a context switch is needed using the FreeRTOS portYIELD_FROM_ISR() function.
+ * 
+ * - USCI_NONE (0): No interrupts
+ * - USCI_I2C_UCALIFG (2): Arbitration lost
+ * - USCI_I2C_UCNACKIFG (4): NACK received
+ * - USCI_I2C_UCSTTIFG (6): Start condition detected
+ * - USCI_I2C_UCSTPIFG (8): Stop condition detected
+ * - USCI_I2C_UCRXIFG3 (10): Byte received (I2C slave mode 3)
+ * - USCI_I2C_UCTXIFG3 (12): Byte transmitted (I2C slave mode 3)
+ * - USCI_I2C_UCRXIFG2 (14): Byte received (I2C slave mode 2)
+ * - USCI_I2C_UCTXIFG2 (16): Byte transmitted (I2C slave mode 2)
+ * - USCI_I2C_UCRXIFG1 (18): Byte received (I2C slave mode 1)
+ * - USCI_I2C_UCTXIFG1 (20): Byte transmitted (I2C slave mode 1)
+ * - USCI_I2C_UCRXIFG0 (22): Byte received (I2C slave mode 0)
+ * - USCI_I2C_UCTXIFG0 (24): Byte transmitted (I2C slave mode 0)
+ * - USCI_I2C_UCBCNTIFG (26): Byte count limit reached
+ * - USCI_I2C_UCCLTOIFG (28): Clock low timeout 
+ * - USCI_I2C_UCBIT9IFG (30): Bit 9 received/transmitted (10-bit mode)
+ * 
+ * 
+ * @author bensh
+ * @date 2023-07-21
+ * 
+ * ************************************************************************
+ *
+ *  @param[in] none
+ * 
+ * @return none
+ * 
+ * @note The ISR is designed to handle the specific requirements of I2C 
+ *  communication in slave mode and assumes integration with FreeRTOS for 
+ *  task management.
+ * 
+ * @warning Ensure that the relevant interrupts are enabled/disabled 
+ *  appropriately to avoid unexpected behavior.
+ * 
+ * ************************************************************************
+ */
 #if defined(__TI_COMPILER_VERSION__) || defined(__IAR_SYSTEMS_ICC__)
 #pragma vector = USCI_B0_VECTOR
 __interrupt void USCI_B0_ISR(void)
@@ -499,6 +572,15 @@ void __attribute__ ((interrupt(USCI_B0_VECTOR))) USCI_B0_ISR (void)
                 break;
         }
         break;
+    // case USCI_I2C_UCCLTOIFG:                // SCL low level timeout
+    //     // Stop I2C communication
+    //     UCB0CTL1 |= UCTXSTP;  // Send stop control bits
+    //     while (UCB0CTL1 & UCTXSTP);  // Wait
+
+    //     // Reset I2C
+    //     UCB0CTL1 |= UCSWRST;  // Entering reset mode
+    //     UCB0CTL1 &= ~UCSWRST; // Exiting reset mode re-enables the I2C module
+    //     break;
     default:
         break;
     }

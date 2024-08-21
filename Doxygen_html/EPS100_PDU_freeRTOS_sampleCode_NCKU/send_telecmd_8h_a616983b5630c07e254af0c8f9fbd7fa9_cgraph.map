@@ -1,0 +1,9 @@
+<map id="setHeaterConfig" name="setHeaterConfig">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,119,32"/>
+<area shape="rect" id="Node000002" href="$send_telecmd_8c.html#a2abf582bfe6f4b4914772a106203dfb8" title="Send command or data package. It includes error detection computation." alt="" coords="167,5,243,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,16,151,16,151,21,119,21"/>
+<area shape="rect" id="Node000003" href="$msp430__uart_8c.html#aa1acbbe434af50552699cdf4d22050df" title=" " alt="" coords="291,5,411,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="244,16,275,16,275,21,244,21"/>
+<area shape="rect" id="Node000004" href="$task_8h.html#aa154068cecd7f31446a7a84af44ab1a3" title=" " alt="" coords="459,5,547,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="412,16,444,16,444,21,412,21"/>
+</map>
