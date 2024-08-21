@@ -38,6 +38,8 @@ typedef enum {
     INIT_MODE     = 0x80,
 } batteryModeList_t;
 
+/* Defined in msp430_uart.h */
+typedef enum UART_ADDRESS uart_Base_Address_t;
 
 // List of Functions
 /**
@@ -637,7 +639,7 @@ void getAdcData
  * ************************************************************************
  */
 void sendData(
-    uint8_t uartPort,
+    uart_Base_Address_t uartPort,
     uint8_t* pcktdata,
     uint8_t pcktLen
 );

@@ -118,6 +118,10 @@ void i2cInit(
                     UCB1CTLW0 |= UCMODE_3 | UCMST | UCSSEL__SMCLK | UCSYNC; 
                     if (i2cBaudrate == I2C_BAUDRATE_100KHZ) {UCB1BRW = 160;}
                     if (i2cBaudrate == I2C_BAUDRATE_400KHZ) {UCB1BRW = 40;}
+                    // set SCL low level timeout (UCCLTO_0 = disable timeout detection)
+                    // UCB1CTLW1 |= UCCLTO_3; // timeout = 1024 (UCCLTO_1), 32768 SCL(UCCLTO_2), 65536 (UCCLTO_3)
+                    // Enable timeout interrupt
+                    // UCB1IE |= UCCLTOIE;
                     // Clear SW reset, resume operation
                     UCB1CTLW0 &= ~UCSWRST;                    
                     UCB1IE |= UCNACKIE;
@@ -128,11 +132,15 @@ void i2cInit(
                     UCB1CTLW0 = UCSWRST; 
                     // I2C mode, sync mode                     
                     UCB1CTLW0 |= UCMODE_3 | UCSYNC;
+                    // Set SCL low level timeout (UCCLTO_0 = disable timeout detection)
+                    UCB1CTLW1 |= UCCLTO_0; // timeout = 1024 (UCCLTO_1), 32768 SCL(UCCLTO_2), 65536 (UCCLTO_3)
+                    // Enable timeout interrupt
+                    // UCB1IE |= UCCLTOIE;
                     // Own Address and enable           
                     UCB1I2COA0 = SLAVE_ADDR | UCOAEN;
                     // clear reset register        
                     UCB1CTLW0 &= ~UCSWRST;                    
-                    UCB1IE |= UCRXIE + UCSTPIE;
+                    UCB1IE |= UCRXIE + UCSTPIE; // + UCCLTOIE;
                     //__enable_interrupt();
                     break;
                 default:
@@ -564,6 +572,15 @@ void __attribute__ ((interrupt(USCI_B0_VECTOR))) USCI_B0_ISR (void)
                 break;
         }
         break;
+    // case USCI_I2C_UCCLTOIFG:                // SCL low level timeout
+    //     // Stop I2C communication
+    //     UCB0CTL1 |= UCTXSTP;  // Send stop control bits
+    //     while (UCB0CTL1 & UCTXSTP);  // Wait
+
+    //     // Reset I2C
+    //     UCB0CTL1 |= UCSWRST;  // Entering reset mode
+    //     UCB0CTL1 &= ~UCSWRST; // Exiting reset mode re-enables the I2C module
+    //     break;
     default:
         break;
     }

@@ -24,28 +24,34 @@ analogHkData_t analogHkDataPckt = {0x00};
 digitalHkData_t digitalHkDataPckt = {0x00};
 
 #pragma PERSISTENT( pduConfig )
-configData_t pduConfig = {CONFIG_DATA_PCKT_LEN,
-                          GET_EPS_CONFIG,
-                          0x00, 0x00, 0x00, 0x00,
-                          0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                          DEFAULT_NRML_MODE_VOLT_THRESHOLD_MSB,
-                          DEFAULT_NRML_MODE_VOLT_THRESHOLD_LSB,
-                          DEFAULT_SAFE_MODE_VOLT_THRESHOLD_MSB,
-                          DEFAULT_SAFE_MODE_VOLT_THRESHOLD_LSB,
-                          DEFAULT_CRTC_MODE_VOLT_THRESHOLD_MSB,
-                          DEFAULT_CRTC_MODE_VOLT_THRESHOLD_LSB,
-                          0x00,
-                          0x00,
-                          DEFAULT_FULL_MODE_CONFIG_MSB,
-                          DEFAULT_FULL_MODE_CONFIG_LSB,
-                          DEFAULT_NRML_MODE_CONFIG_MSB,
-                          DEFAULT_NRML_MODE_CONFIG_LSB,
-                          DEFAULT_SAFE_MODE_CONFIG_MSB,
-                          DEFAULT_SAFE_MODE_CONFIG_LSB,
-                          DEFAULT_CRTC_MODE_CONFIG_MSB,
-                          DEFAULT_CRTC_MODE_CONFIG_LSB,
-                          DEFAULT_INIT_MODE_CONFIG_MSB,
-                          DEFAULT_INIT_MODE_CONFIG_LSB,
+configData_t pduConfig = {CONFIG_DATA_PCKT_LEN,                     /* packet length */
+                          GET_EPS_CONFIG,                           /* execution code */
+                          0x00, 0x00,                               /* input power configuration */
+                          0x00,                                     /* power source configuration */
+                          0x00,                                     /* charging algorithm configuration*/
+                          0x00, 0x00,                               /* #1 charging current limit */
+                          0x00, 0x00,                               /* #2 charging current limit */
+                          0x00, 0x00,                               /* #3 charging current limit */
+                          0x00,                                     /* heater control configuration */
+                          0x00, 0x00,                               /* heater activation threshold temperature */
+                          0x00, 0x00,                               /* heater activation threshold temperature */
+                          DEFAULT_NRML_MODE_VOLT_THRESHOLD_MSB,     /* 0x3C */
+                          DEFAULT_NRML_MODE_VOLT_THRESHOLD_LSB,     /* 0xF0 */
+                          DEFAULT_SAFE_MODE_VOLT_THRESHOLD_MSB,     /* 0x35 */
+                          DEFAULT_SAFE_MODE_VOLT_THRESHOLD_LSB,     /* 0x20 */
+                          DEFAULT_CRTC_MODE_VOLT_THRESHOLD_MSB,     /* 0x2D */
+                          DEFAULT_CRTC_MODE_VOLT_THRESHOLD_LSB,     /* 0x50 */
+                          0x00, 0x00,                               /* reserved */
+                          DEFAULT_FULL_MODE_CONFIG_MSB,             /* 0xFF */
+                          DEFAULT_FULL_MODE_CONFIG_LSB,             /* 0xFF */
+                          DEFAULT_NRML_MODE_CONFIG_MSB,             /* 0xFF */
+                          DEFAULT_NRML_MODE_CONFIG_LSB,             /* 0xFF */
+                          DEFAULT_SAFE_MODE_CONFIG_MSB,             /* 0x00 */
+                          DEFAULT_SAFE_MODE_CONFIG_LSB,             /* 0x3C */
+                          DEFAULT_CRTC_MODE_CONFIG_MSB,             /* 0x00 */
+                          DEFAULT_CRTC_MODE_CONFIG_LSB,             /* 0x3C */
+                          DEFAULT_INIT_MODE_CONFIG_MSB,             /* 0x00 */
+                          DEFAULT_INIT_MODE_CONFIG_LSB,             /* 0x3C */
                          };
 
 #pragma PERSISTENT( epsVersion )
@@ -60,7 +66,7 @@ uint8_t enSwitch[2] = {0x00};
 
 // List of Functions
 void sendData(
-    uint8_t uartPort,
+    uart_Base_Address_t uartPort,
     uint8_t* pcktData,
     uint8_t pcktLen
 )
@@ -477,6 +483,7 @@ void getConfigData(void)
 
     vTaskDelay(500);
 
+    // Send data to the dubug com port via RS-422
     sendData(CN59_A3_uart, (uint8_t*)&pduConfig, sizeof(configData_t));
     // print
     //printk("Send EPS Config\n");
