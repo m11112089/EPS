@@ -44,23 +44,23 @@ The repository includes the firmwares of the power distribution unit (PDU), powe
 
 ### Telecommand List 
 
-| Code | Operation | Description                                  | Developer | Status  |
-|------|-----------|----------------------------------------------|-----------|---------|
-| 0xA1 |   Write   | Reboot the EPS100 module.                    |           | Testing |
-| 0xB0 |   Write   | Clear statistics.                            |           |         |
-| 0xB1 |   Write   | Resotre to default configuration.            |           |         |
-| 0xC1 |   Write   | Switch target header.                        |           |         |
-| 0xC3 |   Write   | Switch target input channel.                 |           |         |
-| 0xC4 |   Write   | Switch all output channels.                  | Ben       | Working |
-| 0xC5 |   Write   | Switch target output channel.                |           |         |
-| 0xD0 |   Write   | Set SOH time interval.                       |           |         |
-| 0xD1 |   Write   | Set heater configuration.                    |           |         |
-| 0xD2 |   Write   | Set operation modes.                         |           |         |
-| 0xD3 |   Write   | Set power source and charging configuration. |           |         |
-| 0xE0 |   Read    | Request analog housekeeping.                 | Ben       | Working |
-| 0xE1 |   Read    | Request digital housekeeping.                | Ben       | Working |
-| 0xE2 |   Read    | Request EPS100 configuration.                | Ben       | Working |
-| 0xE3 |   Read    | Request EPS100 version.                      | Ben       | Working |
+| Code | Operation | Description                                  | Developer | Status    |
+|------|-----------|----------------------------------------------|-----------|-----------|
+| 0xA1 |   Write   | Reboot the EPS100 module.                    | Henry     | Verifying |
+| 0xB0 |   Write   | Clear statistics.                            |           |           |
+| 0xB1 |   Write   | Resotre to default configuration.            |           |           |
+| 0xC1 |   Write   | Switch target header.                        |           |           |
+| 0xC3 |   Write   | Switch target input channel.                 |           |           |
+| 0xC4 |   Write   | Switch all output channels.                  | Ben       | Working   |
+| 0xC5 |   Write   | Switch target output channel.                |           |           |
+| 0xD0 |   Write   | Set SOH time interval.                       |           |           |
+| 0xD1 |   Write   | Set heater configuration.                    |           |           |
+| 0xD2 |   Write   | Set operation modes.                         |           |           |
+| 0xD3 |   Write   | Set power source and charging configuration. |           |           |
+| 0xE0 |   Read    | Request analog housekeeping.                 | Ben       | Debugging |
+| 0xE1 |   Read    | Request digital housekeeping.                | Ben       | Working   |
+| 0xE2 |   Read    | Request EPS100 configuration.                | Ben       | Working   |
+| 0xE3 |   Read    | Request EPS100 version.                      | Ben       | Working   |
 
 <p align="right">(<a href="#Liscotech-EPS">Back to Top</a>)</p>
 
