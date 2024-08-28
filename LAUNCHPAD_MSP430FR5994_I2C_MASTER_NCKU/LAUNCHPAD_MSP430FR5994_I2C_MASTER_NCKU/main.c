@@ -47,6 +47,7 @@
 uint8_t byte;
 uint8_t index;
 uint8_t MasterType0[2] = {0x00, 0x00};
+uint8_t MasterType1[3] = {0x00, 0x00, 0x00};
 uint8_t SlaveTypeE0 [0x9D] = {0x00};
 uint8_t SlaveTypeE1 [0x4C] = {0x00};
 uint8_t SlaveTypeE2 [0x24] = {0x00};
@@ -54,6 +55,27 @@ uint8_t SlaveTypeE3 [0x05] = {0x00};
 
 #define SLAVE_ADDR  0x48
 //#define CMD_E0
+#ifdef CMD_A1
+#define TYPE_0_LENGTH   0x00 //1
+#define CMD_TYPE_0_MASTER      0xA1 //0
+uint8_t MasterType0 [TYPE_0_LENGTH] = {0x00};
+#endif
+
+//Write 
+#ifdef CMD_B0
+#define TYPE_0_LENGTH   0x00 //1
+#define CMD_TYPE_0_MASTER      0xB0 //0
+uint8_t MasterType0 [TYPE_0_LENGTH] = {0x00};
+#endif
+
+//Write 
+#ifdef CMD_B1
+#define TYPE_0_LENGTH   0x00 //1
+#define CMD_TYPE_0_MASTER      0xB1 //0
+uint8_t MasterType0 [TYPE_0_LENGTH] = {0x00};
+#endif
+
+
 
 #ifdef CMD_C4
 #define TYPE_0_LENGTH   0x02 //1
@@ -295,6 +317,24 @@ int main(void) {
     {
         __delay_cycles(120000000);
 
+        #ifdef CMD_A1
+            I2C_Master_WriteReg(SLAVE_ADDR, CMD_A1, MasterType0, 0);
+        #endif
+
+        #ifdef CMD_B0  
+            I2C_Master_WriteReg(SLAVE_ADDR, CMD_TYPE_0_MASTER, MasterType0, TYPE_0_LENGTH); 
+        #endif
+
+
+        #ifdef CMD_B1
+            I2C_Master_WriteReg(SLAVE_ADDR, CMD_TYPE_0_MASTER, MasterType0, TYPE_0_LENGTH);
+        #endif
+
+        #ifdef CMD_C1
+            I2C_Master_WriteReg(SLAVE_ADDR, CMD_TYPE_0_MASTER, MasterType1, TYPE_0_LENGTH);
+        #endif
+    
+
         #ifdef CMD_C4
             I2C_Master_WriteReg(SLAVE_ADDR, CMD_TYPE_0_MASTER, MasterType0, TYPE_0_LENGTH);
         #endif
@@ -354,6 +394,23 @@ void USCI_A0_ISR(void)
             while(!(UCA0IFG & UCTXIFG));
             byte = UCA0RXBUF;
             switch(byte) {
+
+            case (0xA1):
+                I2C_Master_WriteReg(SLAVE_ADDR, 0xA1, MasterType0, 0);
+                break;
+            case (0xB0):
+                I2C_Master_WriteReg(SLAVE_ADDR, 0xB0, MasterType0, 0);
+                break;
+
+            case (0xB1):
+                I2C_Master_WriteReg(SLAVE_ADDR, 0xB1, MasterType0, 0);
+                break;
+
+            case (0xC1):
+                I2C_Master_WriteReg(SLAVE_ADDR, 0xC1, MasterType1, 3);
+                break;
+                
+                
             case (0xC4):
                 //EUSCI_A_UART_transmitData(EUSCI_A0_BASE, byte);
                 I2C_Master_WriteReg(SLAVE_ADDR, 0xC4, MasterType0, 2);

@@ -63,6 +63,7 @@ int main( void )
     //  # Configure the hardware #  //
     sysSetup();
 
+
     //  # Get all adc measurements #  //
     xTaskCreate(taskInit,
                 "taskInit",

@@ -26,6 +26,9 @@
 QueueHandle_t i2cQueue;
 
 #pragma PERSISTENT( i2c_Byte )
+
+
+
 uint8_t i2c_Byte = 0;
 
 // Debugging
@@ -70,6 +73,8 @@ void taskParse(void *pvParameters)
                 case (RX_REG_ADDRESS_MODE):
                     ReceiveRegAddr_B1 = i2c_Byte;
                     switch(i2c_Byte) {
+                        case(SW_RST): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
+                        case(CLEAR_HK): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(SET_ALL_OUT_CHANNELS): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(GET_ANALOG_ADC): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(GET_DIGITAL_HK): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
@@ -111,16 +116,22 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
     switch (cmd)
     {
         case (SW_RST):
-            SlaveMode_B1 = RX_REG_ADDRESS_MODE;
+
+            SlaveMode_B1 = RX_DATA_MODE;
             RXByteCtr_B1 = 0x00;
             UCB1IE &= ~(UCTXIE);                       // Disable TX interrupt
             UCB1IE |= UCRXIE;                          // Enable RX interrupt
+            resetCmd();                               // execute since there is no additional data to receive
             break;
         case (HW_RST):
 
             break;
         case (CLEAR_HK):
-
+            SlaveMode_B1 = RX_DATA_MODE;
+            RXByteCtr_B1 = 0x00;
+            UCB1IE &= ~(UCTXIE);                       // Disable TX interrupt
+            UCB1IE |= UCRXIE;                          // Enable RX interrupt
+            clearHkCmd();                              // execute since there is no additional data to receive
             break;
         case (RESTORE_DEFAULT_CONFIG):
             break;
@@ -259,6 +270,7 @@ void I2C_Slave_TransactionDone(uint8_t cmd)
     switch (cmd)
     {
         case (SW_RST):
+            printk("Software Reset Success.\n");
             resetCmd();
             break;
         case (HW_RST):
@@ -279,6 +291,8 @@ void I2C_Slave_TransactionDone(uint8_t cmd)
             //CopyArray_B1(ReceiveBuffer, MasterType0, E3_LENGTH);
             packetBuffer.data[1] = ReceiveBuffer1[0];
             packetBuffer.data[2] = ReceiveBuffer1[1];
+            printk("SET_ALL_OUT_CHANNELS\n");
+
             setAllOutputCmd();
             break;
         case (SET_OUT_CHANNEL):

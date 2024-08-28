@@ -16,7 +16,14 @@
 // List of Includes
 #include "source/sendTelecmd.h"
 
-// List of Variables
+
+
+// ****************************************************************************
+
+#pragma PERSISTENT(restartCount)//For the restart count
+uint8_t restartCount = 0;
+
+
 #pragma PERSISTENT( analogHkDataPckt )
 analogHkData_t analogHkDataPckt = {0x00};
 
@@ -89,8 +96,15 @@ void resetCmd(void)
     sendData(CN58_A1_uart, (uint8_t*)&rstCmdPckt, sizeof(rstCmdPckt));
 
     // Exe
-    //PMMCTL0 = PMMPW | PMMSWPOR;
-    //printk("RST Cmd\n");
+    
+    char buffer[50];
+    snprintf(buffer, sizeof(buffer), "Restart Count: %d\n", restartCount);
+    printk(buffer);
+
+    
+
+    PMMCTL0 = PMMPW | PMMSWPOR;
+    
 
     // Validation
     // TBD
@@ -420,6 +434,7 @@ void getAdcData(void)
     //memcpy(&analogHkDataPckt.spx_voltage_Msb, &pcuPacketBuffer.data[1], 24);
 
     // print
+
     //printk("Send adc\n");
 
     vTaskDelay(50);
@@ -431,7 +446,7 @@ void getAdcData(void)
     //        xSemaphoreGive( xSohSem);
     //    }
     //}
-
+    
     // Before leaving this function, clean up all data.
     //initAnalogHkPckt(&analogHkDataPckt);
     //initPcuPacket(&pcuPacketBuffer);
@@ -460,7 +475,7 @@ void getDigitalHkdata(void)
     digitalHkDataPckt.cmdCode = GET_DIGITAL_HK;
     digitalHkDataPckt.checksum = packetBuffer.checksum;
 
-    vTaskDelay(500);
+    vTaskDelay(100);
     // Send the data back to OBC or PC
     sendData(CN59_A3_uart, (uint8_t*)&digitalHkDataPckt, sizeof(digitalHkData_t));
 
@@ -481,7 +496,7 @@ void getConfigData(void)
     pduConfig.pcktLen = CONFIG_DATA_PCKT_LEN;
     pduConfig.cmdCode = GET_EPS_CONFIG;
 
-    vTaskDelay(500);
+    vTaskDelay(100);
 
     // Send data to the dubug com port via RS-422
     sendData(CN59_A3_uart, (uint8_t*)&pduConfig, sizeof(configData_t));
