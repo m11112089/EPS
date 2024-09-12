@@ -69,11 +69,12 @@ void sysSetup( void )
     //  # Disable the GPIO power-on default high-impedance mode. #  //
     PM5CTL0 &= ~LOCKLPM5;
 
+#if (DISPLAY_DEBUG_INFO == 1)
     uartInit(CN59_A3_uart,
              BAUDRATE_9600,
              NO_PARITY,
              ONE_STOP_BIT);  // Debug
-
+#endif
     uartInit(CN58_A1_uart,
              BAUDRATE_9600,
              NO_PARITY,

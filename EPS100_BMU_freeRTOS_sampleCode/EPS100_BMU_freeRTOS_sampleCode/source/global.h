@@ -22,11 +22,12 @@
 #include <sendTeleCmd.h>
 #include <taskCheck.h>
 
-// ****************************************************************************
-// List of Defines
-// ****************************************************************************
+// List of defines
+/** On / Off debuggin information */
+#define DISPLAY_DEBUG_INFO (1)
+/** Define the UART port for console communication */
+#define CONSOLE_PORT (CN46_A1_UART)
 #define MAX_BUFFER_SIZE (128)       // Buffer Size
-#define CONSOLE_PORT (CN45_A3_UART) // Default debug port
 
 // ****************************************************************************
 // ENUMARATIONS

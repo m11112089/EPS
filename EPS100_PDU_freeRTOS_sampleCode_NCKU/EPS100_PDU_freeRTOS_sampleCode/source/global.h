@@ -32,6 +32,8 @@
 
 
 // List of defines
+/** On / Off debuggin information */
+#define DISPLAY_DEBUG_INFO (1)
 /** Define the UART port for console communication */
 #define CONSOLE_PORT (CN59_A3_uart)
 /** Define the Depth of buffer size */

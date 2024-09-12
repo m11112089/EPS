@@ -21,11 +21,12 @@
 #include <queue.h>
 #include <pcuUart.h>
 
-// ****************************************************************************
-// ENUMARATIONS
-// ****************************************************************************
+// List of defines
+/** On / Off debuggin information */
+#define DISPLAY_DEBUG_INFO (1)
+/** Define the UART port for console communication */
+#define CONSOLE_PORT (CN47_A2_uart)
 #define MAX_BUFFER_SIZE (128)
-#define CONSOLE_PORT (CN48_A3_uart)
 
 typedef enum {
     SUCCESSFUL = 1,

@@ -84,6 +84,8 @@ int uartInit
 // @brief Print a message on the Console port.
 // @param str The target data
 // @return TBD
+// @note To disable this Debug mode output and save power consumption, 
+//       please set DISPLAY_DEBUG_INFO to 0 in global.h.
 //*****************************************************************************
 int printk
 (

@@ -167,7 +167,7 @@ uart_result_t uartInit(
     return SUCCESS;
 }
 
-
+#if (DISPLAY_DEBUG_INFO == 1)
 uart_result_t printk(const char *str)
 {
     int status = FAIL;
@@ -217,7 +217,12 @@ uart_result_t printk(const char *str)
     }
     return status;
 }
-
+#else
+uart_result_t printk(const char *str)
+{
+    return FAIL;
+}
+#endif
 void uartTransmitData(
     uint16_t baseAddress,
     uint8_t *buf,

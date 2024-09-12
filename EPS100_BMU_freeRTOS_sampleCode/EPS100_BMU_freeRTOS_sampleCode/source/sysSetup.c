@@ -31,6 +31,14 @@ void sysSetup(void) {
             NO_PARITY,
             ONE_STOP_BIT);
 
+    //  # UART Initialization #  //
+#if (DISPLAY_DEBUG_INFO == 1)
+    uartInit(CN46_A1_UART,
+            BAUDRATE_9600,
+            NO_PARITY,
+            ONE_STOP_BIT);// Debug
+#endif
+    
     //  # I2C Initialization #  //
     bmu_i2c_init(CN42_B2_I2C,
                  I2C_BAUDRATE_100KHZ,

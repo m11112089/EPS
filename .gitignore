@@ -3,11 +3,16 @@
 /*/dvt/*
 /*/.tempFiles/*
 /*/RemoteSystemsTempFiles/*
+
 /*/.*
 /.*/*
+/*/*/.*/*
+/*/*/*/.*
+
 /*/*/.launches/*
 /*/*/.settings/*
 /*/*/Debug/*
+/*/*/.jxbrowser-data/*
 
 /*/*/html/*
 

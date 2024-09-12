@@ -104,7 +104,7 @@ int main( void )
 void taskInit(void *param)
 {
     //  # Print welcome message #  //
-    //printk(liscotech);
+    printk(liscotech);
 
     //  # Create Tasks #  //
     xTaskCreate(taskCmdCheck,

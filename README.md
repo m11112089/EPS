@@ -65,8 +65,14 @@ The repository includes the firmwares of the power distribution unit (PDU), powe
 <p align="right">(<a href="#Liscotech-EPS">Back to Top</a>)</p>
 
 
+## Debug Mode
+For debugging purposes, we have defined the PDU's debug physical interface as CN59.
 
+For debugging purposes, we have defined the PCU's debug physical interface as CN47.
 
+For debugging purposes, we have defined the BMU's debug physical interface as CN46.
+
+**Note**: If you do not need debugging, it is recommended to disable debug output to save power. To do this, set `DISPLAY_DEBUG_INFO` to 0 in the `global.h` file.
 ## Reference
 TBA
 
