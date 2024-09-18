@@ -42,19 +42,18 @@ void resetCmd
 // ****************************************************************************
 // See sendTelemetry.h for details of how to use this function.
 // ****************************************************************************
-uint8_t clearHkData
-(
-    void
-)
+uint8_t clearHkData(void)
 {
     // Allocate the received data
 
     // Exe cmd
     initAnalogHk(&analogHkDataPckt);
+    // No digital housekeeping data exists (currently)
     //initDigitalHk(&digitalHkDataPckt);
 
-    // Prepare and send packet
-    //printk("Clear HK\n");
+    #if DISPLAY_DEBUG_INFO == 1
+        printk("Command 0xB0 executed.\n");
+    #endif
 
     return 0;
 }

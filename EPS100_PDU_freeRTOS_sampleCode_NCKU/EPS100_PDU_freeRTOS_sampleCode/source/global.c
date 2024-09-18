@@ -33,3 +33,13 @@ uint8_t *int16ToInt8(uint16_t data, uint8_t dataArr[2])
     dataArr[1] = data;
     return dataArr;
 }
+
+
+void uint8_to_hex_string(uint8_t num, char output[5]) {
+    const char hex_chars[] = "0123456789abcdef";
+    output[0] = '0';
+    output[1] = 'x';
+    output[2] = hex_chars[(num >> 4) & 0x0F];
+    output[3] = hex_chars[num & 0x0F];
+    output[4] = '\0';
+}

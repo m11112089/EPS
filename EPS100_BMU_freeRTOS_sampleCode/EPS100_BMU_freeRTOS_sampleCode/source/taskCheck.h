@@ -100,17 +100,7 @@ bool cmdUartChecker
     uint8_t byte
 );
 
-// ****************************************************************************
-// get byte from uart
-//
-// @brief checks if byte is successfully obtained from queue.
-// @param [byte] .:. the incoming byte.
-// @return the execution result (successful or fail)
-// ****************************************************************************
-int cmdUartGetByte
-(
-    uint8_t *byte
-);
+
 
 // ****************************************************************************
 // init Packet Buffer

@@ -8,7 +8,8 @@
 // ****************************************************************************
 // List of Includes
 // ****************************************************************************
-#include <taskCheck.h>
+#include "source/taskCheck.h"
+#include "source/global.h"
 
 // ****************************************************************************
 // List of Variables
@@ -75,17 +76,7 @@ uint8_t exeCmd(uint8_t opCode) {
     return 0;
 }
 
-// ****************************************************************************
-// See taskCheck.h for details of how to use this function.
-// ****************************************************************************
-int cmdUartGetByte(uint8_t *byte)
-{
-    if(xQueueReceive( obcUartQueue, &byte, ( TickType_t ) portMAX_DELAY ) == pdTRUE) {
-        return SUCCESSFUL;
-    } else {
-        return FAILED;
-    }
-}
+
 
 // ****************************************************************************
 // See taskCheck.h for details of how to use this function.
@@ -164,11 +155,18 @@ void taskCmdCheck(void *pvParameters)
     obcUartPcktChecksum = 0x00;
     obcUartDataIndex = 0;
 
-    while(1)
-    {
-        if( cmdUartGetByte(&byte) == SUCCESSFUL)
-        {
-            cmdUartChecker(&packetBuffer, byte);
+    uint8_t received_byte = 0;
+
+    #if DISPLAY_DEBUG_INFO == 1
+        char hex[5];
+    #endif
+
+    while(1){
+        if(xQueueReceive( obcUartQueue, &received_byte, ( TickType_t ) portMAX_DELAY ) == pdTRUE) {
+            #if DISPLAY_DEBUG_INFO == 1
+                uint8_to_hex_string(received_byte,hex); printk(hex); printk(" ");
+            #endif
+            cmdUartChecker(&packetBuffer, received_byte);
         }
     }
 

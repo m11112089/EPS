@@ -134,17 +134,6 @@ void cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t byte)
     }
 }
 
-// ****************************************************************************
-// See taskCheck.h for details of how to use this function.
-// ****************************************************************************
-int cmdUartGetByte(uint8_t *byte)
-{
-    if(xQueueReceive( obcUartQueue, &byte, ( TickType_t ) portMAX_DELAY ) == pdTRUE) {
-        return SUCCESS;
-    } else {
-        return FAIL;
-    }
-}
 
 // ****************************************************************************
 // See taskCheck.h for details of how to use this function.
@@ -171,13 +160,19 @@ void taskCmdCheck(void *pvParameters)
     obcUartPcktChecksum = 0;
     obcUartDataIndex = 0;
 
-    while(1)
-    {
-        if( cmdUartGetByte(&byte) == SUCCESS)
-        {
-            cmdUartChecker(&packetBuffer, byte);
+    uint8_t received_byte = 0;
+
+    #if DISPLAY_DEBUG_INFO == 1
+        char hex[5];
+    #endif
+
+    while(1){
+        if(xQueueReceive( obcUartQueue, &received_byte, ( TickType_t ) portMAX_DELAY ) == pdTRUE) {
+            #if DISPLAY_DEBUG_INFO == 1
+                uint8_to_hex_string(received_byte,hex); printk(hex); printk(" ");
+            #endif
+            cmdUartChecker(&packetBuffer, received_byte);
         }
-        vTaskDelay(5);
     }
 
     vTaskDelete(0);

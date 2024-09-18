@@ -102,6 +102,21 @@ void wait_ms(int waitingTime_in_ms);
 uint8_t* int16ToInt8(uint16_t data, uint8_t dataArr[2]);
 
 
+/**
+ * ************************************************************************
+ * @brief Convert a uint16_t interger to two uint8_t intergers (array).
+ * @author Wayne Lee
+ * @date 2024-09-16
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] num : hexadeciaml number in uint8_t format to be converted.
+ * @param[out] output[5] : output char array of the converted hex string.
+ * 
+ * ************************************************************************
+ */
+void uint8_to_hex_string(uint8_t num, char output[5]);
+
 
 // EXTERNS
 /** UART queue for OBC-PDU communication */

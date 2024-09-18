@@ -5,18 +5,21 @@ The repository includes the firmwares of the power distribution unit (PDU), powe
 ## Read before Using this Repository
 
 1. Do not push your codes on the "main" branch neither in your local repository or in this repository.
-2. There is a bracnh for the project developmenet "dev".
+2. There is a branch for the project developmenet "dev_NCKU".
 3. Please create your own developing branch and store your codes.
 4. The recommended naming of your own branch is "dev_xxx", where xxx is your name.
-5. When you push your code to this repository, please check your own branch and the public branch "dev" share the same base.
+5. When you push your code to this repository, please check your own branch and the public branch "dev_NCKU" share the same base.
 6. If the base is not the same, please rebase your own branch first.
+7. When developing a new feature for this EPS project, it is recommended to create a new branch for this feature only.
+8. Once the branch of developing the new feature is approved after the pull request, it is recommend to delete this branch to make the repository clear.
+9. It is permitted for a user to own his/her dev_xxx branch in this repository to keep the simplicity.
 
 ```shell
     # make sure that your current branch is your own branch 
-    git rebase dev
+    git rebase dev_xxx
 ```
 
-7. Always use "pull request" to update the public branch "dev".
+10. Always use "pull request" to update the public branch "dev_NCKU".
 
 
 <!-- TABLE OF CONTENTS -->
@@ -27,27 +30,27 @@ The repository includes the firmwares of the power distribution unit (PDU), powe
       <a href="#Read-before-Using-this-Repository">Read before Using this Repository</a>
     </li>
     <li>
-      <a href="#Current-Action-Item-(Update:-2024.07.26)">Current Action Item (Update: 2024.07.26)</a>
+      <a href="#Current-Action-Item-(Update:-2024.09.16)">Current Action Item (Update: 2024.09.16)</a>
       <ul>
         <li><a href="#Telecommand-List">Telecommand List</a></li>
         <li><a href="#implementation">Implementation</a></li>
         <li><a href="#reference-data-set">Reference Data Set</a></li>
       </ul>
     </li>
-    <li><a href="#contact">Contact</a></li>
     <li><a href="#reference">Reference</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ol>
 </details>
 
 
-## Current Action Item (Update: 2024.07.26)
+## Current Action Item (Update: 2024.09.16)
 
 ### Telecommand List 
 
 | Code | Operation | Description                                  | Developer | Status    |
 |------|-----------|----------------------------------------------|-----------|-----------|
 | 0xA1 |   Write   | Reboot the EPS100 module.                    | Henry     | Verifying |
-| 0xB0 |   Write   | Clear statistics.                            |           |           |
+| 0xB0 |   Write   | Clear statistics.                            | Wayne     | Verifying |
 | 0xB1 |   Write   | Resotre to default configuration.            |           |           |
 | 0xC1 |   Write   | Switch target header.                        |           |           |
 | 0xC3 |   Write   | Switch target input channel.                 |           |           |
@@ -62,24 +65,29 @@ The repository includes the firmwares of the power distribution unit (PDU), powe
 | 0xE2 |   Read    | Request EPS100 configuration.                | Ben       | Working   |
 | 0xE3 |   Read    | Request EPS100 version.                      | Ben       | Working   |
 
-<p align="right">(<a href="#Liscotech-EPS">Back to Top</a>)</p>
+<p align="right">(<a href="#liscotech-eps">Back to Top</a>)</p>
 
 
 ## Debug Mode
 For debugging purposes, we have defined the PDU's debug physical interface as CN59.
 
-For debugging purposes, we have defined the PCU's debug physical interface as CN47.
+For debugging purposes, we have defined the PCU's debug physical interface as CN19.
 
 For debugging purposes, we have defined the BMU's debug physical interface as CN46.
 
 **Note**: If you do not need debugging, it is recommended to disable debug output to save power. To do this, set `DISPLAY_DEBUG_INFO` to 0 in the `global.h` file.
 ## Reference
-TBA
 
-<p align="right">(<a href="#Liscotech-EPS">Back to Top</a>)</p>
+EPS100-PDU function API: https://eps.ereshkigal0137.synology.me:3559 (ACC: eps100; PAS: 42611783)
+
+<p align="right">(<a href="#liscotech-eps">Back to Top</a>)</p>
 
 ## Contact
 Wayne (Ming-Wei) Lee, waynelee@liscotech.com
 
-<p align="right">(<a href="#two-stage-kalman-filter-with-imu">back to top</a>)</p>
+Keven Chung, kevinchung@liscotech.com
+
+Henry Chang, henry012211@gmail.com
+
+<p align="right">(<a href="#liscotech-eps">Back to top</a>)</p>
 

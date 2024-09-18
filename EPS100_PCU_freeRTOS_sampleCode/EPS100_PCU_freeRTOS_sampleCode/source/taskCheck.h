@@ -91,15 +91,6 @@ void cmdUartChecker
     uint8_t byte
 );
 
-// ****************************************************************************
-// @brief verifies if a byte is successfully received.
-// @param [byte] .:. the incoming bytes
-// @return none
-// ****************************************************************************
-int cmdUartGetByte
-(
-    uint8_t *byte
-);
 
 // ****************************************************************************
 // @brief initializes packet buffer

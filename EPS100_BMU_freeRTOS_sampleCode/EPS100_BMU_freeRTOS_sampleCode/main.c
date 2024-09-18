@@ -46,7 +46,7 @@ const char liscotech[] =
     "   \\ \\___\\\\ \\_\\ /\\____\\\\ \\___\\\\ \\_____\\  \\ \\_\\  \\ \\____\\\\ \\____\\\\ \\_\\ \\_\\ \n" //6
     "    \\/___/ \\/_/ \\/____/ \\/___/ \\/_____/   \\/_/   \\/____/ \\/____/ \\/_/\\/_/ \n"
     "BOOT " __DATE__ " " __TIME__ "\n"
-    "\nWelcome to Liscotech EPS-BMU Console v0.1.\n\n";
+    "\nWelcome to Liscotech EPS-BMU Debugging Console v0.1.\n\n";
 
 // ****************************************************************************
 // @brief Task Init .:. Perform the BMU board initialization, create tasks and
@@ -92,6 +92,10 @@ int main(void)
     TB0CCTL0 = CCIE;                        // TBCCR0 interrupt enabled
     TB0CCR0 = 65535;
     TB0CTL = TBSSEL__SMCLK | MC__CONTINOUS; // SMCLK, continuous mode
+
+    #if DISPLAY_DEBUG_INFO == 1
+        printk(liscotech);
+    #endif
 
     xTaskCreate(taskCmdCheck,
                 "taskCheck",

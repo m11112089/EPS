@@ -82,17 +82,15 @@ uint8_t resetCmd
 // ****************************************************************************
 // See sendTelecmd.h for details of how to use this function.
 // ****************************************************************************
-uint8_t clearHkCmd
-(
-    void
-)
+uint8_t clearHkCmd(void)
 {
-    // Do something
+    // Clear analog and digital housekeeping data
     initAnalogHkPckt(&analogHkDataPckt);
     initDigitalHkPckt(&digitalHkDataPckt);
 
-    // Print
-    //printk("Clear HK\n");
+    #if DISPLAY_DEBUG_INFO == 1
+        printk("Command 0xB0 executed.\n");
+    #endif
 
     return 0;
 }

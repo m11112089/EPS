@@ -56,12 +56,12 @@ void sysSetup( void )
     //          ONE_STOP_BIT);
     
     //  # UART Initialization #  //
-#if (DISPLAY_DEBUG_INFO == 1)
-    uartInit(CN47_A2_uart,
-             BAUDRATE_9600,
-             NO_PARITY,
-             ONE_STOP_BIT); // Debug
-#endif
+    #if (DISPLAY_DEBUG_INFO == 1)
+        uartInit(CN19_A1_uart,
+                BAUDRATE_9600,
+                NO_PARITY,
+                ONE_STOP_BIT); // Debug
+    #endif
     //  # I2C Initialization #  //
     i2cInit(ADC_B0_I2C,
             I2C_BAUDRATE_100KHZ,

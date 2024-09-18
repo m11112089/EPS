@@ -67,8 +67,17 @@ void taskParse(void *pvParameters)
 {
     i2cQueue = xQueueCreate(10, sizeof(uint8_t));
     configASSERT(i2cQueue != NULL);
+
+    #if DISPLAY_DEBUG_INFO == 1
+        char hex[5];
+    #endif
+
     while(1) {
         if(xQueueReceive( i2cQueue, &i2c_Byte, ( TickType_t ) portMAX_DELAY ) == pdTRUE) {
+            #if DISPLAY_DEBUG_INFO == 1
+                uint8_to_hex_string(i2c_Byte,hex); printk(hex); printk(" ");
+            #endif
+
             switch (SlaveMode_B1) {
                 case (RX_REG_ADDRESS_MODE):
                     ReceiveRegAddr_B1 = i2c_Byte;
@@ -116,22 +125,21 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
     switch (cmd)
     {
         case (SW_RST):
-
-            SlaveMode_B1 = RX_DATA_MODE;
-            RXByteCtr_B1 = 0x00;
-            UCB1IE &= ~(UCTXIE);                       // Disable TX interrupt
-            UCB1IE |= UCRXIE;                          // Enable RX interrupt
-            resetCmd();                               // execute since there is no additional data to receive
+            SlaveMode_B1 = RX_REG_ADDRESS_MODE;
+            RXByteCtr_B1 = 0x00;            
+            UCB1IE &= ~(UCTXIE);            // Disable TX interrupt
+            UCB1IE |= UCRXIE;               // Enable RX interrupt
+            resetCmd();
             break;
         case (HW_RST):
 
             break;
         case (CLEAR_HK):
-            SlaveMode_B1 = RX_DATA_MODE;
-            RXByteCtr_B1 = 0x00;
-            UCB1IE &= ~(UCTXIE);                       // Disable TX interrupt
-            UCB1IE |= UCRXIE;                          // Enable RX interrupt
-            clearHkCmd();                              // execute since there is no additional data to receive
+            SlaveMode_B1 = RX_REG_ADDRESS_MODE;
+            RXByteCtr_B1 = 0x00;            
+            UCB1IE &= ~(UCTXIE);            // Disable TX interrupt
+            UCB1IE |= UCRXIE;               // Enable RX interrupt
+            clearHkCmd();
             break;
         case (RESTORE_DEFAULT_CONFIG):
             break;
@@ -269,15 +277,16 @@ void I2C_Slave_TransactionDone(uint8_t cmd)
 {
     switch (cmd)
     {
-        case (SW_RST):
-            printk("Software Reset Success.\n");
-            resetCmd();
-            break;
+        // Will not reach here
+        //     printk("Software Reset Success.\n");
+        //     resetCmd();
+        //     break;
         case (HW_RST):
             break;
-        case (CLEAR_HK):
-            clearHkCmd();
-            break;
+        // Will not reach here
+        // case (CLEAR_HK):
+        //     clearHkCmd();
+        //     break;
         case (RESTORE_DEFAULT_CONFIG):
             restoreConfig();
             break;
@@ -442,7 +451,7 @@ void USCI_B1_ISR(void)
             // Read the received byte
             rx_val1 = UCB1RXBUF;
             // Debugging: transmit the received byte via UART
-            EUSCI_A_UART_transmitData(EUSCI_A3_BASE, rx_val1);
+            // EUSCI_A_UART_transmitData(EUSCI_A3_BASE, rx_val1);
             // Send the received byte to the FreeRTOS i2c queue
             xQueueSendFromISR( i2cQueue, &rx_val1, &xHigherPriorityTaskWoken );
             break;
