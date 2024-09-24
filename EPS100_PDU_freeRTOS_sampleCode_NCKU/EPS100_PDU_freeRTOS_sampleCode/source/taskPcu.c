@@ -233,6 +233,14 @@ void USCI_A2_ISR(void)
                                 break;
                             case GET_EPS_CONFIG:
                                 memcpy(&pduConfig.input_Channels_Msb, &pcuPacketBuffer.data[1], 4);
+                                #if (DISPLAY_DEBUG_INFO == 1)
+                                    printk("\n EPS Config for PCU: ");
+                                    char hex[5];
+                                    int i;
+                                    for (i=1; i < 5; i++) {
+                                        uint8_to_hex_string(pcuPacketBuffer.data[i], hex);printk(hex);printk(" ");
+                                    }
+                                #endif
                                 break;
                             default:
                                 break;

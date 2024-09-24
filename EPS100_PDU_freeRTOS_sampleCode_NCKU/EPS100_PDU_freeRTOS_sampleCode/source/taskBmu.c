@@ -108,7 +108,15 @@ void USCI_A1_ISR(void)
                                 memcpy(&digitalHkDataPckt.pack1_soc, &bmuPacketBuffer.data[2], 33);
                                 break;
                             case GET_EPS_CONFIG:
-                                memcpy(&pduConfig.chargerConfig, &bmuPacketBuffer.data[1], 12);
+                                memcpy(&pduConfig.charger1_current_Msb, &bmuPacketBuffer.data[2], 11);
+                                #if (DISPLAY_DEBUG_INFO == 1)
+                                    printk("\n EPS Config for BMU: ");
+                                    char hex[5];
+                                    int i;
+                                    for (i=2; i < (2+11); i++) {
+                                        uint8_to_hex_string(bmuPacketBuffer.data[i], hex);printk(hex);printk(" ");
+                                    }
+                                #endif
                                 break;
                             default:
                                 break;
