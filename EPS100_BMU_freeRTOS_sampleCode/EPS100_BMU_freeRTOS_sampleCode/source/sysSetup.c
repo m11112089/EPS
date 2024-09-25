@@ -1,64 +1,85 @@
-/*
- * system.c
- *
- *  Created on: Aug 2, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file sysSetup.c
+ * @brief This file contains the implementation of system setup for the
+ *  further application on MSP430FR5994.
+ * @details For the use of functions, please see sysSetup.h.
+ * @author bensh, Wayne Lee
+ * @date 2024-09-13 (Created: 2023-08-02)
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
 
-// ****************************************************************************
-// List of Includes
-// ****************************************************************************
-#include <sysSetup.h>
 
-// ****************************************************************************
-// See sysSetup.h for details of how to use this function.
-// ****************************************************************************
+// List of Includes
+#include "source/sysSetup.h"
+#include "source/adc.h"
+
+
 void sysSetup(void) {
-    //  # Stop Watchdog Timer #  //
+    // Stop Watchdog Timer
     WDTCTL = WDTPW | WDTHOLD;
 
-    //  # Clock Initialization :: SMCLK = 16MHz #  //
+    // Clock Initialization :: SMCLK = 16MHz
     initClockTo16MHz();
 
-    //  # Enter LMP5 #  //
+    // Unlock the PMM module 5 to config the I/O
     PM5CTL0 &= ~LOCKLPM5;
 
+    // Initialize the EPS mode to full mode
     digitalHkDataPckt.epsMode = FULL_MODE;
 
-    //  # UART Initialization #  //
-    uartInit(CN45_A3_UART,
-            BAUDRATE_9600,
-            NO_PARITY,
-            ONE_STOP_BIT);
+    // Initialize UART
+    uartInit(CN45_A3_UART, BAUDRATE_9600, NO_PARITY, ONE_STOP_BIT);
 
-    //  # UART Initialization #  //
-#if (DISPLAY_DEBUG_INFO == 1)
-    uartInit(CN46_A1_UART,
-            BAUDRATE_9600,
-            NO_PARITY,
-            ONE_STOP_BIT);// Debug
-#endif
+    // If the debug information is enabled, initialize the console port
+    #if DISPLAY_DEBUG_INFO == 1
+        uartInit(CONSOLE_PORT, BAUDRATE_9600, NO_PARITY, ONE_STOP_BIT);
+    #endif
+
+    // Initialize SMBus (I2C) to communicate with the BPUs (up to 3)
     
-    //  # I2C Initialization #  //
-    bmu_i2c_init(CN42_B2_I2C,
-                 I2C_BAUDRATE_100KHZ,
-                 MASTER_MODE);
+    bmu_i2c_init(CN28_B0_I2C, I2C_BAUDRATE_100KHZ, MASTER_MODE); // BPU1 -> CN28
+    bmu_i2c_init(CN32_B1_I2C, I2C_BAUDRATE_100KHZ, MASTER_MODE); // BPU2 -> CN32
+    bmu_i2c_init(CN42_B2_I2C, I2C_BAUDRATE_100KHZ, MASTER_MODE); // BPU3 -> CN42
 
-    //  # ADC Initialization #  //
+    // Initialize ADC for all the channels
     adc12Init();
 
-    //  # Bat Charger #  //
-    //batChargerInit(CHARGER_1);
-    //batChargerInit(CHARGER_2);
+    // Initialize the battery chargers
+    // batChargerInit(CHARGER_1);
+    // batChargerInit(CHARGER_2);
     batChargerInit(CHARGER_3);
 
-    //  # Bat Monitor #  //
+    // Initialize the battery monitors
     batMonitorInit(BAT_MONITOR_3);
 
-    //  # Bat Heater #  //
+    
+    #if DISPLAY_DEBUG_INFO == 1
+        printk("ADC warm up twice.\n");
+    #endif
+
+    // Warm up the ADC twice
+    getAllAdcData();
+    getAllAdcData();
+
+    #if DISPLAY_DEBUG_INFO == 1
+        printk("success.\n");
+    #endif
+
+    // Set the battery heater to off
     enableBatHeater(PACK_1, TURN_OFF_HEATER);
     enableBatHeater(PACK_2, TURN_OFF_HEATER);
     enableBatHeater(PACK_3, TURN_OFF_HEATER);
+
+    // enableBatHeater(PACK_1, TURN_ON_HEATER);
+    // enableBatHeater(PACK_2, TURN_ON_HEATER);
+    // enableBatHeater(PACK_3, TURN_ON_HEATER);
 
     //  # Self-Healter Check #
     //TBD

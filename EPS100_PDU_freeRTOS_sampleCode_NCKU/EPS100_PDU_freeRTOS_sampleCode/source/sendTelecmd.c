@@ -15,6 +15,7 @@
  */
 // List of Includes
 #include "source/sendTelecmd.h"
+#include "liscoDriver/msp430_uart.h"
 
 
 
@@ -413,10 +414,13 @@ void initAnalogHkPckt(analogHkData_t* analogHk)
     memset(analogHk, 0x00, sizeof(analogHkData_t));
 }
 
+
+
 void getAdcData(void)
 {
     // Prepare the cmd packet
     uint8_t getAdcCmd[3] = {0x01, 0xE0, 0x00};
+
     // Send cmd to PCU and BMU boards
     sendData(CN41_A2_uart, (uint8_t*)&getAdcCmd, sizeof(getAdcCmd));
     sendData(CN58_A1_uart, (uint8_t*)&getAdcCmd, sizeof(getAdcCmd));
@@ -426,34 +430,13 @@ void getAdcData(void)
     analogHkDataPckt.cmdCode = GET_ANALOG_ADC;
     analogHkDataPckt.checksum = packetBuffer.checksum;
 
-    // Do something
+    // Get all PDU ADC data and place them into analogHKDataPckt
+    getAllAdcData();
 
-    //getAllAdcData();
-
-    // Get all PCU SOH data packet, and place them into PDU SOH data packet.
-    //memcpy(&analogHkDataPckt.spx_voltage_Msb, &pcuPacketBuffer.data[1], 24);
-
-    // print
-
-    //printk("Send adc\n");
-
-    vTaskDelay(50);
-
-    //if ( xSohSem != NULL) {
-    //    if ( xSemaphoreTake( xSohSem, portMAX_DELAY ) == pdTRUE) {
-            // Send the data back to OBC or PC
-            sendData(CN59_A3_uart, (uint8_t*)&analogHkDataPckt, sizeof(analogHkData_t));
-    //        xSemaphoreGive( xSohSem);
-    //    }
-    //}
-    
-    // Before leaving this function, clean up all data.
-    //initAnalogHkPckt(&analogHkDataPckt);
-    //initPcuPacket(&pcuPacketBuffer);
-
-    //I2C_Slave_ProcessAsohCmd();
-
-    //printk("OK\n");
+    #if DISPLAY_DEBUG_INFO == 1
+        // Print the analog housekeeping data via the defined UART CONSOLE_PORT
+        debug_print_analog_housekeeping();
+    #endif
 }
 
 void initDigitalHkPckt(digitalHkData_t* digitalHk)
@@ -477,7 +460,7 @@ void getDigitalHkdata(void)
 
     vTaskDelay(100);
     // Send the data back to OBC or PC
-    sendData(CN59_A3_uart, (uint8_t*)&digitalHkDataPckt, sizeof(digitalHkData_t));
+    // sendData(CN59_A3_uart, (uint8_t*)&digitalHkDataPckt, sizeof(digitalHkData_t));
 
     // Before leaving this function, clean up all data.
     //initDigitalHkPckt(&digitalHkDataPckt);
@@ -499,7 +482,7 @@ void getConfigData(void)
     vTaskDelay(100);
 
     // Send data to the dubug com port via RS-422
-    sendData(CN59_A3_uart, (uint8_t*)&pduConfig, sizeof(configData_t));
+    // sendData(CN59_A3_uart, (uint8_t*)&pduConfig, sizeof(configData_t));
     // print
     //printk("Send EPS Config\n");
 }
@@ -508,6 +491,6 @@ void getVersion(void)
 {
     // Send version to OBC
     uint8_t epsVersion[5] = {0x03, 0xE3, 0x01, 0x01, 0xE0};
-    // Sedn the version to debug UART port
+    // Send the version to debug UART port
     sendData(CN59_A3_uart, (uint8_t*)&epsVersion, sizeof(epsVersion));
 }

@@ -22,6 +22,8 @@
 // List of Includes
 #include "source/global.h"
 
+#define BMU_ANAL_HK_BUFFER_SIZE 65
+extern uint8_t RX_DMA_BUFFER[BMU_ANAL_HK_BUFFER_SIZE];
 
 /**
  * ************************************************************************
@@ -211,5 +213,12 @@ uint8_t uartReceiveData(
     uint8_t *buf,
     uint8_t size
 );
+
+
+void init_DMA(void);
+
+void start_DMA(void);
+
+void set_DMA_transfer_size(uint16_t size);
 
 #endif

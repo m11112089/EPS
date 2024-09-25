@@ -6,9 +6,11 @@
  *  the PDU firmware.
  * @author bensh / Wayne Lee
  * @date 2024-08-14
+ * @version 0.1
  * 
  * ************************************************************************
- * @copyright Copyright (c) 2024 Liscotech. All rights reserved.
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
  * ************************************************************************
  */
 
@@ -32,7 +34,7 @@
 
 
 // List of defines
-/** On / Off debuggin information */
+/** On / Off debugging information */
 #define DISPLAY_DEBUG_INFO (1)
 /** Define the UART port for console communication */
 #define CONSOLE_PORT (CN59_A3_uart)
@@ -87,8 +89,8 @@ void wait_ms(int waitingTime_in_ms);
  * 
  * ************************************************************************
  * 
- * @param[in] waitingTime_in_ms : delay time in ms
- * @param[out] dataArr : the output data in uint8_t format.
+ * @param[in] data : uint16_t data to be converted.
+ * @param[out] dataArr : the output data array in uint8_t format.
  * 
  * @return the pointer of the output dataArr. 
  * 
@@ -104,19 +106,101 @@ uint8_t* int16ToInt8(uint16_t data, uint8_t dataArr[2]);
 
 /**
  * ************************************************************************
- * @brief Convert a uint16_t interger to two uint8_t intergers (array).
+ * @brief Convert a uint8_t variable to its hexidecimal string.
  * @author Wayne Lee
  * @date 2024-09-16
  * 
  * ************************************************************************
  * 
- * @param[in] num : hexadeciaml number in uint8_t format to be converted.
+ * @param[in] num : hexadecimal number in uint8_t format to be converted.
  * @param[out] output[5] : output char array of the converted hex string.
  * 
  * ************************************************************************
  */
 void uint8_to_hex_string(uint8_t num, char output[5]);
 
+
+/**
+ * ************************************************************************
+ * @brief Convert a uint16_t integer (composed of two uint8_ts) to a string.
+ * @author Wayne Lee
+ * @date 2024-09-23
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] MSB : most significant byte in uint8_t format to be converted.
+ * @param[in] LSB : least significant byte in uint8_t format to be converted.
+ * @param[out] output[6] : the converted string of the uint16_t integer.
+ * 
+ * ************************************************************************
+ */
+void uint8x2_to_uint16_str(const uint8_t MSB, const uint8_t LSB, char output[6]);
+
+
+/**
+ * ************************************************************************
+ * @brief Convert a int16_t integer (composed of two uint8_ts) to a string.
+ * @author Wayne Lee
+ * @date 2024-09-23
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] MSB : most significant byte in uint8_t format to be converted.
+ * @param[in] LSB : least significant byte in uint8_t format to be converted.
+ * @param[out] output[7] : the converted string of the int16_t integer.
+ * 
+ * ************************************************************************
+ */
+void uint8x2_to_int16_str(uint8_t MSB, uint8_t LSB, char output[7]);
+
+
+#if DISPLAY_DEBUG_INFO == 1
+    /**
+     * ************************************************************************
+     * @brief Print the analog housekeeping data for debugging via UART.
+     *  CONSOLE_PORT.
+     * @author Wayne Lee
+     * @date 2024-09-23
+     * 
+     * ************************************************************************
+     * @note Output format:
+     *  SPX[4]: [xxxx, xxxx, xxxx, xxxx]
+     *  SPY[4]: [xxxx, xxxx, xxxx, xxxx]
+     *  SPZ[4]: [xxxx, xxxx, xxxx, xxxx] \n\n
+     * 
+     *  OUT_VSNS_3V3[4]: [xxxx, xxxx, xxxx, xxxx]
+     *  OUT_VSNS_5V[4]: [xxxx, xxxx, xxxx, xxxx]
+     *  OUT_VSNS_12V[2]: [xxxx, xxxx]
+     *  OUT_VSNS_ALW_ON_3V3[2]: [xxxx, xxxx]
+     *  OUT_VSNS_ALW_ON_5V[2]: [xxxx, xxxx]
+     *  OUT_VSNS_ALW_ON_VBAT[2]: [xxxx, xxxx]
+     *  OUT_ISNS_3V3[4]: [xxxx, xxxx, xxxx, xxxx]
+     *  OUT_ISNS_5V[4]: [xxxx, xxxx, xxxx, xxxx]
+     *  OUT_ISNS_12V[2]: [xxxx, xxxx]
+     *  OUT_ISNS_ALW_ON_3V3[2]: [xxxx, xxxx]
+     *  OUT_ISNS_ALW_ON_5V[2]: [xxxx, xxxx]
+     *  OUT_ISNS_ALW_ON_VBAT[2]: [xxxx, xxxx] \n\n
+     * 
+     *  PACK1_VSNS[5]: [xxxx, xxxx, xxxx, xxxx, xxxx]
+     *  PACK1_ISNS: +xxxx
+     *  PACK1_VSNS_HTR: xxxx
+     *  PACK1_ISNS_HTR: +xxxx
+     *  PACK1_TEMP[2]: [xxxx, xxxx]
+     *  PACK2_VSNS[5]: [xxxx, xxxx, xxxx, xxxx, xxxx]
+     *  PACK2_ISNS: +xxxx
+     *  PACK2_VSNS_HTR: xxxx
+     *  PACK2_ISNS_HTR: +xxxx
+     *  PACK2_TEMP[2]: [xxxx, xxxx]
+     *  PACK3_VSNS[5]: [xxxx, xxxx, xxxx, xxxx, xxxx]
+     *  PACK3_ISNS: +xxxx
+     *  PACK3_VSNS_HTR: xxxx
+     *  PACK3_ISNS_HTR: +xxxx
+     *  PACK3_TEMP[2]: [xxxx, xxxx]
+     *  
+     * ************************************************************************
+     */
+    void debug_print_analog_housekeeping(void);
+#endif
 
 // EXTERNS
 /** UART queue for OBC-PDU communication */

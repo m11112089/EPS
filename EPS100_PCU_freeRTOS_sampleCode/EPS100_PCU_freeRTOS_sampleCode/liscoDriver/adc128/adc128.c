@@ -54,7 +54,7 @@ uint8_t adc128Init(uint8_t adc128Device)
             //  @ channel#6 .:. MCU_ISNS
             //  @ channel#7 .:. VREF_ADC128_VSNS
             //  @ channel#8 .:. PCBA_TEMP
-            I2C_Master_WriteReg(ADC128_0_ADDR, ADV_CONFIG_REG, adc128_mode0, sizeof(adc128_mode0));
+            I2C_Master_WriteReg(ADC128_0_ADDR, ADV_CONFIG_REG, adc128_mode1, sizeof(adc128_mode1));
             I2C_Master_WriteReg(ADC128_0_ADDR, CONVERSION_RATE_REG, measurement_mode, sizeof(measurement_mode));
             I2C_Master_WriteReg(ADC128_0_ADDR, CONFIG_REG, startADC, sizeof(startADC));
             break;

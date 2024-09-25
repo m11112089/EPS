@@ -628,9 +628,10 @@ uint8_t* adc128Read(
                 //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             } else if (adc128Channel == adc128_channel7) {
                 //adc16 = adcToMiliVolts(receiverBuffer, VREF_5V, ADC128_RESOLUTION);
-                adc16 = adcToMiliVolts_12bits_RT(receiverBuffer, SYS_3V3, ADC128_RESOLUTION, RESISTOR_10_NK);
-                adc16 += 273;
-                int16ToInt8(adc16*10, adc8);
+                adc16 = adcToMiliVolts_12bits_RT(receiverBuffer, SYS_3V3, ADC128_RESOLUTION, RESISTOR_10_NK);//
+//                adc16 += 273;
+//                int16ToInt8(adc16*10, adc8);
+                int16ToInt8(adc16, adc8);
                 analogHkDataPckt.pduPcbTemp_Msb = adc8[0];
                 analogHkDataPckt.pduPcbTemp_Lsb = adc8[1];
                 //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
@@ -793,22 +794,35 @@ uint16_t adcToMiliAmperes(
     return value2;
 }
 
-int8_t findClosestTemperature(float targetResistance)
+uint16_t findClosestTemperature(float rtResistance)
 {
-    int8_t closestTemp = RT_table[0].Temp;
-    // fabs() returns the absolute value
-    float minDifference = fabs(targetResistance - RT_table[0].resistance);
-    int i = 1;
-    for ( i = 1; i < sizeof(RT_table) / sizeof(RT_table[0]); ++i) {
-        float currentDifference = fabs(targetResistance - RT_table[i].resistance);
-        if (currentDifference < minDifference) {
-            minDifference = currentDifference;
-            closestTemp = RT_table[i].Temp;
+    // Find the nearest region of the given resistance
+    int lowerIndex = -1, upperIndex = -1;
+    int i = 0;
+    for (i = 0; i < ((sizeof(RT_table) / sizeof(RT_table[0])) - 1); i++) {
+        if (RT_table[i].resistance >= rtResistance && RT_table[i + 1].resistance <= rtResistance) {
+            lowerIndex = i;
+            upperIndex = i + 1;
+            break;
         }
     }
 
-    return closestTemp;
+    // TODO: Condition of out of table range
+
+    // Get the temperature by interpolating the RT table (Unit: degree)
+    float R1 = RT_table[lowerIndex].resistance;
+    float R2 = RT_table[upperIndex].resistance;
+    int8_t T1 = RT_table[lowerIndex].Temp;
+    int8_t T2 = RT_table[upperIndex].Temp;
+    float interpolatedTemp = T1 + (rtResistance - R1) * (T2 - T1) / (R2 - R1);
+
+    // Convert the unit from Celsius to deci-Kelvin
+    interpolatedTemp = (interpolatedTemp + 273.15) * 10;
+    uint16_t dK = (uint16_t)interpolatedTemp;
+
+    return dK;
 }
+
 
 uint16_t adcToMiliVolts_12bits_RT(
     uint8_t* adcData,
@@ -822,16 +836,18 @@ uint16_t adcToMiliVolts_12bits_RT(
 
     value12bits = value16bits >> 4;
 
-    double rt, a;
+    float vadc=0.0, rt=0.0;
 
-    a = ((double)value12bits * (2560.0 / 4095.0) / (double)(vref/100));
+    // Voltage read from ADC
+    // Vacd = (float)value12bits * (2560.0/4095.0); // Original arithmetics
+    value12bits = (value12bits >> 3) * 5; // Approximate to 2560/4096 = 5 / (2^3)
+    vadc = (float)value12bits;
 
-    rt = rh * a / (100.0 - a);
+    // Resistance (k ohm)
+    rt = rh * vadc / (vref - vadc);
 
-    int8_t closestTemp = findClosestTemperature(rt);
+    // Temperature (dK)
+    uint16_t closestTemp = findClosestTemperature(rt);
 
-    int16_t N_result = -100 ;
-    N_result = closestTemp;
-
-    return N_result;
+    return closestTemp;
 }

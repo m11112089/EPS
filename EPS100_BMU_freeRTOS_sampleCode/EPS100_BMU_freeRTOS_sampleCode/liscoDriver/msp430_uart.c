@@ -237,7 +237,6 @@ void uartTransmitData
             break;
         case CN45_A3_UART:
             EUSCI_A_UART_transmitData(EUSCI_A3_BASE, buf[i]);
-            vTaskDelay(100);
             break;
         default:
             break;

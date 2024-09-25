@@ -7,7 +7,7 @@
  */
 
 #include <bq40z50.h>
-#include <msp430_i2c.h>
+#include "liscoDriver/msp430_i2c.h"
 #include <msp430_uart.h>
 
 bool CAPM_Flag = false;
@@ -33,8 +33,8 @@ extern uint8_t ReceiveBuf[MAX_BUFFER_SIZE];
  */
 uint8_t RemainingCapacityAlarm[2] = {0, 0};
 
-void batteryRemainingCapacityAlarm(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, REMAINING_CAPACITY_ALARM, sizeof(RemainingCapacityAlarm));
+void batteryRemainingCapacityAlarm(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, REMAINING_CAPACITY_ALARM, sizeof(RemainingCapacityAlarm));
     CopyArray(ReceiveBuf, RemainingCapacityAlarm, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, RemainingCapacityAlarm[1]);
@@ -57,8 +57,8 @@ void batteryRemainingCapacityAlarm(void) {
  */
 uint8_t RemainingTimeAlarm[2] = {0, 0};
 
-void batteryRemainingTimeAlarm(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, REMAINING_TIME_ALARM, sizeof(RemainingTimeAlarm));
+void batteryRemainingTimeAlarm(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, REMAINING_TIME_ALARM, sizeof(RemainingTimeAlarm));
     CopyArray(ReceiveBuf, RemainingTimeAlarm, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, RemainingTimeAlarm[1]);
@@ -78,8 +78,8 @@ void batteryRemainingTimeAlarm(void) {
 uint8_t BatteryMode[2] = {0, 0};
 
 
-void batteryMode(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, BATTERY_MODE, sizeof(BatteryMode));
+void batteryMode(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, BATTERY_MODE, sizeof(BatteryMode));
     CopyArray(ReceiveBuf, BatteryMode, 2);
 
 #ifdef UART_transmitData
@@ -160,8 +160,8 @@ void batteryMode(void) {
  */
 uint8_t AtRate[2] = {0, 0};
 
-void batteryAtRate(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, AT_RATE, sizeof(AtRate));
+void batteryAtRate(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, AT_RATE, sizeof(AtRate));
     CopyArray(ReceiveBuf, AtRate, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, AtRate[1]);
@@ -192,9 +192,9 @@ void batteryAtRate(void) {
  */
 uint8_t rateTimeToFull[2] = {0, 0};
 
-void batteryRateTimeToFull(void) {
+void batteryRateTimeToFull(i2c_BaseAddress_t bus) {
     // Master reads the remaining time-to-fully charge the battery pack (minutes)
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, AT_RATE_TIME_TO_FULL, sizeof(rateTimeToFull));
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, AT_RATE_TIME_TO_FULL, sizeof(rateTimeToFull));
     // Copy the received register value (stored in FRAM) to the rateTimeToFull array
     CopyArray(ReceiveBuf, rateTimeToFull, 2);
     // Transmit the data via UART (debugging mode)
@@ -216,9 +216,9 @@ void batteryRateTimeToFull(void) {
  */
 uint8_t rateTimeToEmpty[2] = {0, 0};
 
-void batteryRateTimeToEmpty(void) {
+void batteryRateTimeToEmpty(i2c_BaseAddress_t bus) {
     // Master reads the remaining time-to-fully discharge the battery pack (minutes)
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, AT_RATE_TIME_TO_EMPTY, sizeof(rateTimeToEmpty));
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, AT_RATE_TIME_TO_EMPTY, sizeof(rateTimeToEmpty));
     // Copy the received register value (stored in FRAM) to the rateTimeToEmpty array
     CopyArray(ReceiveBuf, rateTimeToEmpty, 2);
     // Transmit the data via UART (debugging mode)
@@ -241,9 +241,9 @@ void batteryRateTimeToEmpty(void) {
  */
 uint8_t ic_temperature[2] = {0, 0};
 
-void batteryMonitorTemperature(void) {
+void batteryMonitorTemperature(i2c_BaseAddress_t bus) {
     // Master reads the temperature of the BQ40z50 IC
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, TEMPERATURE, sizeof(ic_temperature));
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, TEMPERATURE, sizeof(ic_temperature));
     // Copy the received register value (stored in FRAM) to the ic_temperature array
     CopyArray(ReceiveBuf, ic_temperature, 2);
     // Transmit the data via UART (debugging mode)
@@ -273,9 +273,11 @@ void batteryMonitorTemperature(void) {
  */
 uint8_t pack_voltage[2] = {0, 0};
 
-uint8_t* batteryPackVoltage(void) {
+uint8_t* batteryPackVoltage(i2c_BaseAddress_t bus) {
     // Master reads the battery pack voltage
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, PACK_VOLTAGE, sizeof(pack_voltage));
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, PACK_VOLTAGE, sizeof(pack_voltage));
+    // Wait for slave response
+    wait_ms(1);
     // Copy the received register value (stored in FRAM) to the pack_voltage array
     CopyArray(ReceiveBuf, pack_voltage, 2);
     // Transmit the data via UART (debugging mode)
@@ -287,8 +289,12 @@ uint8_t* batteryPackVoltage(void) {
     #ifdef ENABLE_PRINT
         hex2dec("pack_voltage",pack_voltage[1],pack_voltage[0],"mV");
     #endif
+    // Clear
+    ReceiveBuf[0] = 0;
+    ReceiveBuf[1] = 0;
     // Delay for 50ms (why use vTaskDelay instead of wait_ms?)
-    vTaskDelay(50);
+
+
     return pack_voltage;
 }
 
@@ -300,8 +306,9 @@ uint8_t* batteryPackVoltage(void) {
  */
 uint8_t pack_current[2] = {0, 0};
 
-uint8_t* batteryPackCurrent(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, CURRENT, sizeof(pack_current));
+uint8_t* batteryPackCurrent(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, CURRENT, sizeof(pack_current));
+    wait_ms(1);
     CopyArray(ReceiveBuf, pack_current, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, pack_current[1]);
@@ -310,7 +317,10 @@ uint8_t* batteryPackCurrent(void) {
 #ifdef ENABLE_PRINT
     hex2dec("pack_voltage",pack_current[1],pack_current[0],"mA");
 #endif
-    vTaskDelay(50);
+//    vTaskDelay(50);
+    ReceiveBuf[0] = 0;
+    ReceiveBuf[1] = 0;
+
     return pack_current;
 }
 
@@ -322,8 +332,8 @@ uint8_t* batteryPackCurrent(void) {
  */
 uint8_t pack_averagecurrent[2] = {0, 0};
 
-void batteryPackAverageCurrent(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, AVERAGE_CURRENT, sizeof(pack_averagecurrent));
+void batteryPackAverageCurrent(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, AVERAGE_CURRENT, sizeof(pack_averagecurrent));
     CopyArray(ReceiveBuf, pack_averagecurrent, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, pack_averagecurrent[1]);
@@ -343,8 +353,8 @@ void batteryPackAverageCurrent(void) {
  */
 uint8_t relative_SOC[1] = {0};
 
-uint8_t* batteryRelativeSOC(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, RELATIVE_SOC, sizeof(relative_SOC));
+uint8_t* batteryRelativeSOC(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, RELATIVE_SOC, sizeof(relative_SOC));
     CopyArray(ReceiveBuf, relative_SOC, 1);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, relative_SOC[0]);
@@ -364,8 +374,8 @@ uint8_t* batteryRelativeSOC(void) {
  */
 uint8_t absolute_SOC[1] = {0};
 
-void batteryAbsoluteSOC(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, ABSOLUTE_SOC, sizeof(absolute_SOC));
+void batteryAbsoluteSOC(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, ABSOLUTE_SOC, sizeof(absolute_SOC));
     CopyArray(ReceiveBuf, absolute_SOC, 1);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, absolute_SOC[0]);
@@ -385,8 +395,8 @@ void batteryAbsoluteSOC(void) {
  */
 uint8_t remaining_capacity[2] = {0, 0};
 
-void batteryRemainingCapacity(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, REMAINING_CAPACITY, sizeof(remaining_capacity));
+void batteryRemainingCapacity(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, REMAINING_CAPACITY, sizeof(remaining_capacity));
     CopyArray(ReceiveBuf, remaining_capacity, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, remaining_capacity[1]);
@@ -410,8 +420,8 @@ void batteryRemainingCapacity(void) {
  */
 uint8_t fullCharge_capacity[2] = {0, 0};
 
-void batteryFullChargeCapacity(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, FULL_CHARGE_CAPACITY, sizeof(fullCharge_capacity));
+void batteryFullChargeCapacity(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, FULL_CHARGE_CAPACITY, sizeof(fullCharge_capacity));
     CopyArray(ReceiveBuf, fullCharge_capacity, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, fullCharge_capacity[1]);
@@ -437,8 +447,8 @@ void batteryFullChargeCapacity(void) {
  */
 uint8_t RunTimeToEmpty[2] = {0, 0};
 
-void batteryRunTimeToEmpty(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, RUN_TIME_TO_EMPTY, sizeof(RunTimeToEmpty));
+void batteryRunTimeToEmpty(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, RUN_TIME_TO_EMPTY, sizeof(RunTimeToEmpty));
     CopyArray(ReceiveBuf, RunTimeToEmpty, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, RunTimeToEmpty[1]);
@@ -460,8 +470,8 @@ void batteryRunTimeToEmpty(void) {
  */
 uint8_t AverateTimeToEmpty[2] = {0, 0};
 
-void batteryAverateTimeToEmpty(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, AVERAGE_TIME_TO_EMPTY, sizeof(AverateTimeToEmpty));
+void batteryAverateTimeToEmpty(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, AVERAGE_TIME_TO_EMPTY, sizeof(AverateTimeToEmpty));
     CopyArray(ReceiveBuf, AverateTimeToEmpty, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, AverateTimeToEmpty[1]);
@@ -483,8 +493,8 @@ void batteryAverateTimeToEmpty(void) {
  */
 uint8_t ChargingCurrent[2] = {0, 0};
 
-void batteryChargingCurrent(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, CHARGING_CURRENT, sizeof(ChargingCurrent));
+void batteryChargingCurrent(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, CHARGING_CURRENT, sizeof(ChargingCurrent));
     CopyArray(ReceiveBuf, ChargingCurrent, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, ChargingCurrent[1]);
@@ -506,8 +516,8 @@ void batteryChargingCurrent(void) {
  */
 uint8_t ChargingVoltage[2] = {0, 0};
 
-void batteryChargingVoltage(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, CHARGING_VOLTAGE, sizeof(ChargingVoltage));
+void batteryChargingVoltage(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, CHARGING_VOLTAGE, sizeof(ChargingVoltage));
     CopyArray(ReceiveBuf, ChargingVoltage, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, ChargingVoltage[1]);
@@ -527,8 +537,8 @@ void batteryChargingVoltage(void) {
  */
 uint8_t BatteryStatus[2] = {0, 0};
 
-void batteryStatus(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, BATTERY_STATUS, sizeof(BatteryStatus));
+void batteryStatus(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, BATTERY_STATUS, sizeof(BatteryStatus));
     CopyArray(ReceiveBuf, BatteryStatus, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, BatteryStatus[1]);//bit 8~15
@@ -639,8 +649,8 @@ void batteryStatus(void) {
  */
 uint8_t CycleCount[2] = {0, 0};
 
-uint8_t* batteryCycleCount(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, CYCLE_COUNT, sizeof(CycleCount));
+uint8_t* batteryCycleCount(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, CYCLE_COUNT, sizeof(CycleCount));
     CopyArray(ReceiveBuf, CycleCount, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, CycleCount[1]);
@@ -664,8 +674,8 @@ uint8_t* batteryCycleCount(void) {
  */
 uint8_t DesignCapacity[2] = {0, 0};
 
-void batteryDesignCapacity(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, DESIGN_CAPACITY, sizeof(DesignCapacity));
+void batteryDesignCapacity(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, DESIGN_CAPACITY, sizeof(DesignCapacity));
     CopyArray(ReceiveBuf, DesignCapacity, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DesignCapacity[1]);
@@ -687,8 +697,8 @@ void batteryDesignCapacity(void) {
  */
 uint8_t DesignVoltage[2] = {0, 0};
 
-void batteryDesignVoltage(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, DESIGN_VOLTAGE, sizeof(DesignVoltage));
+void batteryDesignVoltage(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, DESIGN_VOLTAGE, sizeof(DesignVoltage));
     CopyArray(ReceiveBuf, DesignVoltage, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, DesignVoltage[1]);
@@ -710,8 +720,8 @@ void batteryDesignVoltage(void) {
  */
 uint8_t DEVICE_Name[4] = {};
 
-void batteryDEVICE_NAME(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, DEVICE_NAME, sizeof(DEVICE_Name));
+void batteryDEVICE_NAME(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, DEVICE_NAME, sizeof(DEVICE_Name));
     CopyArray(ReceiveBuf, DEVICE_Name, 4);
 #ifdef UART_transmitData
     uartTransmitData(CN45_A3_uart, DEVICE_Name, sizeof(DEVICE_Name));
@@ -736,8 +746,8 @@ void batteryDEVICE_NAME(void) {
  */
 uint8_t SpecificationInfo[2] = {0, 0};
 
-void batterySpecificationInfo(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, SPECIFICATION, sizeof(SpecificationInfo));
+void batterySpecificationInfo(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, SPECIFICATION, sizeof(SpecificationInfo));
     CopyArray(ReceiveBuf, SpecificationInfo, 2);
 #ifdef ENABLE_PRINT
     // To DO
@@ -753,8 +763,9 @@ void batterySpecificationInfo(void) {
  */
 uint8_t Cell4Voltage[2] = {0, 0};
 
-uint8_t* batteryCell4Voltage(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, CELL_VOLTAGE4, sizeof(Cell4Voltage));
+uint8_t* batteryCell4Voltage(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, CELL_VOLTAGE4, sizeof(Cell4Voltage));
+    wait_ms(1);
     CopyArray(ReceiveBuf, Cell4Voltage, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, 4);
@@ -764,7 +775,11 @@ uint8_t* batteryCell4Voltage(void) {
 #ifdef ENABLE_PRINT
     hex2dec("Cell4Voltage",Cell4Voltage[1],Cell4Voltage[0],"mV");
 #endif
-    vTaskDelay(50);
+//    vTaskDelay(50);
+    ReceiveBuf[0] = 0;
+    ReceiveBuf[1] = 0;
+
+
     return Cell4Voltage;
 }
 
@@ -776,8 +791,9 @@ uint8_t* batteryCell4Voltage(void) {
  */
 uint8_t Cell3Voltage[2] = {0, 0};
 
-uint8_t* batteryCell3Voltage(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, CELL_VOLTAGE3, sizeof(Cell3Voltage));
+uint8_t* batteryCell3Voltage(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, CELL_VOLTAGE3, sizeof(Cell3Voltage));
+    wait_ms(1);
     CopyArray(ReceiveBuf, Cell3Voltage, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, 3);
@@ -787,7 +803,11 @@ uint8_t* batteryCell3Voltage(void) {
 #ifdef ENABLE_PRINT
     hex2dec("Cell3Voltage",Cell3Voltage[1],Cell3Voltage[0],"mV");
 #endif
-    vTaskDelay(50);
+//    vTaskDelay(50);
+    ReceiveBuf[0] = 0;
+    ReceiveBuf[1] = 0;
+
+
     return Cell3Voltage;
 }
 
@@ -799,8 +819,9 @@ uint8_t* batteryCell3Voltage(void) {
  */
 uint8_t Cell2Voltage[2] = {0, 0};
 
-uint8_t* batteryCell2Voltage(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, CELL_VOLTAGE2, sizeof(Cell2Voltage));
+uint8_t* batteryCell2Voltage(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, CELL_VOLTAGE2, sizeof(Cell2Voltage));
+    wait_ms(1);
     CopyArray(ReceiveBuf, Cell2Voltage, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, 2);
@@ -810,7 +831,12 @@ uint8_t* batteryCell2Voltage(void) {
 #ifdef ENABLE_PRINT
     hex2dec("Cell2Voltage",Cell2Voltage[1],Cell2Voltage[0],"mV");
 #endif
-    vTaskDelay(50);
+//    vTaskDelay(50);
+
+    ReceiveBuf[0] = 0;
+    ReceiveBuf[1] = 0;
+
+
     return Cell2Voltage;
 }
 
@@ -822,8 +848,9 @@ uint8_t* batteryCell2Voltage(void) {
  */
 uint8_t Cell1Voltage[2] = {0, 0};
 
-uint8_t* batteryCell1Voltage(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, CELL_VOLTAGE1, sizeof(Cell1Voltage));
+uint8_t* batteryCell1Voltage(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, CELL_VOLTAGE1, sizeof(Cell1Voltage));
+    wait_ms(1);
     CopyArray(ReceiveBuf, Cell1Voltage, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, 1);
@@ -833,8 +860,13 @@ uint8_t* batteryCell1Voltage(void) {
 #ifdef ENABLE_PRINT
     hex2dec("Cell1Voltage",Cell1Voltage[1],Cell1Voltage[0],"mV");
 #endif
-    vTaskDelay(50);
-   return Cell1Voltage;
+
+    ReceiveBuf[0] = 0;
+    ReceiveBuf[1] = 0;
+
+
+
+    return Cell1Voltage;
 }
 
 /******************************************************************************
@@ -845,8 +877,8 @@ uint8_t* batteryCell1Voltage(void) {
  */
 uint8_t BTPDischargeSet[2] = {0, 0};
 
-void batteryBTPDischargeSet(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, BTP_DISCHARGE_SET, sizeof(BTPDischargeSet));
+void batteryBTPDischargeSet(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, BTP_DISCHARGE_SET, sizeof(BTPDischargeSet));
     CopyArray(ReceiveBuf, BTPDischargeSet, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, BTPDischargeSet[1]);
@@ -866,8 +898,8 @@ void batteryBTPDischargeSet(void) {
  */
 uint8_t BTPChargeSet[2] = {0, 0};
 
-void batteryBTPChargeSet(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, BTP_CHARGE_SET, sizeof(BTPChargeSet));
+void batteryBTPChargeSet(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, BTP_CHARGE_SET, sizeof(BTPChargeSet));
     CopyArray(ReceiveBuf, BTPChargeSet, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, BTPChargeSet[1]);
@@ -887,8 +919,8 @@ void batteryBTPChargeSet(void) {
  */
 uint8_t State_of_heatlh[2] = {0, 0};
 
-void batterySTATE_OF_HEALTH(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, STATE_OF_HEALTH, sizeof(State_of_heatlh));
+void batterySTATE_OF_HEALTH(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, STATE_OF_HEALTH, sizeof(State_of_heatlh));
     CopyArray(ReceiveBuf, State_of_heatlh, 2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, State_of_heatlh[1]);
@@ -908,8 +940,8 @@ void batterySTATE_OF_HEALTH(void) {
  */
 uint8_t SAFETY_ALERT_Data[4] = {};
 
-void batterySAFETY_ALERT(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, SAFETY_ALERT, sizeof(SAFETY_ALERT_Data));
+void batterySAFETY_ALERT(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, SAFETY_ALERT, sizeof(SAFETY_ALERT_Data));
     CopyArray(ReceiveBuf, SAFETY_ALERT_Data, 4);
 #ifdef UART_transmitData
    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, SAFETY_ALERT_Data[3]);
@@ -1087,8 +1119,8 @@ void batterySAFETY_ALERT(void) {
  */
 uint8_t SAFETY_STATUS_Data[4] = {};
 
-void batterySAFETY_STATUS(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, SAFETY_STATUS, sizeof(SAFETY_STATUS_Data));
+void batterySAFETY_STATUS(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, SAFETY_STATUS, sizeof(SAFETY_STATUS_Data));
     CopyArray(ReceiveBuf, SAFETY_STATUS_Data, 4);
 #ifdef UART_transmitData
 //   EUSCI_A_UART_transmitData(EUSCI_A0_BASE, SAFETY_STATUS_Data[4]);
@@ -1260,8 +1292,8 @@ void batterySAFETY_STATUS(void) {
  */
 uint8_t PFAlert_Data[4] = {};
 
-void batteryPFAlert(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, PF_ALERT, sizeof(PFAlert_Data));
+void batteryPFAlert(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus,BQ40Z50_ADDRESS, PF_ALERT, sizeof(PFAlert_Data));
     CopyArray(ReceiveBuf, PFAlert_Data, 4);
 #ifdef UART_transmitData
    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, PFAlert_Data[3]);
@@ -1446,8 +1478,8 @@ void batteryPFAlert(void) {
  */
 uint8_t PFStatus_Data[4] = {};
 
-void batteryPFStatus(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, PF_STATUS, sizeof(PFStatus_Data));
+void batteryPFStatus(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, PF_STATUS, sizeof(PFStatus_Data));
     CopyArray(ReceiveBuf, PFStatus_Data, 4);
 #ifdef UART_transmitData
    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, PFStatus_Data[3]);
@@ -1649,8 +1681,8 @@ void batteryPFStatus(void) {
  */
 uint8_t OPERATION_STATUS_Data[4] = {};
 
-void batteryOPERATION_STATUS(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, OPERATION_STATUS, sizeof(OPERATION_STATUS_Data));
+void batteryOPERATION_STATUS(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, OPERATION_STATUS, sizeof(OPERATION_STATUS_Data));
     CopyArray(ReceiveBuf, OPERATION_STATUS_Data, 4);
 #ifdef UART_transmitData
 //    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, OPERATION_STATUS_Data[4]);
@@ -1848,8 +1880,8 @@ void batteryOPERATION_STATUS(void) {
  */
 uint8_t ChargingStatus_Data[3] = {};
 
-void batteryChargingStatus(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, CHARGING_STATUS, sizeof(ChargingStatus_Data));
+void batteryChargingStatus(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, CHARGING_STATUS, sizeof(ChargingStatus_Data));
     CopyArray(ReceiveBuf, ChargingStatus_Data, 3);
 #ifdef UART_transmitData
 //    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, ChargingStatus_Data[3]);
@@ -1986,8 +2018,8 @@ void batteryChargingStatus(void) {
  */
 uint8_t GaugingStatus_Data[3] = {};
 
-void batteryGaugingStatus(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, GAUGING_STATUS, sizeof(GaugingStatus_Data));
+void batteryGaugingStatus(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, GAUGING_STATUS, sizeof(GaugingStatus_Data));
     CopyArray(ReceiveBuf, GaugingStatus_Data, 3);
 #ifdef UART_transmitData
 //    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, ChargingStatus_Data[3]);
@@ -2010,8 +2042,8 @@ void batteryGaugingStatus(void) {
  */
 uint8_t ManufacturingStatus_Data[2] = {};
 
-void batteryManufacturingStatus(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, MANUFACTURING_STATUS, sizeof(ManufacturingStatus_Data));
+void batteryManufacturingStatus(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, MANUFACTURING_STATUS, sizeof(ManufacturingStatus_Data));
     CopyArray(ReceiveBuf, ManufacturingStatus_Data, 2);
 #ifdef UART_transmitData
    EUSCI_A_UART_transmitData(EUSCI_A0_BASE, ManufacturingStatus_Data[0]);//Bit 15~8
@@ -2032,8 +2064,8 @@ void batteryManufacturingStatus(void) {
  */
 uint8_t  AFE_Register_Data[33] = {};
 
-void batterAFE_Register(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, AFE_REGISTER, sizeof(AFE_Register_Data));
+void batterAFE_Register(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, AFE_REGISTER, sizeof(AFE_Register_Data));
     CopyArray(ReceiveBuf, AFE_Register_Data, sizeof(AFE_Register_Data));
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, AFE_Register_Data[2]);
@@ -2085,8 +2117,8 @@ pulse.
  */
 uint8_t MaxTurboPwr[2] = {};
 
-void batteryMaxTurboPwr(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, TURBO_POWER, sizeof(MaxTurboPwr));
+void batteryMaxTurboPwr(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, TURBO_POWER, sizeof(MaxTurboPwr));
     CopyArray(ReceiveBuf, MaxTurboPwr, 2);
 #ifdef UART_transmitData
 
@@ -2107,8 +2139,8 @@ void batteryMaxTurboPwr(void) {
  */
 uint8_t SusTurboPwr[2] = {};
 
-void batterSusTurboPwr(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, TURBO_FINAL, sizeof(SusTurboPwr));
+void batterSusTurboPwr(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, TURBO_FINAL, sizeof(SusTurboPwr));
     CopyArray(ReceiveBuf, SusTurboPwr, 2);
 #ifdef UART_transmitData
 
@@ -2129,8 +2161,8 @@ void batterSusTurboPwr(void) {
  */
 uint8_t TURBO_PACK_R_Data[2] = {};
 
-void batterTURBO_PACK_R(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, TURBO_PACK_R, sizeof(TURBO_PACK_R_Data));
+void batterTURBO_PACK_R(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, TURBO_PACK_R, sizeof(TURBO_PACK_R_Data));
     CopyArray(ReceiveBuf, TURBO_PACK_R_Data, 2);
 #ifdef UART_transmitData
 
@@ -2153,8 +2185,8 @@ TURBO_SYS_R() accesses to the data flash value System Resistance.
  */
 uint8_t TURBO_SYS_R_Data[2] = {};
 
-void batterTURBO_SYS_R(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, TURBO_SYS_R, sizeof(TURBO_SYS_R_Data));
+void batterTURBO_SYS_R(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, TURBO_SYS_R, sizeof(TURBO_SYS_R_Data));
     CopyArray(ReceiveBuf, TURBO_SYS_R_Data, 2);
 #ifdef UART_transmitData
 
@@ -2176,8 +2208,8 @@ operate. TURBO_EDV() is written to the data flash value Terminate Voltage
  */
 uint8_t TURBO_EDV_Data[2] = {};
 
-void batterTURBO_EDV(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, TURBO_EDV, sizeof(TURBO_EDV_Data));
+void batterTURBO_EDV(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, TURBO_EDV, sizeof(TURBO_EDV_Data));
     CopyArray(ReceiveBuf, TURBO_EDV_Data, 2);
 #ifdef UART_transmitData
 
@@ -2198,8 +2230,8 @@ void batterTURBO_EDV(void) {
  */
 uint8_t MaxTurboCurr_Data[2] = {};
 
-void batterMaxTurboCur(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, TURBO_CURRENT, sizeof(MaxTurboCurr_Data));
+void batterMaxTurboCur(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, TURBO_CURRENT, sizeof(MaxTurboCurr_Data));
     CopyArray(ReceiveBuf, MaxTurboCurr_Data, 2);
 #ifdef UART_transmitData
 
@@ -2220,8 +2252,8 @@ void batterMaxTurboCur(void) {
  */
 uint8_t SusTurboCurr_Data[2] = {};
 
-void batterSusTurboCurr(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, TURBO_SUBCURRENT, sizeof(SusTurboCurr_Data));
+void batterSusTurboCurr(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, TURBO_SUBCURRENT, sizeof(SusTurboCurr_Data));
     CopyArray(ReceiveBuf, SusTurboCurr_Data, 2);
 #ifdef UART_transmitData
 
@@ -2242,8 +2274,8 @@ void batterSusTurboCurr(void) {
  * @return Lifetime Data1
  */
 uint8_t LIFETIME_DATA_BLOCK1_Data[33] = {};
-void batteryLIFETIME_DATA_BLOCK1(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, LIFETIME_DATA_BLOCK1, sizeof(LIFETIME_DATA_BLOCK1_Data));
+void batteryLIFETIME_DATA_BLOCK1(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, LIFETIME_DATA_BLOCK1, sizeof(LIFETIME_DATA_BLOCK1_Data));
     CopyArray(ReceiveBuf, LIFETIME_DATA_BLOCK1_Data, sizeof(LIFETIME_DATA_BLOCK1_Data));
 #ifdef UART_transmitData
     // EUSCI_A_UART_transmitData(EUSCI_A0_BASE, LIFETIME_DATA_BLOCK1_Data[0]);
@@ -2294,8 +2326,8 @@ void batteryLIFETIME_DATA_BLOCK1(void) {
  * @return Lifetime Data2
  */
 uint8_t LIFETIME_DATA_BLOCK2_Data[9] = {};
-void batteryLIFETIME_DATA_BLOCK2(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, LIFETIME_DATA_BLOCK2, sizeof(LIFETIME_DATA_BLOCK2_Data));
+void batteryLIFETIME_DATA_BLOCK2(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, LIFETIME_DATA_BLOCK2, sizeof(LIFETIME_DATA_BLOCK2_Data));
     CopyArray(ReceiveBuf, LIFETIME_DATA_BLOCK2_Data, sizeof(LIFETIME_DATA_BLOCK2_Data));
 #ifdef UART_transmitData
     // EUSCI_A_UART_transmitData(EUSCI_A0_BASE, LIFETIME_DATA_BLOCK2_Data[0]);
@@ -2323,8 +2355,8 @@ void batteryLIFETIME_DATA_BLOCK2(void) {
  * @return Lifetime Data3
  */
 uint8_t LIFETIME_DATA_BLOCK3_Data[17] = {};
-void batteryLIFETIME_DATA_BLOCK3(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, LIFETIME_DATA_BLOCK3, sizeof(LIFETIME_DATA_BLOCK3_Data));
+void batteryLIFETIME_DATA_BLOCK3(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, LIFETIME_DATA_BLOCK3, sizeof(LIFETIME_DATA_BLOCK3_Data));
     CopyArray(ReceiveBuf, LIFETIME_DATA_BLOCK3_Data, sizeof(LIFETIME_DATA_BLOCK3_Data));
 #ifdef UART_transmitData
     // EUSCI_A_UART_transmitData(EUSCI_A0_BASE, LIFETIME_DATA_BLOCK3_Data[0]);
@@ -2359,8 +2391,8 @@ void batteryLIFETIME_DATA_BLOCK3(void) {
  * @return Lifetime Data4
  */
 uint8_t LIFETIME_DATA_BLOCK4_Data[32] = {};
-void batteryLIFETIME_DATA_BLOCK4(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, LIFETIME_DATA_BLOCK4, 32);
+void batteryLIFETIME_DATA_BLOCK4(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, LIFETIME_DATA_BLOCK4, 32);
     CopyArray(ReceiveBuf, LIFETIME_DATA_BLOCK4_Data, 32);
 #ifdef UART_transmitData
 
@@ -2412,8 +2444,8 @@ void batteryLIFETIME_DATA_BLOCK4(void) {
  * @return Lifetime Data5
  */
 uint8_t LIFETIME_DATA_BLOCK5_Data[33] = {};
-void batteryLIFETIME_DATA_BLOCK5(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, LIFETIME_DATA_BLOCK5, sizeof(LIFETIME_DATA_BLOCK5_Data));
+void batteryLIFETIME_DATA_BLOCK5(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, LIFETIME_DATA_BLOCK5, sizeof(LIFETIME_DATA_BLOCK5_Data));
     CopyArray(ReceiveBuf, LIFETIME_DATA_BLOCK5_Data, sizeof(LIFETIME_DATA_BLOCK5_Data));
 #ifdef UART_transmitData
 
@@ -2467,8 +2499,8 @@ average power on ManufacturerBlockAccess() or ManufacturerData().
  * @return DAStatus1
  */
 uint8_t DAStatus1_Data[33] = {};
-uint8_t* batteryDAstatus1(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, DA_STATUS1, sizeof(DAStatus1_Data));
+uint8_t* batteryDAstatus1(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, DA_STATUS1, sizeof(DAStatus1_Data));
     CopyArray(ReceiveBuf, DAStatus1_Data, sizeof(DAStatus1_Data));
 #ifdef UART_transmitData
 
@@ -2585,8 +2617,10 @@ temperature, and gauging temperature on ManufacturerBlockAccess() or Manufacture
  * @return DAStatus2_Data
  */
 uint8_t DAStatus2_Data[17] = {};
-uint8_t* batteryDAStatus2(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, DA_STATUS2, sizeof(DAStatus2_Data));
+uint8_t* batteryDAStatus2(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, DA_STATUS2, sizeof(DAStatus2_Data));
+    // It needs about 150 us to transmit a byte via SMBus
+    wait_ms(3);
     CopyArray(ReceiveBuf, DAStatus2_Data, sizeof(DAStatus2_Data));
 #ifdef UART_transmitData
 
@@ -2612,7 +2646,14 @@ uint8_t* batteryDAStatus2(void) {
 #ifdef ENABLE_PRINT
 
 #endif
-    vTaskDelay(50);
+//    vTaskDelay(50);
+    int ii = 0;
+    for (ii = 0; ii < sizeof(DAStatus2_Data); ii++){
+        ReceiveBuf[ii] = 0;
+    }
+
+
+
     return DAStatus2_Data;
 }
 
@@ -2624,8 +2665,8 @@ ManufacturerBlockAccess() or ManufacturerData().
  * @return GAUGE_STATUS1
  */
 uint8_t GaugeStatus1_Data[33] = {};
-void batteryGaugeStatus1(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, GAUGE_STATUS1, sizeof(GaugeStatus1_Data));
+void batteryGaugeStatus1(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, GAUGE_STATUS1, sizeof(GaugeStatus1_Data));
     CopyArray(ReceiveBuf, GaugeStatus1_Data, sizeof(GaugeStatus1_Data));
 #ifdef UART_transmitData
 
@@ -2678,8 +2719,8 @@ ManufacturerBlockAccess() or ManufacturerData().
  * @return GAUGE_STATUS2
  */
 uint8_t GaugeStatus2_Data[33] = {};
-void batteryGaugeStatus2(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, GAUGE_STATUS2,sizeof(GaugeStatus2_Data));
+void batteryGaugeStatus2(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, GAUGE_STATUS2,sizeof(GaugeStatus2_Data));
     CopyArray(ReceiveBuf, GaugeStatus2_Data, sizeof(GaugeStatus2_Data));
 #ifdef UART_transmitData
 
@@ -2732,8 +2773,8 @@ ManufacturerBlockAccess() or ManufacturerData()
  * @return GAUGE_STATUS3
  */
 uint8_t GaugeStatus3_Data[33] = {};
-void batteryGaugeStatus3(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, GAUGE_STATUS3, sizeof(GaugeStatus3_Data));
+void batteryGaugeStatus3(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, GAUGE_STATUS3, sizeof(GaugeStatus3_Data));
     CopyArray(ReceiveBuf, GaugeStatus3_Data, sizeof(GaugeStatus3_Data));
 #ifdef UART_transmitData
 
@@ -2786,8 +2827,8 @@ or ManufacturerData().
  * @return CBStatus
  */
 uint8_t CBStatus_Data[19] = {};
-void batteryCBStatus(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, CB_STATUS, sizeof(CBStatus_Data));
+void batteryCBStatus(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, CB_STATUS, sizeof(CBStatus_Data));
     CopyArray(ReceiveBuf, CBStatus_Data, sizeof(CBStatus_Data));
 #ifdef UART_transmitData
 
@@ -2831,9 +2872,9 @@ uint8_t test2[4] = {0x02,0x77,0x00,0xA5};
 uint8_t test1[2] = {0x77,0x00};
 
 
-void batterySOH2(void) {
+void batterySOH2(i2c_BaseAddress_t bus) {
     // I2C_Master_WriteReg(BQ40Z50_ADDRESS,0x44,test2,4);
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, STATE_OF_HEALTH2, sizeof(SOH2_Data));
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, STATE_OF_HEALTH2, sizeof(SOH2_Data));
     CopyArray(ReceiveBuf, SOH2_Data, sizeof(SOH2_Data));
 #ifdef UART_transmitData
 
@@ -2858,8 +2899,8 @@ void batterySOH2(void) {
  * @return FilterCapacity
  */
 uint8_t FilterCapacity_Data[8+1] = {};
-void batteryFilterCapacity(void) {
-    I2C_Master_ReadReg(BQ40Z50_ADDRESS, FILTERED_CAPACITY, sizeof(FilterCapacity_Data));
+void batteryFilterCapacity(i2c_BaseAddress_t bus) {
+    I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, FILTERED_CAPACITY, sizeof(FilterCapacity_Data));
     CopyArray(ReceiveBuf, FilterCapacity_Data, sizeof(FilterCapacity_Data));
 #ifdef UART_transmitData
 
@@ -2934,8 +2975,8 @@ void set_CUV_threshold(uint16_t threshold)
 //     uint8_t add[2] = {0x3C, 0x49};
 //     uint16_t data16[1] = {2300};
 //     uint8_t data8[2];
-//     data8[0] = (uint8_t)(data16[0] & 0xFF); // ä½Ž8ä½�
-//     data8[1] = (uint8_t)((data16[0] >> 8) & 0xFF); // é«˜8ä½�
+//     data8[0] = (uint8_t)(data16[0] & 0xFF); 
+//     data8[1] = (uint8_t)((data16[0] >> 8) & 0xFF); 
 //     I2C_Master_WriteBlock(BQ40Z50_ADDRESS, 0x44, add, data8, 2);
 
 //     #ifdef UART_transmitData

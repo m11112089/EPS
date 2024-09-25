@@ -1,30 +1,49 @@
-//*****************************************************************************
+/**
+ * ************************************************************************
+ * 
+ * @file main.c
+ * @brief Entrance of the BMU firmware.
+ * @details This file contains the main function of the BMU firmware, 
+ *  including the initialization of the BMU board, the creation of tasks, 
+ *  and the start of the FreeRTOS scheduler.
+ * @author Wayne Lee
+ * @date 2024-09-13
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
+ */
+
+
 // List of Includes
-//*****************************************************************************
 /* Scheduler include files. */
 #include "FreeRTOS.h"
 #include "task.h"
 #include "semphr.h"
-
 /* Standard demo includes, used so the tick hook can exercise some FreeRTOS
-functionality in an interrupt. */
+ * functionality in an interrupt. */
 #include "EventGroupsDemo.h"
 #include "TaskNotify.h"
-#include "ParTest.h" /* LEDs - a historic name for "Parallel Port". */
+/* LEDs - a historic name for "Parallel Port". */
+#include "ParTest.h" // Is this necessary? (Wayne)
 
-//  # TI includes #  //
+/* TI includes */
 #include "driverlib.h"
-#include <freeRtosFunctions.h>
-#include <global.h>
-#include <sysSetup.h>
-#include <taskCheck.h>
 
-// ****************************************************************************
+/* User includes */
+#include "freeRtosFunctions.h"
+#include "source/global.h"
+#include "source/sysSetup.h"
+#include "source/taskCheck.h"
+
+
 // List of Variables
-// ****************************************************************************
-/* The heap is allocated here so the "persistent" qualifier can be used.  This
-requires configAPPLICATION_ALLOCATED_HEAP to be set to 1 in FreeRTOSConfig.h.
-See http://www.freertos.org/a00111.html for more information. */
+/** The heap is allocated here so the "persistent" qualifier can be used. 
+ *  This requires configAPPLICATION_ALLOCATED_HEAP to be set to 1 in 
+ *  FreeRTOSConfig.h. See http://www.freertos.org/a00111.html for more 
+ *  information. */
 #ifdef __ICC430__
     __persistent                    /* IAR version. */
 #else
@@ -48,18 +67,26 @@ const char liscotech[] =
     "BOOT " __DATE__ " " __TIME__ "\n"
     "\nWelcome to Liscotech EPS-BMU Debugging Console v0.1.\n\n";
 
-// ****************************************************************************
-// @brief Task Init .:. Perform the BMU board initialization, create tasks and
-// start freeRTOS scheduler.
-//
-// @param none
-// @return none
-// ****************************************************************************
-void taskInit(void *param);
-void taskInit(void *param)
+
+/**
+ * ************************************************************************
+ * @brief Initalize the rountine of the BMU firmware.
+ * @details The jio
+ * @author bensh
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] pvParameters : the pointer to the parameters of the task.
+ * 
+ * @deprecated This function is deprecated for the reason of the procedure 
+ *  optimization and the code simplification.
+ * 
+ * ************************************************************************
+ */
+void taskInit(void *pvParameters)
 {
     //  # Print welcome message #  //
-    //printk(liscotech);
+    // printk(liscotech);
 
     //  # Create Tasks #  //
     xTaskCreate(taskCmdCheck,
@@ -73,12 +100,34 @@ void taskInit(void *param)
     vTaskDelete(0);
 }
 
-// ****************************************************************************
-// main function
-// ****************************************************************************
-int main(void)
-{
+
+
+/**
+ * ************************************************************************
+ * @brief Entrance of the BMU firmware.
+ * @details The main function of the BMU firmware. \n
+ *  1. Setup the system. \n
+ *  2. Print the welcome message. (if DISPLAY_DEBUG_INFO is set.) \n
+ *  3. Create task "taskCmdCheck". (defined in taskCheck.h) \n
+ *  4. Start the FreeRTOS scheduler.
+ * 
+ * @author Wayne Lee
+ * @date 2024-09-13
+ * 
+ * ************************************************************************
+ * 
+ * @note Tasks should be added here if other features are needed.
+ * 
+ * ************************************************************************
+ */
+int main(void){
+    // Setup the system
     sysSetup();
+
+    // Print welcome message
+    #if DISPLAY_DEBUG_INFO == 1
+        printk(liscotech);
+    #endif
 
     //  # Get all adc measurements #  //
 
@@ -89,14 +138,23 @@ int main(void)
                     tskIDLE_PRIORITY,
                     NULL);*/
 
-    TB0CCTL0 = CCIE;                        // TBCCR0 interrupt enabled
-    TB0CCR0 = 65535;
-    TB0CTL = TBSSEL__SMCLK | MC__CONTINOUS; // SMCLK, continuous mode
+    // TB0CCTL0 = CCIE;                        // TBCCR0 interrupt enabled
+    // TB0CCR0 = 65535;
+    // TB0CTL = TBSSEL__SMCLK | MC__CONTINOUS; // SMCLK, continuous mode
 
-    #if DISPLAY_DEBUG_INFO == 1
-        printk(liscotech);
-    #endif
+    // Testing block for ADC
+    // #if DISPLAY_DEBUG_INFO == 1
+    //     int iii = 0;
+    //     for (iii = 0; iii < 2; ++iii){
+    //         getAllAdcData();
+    //         debug_print_analog_housekeeping();
+    //         clearHkCmd();
+    //         debug_print_analog_housekeeping();
+    //         wait_ms(2000);
+    //    }
+    // #endif
 
+    // Create the task to receive commands from PDU
     xTaskCreate(taskCmdCheck,
                 "taskCheck",
                 configMINIMAL_STACK_SIZE,
@@ -105,14 +163,37 @@ int main(void)
                 NULL);
 
 
-    //  # Start Scheduler #  //
+    // Start the FreeRTOS scheduler
     vTaskStartScheduler();
 	
+    // Should never reach here
 	return 0;
 }
 
-uint16_t timerCounter = 0;
+
 // Timer0_B0 interrupt service routine
+uint16_t timerCounter = 0;
+
+/**
+ * ************************************************************************ 
+ * @brief Interrupt Service Routine for handling Timer0_B0.
+ * @details This ISR is designed to handle the specific requirements of
+ *  Timer0_B0 and assumes integration with FreeRTOS for task management.
+ * 
+ * @author bensh
+ * 
+ * ************************************************************************
+ *
+ * @param[in] none
+ * 
+ * @return none
+ * 
+ * @note TBC.
+ * 
+ * @todo check the features of Timer0_B0 and the correctness of the ISR.
+ * 
+ * ************************************************************************
+ */
 #if defined(__TI_COMPILER_VERSION__) || defined(__IAR_SYSTEMS_ICC__)
 #pragma vector = TIMER0_B0_VECTOR
 __interrupt void Timer0_B0_ISR (void)
@@ -122,7 +203,8 @@ void __attribute__ ((interrupt(TIMER0_B0_VECTOR))) Timer0_B0_ISR (void)
 #error Compiler not supported!
 #endif
 {
-    TB0CCR0 += 65535;                       // Add Offset to TBCCR0
+    // Add Offset to TBCCR0
+    TB0CCR0 += 65535;
     if (timerCounter == 125) {
         timerCounter = 0;
         enableBatteryCharging(CHARGER_3, ENABLE_CHARGE);

@@ -235,10 +235,7 @@ uint8_t setChargingConfig
 // ****************************************************************************
 // See sendTelecmd.h for details of how to use this function.
 // ****************************************************************************
-void initAnalogHkPckt
-(
-    analogHkData_t* analogHk
-)
+void initAnalogHkPckt(analogHkData_t* analogHk)
 {
     memset(analogHk, 0x00, sizeof(analogHkData_t));
 }
@@ -246,10 +243,7 @@ void initAnalogHkPckt
 // ****************************************************************************
 // See sendTelecmd.h for details of how to use this function.
 // ****************************************************************************
-uint8_t getAdcData
-(
-    void
-)
+uint8_t getAdcData(void)
 {
     // Prepare the soh packet
     analogHkDataPckt.pcktLen = ANALOG_HK_PCKT_LEN;
@@ -262,19 +256,13 @@ uint8_t getAdcData
     // Send the data back to OBC or PC
     sendData(CN45_A3_UART, (uint8_t*)&analogHkDataPckt, sizeof(analogHkData_t));
 
-    // print
-    //printk("Analog HK\n");
-
     return 0;
 }
 
 // ****************************************************************************
 // See sendTelecmd.h for details of how to use this function.
 // ****************************************************************************
-void initDigitalHkPckt
-(
-    digitalHkData_t* digitalHk
-)
+void initDigitalHkPckt(digitalHkData_t* digitalHk)
 {
     memset(digitalHk, 0x00, sizeof(digitalHkData_t));
 }
@@ -291,10 +279,10 @@ uint8_t getDigitalHkdata
     digitalHkDataPckt.pcktLen = DIGITAL_HK_PCKT_LEN;
     digitalHkDataPckt.cmdCode = GET_DIGITAL_HK;
 
-    digitalHkDataPckt.pack3_soc = batteryRelativeSOC()[0];
+    digitalHkDataPckt.pack3_soc = batteryRelativeSOC(CN42_B2_I2C)[0];
 
-    digitalHkDataPckt.pack3_nCycles_Msb = batteryCycleCount()[1];
-    digitalHkDataPckt.pack3_nCycles_Lsb = batteryCycleCount()[0];
+    digitalHkDataPckt.pack3_nCycles_Msb = batteryCycleCount(CN42_B2_I2C)[1];
+    digitalHkDataPckt.pack3_nCycles_Lsb = batteryCycleCount(CN42_B2_I2C)[0];
 
     //digitalHkDataPckt.pack3_maxTemp1_Msb
     //digitalHkDataPckt.pack3_maxTemp1_Lsb

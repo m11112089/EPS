@@ -198,10 +198,7 @@ resistanceTable_t RT_table[] =
 //*****************************************************************************
 // See adc.h for details of how to use this function.
 //*****************************************************************************
-int getAllAdcData
-(
-    void
-)
+int getAllAdcData(void)
 {
     //I2C_Master_WriteReg(ADC128_0_ADDR, CONFIG_REG, startADC, sizeof(startADC));
     //wait_ms(500);   // This delay ensures that the ADC128 will perform all ADC conversions
@@ -223,17 +220,17 @@ int getAllAdcData
     adc12Read(SPX_MPPT_VSNS, adcValue);     //  @ channelA4 .:. SPX_MPPT_VSNS   :: 0x0059 ==  89 mV
     //adc12Read(SPX_BCR_VSNS, adcValue);      //  @ channelA5 .:. SPX_BCR_VSNS    :: 0x01C5 ==  453 mV
     adc12Read(SPX_ISNS, adcValue);          //  @ channelA6 .:. SPX_ISNS        :: 0x0002 ==  2 mA
-    adc12Read(SPX_MPPT_ISNS, adcValue);     //  @ channelA7 .:. SPX_MPPT_ISNS   :: 0x0000 ==  0 mA
+    //adc12Read(SPX_MPPT_ISNS, adcValue);     //  @ channelA7 .:. SPX_MPPT_ISNS   :: 0x0000 ==  0 mA
     adc12Read(SPY_VSNS, adcValue);          //  @ channelA8 .:. SPY_VSNS        :: 0x2F6D ==  12141 mV
     adc12Read(SPY_MPPT_VSNS, adcValue);     //  @ channelA9 .:. SPY_MPPT_VSNS   :: 0x4452 ==  17490 mV
     //adc12Read(SPY_BCR_VSNS, adcValue);      //  @ channelA10.:. SPY_BCR_VSNS    :: 0x4496 ==  17558 mV
     adc12Read(SPY_ISNS, adcValue);          //  @ channelA11.:. SPY_ISNS        :: 0x0037 ==  55 mA
-    adc12Read(SPY_MPPT_ISNS, adcValue);     //  @ channelA12.:. SPY_MPPT_ISNS   :: 0x0002 ==  2 mA
+    //adc12Read(SPY_MPPT_ISNS, adcValue);     //  @ channelA12.:. SPY_MPPT_ISNS   :: 0x0002 ==  2 mA
     adc12Read(SPZ_VSNS, adcValue);          //  @ channelA13.:. SPZ_VSNS        :: 0x05B8 ==  1464 mV
     adc12Read(SPZ_MPPT_VSNS, adcValue);     //  @ channelA14.:. SPZ_MPPT_VSNS   :: 0x0037 ==  55 mV
     //adc12Read(SPZ_BCR_VSNS, adcValue);      //  @ channelA15.:. SPZ_BCR_VSNS    :: 0x019C ==  412 mV
     adc12Read(SPZ_ISNS, adcValue);          //  @ channelA16.:. SPZ_ISNS        :: 0x0002 ==  2 mA
-    adc12Read(SPZ_MPPT_ISNS, adcValue);     //  @ channelA17.:. SPZ_MPPT_ISNS   :: 0x0000 ==  0 mA
+    //adc12Read(SPZ_MPPT_ISNS, adcValue);     //  @ channelA17.:. SPZ_MPPT_ISNS   :: 0x0000 ==  0 mA
 
     return 0;
 }
@@ -262,7 +259,10 @@ uint8_t* adc12Read
             //uartTransmitData(CN48_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             break;
         case SPX_VSNS:          // ADC12 CH3  :: SPX * Gain
-            adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM3, adc8), VREF_17V, ADC12_RESOLUTION);
+            // adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM3, adc8), VREF_17V, ADC12_RESOLUTION);
+            // adc16 = ADC12MEM3;
+            adc16 = ((uint32_t) ADC12MEM3 * VREF_17V) >> ADC12_RESOLUTION;
+
             uartTransmitData(CN18_A0_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.spx_voltage_Msb = adc8[0];
@@ -443,7 +443,7 @@ uint8_t* adc128Read
     switch(adc128Device) {
         case adc128_0:
             //I2C_Master_WriteReg(ADC128_0_ADDR, CONFIG_REG, startADC, sizeof(startADC));
-            vTaskDelay(10);
+            // vTaskDelay(10);
             I2C_Master_ReadReg_with_timeout(ADC128_0_ADDR, transmitterBuffer, 4, 100);
             CopyArray(ReceiveBuf, receiverBuffer, sizeof(receiverBuffer));
             //EUSCI_A_UART_transmitData(EUSCI_A3_BASE, receiverBuffer[0]);
@@ -485,9 +485,9 @@ uint8_t* adc128Read
                 adc16 = adcToMiliVolts(receiverBuffer, VREF_2V56, ADC128_RESOLUTION);
                 //uartTransmitData(CN48_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             } else if (adc128Channel == adc128_channel7) {
+                // Make sure that the working mode of ADC128D818 is MODE 1 (Unit: dK = deci-Kelvin)
                 adc16 = adcToMiliVolts_12bits_RT(receiverBuffer, SYS_3V3, ADC128_RESOLUTION, RESISTOR_10_NK);
-                adc16 += 273;
-                int16ToInt8(adc16*10, adc8);
+                int16ToInt8(adc16, adc8);
                 analogHkDataPckt.pcu_pcba_temp_Msb = adc8[0];
                 analogHkDataPckt.pcu_pcba_temp_Lsb = adc8[1];
             }
@@ -542,24 +542,33 @@ uint16_t adcToMiliAmperes
 //*****************************************************************************
 // See adc.h for details of how to use this function.
 //*****************************************************************************
-int8_t findClosestTemperature
-(
-    float rtResistance
-)
+uint16_t findClosestTemperature(float rtResistance)
 {
-    int8_t closestTemp = RT_table[0].Temp;
-    // fabs() returns the absolute value
-    float minDifference = fabs(rtResistance - RT_table[0].resistance);
-    int i = 1;
-    for ( i = 1; i < sizeof(RT_table) / sizeof(RT_table[0]); ++i) {
-        float currentDifference = fabs(rtResistance - RT_table[i].resistance);
-        if (currentDifference < minDifference) {
-            minDifference = currentDifference;
-            closestTemp = RT_table[i].Temp;
+    // Find the nearest region of the given resistance
+    int lowerIndex = -1, upperIndex = -1;
+    int i = 0;
+    for (i = 0; i < ((sizeof(RT_table) / sizeof(RT_table[0])) - 1); i++) {
+        if (RT_table[i].resistance >= rtResistance && RT_table[i + 1].resistance <= rtResistance) {
+            lowerIndex = i;
+            upperIndex = i + 1;
+            break;
         }
     }
 
-    return closestTemp;
+    // TODO: Condition of out of table range
+
+    // Get the temperature by interpolating the RT table (Unit: degree)
+    float R1 = RT_table[lowerIndex].resistance;
+    float R2 = RT_table[upperIndex].resistance;
+    int8_t T1 = RT_table[lowerIndex].Temp;
+    int8_t T2 = RT_table[upperIndex].Temp;
+    float interpolatedTemp = T1 + (rtResistance - R1) * (T2 - T1) / (R2 - R1);
+
+    // Convert the unit from Celsius to deci-Kelvin
+    interpolatedTemp = (interpolatedTemp + 273.15) * 10;
+    uint16_t dK = (uint16_t)interpolatedTemp;
+
+    return dK;
 }
 
 //*****************************************************************************
@@ -578,16 +587,17 @@ uint16_t adcToMiliVolts_12bits_RT
 
     value12bits = value16bits >> 4;
 
-    double rt, a;
+    float vadc=0.0, rt=0.0;
 
-    a = ((double)value12bits * (2560.0 / 4095.0) / (double)(vref/100));
+    // Voltage read from ADC
+    // Vacd = (float)value12bits * (2560.0/4095.0); // Original arithmetics
+    value12bits = (value12bits >> 3) * 5; // Approximate to 2560/4096 = 5 / (2^3)
+    vadc = (float)value12bits;
 
-    rt = rh * a / (100.0 - a);
+    // Resistance (k ohm)
+    rt = rh * vadc / (vref - vadc);
 
-    int8_t closestTemp = findClosestTemperature(rt);
+    uint16_t closestTemp = findClosestTemperature(rt);
 
-    int16_t N_result = -100 ;
-    N_result = closestTemp;
-
-    return N_result;
+    return closestTemp;
 }

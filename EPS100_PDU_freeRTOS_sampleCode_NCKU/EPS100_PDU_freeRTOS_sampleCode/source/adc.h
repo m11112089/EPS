@@ -172,7 +172,7 @@ uint16_t adcToMiliAmperes(
  * 
  * ************************************************************************
  */
-int8_t findClosestTemperature(float targetResistance);
+uint16_t findClosestTemperature(float targetResistance);
 
 
 /**

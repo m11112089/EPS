@@ -70,6 +70,10 @@ void sysSetup( void )
     //  # ADC Initialization #  //
     adc12Init();
     adc128Init(adc128_0);
+
+    // Warm up the ADCs
+    getAllAdcData();
+    getAllAdcData();
 }
 
 // ****************************************************************************

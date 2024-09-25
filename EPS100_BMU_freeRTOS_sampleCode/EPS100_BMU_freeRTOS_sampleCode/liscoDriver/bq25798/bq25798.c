@@ -30,9 +30,9 @@
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t vSysMin[1];
-uint8_t* getMinVsys(void)
+uint8_t* getMinVsys(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, MIN_SYS_VOLTAGE, sizeof(vSysMin));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, MIN_SYS_VOLTAGE, sizeof(vSysMin));
     CopyArray(ReceiveBuf, vSysMin, sizeof(vSysMin));
 
 #ifdef UART_transmitData
@@ -56,7 +56,7 @@ uint8_t* getMinVsys(void)
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-void setMinVsys(uint16_t voltage)
+void setMinVsys(i2c_BaseAddress_t bus, uint16_t voltage)
 {
     // Check if the voltage is within the valid range
     if (voltage < 2500 || voltage > 16000) {
@@ -69,7 +69,7 @@ void setMinVsys(uint16_t voltage)
 
     // Read the current value of the register to preserve the reserved bits
     uint8_t currentValue;
-    I2C_Master_ReadReg(BQ25798_ADDRESS, MIN_SYS_VOLTAGE, sizeof(currentValue));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, MIN_SYS_VOLTAGE, sizeof(currentValue));
     CopyArray(ReceiveBuf, &currentValue, sizeof(currentValue));
 
     // Update the VSYSMIN bits with the new value
@@ -92,9 +92,9 @@ void setMinVsys(uint16_t voltage)
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t vReg[2];
-uint8_t* getChargerOVP(void)
+uint8_t* getChargerOVP(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGE_VOLTAGE_LIM, sizeof(vReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGE_VOLTAGE_LIM, sizeof(vReg));
     CopyArray(ReceiveBuf, vReg, sizeof(vReg));
 
 #ifdef UART_transmitData
@@ -112,9 +112,9 @@ uint8_t* getChargerOVP(void)
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t iChg[2];
-uint8_t* getChargerOCP(void)
+uint8_t* getChargerOCP(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGE_CURRENT_LIM, sizeof(iChg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGE_CURRENT_LIM, sizeof(iChg));
     CopyArray(ReceiveBuf, iChg, sizeof(iChg));
 
 #ifdef UART_transmitData
@@ -162,9 +162,9 @@ void setChargerOCP(uint16_t current_limit)
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t vInDpm[1] = {0};
-uint8_t* getVindpmLimit(void)
+uint8_t* getVindpmLimit(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, IN_VOLTAGE_LIM, sizeof(vInDpm));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, IN_VOLTAGE_LIM, sizeof(vInDpm));
     CopyArray(ReceiveBuf, vInDpm, sizeof(vInDpm));
 
 #ifdef UART_transmitData
@@ -181,9 +181,9 @@ uint8_t* getVindpmLimit(void)
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t iInDpm[2] = {0, 0};
-uint8_t* getIindpmLimit(void)
+uint8_t* getIindpmLimit(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, IN_CURRENT_LIM, sizeof(iInDpm));
+    I2C_Master_ReadReg(bus,BQ25798_ADDRESS, IN_CURRENT_LIM, sizeof(iInDpm));
     CopyArray(ReceiveBuf, iInDpm, sizeof(iInDpm));
 
 #ifdef UART_transmitData
@@ -201,9 +201,9 @@ uint8_t* getIindpmLimit(void)
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t vbat_lowv_iprechg[1];
-uint8_t* getPreChargeParam(void)
+uint8_t* getPreChargeParam(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, PRECHARGE_CTRL, sizeof(vbat_lowv_iprechg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, PRECHARGE_CTRL, sizeof(vbat_lowv_iprechg));
     CopyArray(ReceiveBuf, vbat_lowv_iprechg, sizeof(vbat_lowv_iprechg));
 
 #ifdef UART_transmitData
@@ -263,9 +263,9 @@ void setPreChargeParam(uint8_t vbat_lowv_threshold, uint16_t iprechg_limit)
 //*****************************************************************************
 uint8_t reg_rst_stop_wd_chg_iterm[1];
 
-uint8_t* getTerminationChargeParam(void)
+uint8_t* getTerminationChargeParam(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, TERMINATION_CTRL, sizeof(reg_rst_stop_wd_chg_iterm));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, TERMINATION_CTRL, sizeof(reg_rst_stop_wd_chg_iterm));
     CopyArray(ReceiveBuf, reg_rst_stop_wd_chg_iterm, sizeof(reg_rst_stop_wd_chg_iterm));
 
 #ifdef UART_transmitData
@@ -306,9 +306,9 @@ void setTerminationChargeParam(uint8_t reg_rst, uint8_t stop_wd_chg, uint16_t it
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t rechargeControl[1] = {0};
-uint8_t* getRechargeParam()
+uint8_t* getRechargeParam(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, RECHARGE_CTRL, sizeof(rechargeControl));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, RECHARGE_CTRL, sizeof(rechargeControl));
     CopyArray(ReceiveBuf, rechargeControl, sizeof(rechargeControl));
 
 #ifdef UART_transmitData
@@ -374,9 +374,9 @@ void setRechargeParam(uint8_t cell, uint8_t trechg, uint8_t vrechg)
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t vOTGRegulation[2] = {0, 0};
-uint8_t* getVOTGregulation()
+uint8_t* getVOTGregulation(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, VOTG_REGULATION, sizeof(vOTGRegulation));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, VOTG_REGULATION, sizeof(vOTGRegulation));
     CopyArray(ReceiveBuf, vOTGRegulation, sizeof(vOTGRegulation));
 
 #ifdef UART_transmitData
@@ -392,9 +392,9 @@ uint8_t* getVOTGregulation()
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t iOTGRegulation[1] = {0};
-uint8_t* getIOTGregulation()
+uint8_t* getIOTGregulation(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, IOTG_REGULATION, sizeof(iOTGRegulation));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, IOTG_REGULATION, sizeof(iOTGRegulation));
     CopyArray(ReceiveBuf, iOTGRegulation, sizeof(iOTGRegulation));
 
 #ifdef UART_transmitData
@@ -410,9 +410,9 @@ uint8_t* getIOTGregulation()
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t timerControl[1] = {0};
-uint8_t* getTimerParam()
+uint8_t* getTimerParam(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, TIMER_CTRL, sizeof(timerControl));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, TIMER_CTRL, sizeof(timerControl));
     CopyArray(ReceiveBuf, timerControl, sizeof(timerControl));
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, timerControl[0]);
@@ -479,12 +479,9 @@ uint8_t* getTimerParam()
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t chargerControlReg[1] = {0};
-uint8_t* getChargerControl0Param
-(
-    void
-)
+uint8_t* getChargerControl0Param(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_CTRL0, sizeof(chargerControlReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_CTRL0, sizeof(chargerControlReg));
     CopyArray(ReceiveBuf, chargerControlReg, sizeof(chargerControlReg));
 
 #ifdef UART_transmitData
@@ -536,9 +533,9 @@ void setChargerControl0Param
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t chargerControlReg10[1] = {0};
-uint8_t* getChargerControl1Param()
+uint8_t* getChargerControl1Param(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_CTRL1, sizeof(chargerControlReg10));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_CTRL1, sizeof(chargerControlReg10));
     CopyArray(ReceiveBuf, chargerControlReg10, sizeof(chargerControlReg10));
 
 #ifdef UART_transmitData
@@ -568,9 +565,9 @@ void setChargerControl1Param
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t chargerControlReg11[1] = {0};
-uint8_t* getChargerControl2Param()
+uint8_t* getChargerControl2Param(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_CTRL2, sizeof(chargerControlReg11));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_CTRL2, sizeof(chargerControlReg11));
     CopyArray(ReceiveBuf, chargerControlReg11, sizeof(chargerControlReg11));
 
 #ifdef UART_transmitData
@@ -587,9 +584,9 @@ uint8_t* getChargerControl2Param()
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t chargerControlReg12[1] = {0};
-uint8_t* getChargerControl3Param()
+uint8_t* getChargerControl3Param(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_CTRL3, sizeof(chargerControlReg12));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_CTRL3, sizeof(chargerControlReg12));
     CopyArray(ReceiveBuf, chargerControlReg12, sizeof(chargerControlReg12));
 
 #ifdef UART_transmitData
@@ -605,9 +602,9 @@ uint8_t* getChargerControl3Param()
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t chargerControlReg13[1] = {0};
-uint8_t* getChargerControl4Param()
+uint8_t* getChargerControl4Param(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_CTRL4, sizeof(chargerControlReg13));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_CTRL4, sizeof(chargerControlReg13));
     CopyArray(ReceiveBuf, chargerControlReg13, sizeof(chargerControlReg13));
 
 #ifdef UART_transmitData
@@ -623,9 +620,9 @@ uint8_t* getChargerControl4Param()
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t chargerControlReg14[1] = {0};
-uint8_t* getChargerControl5Param()
+uint8_t* getChargerControl5Param(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_CTRL5, sizeof(chargerControlReg14));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_CTRL5, sizeof(chargerControlReg14));
     CopyArray(ReceiveBuf, chargerControlReg14, sizeof(chargerControlReg14));
 
 #ifdef UART_transmitData
@@ -641,9 +638,9 @@ uint8_t* getChargerControl5Param()
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t mpptControlReg[1] = {0};
-uint8_t* getMPPTParam()
+uint8_t* getMPPTParam(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, MPPT_CTRL, sizeof(mpptControlReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, MPPT_CTRL, sizeof(mpptControlReg));
     CopyArray(ReceiveBuf, mpptControlReg, sizeof(mpptControlReg));
 
 #ifdef UART_transmitData
@@ -659,12 +656,9 @@ uint8_t* getMPPTParam()
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t temperatureControlReg[1] = {0};
-uint8_t* getTempControlParam
-(
-    void
-)
+uint8_t* getTempControlParam(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, TEMP_CTRL, sizeof(temperatureControlReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, TEMP_CTRL, sizeof(temperatureControlReg));
     CopyArray(ReceiveBuf, temperatureControlReg, sizeof(temperatureControlReg));
 
 #ifdef UART_transmitData
@@ -713,9 +707,9 @@ void setTempControlParam
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t ntcControl0Reg[1] = {0};
-uint8_t* getNTCControl0Param()
+uint8_t* getNTCControl0Param(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, NTC_CTRL0, sizeof(ntcControl0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, NTC_CTRL0, sizeof(ntcControl0Reg));
     CopyArray(ReceiveBuf, ntcControl0Reg, sizeof(ntcControl0Reg));
 
 #ifdef UART_transmitData
@@ -762,9 +756,9 @@ void setNTCControl0Param
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t ntcControl1Reg[1] = {0};
-uint8_t* getNTCControl1Param()
+uint8_t* getNTCControl1Param(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, NTC_CTRL1, sizeof(ntcControl1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, NTC_CTRL1, sizeof(ntcControl1Reg));
     CopyArray(ReceiveBuf, ntcControl1Reg, sizeof(ntcControl1Reg));
 
 #ifdef UART_transmitData
@@ -813,9 +807,9 @@ void setNTCControl1Param
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t icoCurrentLimitReg[2] = {0, 0};
-uint8_t* getICOCurrentLimit()
+uint8_t* getICOCurrentLimit(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, ICO_CURRENT_LIM, sizeof(icoCurrentLimitReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, ICO_CURRENT_LIM, sizeof(icoCurrentLimitReg));
     CopyArray(ReceiveBuf, icoCurrentLimitReg, sizeof(icoCurrentLimitReg));
 
 #ifdef UART_transmitData
@@ -833,12 +827,9 @@ uint8_t* getICOCurrentLimit()
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t chargerStatus0Reg[1] = {0};
-uint8_t* getChargerStatus0
-(
-    void
-)
+uint8_t* getChargerStatus0(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS0, sizeof(chargerStatus0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_STATUS0, sizeof(chargerStatus0Reg));
     CopyArray(ReceiveBuf, chargerStatus0Reg, sizeof(chargerStatus0Reg));
 
 #ifdef UART_transmitData
@@ -860,14 +851,11 @@ uint8_t* getChargerStatus0
 #define PG_STAT             (1 << 3)
 #define VBUS_PRESENT_STAT   (1 << 0)
 
-bool getChargerWDstat
-(
-    void
-)
+bool getChargerWDstat(i2c_BaseAddress_t bus)
 {
     bool WD_stat_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS0, sizeof(chargerStatus0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_STATUS0, sizeof(chargerStatus0Reg));
     CopyArray(ReceiveBuf, chargerStatus0Reg, sizeof(chargerStatus0Reg));
 
 #ifdef UART_transmitData
@@ -888,14 +876,11 @@ bool getChargerWDstat
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getChargerPGstat
-(
-    void
-)
+bool getChargerPGstat(i2c_BaseAddress_t bus)
 {
     bool PG_stat_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS0, sizeof(chargerStatus0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_STATUS0, sizeof(chargerStatus0Reg));
     CopyArray(ReceiveBuf, chargerStatus0Reg, sizeof(chargerStatus0Reg));
 
 #ifdef UART_transmitData
@@ -916,14 +901,11 @@ bool getChargerPGstat
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getChargerVBUSstat
-(
-    void
-)
+bool getChargerVBUSstat(i2c_BaseAddress_t bus)
 {
     bool VBUS_present_stat_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS0, sizeof(chargerStatus0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_STATUS0, sizeof(chargerStatus0Reg));
     CopyArray(ReceiveBuf, chargerStatus0Reg, sizeof(chargerStatus0Reg));
 
 #ifdef UART_transmitData
@@ -945,9 +927,9 @@ bool getChargerVBUSstat
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t chargerStatus1Reg = 0;
-uint8_t getChargerStatus1()
+uint8_t getChargerStatus1(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS1, sizeof(chargerStatus1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_STATUS1, sizeof(chargerStatus1Reg));
     CopyArray(ReceiveBuf, &chargerStatus1Reg, sizeof(chargerStatus1Reg));
 
 #ifdef UART_transmitData
@@ -966,14 +948,11 @@ uint8_t getChargerStatus1()
 #define CHG_STAT_MASK   0xE0 // Bits 7-5
 #define VBUS_STAT_MASK  0x0E // Bits 4-1
 
-uint8_t getChargerChargingStat
-(
-    void
-)
+uint8_t getChargerChargingStat(i2c_BaseAddress_t bus)
 {
     uint8_t CHG_stat_value = 0;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS1, sizeof(chargerStatus1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_STATUS1, sizeof(chargerStatus1Reg));
     CopyArray(ReceiveBuf, &chargerStatus1Reg, sizeof(chargerStatus1Reg));
 
 #ifdef UART_transmitData
@@ -1016,14 +995,11 @@ uint8_t getChargerChargingStat
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-uint8_t getChargerVbusStat
-(
-    void
-)
+uint8_t getChargerVbusStat(i2c_BaseAddress_t bus)
 {
     uint8_t VBUS_stat_value = 0;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS1, sizeof(chargerStatus1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_STATUS1, sizeof(chargerStatus1Reg));
     CopyArray(ReceiveBuf, &chargerStatus1Reg, sizeof(chargerStatus1Reg));
 
 #ifdef UART_transmitData
@@ -1076,12 +1052,9 @@ uint8_t getChargerVbusStat
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t chargerStatus2Reg[1] = {0};
-uint8_t* getChargerStatus2
-(
-    void
-)
+uint8_t* getChargerStatus2(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS2, sizeof(chargerStatus2Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_STATUS2, sizeof(chargerStatus2Reg));
     CopyArray(ReceiveBuf, chargerStatus2Reg, sizeof(chargerStatus2Reg));
 
 #ifdef UART_transmitData
@@ -1101,14 +1074,11 @@ uint8_t* getChargerStatus2
 #define TREG_STAT           (1 << 2)
 #define VBAT_PRESENT_STAT   (1 << 0)
 
-bool getChargerTREGstat
-(
-    void
-)
+bool getChargerTREGstat(i2c_BaseAddress_t bus)
 {
     bool TREG_stat_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS2, sizeof(chargerStatus2Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_STATUS2, sizeof(chargerStatus2Reg));
     CopyArray(ReceiveBuf, chargerStatus2Reg, sizeof(chargerStatus2Reg));
 
 #ifdef UART_transmitData
@@ -1129,14 +1099,11 @@ bool getChargerTREGstat
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getChargerVBATstat
-(
-    void
-)
+bool getChargerVBATstat(i2c_BaseAddress_t bus)
 {
     bool VBAT_present_stat_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS2, sizeof(chargerStatus2Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_STATUS2, sizeof(chargerStatus2Reg));
     CopyArray(ReceiveBuf, chargerStatus2Reg, sizeof(chargerStatus2Reg));
 
 #ifdef UART_transmitData
@@ -1158,12 +1125,9 @@ bool getChargerVBATstat
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t chargerStatus3Reg[1] = {0};
-uint8_t* getChargerStatus3
-(
-    void
-)
+uint8_t* getChargerStatus3(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS3, sizeof(chargerStatus3Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_STATUS3, sizeof(chargerStatus3Reg));
     CopyArray(ReceiveBuf, chargerStatus3Reg, sizeof(chargerStatus3Reg));
 
 #ifdef UART_transmitData
@@ -1182,14 +1146,11 @@ uint8_t* getChargerStatus3
 // Define the flags
 #define VSYS_STAT           (1 << 4)
 
-bool getChargerVSYSstat
-(
-    void
-)
+bool getChargerVSYSstat(i2c_BaseAddress_t bus)
 {
     bool VSYS_stat_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS3, sizeof(chargerStatus3Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_STATUS3, sizeof(chargerStatus3Reg));
     CopyArray(ReceiveBuf, chargerStatus3Reg, sizeof(chargerStatus3Reg));
 
 #ifdef UART_transmitData
@@ -1215,12 +1176,9 @@ bool getChargerVSYSstat
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t chargerStatus4Reg[1] = {0};
-uint8_t* getChargerStatus4
-(
-    void
-)
+uint8_t* getChargerStatus4(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS4, sizeof(chargerStatus4Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_STATUS4, sizeof(chargerStatus4Reg));
     CopyArray(ReceiveBuf, chargerStatus4Reg, sizeof(chargerStatus4Reg));
 
 #ifdef UART_transmitData
@@ -1240,14 +1198,11 @@ uint8_t* getChargerStatus4
 #define TS_COOL_STAT        (1 << 2)
 #define TS_WARM_STAT        (1 << 1)
 
-bool getChargerTScoolStat
-(
-    void
-)
+bool getChargerTScoolStat(i2c_BaseAddress_t bus)
 {
     bool TS_cool_stat_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS4, sizeof(chargerStatus4Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_STATUS4, sizeof(chargerStatus4Reg));
     CopyArray(ReceiveBuf, chargerStatus4Reg, sizeof(chargerStatus4Reg));
 
 #ifdef UART_transmitData
@@ -1272,14 +1227,11 @@ bool getChargerTScoolStat
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getChargerTSwarmStat
-(
-    void
-)
+bool getChargerTSwarmStat(i2c_BaseAddress_t bus)
 {
     bool TS_warm_stat_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_STATUS4, sizeof(chargerStatus4Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_STATUS4, sizeof(chargerStatus4Reg));
     CopyArray(ReceiveBuf, chargerStatus4Reg, sizeof(chargerStatus4Reg));
 
 #ifdef UART_transmitData
@@ -1305,12 +1257,9 @@ bool getChargerTSwarmStat
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t faultStatus0Reg[1] = {0};
-uint8_t* getFault0stat
-(
-    void
-)
+uint8_t* getFault0stat(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg));
     CopyArray(ReceiveBuf, faultStatus0Reg, sizeof(faultStatus0Reg));
 
 #ifdef UART_transmitData
@@ -1333,14 +1282,11 @@ uint8_t* getFault0stat
 #define IBUS_OCP_STAT   (1 << 4)
 #define IBAT_OCP_STAT   (1 << 3)
 
-bool getIbatFaultStat
-(
-    void
-)
+bool getIbatFaultStat(i2c_BaseAddress_t bus)
 {
     bool IBAT_reg_stat_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg));
     CopyArray(ReceiveBuf, faultStatus0Reg, sizeof(faultStatus0Reg));
 
 #ifdef UART_transmitData
@@ -1365,11 +1311,11 @@ bool getIbatFaultStat
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getVbusOvpFaultStat()
+bool getVbusOvpFaultStat(i2c_BaseAddress_t bus)
 {
     bool VBUS_OVP_stat_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg));
     CopyArray(ReceiveBuf, faultStatus0Reg, sizeof(faultStatus0Reg));
 
 #ifdef UART_transmitData
@@ -1394,14 +1340,11 @@ bool getVbusOvpFaultStat()
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getVbatOvpFaultStat
-(
-    void
-)
+bool getVbatOvpFaultStat(i2c_BaseAddress_t bus)
 {
     bool VBAT_OVP_stat_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg));
     CopyArray(ReceiveBuf, faultStatus0Reg, sizeof(faultStatus0Reg));
 
 #ifdef UART_transmitData
@@ -1426,14 +1369,11 @@ bool getVbatOvpFaultStat
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getIbusOcpFaultStat
-(
-    void
-)
+bool getIbusOcpFaultStat(i2c_BaseAddress_t bus)
 {
     bool IBUS_OCP_stat_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg));
     CopyArray(ReceiveBuf, faultStatus0Reg, sizeof(faultStatus0Reg));
 
 #ifdef UART_transmitData
@@ -1458,14 +1398,11 @@ bool getIbusOcpFaultStat
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getIbatOcpFaultStat
-(
-    void
-)
+bool getIbatOcpFaultStat(i2c_BaseAddress_t bus)
 {
     bool IBAT_OCP_stat_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_STATUS0, sizeof(faultStatus0Reg));
     CopyArray(ReceiveBuf, faultStatus0Reg, sizeof(faultStatus0Reg));
 
 #ifdef UART_transmitData
@@ -1491,9 +1428,9 @@ bool getIbatOcpFaultStat
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t faultStatus1Reg[1] = {0};
-uint8_t* getFault1stat()
+uint8_t* getFault1stat(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS1, sizeof(faultStatus1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_STATUS1, sizeof(faultStatus1Reg));
     CopyArray(ReceiveBuf, faultStatus1Reg, sizeof(faultStatus1Reg));
 
 #ifdef UART_transmitData
@@ -1514,14 +1451,11 @@ uint8_t* getFault1stat()
 #define VSYS_OVP_STAT       (1 << 6)
 #define TSHUT_STAT          (1 << 2)
 
-bool getVsysShortFaultStat
-(
-    void
-)
+bool getVsysShortFaultStat(i2c_BaseAddress_t bus)
 {
     bool VSYS_short_stat_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS1, sizeof(faultStatus1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_STATUS1, sizeof(faultStatus1Reg));
     CopyArray(ReceiveBuf, faultStatus1Reg, sizeof(faultStatus1Reg));
 
 #ifdef UART_transmitData
@@ -1546,14 +1480,11 @@ bool getVsysShortFaultStat
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getVsysOvpFaultStat
-(
-    void
-)
+bool getVsysOvpFaultStat(i2c_BaseAddress_t bus)
 {
     bool VSYS_OVP_stat_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS1, sizeof(faultStatus1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_STATUS1, sizeof(faultStatus1Reg));
     CopyArray(ReceiveBuf, faultStatus1Reg, sizeof(faultStatus1Reg));
 
 #ifdef UART_transmitData
@@ -1578,14 +1509,11 @@ bool getVsysOvpFaultStat
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getTshutFaultStat
-(
-    void
-)
+bool getTshutFaultStat(i2c_BaseAddress_t bus)
 {
     bool TSHUT_stat_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_STATUS1, sizeof(faultStatus1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_STATUS1, sizeof(faultStatus1Reg));
     CopyArray(ReceiveBuf, faultStatus1Reg, sizeof(faultStatus1Reg));
 
 #ifdef UART_transmitData
@@ -1617,10 +1545,10 @@ uint8_t chargerFlag0Reg[1] = {0};
 #define PG_FLAG           (1 << 3)
 #define VBUS_PRESENT_FLAG (1 << 0)
 
-bool getChargerFlag0()
+bool getChargerFlag0(i2c_BaseAddress_t bus)
 {
     bool charger_flag_0_status = false;
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG0, sizeof(chargerFlag0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_FLAG0, sizeof(chargerFlag0Reg));
     CopyArray(ReceiveBuf, chargerFlag0Reg, sizeof(chargerFlag0Reg));
 
 #ifdef UART_transmitData
@@ -1657,14 +1585,11 @@ bool getChargerFlag0()
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getChargerWDFlag
-(
-    void
-)
+bool getChargerWDFlag(i2c_BaseAddress_t bus)
 {
     bool WD_flag_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG0, sizeof(chargerFlag0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_FLAG0, sizeof(chargerFlag0Reg));
     CopyArray(ReceiveBuf, chargerFlag0Reg, sizeof(chargerFlag0Reg));
 
 #ifdef UART_transmitData
@@ -1685,11 +1610,11 @@ bool getChargerWDFlag
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getChargerPGFlag()
+bool getChargerPGFlag(i2c_BaseAddress_t bus)
 {
     bool PG_flag_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG0, sizeof(chargerFlag0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_FLAG0, sizeof(chargerFlag0Reg));
     CopyArray(ReceiveBuf, chargerFlag0Reg, sizeof(chargerFlag0Reg));
 
 #ifdef UART_transmitData
@@ -1710,14 +1635,11 @@ bool getChargerPGFlag()
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getChargerVBUSpresentFlag
-(
-    void
-)
+bool getChargerVBUSpresentFlag(i2c_BaseAddress_t bus)
 {
     bool VBUS_present_flag_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG0, sizeof(chargerFlag0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_FLAG0, sizeof(chargerFlag0Reg));
     CopyArray(ReceiveBuf, chargerFlag0Reg, sizeof(chargerFlag0Reg));
 
 #ifdef UART_transmitData
@@ -1739,13 +1661,10 @@ bool getChargerVBUSpresentFlag
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t chargerFlag1Reg[1] = {0};
-bool getChargerFlag1
-(
-    void
-)
+bool getChargerFlag1(i2c_BaseAddress_t bus)
 {
     bool charger_flag_1_status = false;
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg));
     CopyArray(ReceiveBuf, chargerFlag1Reg, sizeof(chargerFlag1Reg));
 
 #ifdef UART_transmitData
@@ -1792,14 +1711,11 @@ bool getChargerFlag1
 #define TREG_FLAG         (1 << 2)
 #define VBAT_PRESENT_FLAG (1 << 1)
 
-bool getChargerChargingFlag
-(
-    void
-)
+bool getChargerChargingFlag(i2c_BaseAddress_t bus)
 {
     bool CHG_flag_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg));
     CopyArray(ReceiveBuf, chargerFlag1Reg, sizeof(chargerFlag1Reg));
 
 #ifdef UART_transmitData
@@ -1821,13 +1737,11 @@ bool getChargerChargingFlag
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 bool getChargerVBUSFlag
-(
-    void
-)
+(i2c_BaseAddress_t bus)
 {
     bool VBUS_flag_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg));
     CopyArray(ReceiveBuf, chargerFlag1Reg, sizeof(chargerFlag1Reg));
 
 #ifdef UART_transmitData
@@ -1849,13 +1763,11 @@ bool getChargerVBUSFlag
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 bool getChargerTREGFlag
-(
-    void
-)
+(i2c_BaseAddress_t bus)
 {
     bool TREG_flag_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg));
     CopyArray(ReceiveBuf, chargerFlag1Reg, sizeof(chargerFlag1Reg));
 
 #ifdef UART_transmitData
@@ -1873,14 +1785,11 @@ bool getChargerTREGFlag
     return TREG_flag_status;
 }
 
-bool getChargetVBATFlag
-(
-    void
-)
+bool getChargetVBATFlag(i2c_BaseAddress_t bus)
 {
     bool VBAT_present_flag_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_FLAG1, sizeof(chargerFlag1Reg));
     CopyArray(ReceiveBuf, chargerFlag1Reg, sizeof(chargerFlag1Reg));
 
 #ifdef UART_transmitData
@@ -1903,13 +1812,10 @@ bool getChargetVBATFlag
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t chargerFlag2Reg[1] = {0};
-bool getChargerFlag2
-(
-    void
-)
+bool getChargerFlag2(i2c_BaseAddress_t bus)
 {
     bool charger_flag_2_status = false;
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG2, sizeof(chargerFlag2Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_FLAG2, sizeof(chargerFlag2Reg));
     CopyArray(ReceiveBuf, chargerFlag2Reg, sizeof(chargerFlag2Reg));
 
 
@@ -1937,10 +1843,10 @@ bool getChargerFlag2
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t chargerFlag3Reg[1] = {0};
-bool getChargerFlag3()
+bool getChargerFlag3(i2c_BaseAddress_t bus)
 {
     bool charger_flag_3_status = false;
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG3, sizeof(chargerFlag3Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_FLAG3, sizeof(chargerFlag3Reg));
     CopyArray(ReceiveBuf, chargerFlag3Reg, sizeof(chargerFlag3Reg));
 
 #ifdef UART_transmitData
@@ -1977,14 +1883,11 @@ bool getChargerFlag3()
 #define TS_COOL_FLAG  (1 << 2)
 #define TS_WARM_FLAG  (1 << 1)
 
-bool getChargerTScoolFlag
-(
-    void
-)
+bool getChargerTScoolFlag(i2c_BaseAddress_t bus)
 {
     bool TS_cool_flag_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG3, sizeof(chargerFlag3Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_FLAG3, sizeof(chargerFlag3Reg));
     CopyArray(ReceiveBuf, chargerFlag3Reg, sizeof(chargerFlag3Reg));
 
 #ifdef UART_transmitData
@@ -2005,14 +1908,11 @@ bool getChargerTScoolFlag
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getChargerTSwarmFlag
-(
-    void
-)
+bool getChargerTSwarmFlag(i2c_BaseAddress_t bus)
 {
     bool TS_warm_flag_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_FLAG3, sizeof(chargerFlag3Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_FLAG3, sizeof(chargerFlag3Reg));
     CopyArray(ReceiveBuf, chargerFlag3Reg, sizeof(chargerFlag3Reg));
 
 #ifdef UART_transmitData
@@ -2034,13 +1934,10 @@ bool getChargerTSwarmFlag
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t faultFlag0Reg[1] = {0};
-bool getFault0Flag
-(
-    void
-)
+bool getFault0Flag(i2c_BaseAddress_t bus)
 {
     bool fault_flag_0_status = false;
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg));
     CopyArray(ReceiveBuf, faultFlag0Reg, sizeof(faultFlag0Reg));
 
 #ifdef UART_transmitData
@@ -2091,14 +1988,11 @@ bool getFault0Flag
 #define IBUS_OCP_FLAG   (1 << 4)
 #define IBAT_OCP_FLAG   (1 << 3)
 
-bool getIbatFaultFlag
-(
-    void
-)
+bool getIbatFaultFlag(i2c_BaseAddress_t bus)
 {
     bool IBAT_reg_flag_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg));
     CopyArray(ReceiveBuf, faultFlag0Reg, sizeof(faultFlag0Reg));
 
 #ifdef UART_transmitData
@@ -2119,11 +2013,11 @@ bool getIbatFaultFlag
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getVbusOvpFaultFlag()
+bool getVbusOvpFaultFlag(i2c_BaseAddress_t bus)
 {
     bool VBUS_OVP_flag_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg));
     CopyArray(ReceiveBuf, faultFlag0Reg, sizeof(faultFlag0Reg));
 
 #ifdef UART_transmitData
@@ -2144,11 +2038,11 @@ bool getVbusOvpFaultFlag()
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getVbatOvpFaultFlag()
+bool getVbatOvpFaultFlag(i2c_BaseAddress_t bus)
 {
     bool VBAT_OVP_flag_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg));
     CopyArray(ReceiveBuf, faultFlag0Reg, sizeof(faultFlag0Reg));
 
 #ifdef UART_transmitData
@@ -2169,11 +2063,11 @@ bool getVbatOvpFaultFlag()
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getIbusOcpFaultFlag()
+bool getIbusOcpFaultFlag(i2c_BaseAddress_t bus)
 {
     bool IBUS_OCP_flag_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg));
     CopyArray(ReceiveBuf, faultFlag0Reg, sizeof(faultFlag0Reg));
 
 #ifdef UART_transmitData
@@ -2194,11 +2088,11 @@ bool getIbusOcpFaultFlag()
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getVbatOcpFaultFlag()
+bool getVbatOcpFaultFlag(i2c_BaseAddress_t bus)
 {
     bool IBAT_OCP_flag_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_FLAG0, sizeof(faultFlag0Reg));
     CopyArray(ReceiveBuf, faultFlag0Reg, sizeof(faultFlag0Reg));
 
 #ifdef UART_transmitData
@@ -2220,13 +2114,10 @@ bool getVbatOcpFaultFlag()
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t faultFlag1Reg[1] = {0};
-bool getFault1Flag
-(
-    void
-)
+bool getFault1Flag(i2c_BaseAddress_t bus)
 {
     bool fault_flag_1_status = false;
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG1, sizeof(faultFlag1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_FLAG1, sizeof(faultFlag1Reg));
     CopyArray(ReceiveBuf, faultFlag1Reg, sizeof(faultFlag1Reg));
 
 #ifdef UART_transmitData
@@ -2268,14 +2159,11 @@ bool getFault1Flag
 #define VSYS_OVP_FLAG   (1 << 6)
 #define TSHUT_FLAG      (1 << 2)
 
-bool getVsysShortFaultFlag
-(
-    void
-)
+bool getVsysShortFaultFlag(i2c_BaseAddress_t bus)
 {
     bool VSYS_short_flag_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG1, sizeof(faultFlag1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_FLAG1, sizeof(faultFlag1Reg));
     CopyArray(ReceiveBuf, faultFlag1Reg, sizeof(faultFlag1Reg));
 
 #ifdef UART_transmitData
@@ -2296,14 +2184,11 @@ bool getVsysShortFaultFlag
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getVsysOvpFaultFlag
-(
-    void
-)
+bool getVsysOvpFaultFlag(i2c_BaseAddress_t bus)
 {
     bool VSYS_OVP_flag_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG1, sizeof(faultFlag1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_FLAG1, sizeof(faultFlag1Reg));
     CopyArray(ReceiveBuf, faultFlag1Reg, sizeof(faultFlag1Reg));
 
 #ifdef UART_transmitData
@@ -2324,14 +2209,11 @@ bool getVsysOvpFaultFlag
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-bool getTshutFaultFlag
-(
-    void
-)
+bool getTshutFaultFlag(i2c_BaseAddress_t bus)
 {
     bool TSHUT_flag_status = false;
 
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_FLAG1, sizeof(faultFlag1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_FLAG1, sizeof(faultFlag1Reg));
     CopyArray(ReceiveBuf, faultFlag1Reg, sizeof(faultFlag1Reg));
 
 #ifdef UART_transmitData
@@ -2353,12 +2235,9 @@ bool getTshutFaultFlag
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t chargerMask0Reg[1] = {0};
-uint8_t* getChargerMask0
-(
-    void
-)
+uint8_t* getChargerMask0(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_MASK0, sizeof(chargerMask0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_MASK0, sizeof(chargerMask0Reg));
     CopyArray(ReceiveBuf, chargerMask0Reg, sizeof(chargerMask0Reg));
 
 #ifdef UART_transmitData
@@ -2409,12 +2288,9 @@ void setChargerMask0
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t chargerMask1Reg[1] = {0};
-uint8_t* getChargerMask1
-(
-    void
-)
+uint8_t* getChargerMask1(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_MASK1, sizeof(chargerMask1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_MASK1, sizeof(chargerMask1Reg));
     CopyArray(ReceiveBuf, chargerMask1Reg, sizeof(chargerMask1Reg));
 
 #ifdef UART_transmitData
@@ -2463,12 +2339,9 @@ void setChargerMask1
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t chargerMask2Reg[1] = {0};
-uint8_t* getChargerMask2
-(
-    void
-)
+uint8_t* getChargerMask2(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_MASK2, sizeof(chargerMask2Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_MASK2, sizeof(chargerMask2Reg));
     CopyArray(ReceiveBuf, chargerMask2Reg, sizeof(chargerMask2Reg));
 
 #ifdef UART_transmitData
@@ -2484,12 +2357,9 @@ uint8_t* getChargerMask2
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t chargerMask3Reg[1] = {0};
-uint8_t* getChargerMask3
-(
-    void
-)
+uint8_t* getChargerMask3(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, CHARGER_MASK3, sizeof(chargerMask3Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGER_MASK3, sizeof(chargerMask3Reg));
     CopyArray(ReceiveBuf, chargerMask3Reg, sizeof(chargerMask3Reg));
 
 #ifdef UART_transmitData
@@ -2537,12 +2407,9 @@ void setChargerMask3
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t faultMask0Reg[1] = {0};
-uint8_t* getChargerFaultMask0
-(
-    void
-)
+uint8_t* getChargerFaultMask0(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_MASK0, sizeof(faultMask0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_MASK0, sizeof(faultMask0Reg));
     CopyArray(ReceiveBuf, faultMask0Reg, sizeof(faultMask0Reg));
 
 #ifdef UART_transmitData
@@ -2593,12 +2460,9 @@ void setChargerFaultMask0
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t faultMask1Reg[1] = {0};
-uint8_t* getChargerFaultMask1
-(
-    void
-)
+uint8_t* getChargerFaultMask1(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, FAULT_MASK1, sizeof(faultMask1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, FAULT_MASK1, sizeof(faultMask1Reg));
     CopyArray(ReceiveBuf, faultMask1Reg, sizeof(faultMask1Reg));
 
 #ifdef UART_transmitData
@@ -2646,12 +2510,9 @@ void setChargerFaultMask1
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t adcControlReg[1] = {0};
-uint8_t* getAdcControlParam
-(
-    void
-)
+uint8_t* getAdcControlParam(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, ADC_CTRL, sizeof(adcControlReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, ADC_CTRL, sizeof(adcControlReg));
     CopyArray(ReceiveBuf, adcControlReg, sizeof(adcControlReg));
 
 #ifdef UART_transmitData
@@ -2699,12 +2560,9 @@ void setAdcControlParam
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t adcFunctionDisable0Reg[1] = {0};
-uint8_t* getAdcEnable0stat
-(
-    void
-)
+uint8_t* getAdcEnable0stat(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, ADC_FUNCTION_DISABLE0, sizeof(adcFunctionDisable0Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, ADC_FUNCTION_DISABLE0, sizeof(adcFunctionDisable0Reg));
     CopyArray(ReceiveBuf, adcFunctionDisable0Reg, sizeof(adcFunctionDisable0Reg));
 
 #ifdef UART_transmitData
@@ -2754,9 +2612,9 @@ void setAdcEnable0stat
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t adcFunctionDisable1Reg[1] = {0};
-uint8_t* getAdcEnable1stat()
+uint8_t* getAdcEnable1stat(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, ADC_FUNCTION_DISABLE1, sizeof(adcFunctionDisable1Reg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, ADC_FUNCTION_DISABLE1, sizeof(adcFunctionDisable1Reg));
     CopyArray(ReceiveBuf, adcFunctionDisable1Reg, sizeof(adcFunctionDisable1Reg));
 
 #ifdef UART_transmitData
@@ -2772,12 +2630,9 @@ uint8_t* getAdcEnable1stat()
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t ibusADCReg[2] = {0, 0};
-uint8_t* getIbus
-(
-    void
-)
+uint8_t* getIbus(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, IBUS_ADC, sizeof(ibusADCReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, IBUS_ADC, sizeof(ibusADCReg));
     CopyArray(ReceiveBuf, ibusADCReg, sizeof(ibusADCReg));
 
 #ifdef UART_transmitData
@@ -2796,9 +2651,9 @@ uint8_t* getIbus
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t ibatADCReg[2] = {0, 0};
-uint8_t* getIbat()
+uint8_t* getIbat(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, IBAT_ADC, sizeof(ibatADCReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, IBAT_ADC, sizeof(ibatADCReg));
     CopyArray(ReceiveBuf, ibatADCReg, sizeof(ibatADCReg));
 
 #ifdef UART_transmitData
@@ -2816,9 +2671,9 @@ uint8_t* getIbat()
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t vbusADCReg[2] = {0, 0};
-uint8_t* getVbus()
+uint8_t* getVbus(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, VBUS_ADC, sizeof(vbusADCReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, VBUS_ADC, sizeof(vbusADCReg));
     CopyArray(ReceiveBuf, vbusADCReg, sizeof(vbusADCReg));
 
 #ifdef UART_transmitData
@@ -2837,9 +2692,9 @@ uint8_t* getVbus()
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t vac1ADCReg[2] = {0, 0};
-uint8_t* getVac1()
+uint8_t* getVac1(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, VAC1_ADC, sizeof(vac1ADCReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, VAC1_ADC, sizeof(vac1ADCReg));
     CopyArray(ReceiveBuf, vac1ADCReg, sizeof(vac1ADCReg));
 
 #ifdef UART_transmitData
@@ -2856,9 +2711,9 @@ uint8_t* getVac1()
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t vac2ADCReg[2] = {0, 0};
-uint8_t* getVac2()
+uint8_t* getVac2(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, VAC2_ADC, sizeof(vac2ADCReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, VAC2_ADC, sizeof(vac2ADCReg));
     CopyArray(ReceiveBuf, vac2ADCReg, sizeof(vac2ADCReg));
 
 #ifdef UART_transmitData
@@ -2876,9 +2731,9 @@ uint8_t* getVac2()
 //*****************************************************************************
 uint8_t vbatADCReg[2] = {0, 0};
 // uint16_t  read_vbat_adc_reg()
-uint8_t* getVbat()
+uint8_t* getVbat(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, VBAT_ADC, sizeof(vbatADCReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, VBAT_ADC, sizeof(vbatADCReg));
     CopyArray(ReceiveBuf, vbatADCReg, sizeof(vbatADCReg));
 
 #ifdef UART_transmitData
@@ -2898,9 +2753,9 @@ uint8_t* getVbat()
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t vsysADCReg[2] = {0, 0};
-uint8_t* getVsys()
+uint8_t* getVsys(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, VSYS_ADC, sizeof(vsysADCReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, VSYS_ADC, sizeof(vsysADCReg));
     CopyArray(ReceiveBuf, vsysADCReg, sizeof(vsysADCReg));
 
 #ifdef UART_transmitData
@@ -2919,9 +2774,9 @@ uint8_t* getVsys()
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t tsADCReg[2] = {0, 0};
-uint8_t* getBatTemp()
+uint8_t* getBatTemp(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, TS_ADC, sizeof(tsADCReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, TS_ADC, sizeof(tsADCReg));
     CopyArray(ReceiveBuf, tsADCReg, sizeof(tsADCReg));
 
 #ifdef UART_transmitData
@@ -2938,9 +2793,9 @@ uint8_t* getBatTemp()
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t tdieADCReg[2] = {0, 0};
-uint8_t* getDieTemp()
+uint8_t* getDieTemp(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, TDIE_ADC, sizeof(tdieADCReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, TDIE_ADC, sizeof(tdieADCReg));
     CopyArray(ReceiveBuf, tdieADCReg, sizeof(tdieADCReg));
 
 #ifdef UART_transmitData
@@ -2958,12 +2813,9 @@ uint8_t* getDieTemp()
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t dPlusADCReg[2] = {0, 0};
-uint8_t* getVdplus
-(
-    void
-)
+uint8_t* getVdplus(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, DPLUS_ADC, sizeof(dPlusADCReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, DPLUS_ADC, sizeof(dPlusADCReg));
     CopyArray(ReceiveBuf, dPlusADCReg, sizeof(dPlusADCReg));
 
 #ifdef UART_transmitData
@@ -2980,12 +2832,9 @@ uint8_t* getVdplus
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t dMinusADCReg[2] = {0, 0};
-uint8_t* getVdminus
-(
-    void
-)
+uint8_t* getVdminus(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, DMINUS_ADC, sizeof(dMinusADCReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, DMINUS_ADC, sizeof(dMinusADCReg));
     CopyArray(ReceiveBuf, dMinusADCReg, sizeof(dMinusADCReg));
 
 #ifdef UART_transmitData
@@ -3002,12 +2851,9 @@ uint8_t* getVdminus
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t dpdmDriverReg[1];
-uint8_t* getDpdmDriver
-(
-    void
-)
+uint8_t* getDpdmDriver(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, DPDM_DRIVER, sizeof(dpdmDriverReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, DPDM_DRIVER, sizeof(dpdmDriverReg));
     CopyArray(ReceiveBuf, dpdmDriverReg, sizeof(dpdmDriverReg));
 
 #ifdef UART_transmitData
@@ -3023,17 +2869,13 @@ uint8_t* getDpdmDriver
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
 uint8_t partInformationReg[1];
-uint8_t* getChargerInfo
-(
-    void
-)
+uint8_t* getChargerInfo(i2c_BaseAddress_t bus)
 {
-    I2C_Master_ReadReg(BQ25798_ADDRESS, PART_INFO, sizeof(partInformationReg));
+    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, PART_INFO, sizeof(partInformationReg));
     CopyArray(ReceiveBuf, partInformationReg, sizeof(partInformationReg));
 
-//uint8_t partNumber = (partInformationReg[0] >> 3) & 0x07; // å�–å¾— Bit5-3 çš„å€¼
-//uint8_t deviceRevision = partInformationReg[0] & 0x07; // å�–å¾— Bit2-0 çš„å€¼
-
+//uint8_t partNumber = (partInformationReg[0] >> 3) & 0x07;
+//uint8_t deviceRevision = partInformationReg[0] & 0x07;
 #ifdef UART_transmitData
     uartTransmitData(CN45_A3_uart, partInformationReg, sizeof(partInformationReg));
     //EUSCI_A_UART_transmitData(EUSCI_A0_BASE, partInformationReg[0]);

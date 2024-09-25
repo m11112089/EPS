@@ -19,6 +19,7 @@
 // List of Includes
 #include "source/taskPcu.h"
 
+extern QueueHandle_t xQueuePCU = NULL;
 
 // List of Variables
 #pragma PERSISTENT( pcuByte )
@@ -162,6 +163,94 @@ void USCI_A2_ISR(void)
     portYIELD_FROM_ISR( xHigherPriorityTaskWoken );
 }*/
 
+void pcuUartProcessingTask(void *pvParameters) {
+    // Initialize byte state to the length of packet (LENGTH_BYTE)
+    byteControl_t pcuUARTByteCtrl = LENGTH_BYTE;
+    // Create a queue for UART data from BMU
+    xQueuePCU = xQueueCreate(128, sizeof(uint8_t));
+    // Assertion
+    configASSERT(xQueuePCU != NULL);
+
+    // Main Task
+    while(1) {
+        if(xQueueReceive(xQueuePCU, &pcuByte, portMAX_DELAY) == pdPASS) {
+            switch(pcuUartByteCtrl) {
+                case LENGTH_BYTE:
+                    // Store the packet length to the packet buffer
+                    pcuPacketBuffer.packetLen = pcuByte;
+                    // Set the length control for the following data processing
+                    pcuUartLenCtrl = pcuByte;
+                    // Compute the checksum bitwisely
+                    pcuUartPcktChecksum = checksumOperation(pcuUartPcktChecksum, pcuByte, XOR_MODE);
+                    // Change the bmu packet state to DATA_BYTE
+                    pcuUartByteCtrl = DATA_BYTE;
+                    break;
+                case DATA_BYTE:
+                    // Store the data to the packet buff
+                    pcuPacketBuffer.data[pcuUartDataIndex++] = pcuByte;
+                    // Compute the checksum bitwisely
+                    pcuUartPcktChecksum = checksumOperation(pcuUartPcktChecksum, pcuByte, XOR_MODE);
+                    // Length minus one
+                    pcuUartLenCtrl--;
+                    // Change the bmu packet state to CHECKSUM_BYTE if no more data
+                    if (pcuUartLenCtrl == 0) pcuUartByteCtrl = CHECKSUM_BYTE;
+                    break;
+                case CHECKSUM_BYTE:
+                    // Store the checksum to the packet buffer
+                    pcuPacketBuffer.checksum = pcuByte;
+                    // Check the correctness of packet via the checksum byte
+                    if (pcuUartPcktChecksum == pcuPacketBuffer.checksum) {
+                        // Copy data to the corresponding packet according to the received command
+                        switch(pcuPacketBuffer.data[0])
+                        {
+                            // Command 0xE0
+                            case GET_ANALOG_ADC:
+                                memcpy(&analogHkDataPckt.spx_voltage_Msb, &pcuPacketBuffer.data[1], 24);
+                                memcpy(&analogHkDataPckt.pcuPcbTemp_Msb, &pcuPacketBuffer.data[25], 2);
+                            // Command 0xE1
+                            case GET_DIGITAL_HK:
+                                break;
+                            // Command 0xE2
+                            case GET_EPS_CONFIG:
+                                memcpy(&pduConfig.input_Channels_Msb, &pcuPacketBuffer.data[1], 4);
+                                #if (DISPLAY_DEBUG_INFO == 1)
+                                    printk("EPS Config for PCU: ");
+                                    char hex[5];
+                                    int i;
+                                    for (i=1; i < 5; i++) {
+                                        uint8_to_hex_string(pcuPacketBuffer.data[i], hex);printk(hex);printk(" ");
+                                    }
+                                    printk("\n");
+                                #endif
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                    // Clear indicators and counters
+                    pcuUartDataIndex = 0;
+                    pcuUartLenCtrl = 0;
+                    pcuPacketBuffer.checksum = 0x00;
+                    pcuUartPcktChecksum = 0x00;
+                    // Change the pcu packet state to LENGTH_BYTE
+                    pcuUartByteCtrl = LENGTH_BYTE;
+                    break;
+                default:
+                    pcuUartByteCtrl = LENGTH_BYTE;
+                    pcuUartDataIndex = 0;
+                    pcuUartLenCtrl = 0;
+                    pcuPacketBuffer.checksum = 0x00;
+                    pcuUartPcktChecksum = 0x00;
+                    break;
+            }
+        }
+    }
+
+    // Delete the taks itself when running to here exceptionally
+    vTaskDelete(0);
+}
+
+
 // Interrupt Service Routine (PCU UART)
 /**
  * ************************************************************************
@@ -187,6 +276,7 @@ __attribute__((interrupt(USCI_A2_VECTOR)))
 #endif
 void USCI_A2_ISR(void)
 {   
+    BaseType_t xHigherPriorityTaskWoken = pdFALSE;
     /* Using __even_in_range is an optimization typically employed to help 
      * the compiler optimize the generation of conditional branches. This 
      * macro informs the compiler that the interrupt vector value will 
@@ -198,69 +288,9 @@ void USCI_A2_ISR(void)
             while(!(UCA2IFG & UCTXIFG));
             pcuByte = UCA2RXBUF;
             //EUSCI_A_UART_transmitData(EUSCI_A3_BASE, pcuByte);
-            switch(pcuUartByteCtrl)
-            {
-                case LENGTH_BYTE:
-                    //printk("len\n");
-                    pcuPacketBuffer.packetLen = pcuByte;
-                    pcuUartLenCtrl = pcuByte;
-                    pcuUartByteCtrl = DATA_BYTE;
-                    pcuUartPcktChecksum = checksumOperation(pcuUartPcktChecksum, pcuByte, XOR_MODE);
-                    //UCA2TXBUF = pcuUartLenCtrl;
-                    //UCA2TXBUF = pcuUartPcktChecksum;
-                    break;
-                case DATA_BYTE:
-                    //printk("data\n");
-                    pcuPacketBuffer.data[pcuUartDataIndex++] = pcuByte;
-                    pcuUartPcktChecksum = checksumOperation(pcuUartPcktChecksum, pcuByte, XOR_MODE);
-                    pcuUartLenCtrl--;
-                    if (pcuUartLenCtrl == 0) {
-                        pcuUartByteCtrl = CHECKSUM_BYTE;
-                    }
-
-                    break;
-                case CHECKSUM_BYTE:
-                    //printk("check\n");
-                    pcuPacketBuffer.checksum = pcuByte;
-                    if (pcuUartPcktChecksum == pcuPacketBuffer.checksum) {
-                        //uartTransmitData(CN59_A3_uart, (uint8_t*)&pcuPacketBuffer, sizeof(pcuPacket_t));
-                        switch(pcuPacketBuffer.data[0])
-                        {
-                            case GET_ANALOG_ADC:
-                                memcpy(&analogHkDataPckt.spx_voltage_Msb, &pcuPacketBuffer.data[1], 24);
-                                memcpy(&analogHkDataPckt.pcuPcbTemp_Msb, &pcuPacketBuffer.data[25], 2);
-                            case GET_DIGITAL_HK:
-                                break;
-                            case GET_EPS_CONFIG:
-                                memcpy(&pduConfig.input_Channels_Msb, &pcuPacketBuffer.data[1], 4);
-                                #if (DISPLAY_DEBUG_INFO == 1)
-                                    printk("\n EPS Config for PCU: ");
-                                    char hex[5];
-                                    int i;
-                                    for (i=1; i < 5; i++) {
-                                        uint8_to_hex_string(pcuPacketBuffer.data[i], hex);printk(hex);printk(" ");
-                                    }
-                                #endif
-                                break;
-                            default:
-                                break;
-                        }
-                    }
-                    //initPcuPacket(&pcuPacketBuffer);
-                    pcuUartByteCtrl = LENGTH_BYTE;
-                    pcuUartDataIndex = 0;
-                    pcuUartLenCtrl = 0;
-                    pcuPacketBuffer.checksum = 0x00;
-                    pcuUartPcktChecksum = 0x00;
-                    break;
-                default:
-                    pcuUartByteCtrl = LENGTH_BYTE;
-                    pcuUartDataIndex = 0;
-                    pcuUartLenCtrl = 0;
-                    pcuPacketBuffer.checksum = 0x00;
-                    pcuUartPcktChecksum = 0x00;
-                    break;
-            }
+            xQueueSendFromISR(xQueuePCU, &pcuByte, & xHigherPriorityTaskWoken);
+            //
+            portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
             break;
         case USCI_UART_UCTXIFG:
             break;

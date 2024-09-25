@@ -142,10 +142,7 @@ uint16_t adcToMiliAmperes
 // @param [rtResistance] .:. the measured resistance
 // @return the estimated temperature
 //*****************************************************************************
-int8_t findClosestTemperature
-(
-    float rtResistance
-);
+uint16_t findClosestTemperature(float rtResistance);
 
 //*****************************************************************************
 // @brief perform temperature estimation based on the measured voltage.

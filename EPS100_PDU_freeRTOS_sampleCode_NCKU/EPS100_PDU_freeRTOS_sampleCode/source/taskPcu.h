@@ -60,6 +60,10 @@ typedef struct {
  */
 void initPcuPacket(pcuPacket_t* pcuPacket);
 
+
+
+void pcuUartProcessingTask(void *pvParameters);
+
 /*
 // ****************************************************************************
 // See taskCheck.h for details of how to use this function.

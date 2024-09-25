@@ -21,6 +21,8 @@
 // #include "liscoDriver/msp430_uart.h" /* Debugging */
 #include "liscoDriver/msp430_i2c.h"
 #include "source/pdui2c.h"
+#include "source/taskBmu.h"
+#include "source/taskPcu.h"
 
 // List of Variables
 QueueHandle_t i2cQueue;
@@ -65,6 +67,27 @@ uint8_t computeTmChecksum(uint8_t* pcktData, uint8_t pcktLen)
 
 void taskParse(void *pvParameters)
 {
+//    QueueHandle_t xQueuePCU = xQueueCreate(10, sizeof(uint8_t));
+//    configASSERT(xQueuePCU != NULL);
+//    QueueHandle_t xQueueBMU = xQueueCreate(10, sizeof(uint8_t));
+//    configASSERT(xQueueBMU != NULL);
+    // Create task
+    xTaskCreate(bmuUartProcessingTask,
+                "bmuUartProcessingTask",
+                configMINIMAL_STACK_SIZE,
+                0,
+                tskIDLE_PRIORITY+3,
+                NULL);
+
+    // Create task
+    xTaskCreate(pcuUartProcessingTask,
+                "pcuUartProcessingTask",
+                configMINIMAL_STACK_SIZE,
+                0,
+                tskIDLE_PRIORITY+3,
+                NULL);
+
+
     i2cQueue = xQueueCreate(10, sizeof(uint8_t));
     configASSERT(i2cQueue != NULL);
 
@@ -125,6 +148,9 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
     switch (cmd)
     {
         case (SW_RST):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xA1 received.\n");
+            #endif
             SlaveMode_B1 = RX_REG_ADDRESS_MODE;
             RXByteCtr_B1 = 0x00;            
             UCB1IE &= ~(UCTXIE);            // Disable TX interrupt
@@ -135,6 +161,9 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
 
             break;
         case (CLEAR_HK):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xB0 received.\n");
+            #endif
             SlaveMode_B1 = RX_REG_ADDRESS_MODE;
             RXByteCtr_B1 = 0x00;            
             UCB1IE &= ~(UCTXIE);            // Disable TX interrupt
@@ -142,56 +171,87 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             clearHkCmd();
             break;
         case (RESTORE_DEFAULT_CONFIG):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xB1 received.\n");
+            #endif
             break;
         case (SET_BAT_HEATER):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xC1 received.\n");
+            #endif
             SlaveMode_B1 = RX_DATA_MODE;
             RXByteCtr_B1 = 0x03;
             UCB1IE &= ~UCTXIE;                       // Disable TX interrupt
             UCB1IE |= UCRXIE;                        // Enable RX interrupt
             break;
         case (SET_IN_CHANNEL):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xC3 received.\n");
+            #endif
             SlaveMode_B1 = RX_DATA_MODE;
             RXByteCtr_B1 = 0x03;
             UCB1IE &= ~UCTXIE;                       // Disable TX interrupt
             UCB1IE |= UCRXIE;                        // Enable RX interrupt
             break;
         case (SET_ALL_OUT_CHANNELS):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xC4 received.\n");
+            #endif
             SlaveMode_B1 = RX_DATA_MODE;
             RXByteCtr_B1 = 0x02;
             UCB1IE &= ~UCTXIE;                       // Disable TX interrupt
             UCB1IE |= UCRXIE;                        // Enable RX interrupt
             break;
         case (SET_OUT_CHANNEL):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xC5 received.\n");
+            #endif
             SlaveMode_B1 = RX_DATA_MODE;
             RXByteCtr_B1 = 0x03;
             UCB1IE &= ~UCTXIE;                       // Disable TX interrupt
             UCB1IE |= UCRXIE;                        // Enable RX interrupt
             break;
         case (SET_SOH_PERIOD):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xD0 received.\n");
+            #endif
             SlaveMode_B1 = RX_DATA_MODE;
             RXByteCtr_B1 = 0x01;
             UCB1IE &= ~UCTXIE;                       // Disable TX interrupt
             UCB1IE |= UCRXIE;                        // Enable RX interrupt
             break;
         case (SET_BAT_HEATER_CONFIG):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xD1 received.\n");
+            #endif
             SlaveMode_B1 = RX_DATA_MODE;
             RXByteCtr_B1 = 0x05;
             UCB1IE &= ~UCTXIE;                       // Disable TX interrupt
             UCB1IE |= UCRXIE;                        // Enable RX interrupt
             break;
         case (SET_OPERATIONAL_MODE):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xD2 received.\n");
+            #endif
             SlaveMode_B1 = RX_DATA_MODE;
             RXByteCtr_B1 = 0x10;
             UCB1IE &= ~UCTXIE;                       // Disable TX interrupt
             UCB1IE |= UCRXIE;                        // Enable RX interrupt
             break;
         case (SET_CHG_CONFIG):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xD3 received.\n");
+            #endif
             SlaveMode_B1 = RX_DATA_MODE;
             RXByteCtr_B1 = 0x0A;
             UCB1IE &= ~UCTXIE;                       // Disable TX interrupt
             UCB1IE |= UCRXIE;                        // Enable RX interrupt
             break;
         case (GET_ANALOG_ADC):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xE0 received.\n");
+            #endif
+            set_DMA_transfer_size(BMU_ANAL_HK_BUFFER_SIZE);
             SlaveMode_B1 = TX_DATA_MODE;
             TXByteCtr_B1 = ANALOG_HK_PCKT_LEN + 2;
             //Fill out the TransmitBuffer
@@ -210,6 +270,10 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             UCB1IE |= UCTXIE;                        // Enable TX interrupt
             break;
         case (GET_DIGITAL_HK):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xE1 received.\n");
+            #endif
+            set_DMA_transfer_size(BMU_DIGI_HK_BUFFER_SIZE);
             SlaveMode_B1 = TX_DATA_MODE;
             TXByteCtr_B1 = DIGITAL_HK_PCKT_LEN + 2;
             //Fill out the TransmitBuffer
@@ -228,6 +292,10 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             UCB1IE |= UCTXIE;                        // Enable TX interrupt
             break;
         case (GET_EPS_CONFIG):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xE2 received.\n");
+            #endif
+            set_DMA_transfer_size(BMU_EPS_CONFIG_SIZE);
             SlaveMode_B1 = TX_DATA_MODE;
             TXByteCtr_B1 = CONFIG_DATA_PCKT_LEN + 2;
             //Fill out the TransmitBuffer
@@ -246,6 +314,9 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             UCB1IE |= UCTXIE;                        // Enable TX interrupt
             break;
         case (GET_EPS_VERSION):                        //Send slave device id (This device's id)
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xE3 received.\n");
+            #endif
             SlaveMode_B1 = TX_DATA_MODE;
             TXByteCtr_B1 = EPS_VERSION_PCKT_LEN + 2;
 

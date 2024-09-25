@@ -26,7 +26,7 @@ uint8_t batChargerInit
             //  # Select I2C bus interface for BQ25798 #  //
             //batChargerInterfaceInit(BQ25798_1);
             //  # Set Vsys min as 12V  #  //
-            setMinVsys(17000);
+            setMinVsys(CN42_B2_I2C,17000);
             //  # Set charging current limit as 1625 mA #  //
             setChargerOCP(300);
             //  # Set Vprechg to 71.4% of Vovp and Iprechg to 120 mA #  //

@@ -51,10 +51,6 @@ uint8_t clearHkData(void)
     // No digital housekeeping data exists (currently)
     //initDigitalHk(&digitalHkDataPckt);
 
-    #if DISPLAY_DEBUG_INFO == 1
-        printk("Command 0xB0 executed.\n");
-    #endif
-
     return 0;
 }
 
@@ -218,8 +214,13 @@ void sendAnalogHkData
 
     // Send pckt to PDU board
     sendData(CN48_A3_uart, (uint8_t*)&analogHkDataPckt, sizeof(analogHkDataPckt));
-    vTaskDelay(50);
+    // vTaskDelay(50);
     //printk("Send Analog ADC\n");
+
+    #if DISPLAY_DEBUG_INFO == 1
+        // Print the analog housekeeping data via the defined UART CONSOLE_PORT
+        debug_print_analog_housekeeping();
+    #endif
 }
 
 // ****************************************************************************

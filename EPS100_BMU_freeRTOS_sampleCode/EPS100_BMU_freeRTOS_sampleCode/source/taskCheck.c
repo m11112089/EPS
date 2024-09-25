@@ -38,36 +38,72 @@ cmdPacket_t packetBuffer = {0x00};
 uint8_t exeCmd(uint8_t opCode) {
     switch (opCode) {
         case RST:
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xA1 received.\n");
+            #endif
             resetCmd();
             break;
         case CLEAR_HK:
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xB0 received.\n");
+            #endif
             clearHkCmd();
             break;
         case RESTORE_DEFAULT_CONFIG:
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xB1 received.\n");
+            #endif
             restoreConfigCmd();
             break;
         case SET_BAT_HEATER:
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xC1 received.\n");
+            #endif
             setHeaterCmd();
             break;
         case SET_SOH_PERIOD:
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xD0 received.\n");
+            #endif
             setSohPeriod();
             break;
         case SET_BAT_HEATER_CONFIG:
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xD1 received.\n");
+            #endif
             setHeaterConfig();
             break;
         case SET_OPERATIONAL_MODE:
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xD2 received.\n");
+            #endif
             setOperationalMode();
             break;
         case SET_CHG_CONFIG:
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xD3 received.\n");
+            #endif
             setChargingConfig();
             break;
         case GET_ANALOG_ADC:
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xE0 received.\n");
+            #endif
             getAdcData();
+            #if DISPLAY_DEBUG_INFO == 1
+                debug_print_analog_housekeeping();
+            #endif
             break;
         case GET_DIGITAL_HK:
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xE1 received.\n");
+            #endif
             getDigitalHkdata();
             break;
         case GET_EPS_CONFIG:
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xE2 received.\n");
+            #endif
             getConfigData();
             break;
         default:

@@ -1,22 +1,30 @@
-/*
- * bmu_i2c.c
- *
- *  Created on: Jul 21, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file msp430_i2c.c
+ * @brief This file contains the implement of operating the msp430fr5994
+ *  i2c bus.
+ * @details For the use of functions, please see msp430_i2c.h.
+ * @author bensh / Wayne Lee
+ * @date 2024-08-13 (Created: 2023-07-21)
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
 
-//*****************************************************************************
-// List of Includes
-//*****************************************************************************
-#include <stdlib.h>
-#include <global.h>
-#include <msp430_i2c.h>
-#include <msp430_uart.h>
-//#include <bq25798.h>
 
-//*****************************************************************************
+// List of Includes
+#include <stdlib.h> // TODO: remove the malloc and free functions
+#include "source/global.h"
+#include "liscoDriver/msp430_i2c.h"
+#include "liscoDriver/msp430_uart.h"
+//#include "liscoDriver/bq25798.h"
+
+
 // List of Variables
-//*****************************************************************************
 I2C_Mode MasterMode = IDLE_MODE;
 uint8_t TransmitRegAddr = {0};
 uint8_t ReceiveBuf[MAX_BUFFER_SIZE] = {0};
@@ -27,36 +35,41 @@ uint8_t TXByteCtr = 0;
 uint8_t TransmitIndex = 0;
 uint8_t rx_val = 0;
 
-//*****************************************************************************
-// See lpdu_i2c.h for details of how to use this function.
-//*****************************************************************************
-void bmu_i2c_init
-(
-    uint16_t i2cBaseAddress,
-    uint8_t i2cBaudrate,
-    uint8_t i2cMode
+
+void bmu_i2c_init(
+    i2c_BaseAddress_t i2cBaseAddress,
+    i2c_Baudrate_t i2cBaudrate,
+    i2c_Mode_t i2cMode
 )
 {
-    switch(i2cBaseAddress)
-    {
+    switch(i2cBaseAddress){
         case CN28_B0_I2C:
             // I2C pins
             P1SEL0 &= ~(BIT6 | BIT7);
             P1SEL1 |= (BIT6 | BIT7);
 
-            UCB0CTLW0 = UCSWRST;                      // Enable SW reset
-            if (i2cMode == MASTER_MODE) {
-                UCB0CTLW0 |= UCMODE_3 | UCMST | UCSSEL__SMCLK | UCSYNC; // I2C master mode, SMCLK
-            } else {
-                UCB0CTLW0 |= UCMODE_3 | UCMST | UCSSEL__SMCLK | UCSYNC;
-            }
-            if (i2cBaudrate == I2C_BAUDRATE_100KHZ) {
-                UCB0BRW = 160;                            // fSCL = SMCLK/160 = ~100kHz
-            } else {
+            // Enable SW reset
+            UCB0CTLW0 = UCSWRST; 
+
+            // Set I2C master/slave mode
+            #if CN28_B0_I2C_MASTER_MODE == 1
+                UCB0CTLW0 |= UCMODE_3 | UCMST | UCSSEL__SMCLK | UCSYNC; 
+            #else
+                UCB0CTLW0 |= UCMODE_3 | UCSYNC;
+            #endif
+            
+            // Set baudrate
+            #if CN28_B0_I2C_BAUDRATE == 0
                 UCB0BRW = 160;
-            }
+            #else 
+                UCB0BRW = 40;
+            #endif
+
             //UCB0I2CSA = BQ25798_ADDRESS;                   // Slave Address
-            UCB0CTLW0 &= ~UCSWRST;                    // Clear SW reset, resume operation
+            
+            // Clear SW reset, resume operation
+            UCB0CTLW0 &= ~UCSWRST;
+            // Enable NACK interrupt
             UCB0IE |= UCNACKIE;
             break;
         case CN32_B1_I2C:
@@ -64,19 +77,25 @@ void bmu_i2c_init
             P5SEL0 |= BIT0 | BIT1;
             P5SEL1 &= ~(BIT0 | BIT1);
 
-            UCB1CTLW0 = UCSWRST;                      // Enable SW reset
-            if (i2cMode == MASTER_MODE) {
+            // Set I2C master/slave mode
+            #if CN32_B1_I2C_MASTER_MODE == 1
                 UCB1CTLW0 |= UCMODE_3 | UCMST | UCSSEL__SMCLK | UCSYNC; // I2C master mode, SMCLK
-            } else {
+            #else
+                UCB1CTLW0 |= UCMODE_3 | UCSYNC;
+            #endif
+            
+            // Set baudrate
+            #if CN32_B1_I2C_BAUDRATE == 0
+                UCB1BRW = 160;
+            #else 
+                UCB1BRW = 40;
+            #endif
 
-            }
-            if (i2cBaudrate == I2C_BAUDRATE_100KHZ) {
-                UCB1BRW = 160;                            // fSCL = SMCLK/160 = ~100kHz
-            } else {
+            //UCB1I2CSA = ADC128_1_ADDR; // Slave Address
 
-            }
-            //UCB1I2CSA = ADC128_1_ADDR;                   // Slave Address
-            UCB1CTLW0 &= ~UCSWRST;                    // Clear SW reset, resume operation
+            // Clear SW reset, resume operation
+            UCB1CTLW0 &= ~UCSWRST;                    
+            // Enable NACK interrupt
             UCB1IE |= UCNACKIE;
             break;
         case CN42_B2_I2C:
@@ -84,19 +103,25 @@ void bmu_i2c_init
             P7SEL0 |= BIT0 | BIT1;   //"bitwise inclusive OR" // "C|=2 == C = C|2" | is binary XOR
             P7SEL1 &= ~(BIT0 | BIT1);//"bitwise AND" // "C&=2 == C = C&2" & is binary AND
 
-            UCB2CTLW0 = UCSWRST;                      // Enable SW reset
-            if (i2cMode == MASTER_MODE) {
+            // Set I2C master/slave mode
+            #if CN42_B2_I2C_MASTER_MODE == 1
                 UCB2CTLW0 |= UCMODE_3 | UCMST | UCSSEL__SMCLK | UCSYNC; // I2C master mode, SMCLK
-            } else {
+            #else
+                UCB2CTLW0 |= UCMODE_3 | UCSYNC;
+            #endif
+            
+            // Set baudrate
+            #if CN42_B2_I2C_BAUDRATE == 0
+                UCB2BRW = 160;
+            #else 
+                UCB2BRW = 40;
+            #endif
 
-            }
-            if (i2cBaudrate == I2C_BAUDRATE_100KHZ) {
-                UCB2BRW = 160;                            // fSCL = SMCLK/160 = ~100kHz
-            } else {
+            // UCB2I2CSA = ADC128_1_ADDR; // Slave Address
 
-            }
-           // UCB2I2CSA = ADC128_1_ADDR;                   // Slave Address
-            UCB2CTLW0 &= ~UCSWRST;                    // Clear SW reset, resume operation
+            // Clear SW reset, resume operation
+            UCB2CTLW0 &= ~UCSWRST;
+            // Enable NACK interrupt
             UCB2IE |= UCNACKIE;
             break;
         default:
@@ -152,7 +177,8 @@ I2C_Mode I2C_Master_WriteReg
     UCB2IE |= UCTXIE;                        // Enable TX interrupt
 
     UCB2CTLW0 |= UCTR + UCTXSTT;             // I2C TX, start condition
-    __bis_SR_register(LPM0_bits + GIE);              // Enter LPM0 w/ interrupts
+    // __bis_SR_register(LPM0_bits + GIE);              // Enter LPM0 w/ interrupts
+    __bis_SR_register(GIE);
 
     return MasterMode;
 }
@@ -230,6 +256,7 @@ I2C_Mode I2C_Master_WriteBlock
 //*****************************************************************************
 I2C_Mode I2C_Master_ReadReg
 (
+        i2c_BaseAddress_t bus,
         uint8_t dev_addr,
         uint8_t reg_addr,
         uint8_t count
@@ -262,14 +289,39 @@ I2C_Mode I2C_Master_ReadReg
     //__bis_SR_register(LPM0_bits + GIE);              // Enter LPM0 w/ interrupts
 
 
-    // Initialize slave address and interrupts
-    UCB2I2CSA = dev_addr;
-    UCB2IFG &= ~(UCTXIFG + UCRXIFG);       // Clear any pending interrupts
-    UCB2IE &= ~UCRXIE;                       // Disable RX interrupt
-    UCB2IE |= UCTXIE;                        // Enable TX interrupt
+    switch (bus) {
+    case (CN28_B0_I2C):
+        // Initialize slave address and interrupts
+        UCB0I2CSA = dev_addr;
+        UCB0IFG &= ~(UCTXIFG + UCRXIFG);       // Clear any pending interrupts
+        UCB0IE &= ~UCRXIE;                       // Disable RX interrupt
+        UCB0IE |= UCTXIE;                        // Enable TX interrupt
 
-    UCB2CTLW0 |= UCTR + UCTXSTT;             // I2C TX, start condition
-    __bis_SR_register(LPM0_bits + GIE);              // Enter LPM0 w/ interrupts
+        UCB0CTLW0 |= UCTR + UCTXSTT;             // I2C TX, start condition
+        break;
+    case (CN32_B1_I2C):
+        // Initialize slave address and interrupts
+        UCB1I2CSA = dev_addr;
+        UCB1IFG &= ~(UCTXIFG + UCRXIFG);       // Clear any pending interrupts
+        UCB1IE &= ~UCRXIE;                       // Disable RX interrupt
+        UCB1IE |= UCTXIE;                        // Enable TX interrupt
+
+        UCB1CTLW0 |= UCTR + UCTXSTT;             // I2C TX, start condition
+        break;
+    case (CN42_B2_I2C):
+        // Initialize slave address and interrupts
+        UCB2I2CSA = dev_addr;
+        UCB2IFG &= ~(UCTXIFG + UCRXIFG);       // Clear any pending interrupts
+        UCB2IE &= ~UCRXIE;                       // Disable RX interrupt
+        UCB2IE |= UCTXIE;                        // Enable TX interrupt
+
+        UCB2CTLW0 |= UCTR + UCTXSTT;             // I2C TX, start condition
+        break;
+    }
+
+
+
+//    __bis_SR_register(LPM0_bits + GIE);              // Enter LPM0 w/ interrupts
 
     return MasterMode;
 }
@@ -379,8 +431,12 @@ void __attribute__ ((interrupt(USCI_B0_VECTOR))) USCI_B0_ISR (void)
     case USCI_I2C_UCALIFG:                  // Vector 2: ALIFG
         break;
     case USCI_I2C_UCNACKIFG:                // Vector 4: NACKIFG
-        UCB0CTL1 |= UCTXSTP; // Send I2C stop condition
-        UCB0IFG = 0;
+        #if DISPLAY_DEBUG_INFO == 1
+            printk("NACK0\n");
+        #endif
+        __bic_SR_register_on_exit(LPM0_bits);
+//        UCB0CTL1 |= UCTXSTP; // Send I2C stop condition
+//        UCB0IFG = 0;
         break;
     case USCI_I2C_UCSTTIFG:                 // Vector 6: STTIFG
         break;
@@ -488,8 +544,12 @@ void __attribute__ ((interrupt(USCI_B1_VECTOR))) USCI_B1_ISR (void)
     case USCI_I2C_UCALIFG:                  // Vector 2: ALIFG
         break;
     case USCI_I2C_UCNACKIFG:                // Vector 4: NACKIFG
-        UCB1CTL1 |= UCTXSTP; // Send I2C stop condition
-        UCB1IFG = 0;
+        #if DISPLAY_DEBUG_INFO == 1
+            printk("NACK1\n");
+        #endif
+        __bic_SR_register_on_exit(LPM0_bits);
+//        UCB1CTL1 |= UCTXSTP; // Send I2C stop condition
+//        UCB1IFG = 0;
         break;
     case USCI_I2C_UCSTTIFG:                 // Vector 6: STTIFG
         break;
@@ -597,8 +657,36 @@ void __attribute__ ((interrupt(USCI_B2_VECTOR))) USCI_B2_ISR (void)
     case USCI_I2C_UCALIFG:                  // Vector 2: ALIFG
         break;
     case USCI_I2C_UCNACKIFG:                // Vector 4: NACKIFG
-        UCB2CTL1 |= UCTXSTP; // Send I2C stop condition
-        UCB2IFG = 0;
+//        UCB2CTL1 |= UCTXSTP; // Send I2C stop condition
+//        UCB2IFG = 0;
+        // Reset I2C module by toggling SWRST (Software reset)
+        #if DISPLAY_DEBUG_INFO == 1
+            printk("NACK2\n");
+        #endif
+
+        // Escape from the Low-Power Mode 0
+        __bic_SR_register_on_exit(LPM0_bits);
+
+//        // Disable TX interrupt flag
+//        UCB2IFG &= ~(UCTXIFG0);
+//        UCB2IE &= ~(UCTXIE);
+//        // Clear the buffer and counters
+//        UCB2TXBUF = 0x00;
+//        // reinitialize the i2c
+//        // Software reset enabled
+//        UCB1CTLW0 = UCSWRST;
+//        // I2C mode, sync mode
+//        UCB2CTLW0 |= UCMODE_3 | UCMST | UCSSEL__SMCLK | UCSYNC; // I2C master mode, SMCLK
+//        // Clock speed
+//        UCB2BRW = 160;                            // fSCL = SMCLK/160 = ~100kHz
+//
+//        // clear reset register
+//        UCB1CTLW0 &= ~UCSWRST;
+//        // Enable RX interrupt
+//        UCB1IE |= UCNACKIE;
+
+//        UCB2CTLW0 |= UCSWRST;                      // Enable software reset
+//        UCB2CTLW0 &= ~UCSWRST;                     // Disable software reset
         break;
     case USCI_I2C_UCSTTIFG:                 // Vector 6: STTIFG
         break;
@@ -682,6 +770,20 @@ void __attribute__ ((interrupt(USCI_B2_VECTOR))) USCI_B2_ISR (void)
                 break;
         }
         break;
+    case USCI_I2C_UCCLTOIFG:                // SCL low level timeout
+//        UCB2IFG &= ~UCB2RXIFG;  // clear RX interrupt flag
+//        UCB2IFG &= ~UCB2TXIFG;  // clear TX interrupt flag
+//        printk("TO\n");
+        // Stop I2C communication
+        UCB2CTL1 |= UCTXSTP;  // Send stop control bits
+        while (UCB2CTL1 & UCTXSTP);  // Wait
+
+        // Reset I2C
+        UCB2CTL1 |= UCSWRST;  // Entering reset mode
+        UCB2CTL1 &= ~UCSWRST; // Exiting reset mode re-enables the I2C module
+        //Done Transmitting MSG
+        UCB2IE &= ~(UCTXIE);
+        UCB2IE |= UCRXIE;                          // Enable RX interrupt
     default:
         break;
     }

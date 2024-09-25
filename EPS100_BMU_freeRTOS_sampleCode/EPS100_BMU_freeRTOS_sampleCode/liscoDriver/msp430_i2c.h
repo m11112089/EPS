@@ -1,99 +1,167 @@
-/*
- * bmu_i2c.h
- *
- *  Created on: Jul 21, 2023
- *      Author: bensh
+/**
+ * ************************************************************************
+ * 
+ * @file msp430_i2c.h
+ * @brief This file contains functions of controlling the i2c interface in
+ *  msp430fr5994.
+ * @author bensh / Wayne Lee
+ * @date 2024-08-12 (Created: 2023-07-21)
+ * @version 0.1
+ * 
+ * ************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * ************************************************************************
  */
 
-#ifndef BMU_I2C_H_
-#define BMU_I2C_H_
 
-//*****************************************************************************
+#ifndef MSP430_I2C_H_
+#define MSP430_I2C_H_
+
+
 // List of Includes
-//*****************************************************************************
-#include <global.h>
+#include "source/global.h"
 
-//*****************************************************************************
-// I2C Interface
-// @brief This enumeration specifies all selectable I2C ports.
-//*****************************************************************************
-typedef enum {
+
+/**
+ * ************************************************************************
+ * @brief Enumerate the available i2c ports
+ *  Devices include BPU 1~3 (SMBus) and BQ25798 1~3 (I2C).
+ * @author bensh
+ * @date 2023-07-21
+ * 
+ * ************************************************************************
+ */
+typedef enum TWI_PORT {
+    /** BPU 1 (SMbus) and a BQ25798 (I2C) */
     CN28_B0_I2C = 0,
+    /** BPU 2 (SMbus) and a BQ25798 (I2C) */
     CN32_B1_I2C = 1,
+    /** BPU 3 (SMbus) and a BQ25798 (I2C) */
     CN42_B2_I2C = 2,
 } i2c_BaseAddress_t;
 
-//*****************************************************************************
-// I2C Baudrate
-// @brief This enumeration specifies all available I2C baudrate speeds.
-//*****************************************************************************
-typedef enum {
+
+/**
+ * ************************************************************************
+ * @brief Enumerate the available i2c baudrate speeds
+ * @author bensh
+ * @date 2023-07-21
+ * ************************************************************************
+ * 
+ * @note The setting of the baudrate on BMU is limited to 100 kHz due to the
+ *  hardware limitation of SMBus (BQ25798).
+ * 
+ * ************************************************************************
+ */
+typedef enum I2C_BAUDRATE {
+    /** 100 kHz baudrate */
     I2C_BAUDRATE_100KHZ = 0,
+    /** 400 kHz baudrate */
     I2C_BAUDRATE_400KHZ = 1,
 } i2c_Baudrate_t;
 
-//*****************************************************************************
-// I2C Master/Slave Mode
-// @brief This enumeration specifies I2C operational modes.
-//*****************************************************************************
-typedef enum {
-    MASTER_MODE = 0,
-    SLAVE_MODE = 1,
-} i2c_masterMode_t;
 
-//*****************************************************************************
-// I2C Mode
-// @brief This enumeration specifies I2C transmission modes.
-//*****************************************************************************
+/**
+ * ************************************************************************
+ * @brief Enumerate the Master/Slave mode of the i2c communication
+ * @author bensh
+ * @date 2023-07-21
+ * 
+ * ************************************************************************
+ */
+typedef enum I2C_MODE {
+    /** Set as the master */
+    MASTER_MODE = 0,
+    /** Set as the slave */
+    SLAVE_MODE = 1,
+} i2c_Mode_t;
+
+
+/**
+ * ************************************************************************
+ * @brief Enumerate the state machine of the i2c communication 
+ * @author bensh
+ * @date 2023-07-21
+ * 
+ * ************************************************************************
+ */
 typedef enum I2C_ModeEnum{
+    /** I2C bus is idle */
     IDLE_MODE,
+    /** I2C bus does not acknowledge */
     NACK_MODE,
+    /** Transmitting register address */
     TX_REG_ADDRESS_MODE,
+    /** Receiving register address */
     RX_REG_ADDRESS_MODE,
+    /** Transmitting Data */
     TX_DATA_MODE,
+    /** Receiving Data */
     RX_DATA_MODE,
+    /** Switch to RX mode */
     SWITCH_TO_RX_MODE,
+    /** Switch to TX mode */
     SWITHC_TO_TX_MODE,
+    /** I2C bus is timeout */
     TIMEOUT_MODE,
 } I2C_Mode;
 
-//*****************************************************************************
-// I2C Initialization
-//
-// @brief This function initializes the target I2C interface. The initialization
-// configures the baudrate speed and the I2C mode.
-// @param i2cBaseAddress The board has three possible choices (i2c_BaseAddress_t)
-// @param i2cBaudrate The baudrate speed (i2c_Baudrate_t)
-// @param i2cMode Master/Slave Mode (i2c_masterMode_t)
-// @return TBD
-//*****************************************************************************
-void bmu_i2c_init
-(
-    uint16_t i2cBaseAddress,
-    uint8_t i2cBaudrate,
-    uint8_t i2cMode
+
+/**
+ * ************************************************************************
+ * @brief Initialize the target I2C interface.
+ * @details This function initializes the target I2C interface. 
+ *  The initialization configures the baudrate speed and the I2C mode.
+ * @author bensh
+ * @date 2023-07-21
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] i2cBaseAddress : three possible choices.
+ * @param[in] i2cBaudrate : baudrate speed.
+ * @param[in] i2cMode : Master/Slave Mode.
+ * 
+ * @return none
+ * 
+ * ************************************************************************
+ */
+void bmu_i2c_init(
+    i2c_BaseAddress_t i2cBaseAddress,
+    i2c_Baudrate_t i2cBaudrate,
+    i2c_Mode_t i2cMode
 );
 
-//*****************************************************************************
-// Write a value to the target register of the target device.
-//
-// @brief This function writes a value to the target device.
-// @param dev_addr The target slave address
-// @param reg_addr The target register
-// @param reg_data The value
-// @param count The size of the data to be transmitted
-// @return TBD
-//*****************************************************************************
-I2C_Mode I2C_Master_WriteReg
-(
+
+/**
+ * ************************************************************************
+ * @brief Write a value to the target register of the slave device via i2c.
+ * @details Start a i2c communication from the master to write a value 
+ *  to the target register of the slave device.
+ * @author bensh
+ * @date 2023-07-21
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] dev_addr : target slave address.
+ * @param[in] reg_addr : target register.
+ * @param[in] reg_data : the pointer to the register data.
+ * @param[in] count : size of the data to be transmitted (bytes).
+ * 
+ * @return the state of the i2c communication. (I2C_Mode)
+ * 
+ * @todo functionality of B3_I2C is not implemented yet.
+ * 
+ * ************************************************************************
+ */
+I2C_Mode I2C_Master_WriteReg(
     uint8_t dev_addr,   //slave_addr
     uint8_t reg_addr,   //reg_addr
     uint8_t *reg_data,  //txdata
     uint8_t count       //len
 );
 
-I2C_Mode I2C_Master_WriteBlock
-(
+I2C_Mode I2C_Master_WriteBlock(
         uint8_t dev_addr,   //slave_addr
         uint8_t command,   //reg_addr
         uint8_t *reg_addr,   //reg_addr
@@ -103,23 +171,35 @@ I2C_Mode I2C_Master_WriteBlock
 
 I2C_Mode I2C_Master_ReadReg
 (
+        i2c_BaseAddress_t bus,
         uint8_t dev_addr,
         uint8_t reg_addr,
         uint8_t count
 );
 
-//*****************************************************************************
-// Read a value of the target register of the target device.
-//
-// @brief This function read a value of the target device.
-// @param dev_addr The target slave address
-// @param reg_addr The target register
-// @param count The size of the data to be received
-// @param timeout
-// @return TBD
-//*****************************************************************************
-I2C_Mode I2C_Master_ReadReg_with_timeout
-(
+
+/**
+ * ************************************************************************
+ * @brief Read a value of the target device.
+ * @details Start a i2c communication from the master to read a value 
+ *  from the target register of the slave device.
+ * @author bensh
+ * @date 2023-07-21
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] dev_addr : target slave address.
+ * @param[in] reg_addr : target register.
+ * @param[in] count : size of the data to be transmitted (bytes).
+ * @param[in] timeout : out of the waiting time (ms).
+ * 
+ * @return the state of the i2c communication. (I2C_Mode)
+ * 
+ * @todo Need to be checked.
+ * 
+ * ************************************************************************
+ */
+I2C_Mode I2C_Master_ReadReg_with_timeout(
     uint8_t dev_addr,
     uint8_t reg_addr,
     uint8_t count,
@@ -145,4 +225,4 @@ void CopyArray
     uint8_t count
 );
 
-#endif /* BMU_I2C_H_ */
+#endif 

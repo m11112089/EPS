@@ -26,6 +26,15 @@
 #include "source/global.h"
 
 
+// List of available adc128d818 slave addresses.
+/** Reference designator = U68, Slave address (I2C): 001_1101 */
+#define ADC128_0_ADDR 0x1D
+/** Reference designator = U61, Slave address (I2C): 001_1111 */
+#define ADC128_1_ADDR 0x1F
+/** Reference designator = U15, Slave address (I2C): 011_0101 */
+#define ADC128_2_ADDR 0x35
+
+
 /**
  * ************************************************************************
  * @brief emumerate the available adc128 devices
@@ -40,11 +49,11 @@
  */
 typedef enum ADC128_DEVICES{
     /** TBD */
-    adc128_0 = 0,
+    adc128_0 = ADC128_0_ADDR,
     /** TBD */
-    adc128_1 = 1,
+    adc128_1 = ADC128_1_ADDR,
     /** TBD */
-    adc128_2 = 2,
+    adc128_2 = ADC128_2_ADDR,
 } adc128_device_t;
 
 
@@ -78,12 +87,6 @@ typedef enum ADC128_CHANNELS{
     /** TBD */
     adc128_channel7 = 7,
 } adc128_channel_t;
-
-
-// List of available adc128d818 slave addresses.
-#define ADC128_0_ADDR 0x1D
-#define ADC128_1_ADDR 0x1F
-#define ADC128_2_ADDR 0x35
 
 
 // List of adc128d818 registers.
@@ -124,10 +127,48 @@ typedef enum ADC128_CHANNELS{
 #define REVISION_ID_REG                 0x3F
 
 
-// adc128d818 operational modes (using the internal reference voltage)
+
+/* ADC128D818 Operational Modes
+ *  @brief ADC128D818 operational modes
+ *      (register: 0x0B , using the internal reference voltage)
+ *  - bit[0]: External reference enable 
+ *   - 0 (disable, 2.56 V internal V_ref), 
+ *   - 1 (enable, external V_ref) 
+ *  - bit[2:1]: Mode select
+ *   - 00 (7 voltage + 1 temperature measurement),
+ *   - 01 (8 voltage measurement),
+ *   - 10 (4 pseudo-differential voltage measurement),
+ *   - 11 (2 pseudo-differential + 2 voltage measurement)
+ *  - bit[7:3]: Reserved
+*/
+
+/** 7 voltage + 1 temperature measurement
+ *  - Mode: 0000_0000
+ *  - bit[0]: 0 (disable, 2.56 V internal V_ref)
+ *  - bit[2:1]: 00 (7 voltage + 1 temperature measurement)
+ *  - bit[7:3]: 00000 (reserved)
+ */
 #define ADC128_MODE0 0x00
+/** 8 voltage measurement
+ *  - Mode: 0000_0010
+ *  - bit[0]: 0 (disable, 2.56 V internal V_ref)
+ *  - bit[2:1]: 01 (8 voltage measurement)
+ *  - bit[7:3]: 00000 (reserved)
+ */
 #define ADC128_MODE1 0x02
+/** 4 pseudo-differential voltage measurement
+ *  - Mode: 0000_0100
+ *  - bit[0]: 0 (disable, 2.56 V internal V_ref)
+ *  - bit[2:1]: 10 (4 pseudo-differential voltage measurement)
+ *  - bit[7:3]: 00000 (reserved)
+ */
 #define ADC128_MODE2 0x04
+/** 2 pseudo-differential + 2 voltage measurement
+ *  - Mode: 0000_0110
+ *  - bit[0]: 0 (disable, 2.56 V internal V_ref)
+ *  - bit[2:1]: 11 (2 pseudo-differential + 2 voltage measurement)
+ *  - bit[7:3]: 00000 (reserved)
+ */
 #define ADC128_MODE3 0x06
 
 
@@ -169,7 +210,13 @@ typedef enum ADC128_CHANNELS{
 /**
  * ************************************************************************
  * @brief Initialize adc128 devices.
- * @details Initialize adc128 devices, using i2c interface.
+ * @details Initialize adc128 devices, using i2c interface. \n
+ *  Suggested initialization sequence: \n
+ *   - Power on the device, then wait for at least 33 ms.
+ *   - Check the BUSY_STATUS_REG register. If 1, wait until 0.
+ *   - Write the ADV_CONFIG_REG register with the desired operational mode.
+ *     See the ADC128D818 Operational Modes section for more information.
+ *   - Write the CONVERSION_RATE_REG register with the desired measurement mode.
  * @author bensh
  * @date 2023-07-26
  * 

@@ -90,12 +90,12 @@ void battteryMonitorInit(void);
 /******************************************************************************
  * @brief Reads the remaining time-to-fully charge the battery pack. (in minutes)
  */
-void batteryRateTimeToFull(void);
+void batteryRateTimeToFull(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Reads the remaining time-to-fully discharge the battery pack. (in minutes)
  */
-void batteryRateTimeToEmpty(void);
+void batteryRateTimeToEmpty(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Reads TI BQ40z50 IC temperature
@@ -103,122 +103,122 @@ void batteryRateTimeToEmpty(void);
  * @param Temperature Register (0x08)
  * @return Temp value in hex (0.1 degrees Kelvin)
  */
-void batteryMonitorTemperature(void);
+void batteryMonitorTemperature(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief This cmd reads battery pack voltage (in mV)
  */
-uint8_t* batteryPackVoltage(void);
+uint8_t* batteryPackVoltage(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Reads the measured current from the coulumb counter (in mA)
  */
-uint8_t* batteryPackCurrent(void);
+uint8_t* batteryPackCurrent(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Reads the measured average current (in mA)
  */
-void batteryPackAverageCurrent(void);
+void batteryPackAverageCurrent(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Reads the battery relative SOC (in %)
  */
-uint8_t* batteryRelativeSOC(void);
+uint8_t* batteryRelativeSOC(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Reads the battery absolute SOC (in %)
  */
-void batteryAbsoluteSOC(void);
+void batteryAbsoluteSOC(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Predicts the remaining battery capacity (in mA)
  */
-void batteryRemainingCapacity(void);
+void batteryRemainingCapacity(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Predicts the full charged battery capacity (in mA)
  */
-void batteryFullChargeCapacity(void);
+void batteryFullChargeCapacity(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Predics the remaining battery capacity based on the present discharging rate (in min)
  */
-void batteryRunTimeToEmpty(void);
+void batteryRunTimeToEmpty(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Predics the remaining battery capacity based on AverageCurrent (in min)
  */
-void batteryAverateTimeToEmpty(void);
+void batteryAverateTimeToEmpty(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Reads the desired charging current (in mA)
  */
-void batteryChargingCurrent(void);
+void batteryChargingCurrent(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Reads the desired charging voltage (in mV)
  */
-void batteryChargingVoltage(void);
+void batteryChargingVoltage(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Reads the battery status information (plenty of info)
  */
-void batteryBatteryStatus(void);
+void batteryBatteryStatus(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Reads the number of discharge cycles the battery has experienced.
  *
  * @note: The default value is stored in the data flash value "Cycle Count"
  */
-uint8_t* batteryCycleCount(void);
+uint8_t* batteryCycleCount(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Reads the theoretical pack capacity. (mAh or 10mWh)
  *
  * @note: The default value is stored in the data flash value "Design Capacity mAh" or "Design Capacity mWh"
  */
-void batteryDesignCapacity(void);
+void batteryDesignCapacity(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Reads the theoretical pack voltage. (mV)
  *
  * @note: The default value is stored in the data flash value "Design Voltage"
  */
-void batteryDesignVoltage(void);
+void batteryDesignVoltage(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Reads the specification info.
  */
-void batterySpecificationInfo(void);
+void batterySpecificationInfo(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Reads cell#4 voltage. (in mV)
  */
-uint8_t* batteryCell4Voltage(void);
+uint8_t* batteryCell4Voltage(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Reads cell#3 voltage. (in mV)
  */
-uint8_t* batteryCell3Voltage(void);
+uint8_t* batteryCell3Voltage(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Reads cell#2 voltage. (in mV)
  */
-uint8_t* batteryCell2Voltage(void);
+uint8_t* batteryCell2Voltage(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Reads cell#1 voltage. (in mV)
  */
-uint8_t* batteryCell1Voltage(void);
+uint8_t* batteryCell1Voltage(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Reads pack DA status #1
  */
-uint8_t* batteryDAstatus1(void);
+uint8_t* batteryDAstatus1(i2c_BaseAddress_t bus);
 
-uint8_t* batteryDAStatus2(void);
+uint8_t* batteryDAStatus2(i2c_BaseAddress_t bus);
 
-void batteryDEVICE_NAME(void);
+void batteryDEVICE_NAME(i2c_BaseAddress_t bus);
 
 void hex2dec(const char* name, uint8_t value2, uint8_t value1, const char* unit);
 /******************************************************************************

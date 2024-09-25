@@ -2,7 +2,7 @@
  * ************************************************************************
  * 
  * @file sysSetup.c
- * @brief This file contains the implementataion of system setup for the 
+ * @brief This file contains the implementation of system setup for the
  *  further application on MSP430FR5994.
  * @details For the use of functions, please see sysSetup.h.
  * @author Wayne Lee
@@ -17,6 +17,8 @@
 
 // List of Includes
 #include "source/sysSetup.h"
+#include "source/taskPcu.h"
+#include "source/taskBmu.h"
 
 
 void sysSetup( void )
@@ -40,16 +42,28 @@ void sysSetup( void )
     enableAlwaysonOutput(CN31_VBAT, SWITCH_ON);
 
     //  # Disable all switchables power outputs #  //
-    enableSwitchableOutput(CN30_3V3SW1, SWITCH_OFF);
-    enableSwitchableOutput(CN30_3V3SW2, SWITCH_OFF);
-    enableSwitchableOutput(CN30_3V3SW3, SWITCH_OFF);
-    enableSwitchableOutput(CN37_3V3SW4, SWITCH_OFF);
-    enableSwitchableOutput(CN30_5VSW1, SWITCH_OFF);
-    enableSwitchableOutput(CN30_5VSW2, SWITCH_OFF);
-    enableSwitchableOutput(CN30_5VSW3, SWITCH_OFF);
-    enableSwitchableOutput(CN38_5VSW4, SWITCH_OFF);
-    enableSwitchableOutput(CN33_12VSW1, SWITCH_OFF);
-    enableSwitchableOutput(CN35_12VSW2, SWITCH_OFF);
+//    enableSwitchableOutput(CN30_3V3SW1, SWITCH_OFF);
+//    enableSwitchableOutput(CN30_3V3SW2, SWITCH_OFF);
+//    enableSwitchableOutput(CN30_3V3SW3, SWITCH_OFF);
+//    enableSwitchableOutput(CN37_3V3SW4, SWITCH_OFF);
+//    enableSwitchableOutput(CN30_5VSW1, SWITCH_OFF);
+//    enableSwitchableOutput(CN30_5VSW2, SWITCH_OFF);
+//    enableSwitchableOutput(CN30_5VSW3, SWITCH_OFF);
+//    enableSwitchableOutput(CN38_5VSW4, SWITCH_OFF);
+//    enableSwitchableOutput(CN33_12VSW1, SWITCH_OFF);
+//    enableSwitchableOutput(CN35_12VSW2, SWITCH_OFF);
+
+    enableSwitchableOutput(CN30_3V3SW1, SWITCH_ON);
+    enableSwitchableOutput(CN30_3V3SW2, SWITCH_ON);
+    enableSwitchableOutput(CN30_3V3SW3, SWITCH_ON);
+    enableSwitchableOutput(CN37_3V3SW4, SWITCH_ON);
+    enableSwitchableOutput(CN30_5VSW1, SWITCH_ON);
+    enableSwitchableOutput(CN30_5VSW2, SWITCH_ON);
+    enableSwitchableOutput(CN30_5VSW3, SWITCH_ON);
+    enableSwitchableOutput(CN38_5VSW4, SWITCH_ON);
+    enableSwitchableOutput(CN33_12VSW1, SWITCH_ON);
+    enableSwitchableOutput(CN35_12VSW2, SWITCH_ON);
+
 
     //  # Initialize SOH packet #  //
     initAnalogHkPckt(&analogHkDataPckt);
@@ -80,6 +94,12 @@ void sysSetup( void )
              NO_PARITY,
              ONE_STOP_BIT);  // To BMU
 
+    // Initialize DMA for UART RX from BMU
+    init_DMA();
+
+    // Start the DMA routine
+    start_DMA();
+
     uartInit(CN41_A2_uart,
              BAUDRATE_9600,
              NO_PARITY,
@@ -101,6 +121,9 @@ void sysSetup( void )
     adc128Init(adc128_2);
 
     sohTimerInit();
+    // Disable USCI_A2 interrupt
+//    UCA2IE &= ~UCRXIE;
+    UCA1IE &= ~UCRXIE;
 }
 
 void setUnusedPins(void)

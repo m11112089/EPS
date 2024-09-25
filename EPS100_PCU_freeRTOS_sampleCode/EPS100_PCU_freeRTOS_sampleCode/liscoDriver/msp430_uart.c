@@ -248,7 +248,7 @@ void uartTransmitData
             break;
         case A3_uart:
             EUSCI_A_UART_transmitData(EUSCI_A3_BASE, buf[i]);
-            wait_ms(100);
+            // wait_ms(100);
             break;
         default:
             break;

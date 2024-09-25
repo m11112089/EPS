@@ -19,6 +19,12 @@
 // List of Includes
 #include "msp430_uart.h"
 
+// Set the RX buffer size (UART DMA)
+#define BMU_ANAL_HK_BUFFER_SIZE 65
+
+
+uint8_t RX_DMA_Buffer[BMU_ANAL_HK_BUFFER_SIZE] = {0};
+uint8_t test_pattern = {0xA1};
 
 // List of Variables
 uint16_t i = 0;
@@ -165,6 +171,47 @@ uart_result_t uartInit(
     __enable_interrupt();
 
     return SUCCESS;
+}
+
+
+void init_DMA(void) {
+    // Close the DMA channel
+    DMA0CTL &= ~DMAEN;
+
+    // Setup DMA channel 0 for UART RX
+    // Repeated single transfer | Source address fixed | Destination Address Incremented ...
+    //  | Enable DMA  | Source byte transfer | Destination byte transfer
+    DMA0CTL |= DMADT_4 | DMASRCINCR_0 | DMADSTINCR_3 | DMAIE | DMADSTBYTE | DMASRCBYTE;
+
+    // Setup the source address of the USCI_A1 buffer
+//    __data20_write_long((uintptr_t) &DMA0SA, (uintptr_t) &UCA1RXBUF);
+    __data16_write_addr((unsigned short) &DMA0SA, (unsigned long) &UCA1RXBUF);
+
+    // Setup the destination address of the RX buffer
+//    __data20_write_long((uintptr_t) &DMA0DA, (uintptr_t) RX_DMA_Buffer);
+    __data16_write_addr((unsigned short) &DMA0DA, (unsigned long) RX_DMA_Buffer);
+
+    // Set transfer size
+    DMA0SZ = BMU_ANAL_HK_BUFFER_SIZE;
+
+    // Set the trigger source to USCI_A1 RX
+    DMACTL0 = DMA0TSEL__UCA1RXIFG;
+}
+
+void start_DMA(void) {
+    // Enable DMA transfer
+    DMA0CTL |= DMAEN;
+}
+
+void set_DMA_transfer_size(uint16_t size){
+    // Disable DMA channel
+    DMA0CTL &= ~DMAEN;
+
+    // Set transfer size
+    DMA0SZ = size;
+
+    // Enable DMA channel
+    DMA0CTL |= DMAEN;
 }
 
 #if (DISPLAY_DEBUG_INFO == 1)

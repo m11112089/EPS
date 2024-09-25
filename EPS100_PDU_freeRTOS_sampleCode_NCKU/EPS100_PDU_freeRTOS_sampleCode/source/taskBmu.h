@@ -25,6 +25,9 @@
 #include "source/sendTelecmd.h"
 #include "source/taskCheck.h"
 
+#define BMU_ANAL_HK_BUFFER_SIZE 65
+#define BMU_DIGI_HK_BUFFER_SIZE 37
+#define BMU_EPS_CONFIG_SIZE 21
 
 /**
  * ************************************************************************
@@ -56,6 +59,10 @@ typedef struct {
  * ************************************************************************
  */
 void initBmuPacket(bmuPacket_t* bmuPacket);
+
+
+
+void bmuUartProcessingTask(void *pvParameters);
 
 
 // List of Variables

@@ -26,9 +26,9 @@
 #define VREF_BAT            28160
 #define VREF_12V            14592
 #define VREF_LT3120_PROG    4670
-#define VREF_5V             5120
+#define VREF_5V             5000 // = 2.5 * 1000 * 2// 5120
 #define VREF_3V3            5120
-#define VREF_CUR            2560/(50*ISNS_RESISTOR)
+#define VREF_CUR            2500/(50*ISNS_RESISTOR) //2560/(50*ISNS_RESISTOR)
 #define VREF_2V5            2500
 
 #define ADC12_RESOLUTION    12
@@ -40,7 +40,7 @@
 #define RESISTOR_10_NK 10
 #define SYS_3V3     3300
 
-#define MAX4137_GAIN            2
+#define MAX4137_GAIN            1
 #define MAX4137_DIV             1
 #define MAX4137_ISNS_OFFSET     0xC6
 
@@ -139,7 +139,7 @@ uint16_t adcToMiliAmperes
 //*****************************************************************************
 // Estimate the PCBA temperature based on RT resistance
 //*****************************************************************************
-int8_t findClosestTemperature
+uint16_t findClosestTemperature
 (
     float targetResistance
 );

@@ -38,27 +38,51 @@ uint8_t exeCmd(uint8_t opCode)
     switch (opCode)
     {
         case RST:  // OpCode = 0xA1 //  Reset boards cmd = {0x01, 0xA1, 0xA0}
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xA1 received.\n");
+            #endif
             resetCmd();
             break;
         case CLEAR_HK:  // OpCode = 0xB0  // Clear HK cmd = {0x01, 0xB0, 0xB1)
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xB0 received.\n");
+            #endif
             clearHkData();
             break;
         case RESTORE_CONFIG:  // OpCode = 0xB1  // Clear HK cmd = {0x01, 0xB1, 0xB0)
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xB1 received.\n");
+            #endif
             restoreConfig();
             break;
         case SET_INPUT_CHANNELS:  // OpCode = 0xC3  // Clear HK cmd = {0x01, 0xB1, 0xB0)
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xC3 received.\n");
+            #endif
             setInputChannel();
             break;
         case SET_SOH_PERIOD:  // OpCode = 0xC3  // Clear HK cmd = {0x01, 0xB1, 0xB0)
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xD0 received.\n");
+            #endif
             setSohPeriod();
             break;
         case SET_CHG_CONFIG:  // OpCode = 0xC3  // Clear HK cmd = {0x01, 0xB1, 0xB0)
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xD3 received.\n");
+            #endif
             setChgConfig();
             break;
         case GET_ANALOG_ADC:  // OpCode = 0xE0  //  Request ASOH cmd = {0x01, 0xE0, 0xE1}
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xE0 received.\n");
+            #endif
             sendAnalogHkData();
             break;
         case GET_EPS_CONFIG:  // OpCode = 0xE2  //  Request ASOH cmd = {0x01, 0xE0, 0xE1}
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xE2 received.\n");
+            #endif
             sendConfigData();
             break;
         default:

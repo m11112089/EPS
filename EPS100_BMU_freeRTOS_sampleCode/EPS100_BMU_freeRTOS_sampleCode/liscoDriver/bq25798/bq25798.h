@@ -119,9 +119,7 @@ void batChargerInterfaceInit(uint8_t batChargerSelect);
 // @return vSysMin value
 //*****************************************************************************
 uint8_t* getMinVsys
-(
-    void
-);
+(i2c_BaseAddress_t bus);
 
 //*****************************************************************************
 // Set a new minimal Vsys value
@@ -138,10 +136,7 @@ uint8_t* getMinVsys
 // voltage step. e.g. 2750mV or 10250mV).
 // @return NONE
 //*****************************************************************************
-void setMinVsys
-(
-    uint16_t voltage
-);
+void setMinVsys(i2c_BaseAddress_t bus, uint16_t voltage);
 
 //*****************************************************************************
 // Set charger OVP value
@@ -158,7 +153,7 @@ void setMinVsys
 // voltage step. e.g. 2750mV or 10250mV).
 // @return NONE
 //*****************************************************************************
-uint8_t* getChargerOVP(void);
+uint8_t* getChargerOVP(i2c_BaseAddress_t bus);
 
 //*****************************************************************************
 // Get charger OCP value
@@ -167,7 +162,7 @@ uint8_t* getChargerOVP(void);
 // @param NONE
 // @return ICHG value
 //*****************************************************************************
-uint8_t* getChargerOCP(void);
+uint8_t* getChargerOCP(i2c_BaseAddress_t bus);
 
 //*****************************************************************************
 // Set charger OCP value
@@ -183,24 +178,21 @@ void setChargerOCP(uint16_t current_limit);
  * @param register address 0x05
  * @return Input Voltage Limit
  */
-uint8_t* getVindpmLimit(void);
+uint8_t* getVindpmLimit(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns USB Charge Current Limit  [8-0 bits]
  * @param register address 0x06
  * @return Input Current Limit
  */
-uint8_t* getIindpmLimit(void);
+uint8_t* getIindpmLimit(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns VBAT_LOWV Threshold and IPRECHG Current Limit
  * @param register address 0x08 (VBAT_LOWV and IPRECHG register address)
  * @return None
  */
-uint8_t* getPreChargeParam
-(
-    void
-);
+uint8_t* getPreChargeParam(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Writes VBAT_LOWV Threshold and IPRECHG Current Limit to a register
@@ -225,10 +217,7 @@ void setPreChargeParam
  * @param register address 0x09 (register address)
  * @return None
  */
-uint8_t* getTerminationChargeParam
-(
-    void
-);
+uint8_t* getTerminationChargeParam(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Writes REG_RST, STOP_WD_CHG, and ITERM values to a register
@@ -258,10 +247,7 @@ void setTerminationChargeParam
  * @param register address 0x0A
  * @return recharge deglich time and threshold
  */
-uint8_t* getRechargeParam
-(
-    void
-);
+uint8_t* getRechargeParam(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Writes Re-Charge Control to a register
@@ -314,21 +300,21 @@ void setRechargeParam
  * @param register address 0x0B
  * @return OTG mode voltage
  */
-uint8_t* getVOTGregulation(void);
+uint8_t* getVOTGregulation(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Return IOTG regulation [6-0 bits]
  * @param register address 0X0D
  * @return OTG mode current
  */
-uint8_t* getIOTGregulation(void);
+uint8_t* getIOTGregulation(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Return the timer configuration of each charging step.
  * @param register address 0X0E
  * @return timer configuration
  */
-uint8_t* getTimerParam(void);
+uint8_t* getTimerParam(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG0F_Charger_Control_0 register
@@ -342,7 +328,7 @@ uint8_t* getTimerParam(void);
  * @param EN_BACKUP Enable backup mode (0)
  * @return Register value
  */
-uint8_t* getChargerControl0Param(void);
+uint8_t* getChargerControl0Param(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Writes REG0F_Charger_Control_0 to a register
@@ -372,7 +358,7 @@ void setChargerControl0Param
  * @param register address REG10_Charger_Control_1
  * @return Register value
  */
-uint8_t* getChargerControl1Param(void);
+uint8_t* getChargerControl1Param(i2c_BaseAddress_t bus);
 void setChargerControl1Param(uint8_t data);
 
 /******************************************************************************
@@ -380,42 +366,42 @@ void setChargerControl1Param(uint8_t data);
  * @param register address REG11_Charger_Control_2
  * @return Register value
  */
-uint8_t* getChargerControl2Param(void);
+uint8_t* getChargerControl2Param(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG12_Charger_Control_3 register
  * @param register address REG12_Charger_Control_3
  * @return Register value
  */
-uint8_t* getChargerControl3Param(void);
+uint8_t* getChargerControl3Param(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG13_Charger_Control_4 register
  * @param register address REG13_Charger_Control_4
  * @return Register value
  */
-uint8_t* getChargerControl4Param(void);
+uint8_t* getChargerControl4Param(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG14_Charger_Control_5 register
  * @param register address REG14_Charger_Control_5
  * @return Register value
  */
-uint8_t* getChargerControl5Param(void);
+uint8_t* getChargerControl5Param(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG15_MPPT_Control register
  * @param register address REG15_MPPT_Control
  * @return Register value
  */
-uint8_t* getMPPTParam(void);
+uint8_t* getMPPTParam(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG16_Temperature_Control register
  * @param register address REG16_Temperature_Control
  * @return Register value
  */
-uint8_t* getTempControlParam(void);
+uint8_t* getTempControlParam(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Writes REG16_Temperature_Control to a register
@@ -475,16 +461,13 @@ void setTempControlParam
  * @param register address REG17_NTC_Control_0
  * @return Register value
  */
-uint8_t* getNTCControl0Param
-(
-    void
-);
+uint8_t* getNTCControl0Param(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Writes REG17_NTC_Control_0 to a register
- * @param JEITA_VSET_2 JEITA high temperature range (TWARN – THOT)charge voltage setting(7-5)
- * @param JEITA_ISETH_1  JEITA high temperature range (TWARN – THOT)charge current setting(4-3)
- * @param JEITA_ISETC_1 JEITA low temperature range (TCOLD – TCOOL) charge current setting (2-1)
+ * @param JEITA_VSET_2 JEITA high temperature range (TWARN THOT)charge voltage setting(7-5)
+ * @param JEITA_ISETH_1  JEITA high temperature range (TWARN THOT)charge current setting(4-3)
+ * @param JEITA_ISETC_1 JEITA low temperature range (TCOLD TCOOL) charge current setting (2-1)
  * @param RESERVED RESERVED (0)
  */
 typedef enum {
@@ -516,7 +499,7 @@ void setNTCControl0Param
  * @param register address REG18_NTC_Control_1
  * @return Register value
  */
-uint8_t* getNTCControl1Param(void);
+uint8_t* getNTCControl1Param(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Writes REG18_NTC_Control_1 to a register
@@ -572,17 +555,17 @@ void setNTCControl1Param
  * @param register address REG19_ICO_Current_Limit
  * @return Register value
  */
-uint8_t* getICOCurrentLimit(void);
+uint8_t* getICOCurrentLimit(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG1B_Charger_Status_0 register
  * @param register address REG1B_Charger_Status_0
  * @return Register value
  */
-uint8_t* getChargerStatus0(void);
-bool getChargerWDstat(void);
-bool getChargerPGstat(void);
-bool getChargerVBUSstat(void);
+uint8_t* getChargerStatus0(i2c_BaseAddress_t bus);
+bool getChargerWDstat(i2c_BaseAddress_t bus);
+bool getChargerPGstat(i2c_BaseAddress_t bus);
+bool getChargerVBUSstat(i2c_BaseAddress_t bus);
 
 
 /******************************************************************************
@@ -590,120 +573,120 @@ bool getChargerVBUSstat(void);
  * @param register address REG1C_Charger_Status_1
  * @return Register value
  */
-uint8_t getChargerStatus1(void);
-uint8_t getChargerChargingStat(void);
-uint8_t getChargerVbusStat(void);
+uint8_t getChargerStatus1(i2c_BaseAddress_t bus);
+uint8_t getChargerChargingStat(i2c_BaseAddress_t bus);
+uint8_t getChargerVbusStat(i2c_BaseAddress_t bus);
 /******************************************************************************
  * @brief Returns content of REG1D_Charger_Status_2 register
  * @param register address REG1D_Charger_Status_2
  * @return Register value
  */
-uint8_t* getChargerStatus2(void);
-bool getChargerTREGstat(void);
-bool getChargerVBATstat(void);
+uint8_t* getChargerStatus2(i2c_BaseAddress_t bus);
+bool getChargerTREGstat(i2c_BaseAddress_t bus);
+bool getChargerVBATstat(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG1E_Charger_Status_3 register
  * @param register address REG1E_Charger_Status_3
  * @return Register value
  */
-uint8_t* getChargerStatus3(void);
-bool getChargerVSYSstat(void);
+uint8_t* getChargerStatus3(i2c_BaseAddress_t bus);
+bool getChargerVSYSstat(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG1F_Charger_Status_4 register
  * @param register address REG1F_Charger_Status_4
  * @return Register value
  */
-uint8_t* getChargerStatus4(void);
-bool getChargerTScoolStat(void);
-bool getChargerTSwarmStat(void);
+uint8_t* getChargerStatus4(i2c_BaseAddress_t bus);
+bool getChargerTScoolStat(i2c_BaseAddress_t bus);
+bool getChargerTSwarmStat(i2c_BaseAddress_t bus);
 /******************************************************************************
  * @brief Returns content of REG20_FAULT_Status_0 register
  * @param register address REG20_FAULT_Status_0
  * @return Register value
  */
-uint8_t* getFault0stat(void);
-bool getIbatFaultStat(void);
-bool getVbusOvpFaultStat(void);
-bool getVbatOvpFaultStat(void);
-bool getIbusOcpFaultStat(void);
-bool getIbatOcpFaultStat(void);
+uint8_t* getFault0stat(i2c_BaseAddress_t bus);
+bool getIbatFaultStat(i2c_BaseAddress_t bus);
+bool getVbusOvpFaultStat(i2c_BaseAddress_t bus);
+bool getVbatOvpFaultStat(i2c_BaseAddress_t bus);
+bool getIbusOcpFaultStat(i2c_BaseAddress_t bus);
+bool getIbatOcpFaultStat(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG21_FAULT_Status_1 register
  * @param register address REG21_FAULT_Status_1
  * @return Register value
  */
-uint8_t* getFault1stat(void);
-bool getVsysShortFaultStat(void);
-bool getVsysOvpFaultStat(void);
-bool getTshutFaultStat(void);
+uint8_t* getFault1stat(i2c_BaseAddress_t bus);
+bool getVsysShortFaultStat(i2c_BaseAddress_t bus);
+bool getVsysOvpFaultStat(i2c_BaseAddress_t bus);
+bool getTshutFaultStat(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG22_Charger_Flag_0 register
  * @param register address REG22_Charger_Flag_0
  * @return Register value
  */
-bool getChargerFlag0(void);
-bool getChargerWDFlag(void);
-bool getChargerPGFlag(void);
-bool getChargerVBUSpresentFlag(void);
+bool getChargerFlag0(i2c_BaseAddress_t bus);
+bool getChargerWDFlag(i2c_BaseAddress_t bus);
+bool getChargerPGFlag(i2c_BaseAddress_t bus);
+bool getChargerVBUSpresentFlag(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG23_Charger_Flag_1 register
  * @param register address REG23_Charger_Flag_1
  * @return Register value
  */
-bool getChargerFlag1(void);
-bool getChargerChargingFlag(void);
-bool getChargerVBUSFlag(void);
-bool getChargerTREGFlag(void);
-bool getChargetVBATFlag(void);
+bool getChargerFlag1(i2c_BaseAddress_t bus);
+bool getChargerChargingFlag(i2c_BaseAddress_t bus);
+bool getChargerVBUSFlag(i2c_BaseAddress_t bus);
+bool getChargerTREGFlag(i2c_BaseAddress_t bus);
+bool getChargetVBATFlag(i2c_BaseAddress_t bus);
 /******************************************************************************
  * @brief Returns content of REG24_Charger_Flag_2 register
  * @param register address REG24_Charger_Flag_2
  * @return Register value
  */
-bool getChargerFlag2(void);
+bool getChargerFlag2(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG25_Charger_Flag_3 register
  * @param register address REG25_Charger_Flag_3
  * @return Register value
  */
-bool getChargerFlag3(void);
-bool getChargerTScoolFlag(void);
-bool getChargerTSwarmFlag(void);
+bool getChargerFlag3(i2c_BaseAddress_t bus);
+bool getChargerTScoolFlag(i2c_BaseAddress_t bus);
+bool getChargerTSwarmFlag(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG26_FAULT_Flag_0 register
  * @param register address REG26_FAULT_Flag_0
  * @return Register value
  */
-bool getFault0Flag(void);
-bool getIbatFaultFlag(void);
-bool getVbusOvpFaultFlag(void);
-bool getVbatOvpFaultFlag(void);
-bool getIbusOcpFaultFlag(void);
-bool getVbatOcpFaultFlag(void);
+bool getFault0Flag(i2c_BaseAddress_t bus);
+bool getIbatFaultFlag(i2c_BaseAddress_t bus);
+bool getVbusOvpFaultFlag(i2c_BaseAddress_t bus);
+bool getVbatOvpFaultFlag(i2c_BaseAddress_t bus);
+bool getIbusOcpFaultFlag(i2c_BaseAddress_t bus);
+bool getVbatOcpFaultFlag(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG27_FAULT_Flag_1 register
  * @param register address REG27_FAULT_Flag_1
  * @return Register value
  */
-bool getFault1Flag(void);
-bool getVsysShortFaultFlag(void);
-bool getVsysOvpFaultFlag(void);
-bool getTshutFaultFlag(void);
+bool getFault1Flag(i2c_BaseAddress_t bus);
+bool getVsysShortFaultFlag(i2c_BaseAddress_t bus);
+bool getVsysOvpFaultFlag(i2c_BaseAddress_t bus);
+bool getTshutFaultFlag(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG28_Charger_Mask_0 register
  * @param register address REG28_Charger_Mask_0
  * @return Register value
  */
-uint8_t* getChargerMask0(void);
+uint8_t* getChargerMask0(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Writes REG28_Charger_Mask_0 to a register
@@ -774,7 +757,7 @@ void setChargerMask0
  * @param register address REG29_Charger_Mask_1
  * @return Register value
  */
-uint8_t* getChargerMask1(void);
+uint8_t* getChargerMask1(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Writes REG29_Charger_Mask_1 to a register
@@ -831,14 +814,14 @@ void setChargerMask1
  * @param register address REG2A_Charger_Mask_2
  * @return Register value
  */
-uint8_t* getChargerMask2(void);
+uint8_t* getChargerMask2(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG2B_Charger_Mask_3 register
  * @param register address REG2B_Charger_Mask_3
  * @return Register value
  */
-uint8_t* getChargerMask3(void);
+uint8_t* getChargerMask3(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Writes REG2B_Charger_Mask_3 to a register
@@ -888,7 +871,7 @@ void setChargerMask3
  * @param register address REG2C_FAULT_Mask_0
  * @return Register value
  */
-uint8_t* getChargerFaultMask0(void);
+uint8_t* getChargerFaultMask0(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Writes REG2C_FAULT_Mask_0 to a register
@@ -959,7 +942,7 @@ void setChargerFaultMask0
  * @param register address REG2D_FAULT_Mask_1
  * @return Register value
  */
-uint8_t* getChargerFaultMask1(void);
+uint8_t* getChargerFaultMask1(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Writes REG2D_FAULT_Mask_1 to a register
@@ -1037,7 +1020,7 @@ typedef enum {
     START_USING_NEW_VALUE = 1,
 } adc_average_initial_value_t;
 
-uint8_t* getAdcControlParam(void);
+uint8_t* getAdcControlParam(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Writes REG2E_ADC_Control to a register
@@ -1062,7 +1045,7 @@ void setAdcControlParam
  * @return Register value
  */
 
-uint8_t* getAdcEnable0stat(void);
+uint8_t* getAdcEnable0stat(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Writes REG2F_ADC_Function_Disable_0 to a register
@@ -1125,98 +1108,98 @@ void setAdcEnable0stat
  * @param register address REG30_ADC_Function_Disable_1
  * @return Register value
  */
-uint8_t* getAdcEnable1stat(void);
+uint8_t* getAdcEnable1stat(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG31_IBUS_ADC register
  * @param register address REG31_IBUS_ADC
  * @return Register value
  */
-uint8_t* getIbus(void);
+uint8_t* getIbus(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG33_IBAT_ADC register
  * @param register address REG33_IBAT_ADC
  * @return Register value
  */
-uint8_t* getIbat(void);
+uint8_t* getIbat(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG35_VBUS_ADC register
  * @param register address REG35_VBUS_ADC
  * @return Register value
  */
-uint8_t* getVbus(void);
+uint8_t* getVbus(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG37_VAC1_ADC register
  * @param register address REG37_VAC1_ADC
  * @return Register value
  */
-uint8_t* getVac1(void);
+uint8_t* getVac1(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG39_VAC2_ADC register
  * @param register address REG39_VAC2_ADC
  * @return Register value
  */
-uint8_t* getVac2(void);
+uint8_t* getVac2(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG3B_VBAT_ADC register
  * @param register address REG3B_VBAT_ADC
  * @return Register value
  */
-uint8_t* getVbat(void);
+uint8_t* getVbat(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG3D_VSYS_ADC register
  * @param register address REG3D_VSYS_ADC
  * @return Register value
  */
-uint8_t* getVsys(void);
+uint8_t* getVsys(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG3F_TS_ADC register
  * @param register address REG3F_TS_ADC
  * @return Register value
  */
-uint8_t* getBatTemp(void);
+uint8_t* getBatTemp(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG41_TDIE_ADC register
  * @param register address REG41_TDIE_ADC
  * @return Register value
  */
-uint8_t* getDieTemp(void);
+uint8_t* getDieTemp(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG43_D+_ADC register
  * @param register address REG43_D+_ADC
  * @return Register value
  */
-uint8_t* getVdplus(void);
+uint8_t* getVdplus(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG45_D-_ADC register
  * @param register address REG45_D-_ADC
  * @return Register value
  */
-uint8_t* getVdminus(void);
+uint8_t* getVdminus(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG47_DPDM_Driver register
  * @param register address REG47_DPDM_Driver
  * @return Register value
  */
-uint8_t* getDpdmDriver(void);
+uint8_t* getDpdmDriver(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG48_Part_Information register
  * @param register address REG48_Part_Information
  * @return Register value
  */
-uint8_t* getChargerInfo(void);
+uint8_t* getChargerInfo(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Convert hex to dec with offset
