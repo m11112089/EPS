@@ -67,8 +67,12 @@ void sysSetup( void )
 
     //  # Initialize SOH packet #  //
     initAnalogHkPckt(&analogHkDataPckt);
-
-    digitalHkDataPckt.nBoots_Lsb++;
+    
+    // Update the number of boots
+    uint16_t reboot_num = (digitalHkDataPckt.nBoots_Msb << 8) | digitalHkDataPckt.nBoots_Lsb;
+    reboot_num++;
+    digitalHkDataPckt.nBoots_Msb = reboot_num >> 8;
+    digitalHkDataPckt.nBoots_Lsb = reboot_num;
 
     pduConfig.fullModeOutputConfig_Msb = 0xFF;
     pduConfig.fullModeOutputConfig_Lsb = 0xFF;

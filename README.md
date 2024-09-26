@@ -30,11 +30,11 @@ The repository includes the firmwares of the power distribution unit (PDU), powe
       <a href="#Read-before-Using-this-Repository">Read before Using this Repository</a>
     </li>
     <li>
-      <a href="#Current-Action-Item-(Update:-2024.09.16)">Current Action Item (Update: 2024.09.16)</a>
+      <a href="#Current-Action-Item-(Update:-2024.09.25)">Current Action Item (Update: 2024.09.25)</a>
       <ul>
-        <li><a href="#Telecommand-List">Telecommand List</a></li>
-        <li><a href="#implementation">Implementation</a></li>
-        <li><a href="#reference-data-set">Reference Data Set</a></li>
+        <!-- <li><a href="#Telecommand-List">Telecommand List</a></li> -->
+        <!-- <li><a href="#implementation">Implementation</a></li> -->
+        <!-- <li><a href="#reference-data-set">Reference Data Set</a></li> -->
       </ul>
     </li>
     <li><a href="#reference">Reference</a></li>
@@ -43,16 +43,16 @@ The repository includes the firmwares of the power distribution unit (PDU), powe
 </details>
 
 
-## Current Action Item (Update: 2024.09.16)
+## Current Action Item (Update: 2024.09.25)
 
 ### Telecommand List 
 
 | Code | Operation | Description                                  | Developer | Status    |
 |------|-----------|----------------------------------------------|-----------|-----------|
-| 0xA1 |   Write   | Reboot the EPS100 module.                    | Henry     | Verifying |
-| 0xB0 |   Write   | Clear statistics.                            | Wayne     | Verifying |
+| 0xA1 |   Write   | Reboot the EPS100 module.                    | Wayne     | Working   |
+| 0xB0 |   Write   | Clear statistics.                            | Wayne     | Working   |
 | 0xB1 |   Write   | Resotre to default configuration.            |           |           |
-| 0xC1 |   Write   | Switch target header.                        |           |           |
+| 0xC1 |   Write   | Switch target heater.                        |           |           |
 | 0xC3 |   Write   | Switch target input channel.                 |           |           |
 | 0xC4 |   Write   | Switch all output channels.                  | Ben       | Working   |
 | 0xC5 |   Write   | Switch target output channel.                |           |           |
@@ -60,7 +60,7 @@ The repository includes the firmwares of the power distribution unit (PDU), powe
 | 0xD1 |   Write   | Set heater configuration.                    |           |           |
 | 0xD2 |   Write   | Set operation modes.                         |           |           |
 | 0xD3 |   Write   | Set power source and charging configuration. |           |           |
-| 0xE0 |   Read    | Request analog housekeeping.                 | Ben       | Debugging |
+| 0xE0 |   Read    | Request analog housekeeping.                 | Ben       | Working   |
 | 0xE1 |   Read    | Request digital housekeeping.                | Ben       | Working   |
 | 0xE2 |   Read    | Request EPS100 configuration.                | Ben       | Working   |
 | 0xE3 |   Read    | Request EPS100 version.                      | Ben       | Working   |

@@ -65,16 +65,12 @@ uint8_t sendData
 // ****************************************************************************
 // See sendTelecmd.h for details of how to use this function.
 // ****************************************************************************
-uint8_t resetCmd
-(
-    void
-)
+uint8_t resetCmd(void)
 {
-    // Do something
-    //PMMCTL0 = PMMPW | PMMSWPOR;
-
-    // Print
-    //printk("Rst cmd\n");
+    // Software reboot
+    // PMM = Power Management Module
+    // PMM Password | PMM Software Power-On Reset
+    PMMCTL0 = PMMPW | PMMSWPOR;
 
     return 0;
 }
@@ -279,6 +275,7 @@ uint8_t getDigitalHkdata
     digitalHkDataPckt.pcktLen = DIGITAL_HK_PCKT_LEN;
     digitalHkDataPckt.cmdCode = GET_DIGITAL_HK;
 
+    /** TODO: Implement the other battery package */
     digitalHkDataPckt.pack3_soc = batteryRelativeSOC(CN42_B2_I2C)[0];
 
     digitalHkDataPckt.pack3_nCycles_Msb = batteryCycleCount(CN42_B2_I2C)[1];

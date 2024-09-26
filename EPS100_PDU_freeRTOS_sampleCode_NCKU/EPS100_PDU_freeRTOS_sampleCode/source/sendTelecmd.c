@@ -96,19 +96,14 @@ void resetCmd(void)
     sendData(CN41_A2_uart, (uint8_t*)&rstCmdPckt, sizeof(rstCmdPckt));
     sendData(CN58_A1_uart, (uint8_t*)&rstCmdPckt, sizeof(rstCmdPckt));
 
-    // Exe
-    
-    char buffer[50];
-    snprintf(buffer, sizeof(buffer), "Restart Count: %d\n", restartCount);
-    printk(buffer);
+    // Record the last boot reason
+    digitalHkDataPckt.lastBootReason = 0b11000000; // software reset command code (1100_0000)
 
-    
-
+    // Software reboot
+    // PMM = Power Management Module
+    // PMM Password | PMM Software Power-On Reset
     PMMCTL0 = PMMPW | PMMSWPOR;
     
-
-    // Validation
-    // TBD
 }
 
 void clearHkCmd(void)

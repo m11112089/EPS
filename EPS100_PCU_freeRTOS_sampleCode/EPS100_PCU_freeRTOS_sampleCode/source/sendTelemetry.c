@@ -25,18 +25,12 @@ configData_t pcuConfig = {0x00,
 // ****************************************************************************
 // See sendTelemetry.h for details of how to use this function.
 // ****************************************************************************
-void resetCmd
-(
-    void
-)
+void resetCmd(void)
 {
-    // Allocate the received data
-
-    // Exe cmd
-    //PMMCTL0 = PMMPW | PMMSWPOR;
-
-    // Prepare and send packet
-    //printk("Reset cmd\n");
+    // Software reboot
+    // PMM = Power Management Module
+    // PMM Password | PMM Software Power-On Reset
+    PMMCTL0 = PMMPW | PMMSWPOR;
 }
 
 // ****************************************************************************

@@ -348,16 +348,16 @@ void I2C_Slave_TransactionDone(uint8_t cmd)
 {
     switch (cmd)
     {
-        // Will not reach here
-        //     printk("Software Reset Success.\n");
-        //     resetCmd();
-        //     break;
-        case (HW_RST):
+        case (SW_RST):
+            // Will not reach here
+            //     printk("Software Reset Success.\n");
+            //     resetCmd();
             break;
-        // Will not reach here
-        // case (CLEAR_HK):
-        //     clearHkCmd();
-        //     break;
+        case (HW_RST):
+            // Will not reach here
+            // case (CLEAR_HK):
+            //     clearHkCmd();
+            break;
         case (RESTORE_DEFAULT_CONFIG):
             restoreConfig();
             break;

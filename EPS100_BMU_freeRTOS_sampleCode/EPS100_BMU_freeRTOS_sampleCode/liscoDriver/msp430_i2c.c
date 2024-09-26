@@ -432,7 +432,7 @@ void __attribute__ ((interrupt(USCI_B0_VECTOR))) USCI_B0_ISR (void)
         break;
     case USCI_I2C_UCNACKIFG:                // Vector 4: NACKIFG
         #if DISPLAY_DEBUG_INFO == 1
-            printk("NACK0\n");
+            // printk("NACK0\n");
         #endif
         __bic_SR_register_on_exit(LPM0_bits);
 //        UCB0CTL1 |= UCTXSTP; // Send I2C stop condition
@@ -545,7 +545,7 @@ void __attribute__ ((interrupt(USCI_B1_VECTOR))) USCI_B1_ISR (void)
         break;
     case USCI_I2C_UCNACKIFG:                // Vector 4: NACKIFG
         #if DISPLAY_DEBUG_INFO == 1
-            printk("NACK1\n");
+            // printk("NACK1\n");
         #endif
         __bic_SR_register_on_exit(LPM0_bits);
 //        UCB1CTL1 |= UCTXSTP; // Send I2C stop condition
@@ -661,7 +661,7 @@ void __attribute__ ((interrupt(USCI_B2_VECTOR))) USCI_B2_ISR (void)
 //        UCB2IFG = 0;
         // Reset I2C module by toggling SWRST (Software reset)
         #if DISPLAY_DEBUG_INFO == 1
-            printk("NACK2\n");
+            // printk("NACK2\n");
         #endif
 
         // Escape from the Low-Power Mode 0
