@@ -107,6 +107,7 @@ void taskParse(void *pvParameters)
                     switch(i2c_Byte) {
                         case(SW_RST): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(CLEAR_HK): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
+                        case(RESTORE_DEFAULT_CONFIG): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(SET_ALL_OUT_CHANNELS): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(SET_OUT_CHANNEL): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(GET_ANALOG_ADC): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
@@ -178,6 +179,11 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             #if DISPLAY_DEBUG_INFO == 1
                 printk("Command 0xB1 received.\n");
             #endif
+            SlaveMode_B1 = RX_REG_ADDRESS_MODE;
+            RXByteCtr_B1 = 0x00;            
+            UCB1IE &= ~(UCTXIE);            // Disable TX interrupt
+            UCB1IE |= UCRXIE;               // Enable RX interrupt
+            restoreConfig();
             break;
         case (SET_BAT_HEATER):
             #if DISPLAY_DEBUG_INFO == 1
@@ -305,7 +311,7 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             //Fill out the TransmitBuffer
             pduConfig.pcktLen = CONFIG_DATA_PCKT_LEN;
             pduConfig.cmdCode = GET_EPS_CONFIG;
-            pduConfig.checksum = computeTmChecksum((uint8_t*)&pduConfig, sizeof(configData_t));
+            
 
             if ( xSohSem != NULL) {
                 if ( xSemaphoreTake( xSohSem, ( TickType_t )2500 == pdTRUE)) {
@@ -314,6 +320,9 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
                     xSemaphoreGive( xSohSem);
                 }
             }
+
+            pduConfig.checksum = computeTmChecksum((uint8_t*)&pduConfig, sizeof(configData_t));
+
             UCB1IE &= ~UCRXIE;                       // Disable RX interrupt
             UCB1IE |= UCTXIE;                        // Enable TX interrupt
             break;

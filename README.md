@@ -51,7 +51,7 @@ The repository includes the firmwares of the power distribution unit (PDU), powe
 |------|-----------|----------------------------------------------|-----------|-----------|
 | 0xA1 |   Write   | Reboot the EPS100 module.                    | Wayne     | Working   |
 | 0xB0 |   Write   | Clear statistics.                            | Wayne     | Working   |
-| 0xB1 |   Write   | Restore to default configuration.            |           |           |
+| 0xB1 |   Write   | Restore to default configuration.            | Wayne     | Working   |
 | 0xC1 |   Write   | Switch target heater.                        |           |           |
 | 0xC3 |   Write   | Switch target input channel.                 |           |           |
 | 0xC4 |   Write   | Switch all output channels.                  | Ben       | Working   |
