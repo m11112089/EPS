@@ -19,6 +19,8 @@
 
 
 // List of Includes
+#include "FreeRTOS.h"
+#include "timers.h"
 #include "liscoDriver/msp430_i2c.h"
 #include "liscoDriver/msp430_uart.h"
 #include "source/global.h"
@@ -101,6 +103,16 @@ typedef struct
     uint8_t checksum;
 } setHeaterCmd_t;
 
+typedef struct CALLBACKFUNCTION_T
+{
+    uint8_t (*pfunc)(uint8_t, uint8_t);
+    uint8_t channel;
+    uint8_t action;
+    uint8_t occupied;
+} callbackfunction_t;
+
+void timerCallback(TimerHandle_t xTimer);
+
 void setHeaterCmd
 (
     void
@@ -149,10 +161,7 @@ void setAllOutputCmd
 // @test_cmd
 // - {0x04, 0xC5, 0x00, 0x00, 0x00, 0x00}
 // ****************************************************************************
-void setOutputCmd
-(
-    void
-);
+void setOutputCmd(const uint8_t *buffer_value);
 
 // ****************************************************************************
 // (CODE 0xD0) Set SOH period

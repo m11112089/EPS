@@ -4,6 +4,7 @@
 //  # Scheduler include files. #  //
 #include "FreeRTOS.h"
 #include "task.h"
+#include "timers.h"
 #include "semphr.h"
 #include "EventGroupsDemo.h"
 #include "TaskNotify.h"
@@ -112,7 +113,7 @@ void taskInit(void *param)
     //  # Create Tasks #  //
     xTaskCreate(taskParse,
                 "taskParse",
-                configMINIMAL_STACK_SIZE,
+                2*configMINIMAL_STACK_SIZE,
                 0,
                 tskIDLE_PRIORITY+3,
                 NULL);

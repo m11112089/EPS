@@ -72,6 +72,10 @@ epsVersion_t epsVersion = {EPS_VERSION_PCKT_LEN,
 #pragma PERSISTENT( enSwitch )
 uint8_t enSwitch[2] = {0x00};
 
+// for the use of delay actions
+callbackfunction_t action_command[TIMER_BUFFER_SIZE];
+uint8_t free_action_command_index = 0;
+
 // List of Functions
 void sendData(
     uart_Base_Address_t uartPort,
@@ -311,9 +315,124 @@ void setAllOutputCmd(void)
     }
 }
 
-void setOutputCmd(void)
+void setOutputCmd(const uint8_t *buffer_value)
 {
-    //printk("Set target output channels\n");
+    output_channel_bit_assign_t switch_index = (output_channel_bit_assign_t)buffer_value[0];
+    uint8_t switch_onoff = buffer_value[1];
+    uint8_t delay_time = buffer_value[2];
+
+    // Determine port
+    uint8_t port = 0;
+    switch(switch_index) {
+        case CN30_P48:
+            port = CN30_3V3SW1;
+            break;
+        case CN30_P50:
+            port = CN30_3V3SW2;
+            break;
+        case CN30_P52:
+            port = CN30_3V3SW3;
+            break;
+        case CN37:
+            port = CN37_3V3SW4;
+            break;
+        case CN30_P47:
+            port = CN30_5VSW1;
+            break;
+        case CN30_P49:
+            port = CN30_5VSW2;
+            break;
+        case CN30_P51:
+            port = CN30_5VSW3;
+            break;
+        case CN38:
+            port = CN38_5VSW4;
+            break;
+        case CN33:
+            port = CN33_12VSW1;
+            break;
+        case CN35:
+            port = CN35_12VSW2;
+            break;
+        case CN39:
+            port = CN39_3V3;
+            break;
+        case CN31_P27P28:
+            port = CN31_3V3;
+            break;
+        case CN36:
+            port = CN36_5V;
+            break;
+        case CN31_P25P26:
+            port = CN31_5V;
+            break;
+        case CN26:
+            port = CN26_VBAT;
+            break;
+        case CN31_P45P46:
+            port = CN31_VBAT;
+            break;
+        default:
+            break;
+    }
+
+    // Determine action
+    uint8_t action;
+    if (switch_onoff == 0x80) {
+        action = SWITCH_ON;
+    } else if (switch_onoff == 0x00) {
+        action = SWITCH_OFF;
+    }
+
+    // Start action
+    if (delay_time == 0) {
+        enableSwitchableOutput(port, action);
+    } else {
+        // Find non-occupied action_command
+        while (action_command[free_action_command_index].occupied == 1) {
+            free_action_command_index++;
+            if (free_action_command_index >= TIMER_BUFFER_SIZE) {
+                free_action_command_index -= TIMER_BUFFER_SIZE;
+            }
+        }
+
+        // Define callback function handler
+        if (switch_index > 0x90) {
+            action_command[free_action_command_index].pfunc = enableAlwaysonOutput;
+        } else {
+            action_command[free_action_command_index].pfunc = enableSwitchableOutput;
+        }
+        action_command[free_action_command_index].channel = port;
+        action_command[free_action_command_index].action = action;
+        action_command[free_action_command_index].occupied = 1;
+
+        // Create timer handler
+        TimerHandle_t xTimer = xTimerCreate("OneShotTimer",                                      // name
+                                            pdMS_TO_TICKS(1000*delay_time),                      // delay time
+                                            pdFALSE,                                             // one shot
+                                            (void *) &(action_command[free_action_command_index]), // feed the input struct
+                                            timerCallback);                                      // callback function
+
+        // Move to the next free index
+        free_action_command_index++;
+        if (free_action_command_index >= TIMER_BUFFER_SIZE) {
+            free_action_command_index -= TIMER_BUFFER_SIZE;
+        }
+
+        // Run action
+        if (xTimer != NULL) xTimerStart(xTimer, 0);
+    }
+}
+
+void timerCallback(TimerHandle_t xTimer) {
+    // Get parameter
+    callbackfunction_t *command = (callbackfunction_t *)pvTimerGetTimerID(xTimer);
+    // Do action
+    if (command->pfunc != NULL) {
+        command->pfunc(command->channel, command->action);
+    }
+    // Release the resource
+    command->occupied = 0;
 }
 
 void setSohPeriod(void)

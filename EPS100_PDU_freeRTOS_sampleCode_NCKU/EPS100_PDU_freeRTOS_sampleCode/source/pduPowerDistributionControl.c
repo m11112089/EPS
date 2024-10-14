@@ -21,13 +21,17 @@
 
 
 uint8_t enableSwitchableOutput(
-    switchable_channel_t outputChannel,
-    switch_status_t switchState
+    uint8_t outputChannel,
+    uint8_t switchState
 )
 {
+    switchable_channel_t channel = (switchable_channel_t)outputChannel;
+    switch_status_t state = (switch_status_t)switchState;
+
     uint8_t gpio_port;
     uint8_t gpio_pin;
-    switch(outputChannel)
+
+    switch(channel)
     {
         case CN30_3V3SW1:
             gpio_port = GPIO_PORT_P3;
@@ -73,7 +77,7 @@ uint8_t enableSwitchableOutput(
 
     GPIO_setAsOutputPin(gpio_port, gpio_pin);
 
-    switch(switchState)
+    switch(state)
     {
         case SWITCH_ON:
             GPIO_setOutputHighOnPin(gpio_port, gpio_pin);
@@ -87,13 +91,17 @@ uint8_t enableSwitchableOutput(
 
 
 uint8_t enableAlwaysonOutput(
-    alwayson_channel_t outputChannel,
-    switch_status_t switchState
+    uint8_t outputChannel,
+    uint8_t switchState
 )
 {
+    alwayson_channel_t channel = (alwayson_channel_t)outputChannel;
+    switch_status_t state = (switch_status_t)switchState;
+    
     uint8_t gpio_port;
     uint8_t gpio_pin;
-    switch(outputChannel)
+
+    switch(channel)
     {
         case CN26_VBAT:
             gpio_port = GPIO_PORT_P6;
@@ -127,7 +135,7 @@ uint8_t enableAlwaysonOutput(
 
     GPIO_setAsOutputPin(gpio_port, gpio_pin);
 
-    switch(switchState)
+    switch(state)
     {
         case SWITCH_ON:
             GPIO_setOutputHighOnPin(gpio_port, gpio_pin);

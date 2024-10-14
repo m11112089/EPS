@@ -108,6 +108,7 @@ void taskParse(void *pvParameters)
                         case(SW_RST): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(CLEAR_HK): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(SET_ALL_OUT_CHANNELS): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
+                        case(SET_OUT_CHANNEL): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(GET_ANALOG_ADC): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(GET_DIGITAL_HK): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(GET_EPS_CONFIG): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
@@ -119,6 +120,9 @@ void taskParse(void *pvParameters)
                     ReceiveBuffer1[ReceiveIndex_B1++] = i2c_Byte;
                     RXByteCtr_B1--;
                     if (RXByteCtr_B1 == 0) {
+                        #if DISPLAY_DEBUG_INFO == 1
+                            printk("\n");
+                        #endif
                         //Done Receiving MSG
                         SlaveMode_B1 = RX_REG_ADDRESS_MODE;
                         UCB1IE &= ~(UCTXIE);
@@ -376,7 +380,7 @@ void I2C_Slave_TransactionDone(uint8_t cmd)
             setAllOutputCmd();
             break;
         case (SET_OUT_CHANNEL):
-            setOutputCmd();
+            setOutputCmd(ReceiveBuffer1);
             break;
         case (SET_SOH_PERIOD):
             setSohPeriod();

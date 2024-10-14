@@ -40,6 +40,8 @@
 #define CONSOLE_PORT (CN59_A3_uart)
 /** Define the Depth of buffer size */
 #define MAX_BUFFER_SIZE (256)
+/** TIMER BUFFER SIZE */
+#define TIMER_BUFFER_SIZE (64)
 
 /**
  * ************************************************************************

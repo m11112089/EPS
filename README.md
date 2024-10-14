@@ -30,7 +30,7 @@ The repository includes the firmwares of the power distribution unit (PDU), powe
       <a href="#Read-before-Using-this-Repository">Read before Using this Repository</a>
     </li>
     <li>
-      <a href="#Current-Action-Item-(Update:-2024.09.25)">Current Action Item (Update: 2024.09.25)</a>
+      <a href="#Current-Action-Item-(Update:-2024.10.14)">Current Action Item (Update: 2024.10.14)</a>
       <ul>
         <!-- <li><a href="#Telecommand-List">Telecommand List</a></li> -->
         <!-- <li><a href="#implementation">Implementation</a></li> -->
@@ -43,7 +43,7 @@ The repository includes the firmwares of the power distribution unit (PDU), powe
 </details>
 
 
-## Current Action Item (Update: 2024.09.25)
+## Current Action Item (Update: 2024.10.14)
 
 ### Telecommand List 
 
@@ -51,11 +51,11 @@ The repository includes the firmwares of the power distribution unit (PDU), powe
 |------|-----------|----------------------------------------------|-----------|-----------|
 | 0xA1 |   Write   | Reboot the EPS100 module.                    | Wayne     | Working   |
 | 0xB0 |   Write   | Clear statistics.                            | Wayne     | Working   |
-| 0xB1 |   Write   | Resotre to default configuration.            |           |           |
+| 0xB1 |   Write   | Restore to default configuration.            |           |           |
 | 0xC1 |   Write   | Switch target heater.                        |           |           |
 | 0xC3 |   Write   | Switch target input channel.                 |           |           |
 | 0xC4 |   Write   | Switch all output channels.                  | Ben       | Working   |
-| 0xC5 |   Write   | Switch target output channel.                |           |           |
+| 0xC5 |   Write   | Switch target output channel.                | Wayne     | Working   |
 | 0xD0 |   Write   | Set SOH time interval.                       |           |           |
 | 0xD1 |   Write   | Set heater configuration.                    |           |           |
 | 0xD2 |   Write   | Set operation modes.                         |           |           |

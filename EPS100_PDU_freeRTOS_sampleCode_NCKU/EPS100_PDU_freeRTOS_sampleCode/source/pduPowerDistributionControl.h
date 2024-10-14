@@ -88,6 +88,24 @@ typedef enum {
     CN31_5V = 7,
 } alwayson_channel_t;
 
+typedef enum ALL_OUTPUT_CHANNEL_BIT_ASSIGN{
+    CN30_P48    = 0x00,
+    CN30_P50    = 0x10,
+    CN30_P52    = 0x20,
+    CN37        = 0x30,
+    CN30_P47    = 0x40,
+    CN30_P49    = 0x50,
+    CN30_P51    = 0x60,
+    CN38        = 0x70,
+    CN33        = 0x80,
+    CN35        = 0x90,
+    CN39        = 0xA0,
+    CN31_P27P28 = 0xB0,
+    CN36        = 0xC0,
+    CN31_P25P26 = 0xD0,
+    CN26        = 0xE0,
+    CN31_P45P46 = 0xF0,
+} output_channel_bit_assign_t;
 
 /**
  * ************************************************************************
@@ -107,8 +125,8 @@ typedef enum {
  * ************************************************************************
  */
 uint8_t enableSwitchableOutput(
-    switchable_channel_t outputChannel,
-    switch_status_t switchState
+    uint8_t outputChannel,
+    uint8_t switchState
 );
 
 
@@ -130,8 +148,8 @@ uint8_t enableSwitchableOutput(
  * ************************************************************************
  */
 uint8_t enableAlwaysonOutput(
-    alwayson_channel_t outputChannel,
-    switch_status_t switchState
+    uint8_t outputChannel,
+    uint8_t switchState
 );
 
 #endif 

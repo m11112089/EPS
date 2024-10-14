@@ -70,7 +70,7 @@ bool exeCmd(uint8_t opCode) {
             result = SUCCESSFUL;
             break;
         case SET_OUT_CHANNEL:  // OpCode = 0xC5  //
-            setOutputCmd();
+            //setOutputCmd();
             result = SUCCESSFUL;
             break;
         case SET_SOH_PERIOD:  // OpCode = 0xD0  //
