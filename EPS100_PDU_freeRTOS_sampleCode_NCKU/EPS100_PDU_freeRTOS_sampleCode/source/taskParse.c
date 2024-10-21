@@ -108,6 +108,7 @@ void taskParse(void *pvParameters)
                         case(SW_RST): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(CLEAR_HK): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(RESTORE_DEFAULT_CONFIG): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
+                        case(SET_BAT_HEATER): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(SET_ALL_OUT_CHANNELS): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(SET_OUT_CHANNEL): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(GET_ANALOG_ADC): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
@@ -375,7 +376,7 @@ void I2C_Slave_TransactionDone(uint8_t cmd)
             restoreConfig();
             break;
         case (SET_BAT_HEATER):
-            setHeaterCmd();
+            setHeaterCmd(ReceiveBuffer1);
             break;
         case (SET_IN_CHANNEL):
             setInputCmd();

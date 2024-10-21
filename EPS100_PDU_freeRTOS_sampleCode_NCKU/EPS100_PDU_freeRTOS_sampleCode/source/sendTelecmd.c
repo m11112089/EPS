@@ -155,19 +155,19 @@ void restoreConfig(void)
     pduConfig.ctrcModeOutputConfig_Lsb = DEFAULT_CRTC_MODE_CONFIG_LSB;
 }
 
-void setHeaterCmd(void)
+void setHeaterCmd(const uint8_t *buffer_value)
 {
     // Prepare packet
     setHeaterCmd_t setHeaterPckt;
     setHeaterPckt.pcktLen = SET_HEATER_PCKT_LEN;
     setHeaterPckt.cmdCode = SET_BAT_HEATER;
-    setHeaterPckt.targetHeater = packetBuffer.data[1];
-    setHeaterPckt.heaterState = packetBuffer.data[2];
-    setHeaterPckt.heaterDelay = packetBuffer.data[3];
+    setHeaterPckt.targetHeater = buffer_value[0];
+    setHeaterPckt.heaterState = buffer_value[1];
+    setHeaterPckt.heaterDelay = buffer_value[2];
     setHeaterPckt.checksum = packetBuffer.checksum;
 
     // Send cmd to BMU board (via CN58)
-    sendData(CN59_A3_uart, (uint8_t*)&setHeaterPckt, sizeof(setHeaterCmd_t));
+    sendData(CN58_A1_uart, (uint8_t*)&setHeaterPckt, sizeof(setHeaterCmd_t));
 
     // Exe
     //printk("Set Heater Cmd\n");

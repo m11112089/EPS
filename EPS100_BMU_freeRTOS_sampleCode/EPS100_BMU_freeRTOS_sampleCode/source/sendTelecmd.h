@@ -18,6 +18,8 @@
 #include <adc.h>
 #include <batCharger.h>
 #include <batMonitor.h>
+#include <batHeater.h>
+#include <timers.h>
 
 //*****************************************************************************
 // DEFINITIONS
@@ -342,6 +344,26 @@ uint8_t getConfigData
 (
     void
 );
+
+
+
+//*****************************************************************************
+//
+// Timer callback function
+//
+//*****************************************************************************
+
+
+typedef struct CALLBACKFUNCTION_T
+{
+    uint8_t (*pfunc)(uint8_t, uint8_t);
+    uint8_t channel;
+    uint8_t action;
+    uint8_t occupied;
+} callbackfunction_t;
+
+
+void timerCallback(TimerHandle_t xTimer);
 
 //*****************************************************************************
 // List of Global variables

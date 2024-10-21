@@ -113,10 +113,7 @@ typedef struct CALLBACKFUNCTION_T
 
 void timerCallback(TimerHandle_t xTimer);
 
-void setHeaterCmd
-(
-    void
-);
+void setHeaterCmd(const uint8_t *buffer_value);
 
 // ****************************************************************************
 // (CODE 0xC3) Set input channel with time delay
@@ -245,10 +242,7 @@ typedef struct
     uint8_t checksum;
 } chgConfig_t;
 
-void setChargingConfig
-(
-    void
-);
+void setChargingConfig(void);
 
 // ****************************************************************************
 // (CODE 0xE0) send Analog Adc

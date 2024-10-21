@@ -47,7 +47,7 @@
 uint8_t byte;
 uint8_t index;
 uint8_t MasterType0[2] = {0x00, 0x00};
-uint8_t MasterType1[3] = {0x00, 0x00, 0x00};
+uint8_t MasterType1[3] = {0x02, 0x80, 0x03};
 uint8_t SlaveTypeE0 [0x9D] = {0x00};
 uint8_t SlaveTypeE1 [0x4C] = {0x00};
 uint8_t SlaveTypeE2 [0x24] = {0x00};
@@ -73,6 +73,12 @@ uint8_t MasterType0 [TYPE_0_LENGTH] = {0x00};
 #define TYPE_0_LENGTH   0x00 //1
 #define CMD_TYPE_0_MASTER      0xB1 //0
 uint8_t MasterType0 [TYPE_0_LENGTH] = {0x00};
+#endif
+
+#ifdef CMD_C1
+#define TYPE_0_LENGTH   0x03 //1
+#define CMD_TYPE_0_MASTER      0xC1 //0
+uint8_t MasterType1 [TYPE_0_LENGTH] = {0x00 0x80 0x05};
 #endif
 
 
@@ -407,7 +413,7 @@ void USCI_A0_ISR(void)
                 break;
 
             case (0xC1):
-                I2C_Master_WriteReg(SLAVE_ADDR, 0xC1, MasterType1, 3);
+                I2C_Master_WriteReg(SLAVE_ADDR, 0xC1, MasterType1, 4);
                 break;
                 
                 

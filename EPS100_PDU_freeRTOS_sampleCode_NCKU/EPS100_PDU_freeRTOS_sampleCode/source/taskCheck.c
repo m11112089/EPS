@@ -58,7 +58,7 @@ bool exeCmd(uint8_t opCode) {
             result = SUCCESSFUL;
             break;
         case SET_BAT_HEATER:  // OpCode = 0xC1  //
-            setHeaterCmd();
+            // setHeaterCmd();
             result = SUCCESSFUL;
             break;
         case SET_IN_CHANNEL:  // OpCode = 0xC3  //

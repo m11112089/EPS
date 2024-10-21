@@ -51,6 +51,8 @@
 #define CN42_B2_I2C_MASTER_MODE 1
 /** CN32_B1_I2C baudrate 0 = 100kHz, 1 = 400kHz */
 #define CN42_B2_I2C_BAUDRATE 0
+/** TIMER BUFFER SIZE */
+#define TIMER_BUFFER_SIZE (64)
 
 // ****************************************************************************
 // ENUMARATIONS

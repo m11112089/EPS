@@ -42,6 +42,12 @@ configData_t bmuConfig = {CONFIG_DATA_PCKT_LEN,
                           DEFAULT_CRTC_MODE_VOLT_THRESHOLD_LSB,
                          };
 
+// for the use of delay actions
+callbackfunction_t action_command[TIMER_BUFFER_SIZE];
+uint8_t free_action_command_index = 0;
+
+
+
 // ****************************************************************************
 // See sendTelecmd.h for details of how to use this function.
 // ****************************************************************************
@@ -127,22 +133,71 @@ uint8_t restoreConfigCmd
 // ****************************************************************************
 // See sendTelecmd.h for details of how to use this function.
 // ****************************************************************************
-uint8_t setHeaterCmd
-(
-    void
-)
+uint8_t setHeaterCmd(void)
 {
-    // Exe
-    // TBD
+
+    uint8_t heater_ch= packetBuffer.data[1];
+    uint8_t heater_state = packetBuffer.data[2];
+    uint8_t heater_delay = packetBuffer.data[3];
+
+    // Start action
+    if (heater_delay == 0) {
+        set_battery_heater(heater_ch, heater_state);
+    } else {
+        // Find non-occupied action_command
+        while (action_command[free_action_command_index].occupied == 1) {
+            free_action_command_index++;
+            if (free_action_command_index >= TIMER_BUFFER_SIZE) {
+                free_action_command_index -= TIMER_BUFFER_SIZE;
+            }
+        }
+
+        // Define callback function handler
+        action_command[free_action_command_index].pfunc = set_battery_heater;
+        action_command[free_action_command_index].channel = heater_ch;
+        action_command[free_action_command_index].action = heater_state;
+        action_command[free_action_command_index].occupied = 1;
+
+        // Create timer handler
+        TimerHandle_t xTimer = xTimerCreate("OneShotTimer",                                      // name
+                                            pdMS_TO_TICKS(1000*heater_delay),                      // delay time
+                                            pdFALSE,                                             // one shot
+                                            (void *) &(action_command[free_action_command_index]), // feed the input struct
+                                            timerCallback);                                      // callback function
+
+        // Move to the next free index
+        free_action_command_index++;
+        if (free_action_command_index >= TIMER_BUFFER_SIZE) {
+            free_action_command_index -= TIMER_BUFFER_SIZE;
+        }
+
+        // Run action
+        if (xTimer != NULL) xTimerStart(xTimer, 0);
+    }
 
     // Print (for debug purposes)
-    //printk("Set Heater Cmd\n");
+    #if (DISPLAY_DEBUG_INFO == 1)
+        printk("Set Heater Cmd.\n");
+    #endif
 
     // Validation
     // TBD
 
     return 0;
 }
+
+void timerCallback(TimerHandle_t xTimer) {
+    // Get parameter
+    callbackfunction_t *command = (callbackfunction_t *)pvTimerGetTimerID(xTimer);
+    // Do action
+    if (command->pfunc != NULL) {
+        command->pfunc(command->channel, command->action);
+    }
+    // Release the resource
+    command->occupied = 0;
+}
+
+
 
 // ****************************************************************************
 // See sendTelecmd.h for details of how to use this function.

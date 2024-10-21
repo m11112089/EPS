@@ -57,8 +57,29 @@ uint8_t enableBatHeater
 uint8_t heaterController
 (
     uint8_t batPack,
-    uint8_t* batTemp1[2],
-    uint8_t* batTemp2[2]
+    uint8_t batTemp1[2],
+    uint8_t batTemp2[2]
 );
 
+//*****************************************************************************
+// Set Battery Heater
+// @brief Set the battery heater 
+//*****************************************************************************
+uint8_t set_battery_heater
+(
+    uint8_t heater_ch, 
+    uint8_t heater_state
+);
+
+
+
 #endif /* LISCOAPI_BATHEATER_H_ */
+
+
+// ****************************************************************************
+// 
+// @brief  Heater pack status
+// @param heaterPackStatus .:. To know each heater is ON or OFF
+// ****************************************************************************
+ extern uint8_t heaterPackStatus[3];
+
