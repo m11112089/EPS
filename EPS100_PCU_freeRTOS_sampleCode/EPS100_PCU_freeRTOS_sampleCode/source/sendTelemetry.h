@@ -15,6 +15,8 @@
 #include <taskCheck.h>
 //#include <powerSourceControl.h>
 #include <pcuDefaultConfig.h>
+#include "FreeRTOS.h"
+#include "timers.h"
 
 //*****************************************************************************
 // DEFINITIONS
@@ -75,6 +77,17 @@ typedef struct
 
     uint8_t checksum;
 } configData_t;
+
+typedef struct CALLBACKFUNCTION_T
+{
+    int (*pfunc)(uint8_t, uint8_t);
+    uint8_t channel;
+    uint8_t action;
+    uint8_t occupied;
+} callbackfunction_t;
+
+void timerCallback(TimerHandle_t xTimer);
+
 
 // ****************************************************************************
 // (CODE 0xA1) RST_CMD

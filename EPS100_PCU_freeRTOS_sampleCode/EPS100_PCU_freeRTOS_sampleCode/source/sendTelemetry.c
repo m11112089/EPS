@@ -22,6 +22,10 @@ configData_t pcuConfig = {0x00,
                           DEFAULT_PWR_SRC_CONFIG,
                           DEFAULT_CHARGING_CONFIG};
 
+// for the use of delay actions
+callbackfunction_t action_command[TIMER_BUFFER_SIZE];
+uint8_t free_action_command_index = 0;
+
 // ****************************************************************************
 // See sendTelemetry.h for details of how to use this function.
 // ****************************************************************************
@@ -75,61 +79,82 @@ uint8_t restoreConfig
 // ****************************************************************************
 typedef enum {
     SPX_CHANNEL = 0x00,
-    SPY_CHANNEL = 0x20,
-    SPZ_CHANNEL = 0x40,
+    SPY_CHANNEL = 0x40,
+    SPZ_CHANNEL = 0x80,
 } sp_channel_t;
 
 typedef enum {
-    SP_SWITCH_ON = 0x00,
-    SP_SWITCH_OFF = 0x01,
+    SP_SWITCH_ON = 0x80,
+    SP_SWITCH_OFF = 0x00,
 } sp_switch_t;
 
-uint8_t setInputChannel
-(
-    void
-)
+uint8_t setInputChannel(void)
 {
-    // Allocate the received data
-
-    // Exe cmd
-    uint8_t target_in_switch;
-    if ( (packetBuffer.data[2] & (1 << 7)) == 0x00 )
-    {
-        target_in_switch = SP_SWITCH_OFF;
-        //printk("switch OFF\n");
-    } else if ( (packetBuffer.data[2] & (1 << 7)) == 0x01 ) {
-        target_in_switch = SP_SWITCH_ON;
-        //printk("switch ON\n");
-    } else {
-        //printk("byte error\n");
-    }
-
-    switch( (packetBuffer.data[1] & (1 << 7)) && (packetBuffer.data[1] & (1 << 6)) )
-    {
+    // Set switch channel
+    solarInputChannel_t channel;
+    switch(packetBuffer.data[1]) {
         case SPX_CHANNEL:
-            if (target_in_switch == SP_SWITCH_OFF) {
-                powerInputSwitch(INPUT_X_AXIS, DISABLE_INPUT);
-            } else if (target_in_switch == SP_SWITCH_ON) {
-                powerInputSwitch(INPUT_X_AXIS, ENABLE_INPUT);
-            }
+            channel = INPUT_X_AXIS;
             break;
         case SPY_CHANNEL:
-            if (target_in_switch == SP_SWITCH_OFF) {
-                powerInputSwitch(INPUT_Y_AXIS, DISABLE_INPUT);
-            } else if (target_in_switch == SP_SWITCH_ON) {
-                powerInputSwitch(INPUT_Y_AXIS, ENABLE_INPUT);
-            }
+            channel = INPUT_Y_AXIS;
             break;
         case SPZ_CHANNEL:
-            if (target_in_switch == SP_SWITCH_OFF) {
-                powerInputSwitch(INPUT_Z_AXIS, DISABLE_INPUT);
-            } else if (target_in_switch == SP_SWITCH_ON) {
-                powerInputSwitch(INPUT_Z_AXIS, ENABLE_INPUT);
-            }
+            channel = INPUT_Z_AXIS;
             break;
         default:
             break;
     }
+
+    // Set switch status
+    inputEnable_t target_in_switch;
+    switch (packetBuffer.data[2]) {
+    case SP_SWITCH_OFF:
+        target_in_switch = DISABLE_INPUT;
+        break;
+    case SP_SWITCH_ON:
+        target_in_switch = ENABLE_INPUT;
+        break;
+    default:
+        break;
+    }
+
+    // Do operation
+    uint8_t delay_time = packetBuffer.data[3];
+    if (delay_time == 0) { // no time delay
+        powerInputSwitch(channel, target_in_switch);
+    } else {
+        // Find non-occupied action_command
+        while (action_command[free_action_command_index].occupied == 1) {
+            free_action_command_index++;
+            if (free_action_command_index >= TIMER_BUFFER_SIZE) {
+                free_action_command_index -= TIMER_BUFFER_SIZE;
+            }
+        }
+
+        // Define callback function handler
+        action_command[free_action_command_index].pfunc = powerInputSwitch;
+        action_command[free_action_command_index].channel = channel;
+        action_command[free_action_command_index].action = target_in_switch;
+        action_command[free_action_command_index].occupied = 1;
+
+        // Create timer handler
+        TimerHandle_t xTimer = xTimerCreate("OneShotTimer",                                      // name
+                                            pdMS_TO_TICKS(1000*delay_time),                      // delay time
+                                            pdFALSE,                                             // one shot
+                                            (void *) &(action_command[free_action_command_index]), // feed the input struct
+                                            timerCallback);                                      // callback function
+
+        // Move to the next free index
+        free_action_command_index++;
+        if (free_action_command_index >= TIMER_BUFFER_SIZE) {
+            free_action_command_index -= TIMER_BUFFER_SIZE;
+        }
+
+        // Run action
+        if (xTimer != NULL) xTimerStart(xTimer, 0);
+    }
+
 
     // EN/DIS Solar Panel X+/X-
     /*if ( (packetBuffer.data[1] & (1 << 0)) == 0x01 ) {
@@ -144,6 +169,17 @@ uint8_t setInputChannel
     //printk("Set IN Channel\n");
 
     return 0;
+}
+
+void timerCallback(TimerHandle_t xTimer) {
+    // Get parameter
+    callbackfunction_t *command = (callbackfunction_t *)pvTimerGetTimerID(xTimer);
+    // Do action
+    if (command->pfunc != NULL) {
+        command->pfunc(command->channel, command->action);
+    }
+    // Release the resource
+    command->occupied = 0;
 }
 
 // ****************************************************************************

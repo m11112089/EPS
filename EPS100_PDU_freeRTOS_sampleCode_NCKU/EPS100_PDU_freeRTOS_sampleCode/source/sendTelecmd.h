@@ -136,10 +136,7 @@ typedef struct
     uint8_t checksum;
 } setInputCmd_t;
 
-void setInputCmd
-(
-    void
-);
+void setInputCmd(const uint8_t *buffer_value);
 
 // ****************************************************************************
 // (CODE 0xC4) Set all output channels

@@ -1,4 +1,4 @@
-/*
+ /*
  * sysSetup.c
  *
  *  Created on: Oct 17, 2023
@@ -24,10 +24,11 @@ void sysSetup( void )
     //  # Set unused pins #  //
     setUnusedPins();
 
-    //  # Enable MPPT channels #  //
-    mpptEnable(MPPT_X_AXIS, ENABLE_MPPT);
-    mpptEnable(MPPT_Y_AXIS, ENABLE_MPPT);
-    mpptEnable(MPPT_Z_AXIS, ENABLE_MPPT);
+    //  # Enable MPPT channels # //
+    /** The function is no longer used. The corresponding circuit is removed. */
+    // mpptEnable(MPPT_X_AXIS, ENABLE_MPPT);
+    // mpptEnable(MPPT_Y_AXIS, ENABLE_MPPT);
+    // mpptEnable(MPPT_Z_AXIS, ENABLE_MPPT);
 
     //  # Enable input channels #  //
     powerInputSwitch(INPUT_X_AXIS, ENABLE_INPUT);

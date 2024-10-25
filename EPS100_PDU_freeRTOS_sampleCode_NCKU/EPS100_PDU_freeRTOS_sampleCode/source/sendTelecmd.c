@@ -176,18 +176,18 @@ void setHeaterCmd(const uint8_t *buffer_value)
     // TBD
 }
 
-void setInputCmd(void)
+void setInputCmd(const uint8_t *buffer_value)
 {
     // Prepare packet
     setInputCmd_t setInputPckt;
-    setInputPckt.pcktLen = SET_HEATER_PCKT_LEN;
-    setInputPckt.cmdCode = SET_BAT_HEATER;
-    setInputPckt.targetInput = packetBuffer.data[1];
-    setInputPckt.inputState = packetBuffer.data[2];
-    setInputPckt.inputDelay = packetBuffer.data[3];
-    setInputPckt.checksum = packetBuffer.checksum;
+    setInputPckt.pcktLen = SET_INPUT_PCKT_LEN;
+    setInputPckt.cmdCode = SET_IN_CHANNEL;
+    setInputPckt.targetInput = buffer_value[0];
+    setInputPckt.inputState = buffer_value[1];
+    setInputPckt.inputDelay = buffer_value[2];
+    setInputPckt.checksum = 0x00;
 
-    // Send cmd to PCU board (via CN41)
+    // Send cmd to PCU board (via CN41, checksum is calculated in the function)
     sendData(CN41_A2_uart, (uint8_t*)&setInputPckt, sizeof(setInputCmd_t));
 
     // Exe

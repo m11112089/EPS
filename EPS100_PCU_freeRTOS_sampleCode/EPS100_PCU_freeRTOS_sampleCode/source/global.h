@@ -35,6 +35,8 @@
 #define CONSOLE_PORT (CN19_A1_uart)
 /** Define the Depth of buffer size */
 #define MAX_BUFFER_SIZE (128)
+/** TIMER BUFFER SIZE */
+#define TIMER_BUFFER_SIZE (64)
 
 /**
  * ************************************************************************

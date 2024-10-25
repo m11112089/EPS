@@ -62,7 +62,7 @@ bool exeCmd(uint8_t opCode) {
             result = SUCCESSFUL;
             break;
         case SET_IN_CHANNEL:  // OpCode = 0xC3  //
-            setInputCmd();
+            //setInputCmd();
             result = SUCCESSFUL;
             break;
         case SET_ALL_OUT_CHANNELS:  // OpCode = 0xC4  //

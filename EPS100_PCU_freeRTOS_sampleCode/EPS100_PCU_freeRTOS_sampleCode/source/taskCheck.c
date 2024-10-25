@@ -117,7 +117,7 @@ void cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t byte)
             if (byte == 0x00) {
                 break;
             }
-            if (byte >= 0x04) {
+            if (byte >= 0x10) {
                 break;
             }
             //printk("len\n");
