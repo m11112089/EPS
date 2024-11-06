@@ -16,6 +16,7 @@
 #include <msp430_i2c.h>
 #include <sendTelecmd.h>
 #include <errorDetectionCheck.h>
+#include "source/taskSoh.h"
 
 // ****************************************************************************
 // Package Byte Control

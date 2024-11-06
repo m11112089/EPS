@@ -37,6 +37,10 @@
 #include "source/global.h"
 #include "source/sysSetup.h"
 #include "source/taskCheck.h"
+#include "source/taskSoh.h"
+
+// xTaskSohNotify is defined in taskSoh.c
+extern TaskHandle_t xTaskSohNotify;
 
 
 // List of Variables
@@ -162,6 +166,14 @@ int main(void){
                 tskIDLE_PRIORITY+1,
                 NULL);
 
+    // Create the task to do SOH routine
+    xTaskCreate(taskSoh,
+                "taskSoh",
+                100,
+                0,
+                tskIDLE_PRIORITY+2,
+                &xTaskSohNotify);
+
 
     // Start the FreeRTOS scheduler
     vTaskStartScheduler();
@@ -172,7 +184,7 @@ int main(void){
 
 
 // Timer0_B0 interrupt service routine
-uint16_t timerCounter = 0;
+// uint16_t timerCounter = 0;
 
 /**
  * ************************************************************************ 
@@ -181,6 +193,8 @@ uint16_t timerCounter = 0;
  *  Timer0_B0 and assumes integration with FreeRTOS for task management.
  * 
  * @author bensh
+ * @deprecated This ISR is deprecated and replaced by Timer1_A0_ISR() in 
+ *  taskSoh.c.
  * 
  * ************************************************************************
  *
@@ -190,36 +204,51 @@ uint16_t timerCounter = 0;
  * 
  * @note TBC.
  * 
- * @todo check the features of Timer0_B0 and the correctness of the ISR.
  * 
  * ************************************************************************
  */
-#if defined(__TI_COMPILER_VERSION__) || defined(__IAR_SYSTEMS_ICC__)
-#pragma vector = TIMER0_B0_VECTOR
-__interrupt void Timer0_B0_ISR (void)
-#elif defined(__GNUC__)
-void __attribute__ ((interrupt(TIMER0_B0_VECTOR))) Timer0_B0_ISR (void)
-#else
-#error Compiler not supported!
-#endif
-{
-    // Add Offset to TBCCR0
-    TB0CCR0 += 65535;
-    if (timerCounter == 125) {
-        timerCounter = 0;
-        enableBatteryCharging(CHARGER_3, ENABLE_CHARGE);
-        //  # JEITA algorithm reduces the charging current during cold and hot temp #  //
-        setNTCControl0Param(JEITA_VOVP_UNCHANGED,
-                            JEITA_IOCP_UNCHANGED,
-                            JEITA_IOCP_UNCHANGED);
-        //  # Cool Temp is set to 10C and Warm Temp is set to 40C #  //
-        setNTCControl1Param(TEMP_COOL_THRESHOLD_10C,
-                            TEMP_WARM_THRESHOLD_55C,
-                            TEMP_HOT_THRESHOLD_65C,
-                            TEMP_COLD_THRESHOLD_MINUS_10C,
-                            IGNORE_TEMP);
-    } else {
-        timerCounter++;
-    }
-}
+// static int iiii = 0;
+// #if defined(__TI_COMPILER_VERSION__) || defined(__IAR_SYSTEMS_ICC__)
+// #pragma vector = TIMER0_B0_VECTOR
+// __interrupt void Timer0_B0_ISR (void)
+// #elif defined(__GNUC__)
+// void __attribute__ ((interrupt(TIMER0_B0_VECTOR))) Timer0_B0_ISR (void)
+// #else
+// #error Compiler not supported!
+// #endif
+// {
+//    // Add Offset to TBCCR0
+// //    TB0CCR0 += 65535;
+//    printk("kick_B0...\n");
+
+//    switch(iiii){
+//    case 0:
+//        iiii++;
+//        enableBatHeater(PACK_3, TURN_ON_HEATER);
+//        printk("on\n");
+//        break;
+//    case 1:
+//        iiii--;
+//        enableBatHeater(PACK_3, TURN_OFF_HEATER);
+//        printk("off\n");
+//        break;
+//    }
+
+//    if (timerCounter == 125) {
+//        timerCounter = 0;
+//        enableBatteryCharging(CHARGER_3, ENABLE_CHARGE);
+//        //  # JEITA algorithm reduces the charging current during cold and hot temp #  //
+//        setNTCControl0Param(JEITA_VOVP_UNCHANGED,
+//                            JEITA_IOCP_UNCHANGED,
+//                            JEITA_IOCP_UNCHANGED);
+//        //  # Cool Temp is set to 10C and Warm Temp is set to 40C #  //
+//        setNTCControl1Param(TEMP_COOL_THRESHOLD_10C,
+//                            TEMP_WARM_THRESHOLD_55C,
+//                            TEMP_HOT_THRESHOLD_65C,
+//                            TEMP_COLD_THRESHOLD_MINUS_10C,
+//                            IGNORE_TEMP);
+//    } else {
+//        timerCounter++;
+//    }
+// }
 

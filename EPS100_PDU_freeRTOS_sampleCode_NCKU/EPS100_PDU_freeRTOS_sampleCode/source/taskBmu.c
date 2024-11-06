@@ -18,7 +18,7 @@
 // List of Includes
 #include "source/taskBmu.h"
 #include "source/taskCheck.h"
-//#include "liscoDriver/msp430_uart.h"
+#include "liscoDriver/msp430_uart.h"
 
 // List of Variables
 // #pragma PERSISTENT( bmuByte )
@@ -26,6 +26,7 @@ uint8_t bmuByte = 0;
 
 
 extern uint8_t RX_DMA_Buffer[BMU_ANAL_HK_BUFFER_SIZE];
+extern uint8_t RX_DMA_Buffer1[BMU_SOH_STATUS_BUFFER_SIZE];
 
 //#pragma PERSISTENT( bmuUartByteCtrl )
 //byteControl_t bmuUartByteCtrl = LENGTH_BYTE;
@@ -245,8 +246,16 @@ __attribute__((interrupt(DMA_VECTOR)))
 void DMA_ISR(void) {
     switch (__even_in_range(DMAIV, DMAIV_DMA2IFG)) {
         case DMAIV_DMA0IFG:  // DMA completed
+            // Close DMA0
+            stop_DMA(DMA0);
+
+            // Start DMA1
+            start_DMA(DMA1);
+
             // Deal with the data
-            printk("interrupt DMA0 triggered\n");
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("interrupt DMA0 triggered\n");
+            #endif
 
             // Tmp
             // Fill the data
@@ -326,6 +335,23 @@ void DMA_ISR(void) {
             // init_DMA();
             // Start DMA if re-initialization is uncomment
             // start_DMA();
+            break;
+        case DMAIV_DMA1IFG:
+            // Print debug info
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("interrupt DMA1 triggered\n");
+            #endif
+
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("\n");
+                int dummy = 0;
+                char hex[5];
+                for (dummy = 0; dummy < 8; dummy++) {
+                    uint8_to_hex_string(RX_DMA_Buffer1[dummy],hex); printk(hex); printk(" ");
+                }
+                printk("\n");
+            #endif
+
             break;
         default: break;
     }

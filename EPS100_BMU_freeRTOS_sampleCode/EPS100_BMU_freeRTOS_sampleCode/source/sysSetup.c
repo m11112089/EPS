@@ -26,7 +26,11 @@ void sysSetup(void) {
     WDTCTL = WDTPW | WDTHOLD;
 
     // Clock Initialization :: SMCLK = 16MHz
+    init_aclk_40k();
     initClockTo16MHz();
+
+    // Initialize timer for SOH task (trigger rate about 1 Hz, ACLK)
+    init_timer(TA1);
 
     // Unlock the PMM module 5 to config the I/O
     PM5CTL0 &= ~LOCKLPM5;

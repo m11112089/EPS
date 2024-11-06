@@ -72,6 +72,9 @@ epsVersion_t epsVersion = {EPS_VERSION_PCKT_LEN,
 #pragma PERSISTENT( enSwitch )
 uint8_t enSwitch[2] = {0x00};
 
+// Temporary variable for SOH interval
+extern uint8_t soh_interval;
+
 // for the use of delay actions
 callbackfunction_t action_command[TIMER_BUFFER_SIZE];
 uint8_t free_action_command_index = 0;
@@ -435,21 +438,21 @@ void timerCallback(TimerHandle_t xTimer) {
     command->occupied = 0;
 }
 
-void setSohPeriod(void)
+void setSohPeriod(const uint8_t *buffer_value)
 {
     // Prepare packet
     setSohTimer_t setSohTimerPckt;
     setSohTimerPckt.pcktLen = SET_SOH_TIMER_LEN;
     setSohTimerPckt.cmdCode = SET_SOH_PERIOD;
-    setSohTimerPckt.sohPeriod = packetBuffer.data[1];
-    setSohTimerPckt.checksum = packetBuffer.checksum;
+    setSohTimerPckt.sohPeriod = buffer_value[0];
+    setSohTimerPckt.checksum = 0x00;
 
     // Send cmd to PCU board (via CN41) and to BMU board (via CN58)
     sendData(CN41_A2_uart, (uint8_t*)&setSohTimerPckt, sizeof(setSohTimer_t));
     sendData(CN58_A1_uart, (uint8_t*)&setSohTimerPckt, sizeof(setSohTimer_t));
 
     // Configure timer for SOH
-    // TBD
+    soh_interval = buffer_value[0];
 
     // Prepare and send packet
     //printk("Set SOH Period\n");

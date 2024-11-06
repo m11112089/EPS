@@ -21,6 +21,7 @@
 
 // List of Includes
 #include "liscoDriver/msp430_clock.h"
+#include "liscoDriver/msp430_timer.h"
 #include "liscoDriver/msp430_uart.h"
 #include "liscoDriver/msp430_i2c.h"
 #include "source/batCharger.h"

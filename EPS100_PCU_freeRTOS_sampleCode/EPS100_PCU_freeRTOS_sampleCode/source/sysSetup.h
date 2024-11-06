@@ -11,12 +11,13 @@
 // ****************************************************************************
 // List of Includes
 // ****************************************************************************
-#include <global.h>
-#include <msp430_uart.h>
-#include <powerSourceControl.h>
-#include <adc.h>
-#include <msp430_clock.h>
-#include <msp430_i2c.h>
+#include "liscoDriver/msp430_clock.h"
+#include "liscoDriver/msp430_timer.h"
+#include "liscoDriver/msp430_uart.h"
+#include "liscoDriver/msp430_i2c.h"
+#include "source/powerSourceControl.h"
+#include "source/global.h"
+#include "source/adc.h"
 
 // ****************************************************************************
 // @brief Perform all the required initialization steps.

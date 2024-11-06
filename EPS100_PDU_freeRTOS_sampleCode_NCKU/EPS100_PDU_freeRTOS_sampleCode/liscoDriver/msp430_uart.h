@@ -24,6 +24,24 @@
 
 #define BMU_ANAL_HK_BUFFER_SIZE 65
 extern uint8_t RX_DMA_BUFFER[BMU_ANAL_HK_BUFFER_SIZE];
+#define BMU_SOH_STATUS_BUFFER_SIZE 8
+//extern uint8_t RX_DMA_BUFFER1[BMU_ANAL_HK_BUFFER_SIZE];
+
+
+/**
+ * ************************************************************************
+ * @brief Enumerate the DMA channels
+ * @details 
+ * @author Wayne Lee
+ * @date 2024-10-29
+ * 
+ * ************************************************************************
+ */
+typedef enum DMA_T {
+    DMA0,
+    DMA1,
+} dma_t;
+
 
 /**
  * ************************************************************************
@@ -215,10 +233,66 @@ uint8_t uartReceiveData(
 );
 
 
-void init_DMA(void);
+/**
+ * ************************************************************************
+ * @brief Initialize the selected DMA channel
+ * @details 
+ * @author Wayne Lee
+ * @date 2024-10-29
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] dma_channel : type of DMA channel
+ * 
+ * ************************************************************************
+ */
+void init_DMA(dma_t dma_channel);
 
-void start_DMA(void);
 
+/**
+ * ************************************************************************
+ * @brief Start the selected DMA channel
+ * @details 
+ * @author Wayne Lee
+ * @date 2024-10-29
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] dma_channel : type of DMA channel
+ * 
+ * ************************************************************************
+ */
+void start_DMA(dma_t dma_channel);
+
+/**
+ * ************************************************************************
+ * @brief Stop the selected DMA channel
+ * @details 
+ * @author Wayne Lee
+ * @date 2024-10-29
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] dma_channel : type of DMA channel
+ * 
+ * ************************************************************************
+ */
+void stop_DMA(dma_t dma_channel);
+
+
+/**
+ * ************************************************************************
+ * @brief Set the transfer size of the DMA0 channel
+ * @details 
+ * @author Wayne Lee
+ * @date 2024-10-29
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] size : number of transfered data (uint8_t)
+ * 
+ * ************************************************************************
+ */
 void set_DMA_transfer_size(uint16_t size);
 
 #endif

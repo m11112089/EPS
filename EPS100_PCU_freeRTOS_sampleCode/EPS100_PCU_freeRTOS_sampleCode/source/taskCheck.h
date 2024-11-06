@@ -18,6 +18,7 @@
 #include <msp430_i2c.h>
 #include <sysSetup.h>
 #include <sendTelemetry.h>
+#include "source/taskSoh.h"
 
 // ****************************************************************************
 // ENUMERATIONS

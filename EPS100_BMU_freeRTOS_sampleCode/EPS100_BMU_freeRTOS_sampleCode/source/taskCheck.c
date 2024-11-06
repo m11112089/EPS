@@ -106,6 +106,11 @@ uint8_t exeCmd(uint8_t opCode) {
             #endif
             getConfigData();
             break;
+        case 0xF0:
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("SOH packet 0xF0 received.\n");
+            #endif
+            soh_response_bmu();
         default:
             break;
     }

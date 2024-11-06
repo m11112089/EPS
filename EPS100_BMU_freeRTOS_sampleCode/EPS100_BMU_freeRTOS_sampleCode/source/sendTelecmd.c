@@ -19,6 +19,9 @@ analogHkData_t analogHkDataPckt = {0x00};
 #pragma PERSISTENT( digitalHkDataPckt )
 digitalHkData_t digitalHkDataPckt = {0x00};
 
+// Temporary variable for SOH interval
+extern uint8_t soh_interval;
+
 #pragma PERSISTENT( bmuConfig )
 configData_t bmuConfig = {CONFIG_DATA_PCKT_LEN,
                           GET_EPS_CONFIG,
@@ -202,16 +205,9 @@ void timerCallback(TimerHandle_t xTimer) {
 // ****************************************************************************
 // See sendTelecmd.h for details of how to use this function.
 // ****************************************************************************
-uint8_t setSohPeriod
-(
-    void
-)
+uint8_t setSohPeriod(void)
 {
-    // Configure timer for SOH
-    // TBD
-
-    // Print
-    //printk("Set SOH Period\n");
+    soh_interval = packetBuffer.data[1];
 
     return 0;
 }

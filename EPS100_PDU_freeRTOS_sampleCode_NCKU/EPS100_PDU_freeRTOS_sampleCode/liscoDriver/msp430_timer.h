@@ -56,11 +56,11 @@ typedef enum MSP430_TIMERS {
  * 
  * @return none
  * 
- * @todo Only TB0 is implemented. Implement the rest of the timers
+ * @todo Only TA1 and TB0 are implemented. Implement the rest of the timers.
  * 
  * ************************************************************************
  */
-void enableTimer(msp430_timer_list timer);
+void enable_timer(msp430_timer_list timer);
 
 
 /**
@@ -75,10 +75,10 @@ void enableTimer(msp430_timer_list timer);
  * 
  * @return none
  * 
- * @todo Only TB0 is implemented. Implement the rest of the timers
+ * @todo Only TA1 and TB0 are implemented. Implement the rest of the timers.
  * 
  * ************************************************************************
  */
-void timerInit(msp430_timer_list timer);
+void init_timer(msp430_timer_list timer);
 
 #endif 

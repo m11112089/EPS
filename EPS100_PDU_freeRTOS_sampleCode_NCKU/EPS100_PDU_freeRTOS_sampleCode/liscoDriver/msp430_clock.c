@@ -18,6 +18,30 @@
 #include "msp430_clock.h"
 #include "source/global.h"
 
+void init_aclk_40k(void)
+{
+    // unlock CS registers
+    CSCTL0_H = CSKEY_H;          
+
+    // // set ACLK = LFXT; select LFXT as ACLK source
+    // CSCTL4 &= ~LFXTOFF;             // enable LFXT
+    // CSCTL4 &= ~LFXTBYPASS;          // enable LFXT bypass mode
+
+    // // wait until LFXT stabilizes
+    // do {
+    //     CSCTL5 &= ~LFXTOFFG;        // clear LFXT fault flag
+    //     SFRIFG1 &= ~OFIFG;          // clear oscillator fault flag
+    // } while (SFRIFG1 & OFIFG);      // wait until LFXT fault flag is cleared
+
+    // // set ACLK = LFXT
+    // CSCTL2 |= SELA__LFXTCLK;
+
+    // set ACLK = VLOCLK
+    CSCTL2 |= SELA__VLOCLK;  // very low power clock
+
+    // lock CS registers
+    CSCTL0_H = 0;                   
+}
 
 void initClockTo16MHz(void)
 {

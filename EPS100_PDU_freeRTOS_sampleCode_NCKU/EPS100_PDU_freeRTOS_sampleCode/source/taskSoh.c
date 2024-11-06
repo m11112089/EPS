@@ -2,11 +2,11 @@
  * ************************************************************************
  * 
  * @file taskSoh.c
- * @brief This file contains the implementataion of the FreeRTOS task to 
- * schedule the State of Health (SOH) routine.
- * @details For the use of functions, please see taskSoh.h.
+ * @brief This file implements a FreeRTOS task to handle the State of Health 
+ *  (SOH) routine.
+ * @details 
  * @author Wayne Lee
- * @date 2024-08-15
+ * @date 2024-10-24
  * @version 0.1
  * 
  * ************************************************************************
@@ -15,78 +15,81 @@
  * ************************************************************************
  */
 
-// List of includes
+
+// Define the includes
 #include "source/taskSoh.h"
 
-// timerCounter = 125 for 0.5s
-// timerCounter = 250 for 1s
-// timerCounter = 1000 for 4s
-// timerCounter = 2500 for 10s
-uint16_t timerCounter = 0;
+// SOH status packet
+#pragma PERSISTENT( soh_status )
+soh_status_t soh_status = {
+    .packet_length = 0x06,
+    .op_code = 0xF0,
+    .op_mode = 0x80,
+    .solar_panel = 0x00,
+    .charging = 0x00,
+    .power_source = 0x00,
+    .rsvd_1 = 0x00,
+    .checksum = 0x00
+};
 
-QueueHandle_t sohQueue;
-uint8_t sohByte;
 
-#define sohPeriodInSec   3
-#define sohTimerCounter  250*sohPeriodInSec
+// Define the task handle
+TaskHandle_t xTaskSohNotify = NULL;
+
+// Temporary variable to store the SOH interval
+#pragma PERSISTENT( soh_interval )
+uint8_t soh_interval = 5;
 
 
+// Task to handle the SOH routine
 void taskSoh(void *pvParameters)
 {
-    timerCounter = 0;
-    sohQueue = xQueueCreate(1, sizeof(uint8_t));
-    configASSERT(sohQueue != NULL);
+    // Enable the timer
+    enable_timer(TA1);
 
-    while(1)
-    {
-        if(xQueueReceive( sohQueue, &sohByte, ( TickType_t ) portMAX_DELAY ) == pdTRUE) {
-            if ( xSohSem != NULL) {
-                if ( xSemaphoreTake( xSohSem, ( TickType_t )100 == pdTRUE)) {
-                    //EUSCI_A_UART_transmitData(EUSCI_A3_BASE, 0xFF);
-                    getAllAdcData();
-                    xSemaphoreGive( xSohSem);
-                }
-            }
-            //getAdcData();
-        } else {
-            vTaskDelay(100);
+    // Counter for the timer ISR notification
+    uint8_t count_notification = 0;
+
+    while (1){
+        // Wait for the notification from the timer ISR (about 1 Hz)
+        count_notification += ulTaskNotifyTake(pdFALSE, portMAX_DELAY);
+
+        // Check if the notification count is equal to the time interval
+        if (count_notification >= soh_interval) {
+            // Clear the counter
+            count_notification = 0;
+
+            // Testing block
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Background: SOH routine...\n");
+            #endif
+
+            // Do the SOH routine here
+            // Temporary for testing
+            sendData(CN41_A2_uart, (uint8_t *)&soh_status, sizeof(soh_status_t));
+            sendData(CN58_A1_uart, (uint8_t *)&soh_status, sizeof(soh_status_t));
         }
     }
 
-    vTaskDelete(0);
-}
-
-uint8_t sohTimerInit(void) {
-    timerInit(TB0);
-    enableTimer(TB0);
-    //TB0CCTL0 = CCIE;                        // TBCCR0 interrupt enabled
-    //TB0CCR0 = 65535;
-    //TB0CTL = TBSSEL__SMCLK | MC__CONTINOUS; // SMCLK, continuous mode
-    return 0;
+    vTaskDelete(NULL);
 }
 
 
-// TIMER B0 Interrupt
+// Define the hardware timer ISR
 #if defined(__TI_COMPILER_VERSION__) || defined(__IAR_SYSTEMS_ICC__)
-#pragma vector = TIMER0_B0_VECTOR
-__interrupt void Timer0_B0_ISR (void)
+#pragma vector = TIMER1_A0_VECTOR
+__interrupt
 #elif defined(__GNUC__)
-void __attribute__ ((interrupt(TIMER0_B0_VECTOR))) Timer0_B0_ISR (void)
+__attribute__ ((interrupt(TIMER1_A0_VECTOR)))
 #else
 #error Compiler not supported!
 #endif
-{
+void Timer1_A0_ISR (void) {
     BaseType_t xHigherPriorityTaskWoken = pdFALSE;
-    if (timerCounter == sohTimerCounter) {
-        uint8_t sohByte = 0xE0;
-        xQueueSendFromISR( sohQueue, &sohByte, &xHigherPriorityTaskWoken );
-        timerCounter = 0;
-    } else {
-        timerCounter++;
-    }
-    TB0CCR0 += 65535;                       // Add Offset to TBCCR0
-    portYIELD_FROM_ISR( xHigherPriorityTaskWoken );
+
+    // Notify the SOH task
+    vTaskNotifyGiveFromISR(xTaskSohNotify, &xHigherPriorityTaskWoken);
+
+    // If the task is woken, yield to the higher priority task
+    portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
 }
-
-
-

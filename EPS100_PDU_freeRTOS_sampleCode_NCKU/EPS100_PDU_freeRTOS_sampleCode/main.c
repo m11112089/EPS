@@ -20,6 +20,9 @@
 #include <taskSoh.h>
 #include <taskParse.h>
 
+// xTaskSohNotify is defined in taskSoh.c
+extern TaskHandle_t xTaskSohNotify;
+
 // ****************************************************************************
 // List of Variables
 // ****************************************************************************
@@ -64,14 +67,28 @@ int main( void )
     //  # Configure the hardware #  //
     sysSetup();
 
+    //  # Print welcome message #  //
+    printk(liscotech);
 
-    //  # Get all adc measurements #  //
-    xTaskCreate(taskInit,
-                "taskInit",
-                50,
+    //  # Cross-Task communications variables #  //
+    xSohSem = xSemaphoreCreateBinary();
+    xSemaphoreGive(xSohSem);
+
+    //  # Create Tasks #  //
+    xTaskCreate(taskParse,
+                "taskParse",
+                2*configMINIMAL_STACK_SIZE,
                 0,
-                tskIDLE_PRIORITY,
+                tskIDLE_PRIORITY+3,
                 NULL);
+
+    //  # Create Tasks #  //
+    xTaskCreate(taskSoh,
+                "taskSoh",
+                2*configMINIMAL_STACK_SIZE,
+                0,
+                tskIDLE_PRIORITY+3,
+                &xTaskSohNotify);
 
     //  # Start Scheduler #  //
     vTaskStartScheduler();
@@ -85,39 +102,39 @@ int main( void )
 // @param none
 // @return none
 // ****************************************************************************
-void taskInit(void *param)
-{
-    //  # Print welcome message #  //
-    printk(liscotech);
+// void taskInit(void *param)
+// {
+//     //  # Print welcome message #  //
+//     printk(liscotech);
 
-    //  # Cross-Task communications variables #  //
-    xSohSem = xSemaphoreCreateBinary();
-    xSemaphoreGive(xSohSem);
+//     //  # Cross-Task communications variables #  //
+//     xSohSem = xSemaphoreCreateBinary();
+//     xSemaphoreGive(xSohSem);
 
-    //  # Create Tasks #  //
-    /*xTaskCreate(taskCmdCheck,
-                "taskCheck",
-                configMINIMAL_STACK_SIZE,
-                0,
-                tskIDLE_PRIORITY+3,
-                NULL);*/
+//     //  # Create Tasks #  //
+//     /*xTaskCreate(taskCmdCheck,
+//                 "taskCheck",
+//                 configMINIMAL_STACK_SIZE,
+//                 0,
+//                 tskIDLE_PRIORITY+3,
+//                 NULL);*/
 
-    //  # Create Tasks #  //
-    xTaskCreate(taskSoh,
-                "taskSoh",
-                configMINIMAL_STACK_SIZE,
-                0,
-                tskIDLE_PRIORITY+3,
-                NULL);
+//     //  # Create Tasks #  //
+//     xTaskCreate(taskSoh,
+//                 "taskSoh",
+//                 configMINIMAL_STACK_SIZE,
+//                 0,
+//                 tskIDLE_PRIORITY+3,
+//                 NULL);
 
-    //  # Create Tasks #  //
-    xTaskCreate(taskParse,
-                "taskParse",
-                2*configMINIMAL_STACK_SIZE,
-                0,
-                tskIDLE_PRIORITY+3,
-                NULL);
+//     //  # Create Tasks #  //
+//     xTaskCreate(taskParse,
+//                 "taskParse",
+//                 2*configMINIMAL_STACK_SIZE,
+//                 0,
+//                 tskIDLE_PRIORITY+3,
+//                 NULL);
 
-    //  # Delete itself #  //
-    vTaskDelete(0);
-}
+//     //  # Delete itself #  //
+//     vTaskDelete(0);
+// }

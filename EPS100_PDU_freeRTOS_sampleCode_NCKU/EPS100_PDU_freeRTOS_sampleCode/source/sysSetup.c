@@ -27,10 +27,14 @@ void sysSetup( void )
     WDTCTL = WDTPW | WDTHOLD;
 
     //  # Clock Initialization :: SMCLK = 16MHz #  //
+    init_aclk_40k();                                        // Initialize Auxiliary Clock
     initClockTo16MHz();                                    // Initialize MPS430 Clock
 
     //  # Set unused pins #  //
     setUnusedPins();
+
+    // Initialize timer for SOH task (trigger rate about 1 Hz, ACLK)
+    init_timer(TA1);
 
     //  # Enable all Always-On power outputs #  //
     enableAlwaysonOutput(CN39_3V3, SWITCH_ON);
@@ -100,10 +104,11 @@ void sysSetup( void )
              ONE_STOP_BIT);  // To BMU
 
     // Initialize DMA for UART RX from BMU
-    init_DMA();
+    init_DMA(DMA0);
+    init_DMA(DMA1);
 
     // Start the DMA routine
-    start_DMA();
+    start_DMA(DMA1);
 
     uartInit(CN41_A2_uart,
              BAUDRATE_9600,
@@ -125,7 +130,7 @@ void sysSetup( void )
     adc128Init(adc128_1);
     adc128Init(adc128_2);
 
-    sohTimerInit();
+
     // Disable USCI_A2 interrupt
 //    UCA2IE &= ~UCRXIE;
     UCA1IE &= ~UCRXIE;

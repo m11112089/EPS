@@ -19,7 +19,11 @@ void sysSetup( void )
     WDTCTL = WDTPW | WDTHOLD;
 
     //  # Clock Initialization :: SMCLK = 16MHz #  //
+    init_aclk_40k();
     initClockTo16MHz(); // Initialize MPS430 Clock
+
+    // Initialize timer for SOH task (trigger rate about 1 Hz, ACLK)
+    init_timer(TA1);
 
     //  # Set unused pins #  //
     setUnusedPins();

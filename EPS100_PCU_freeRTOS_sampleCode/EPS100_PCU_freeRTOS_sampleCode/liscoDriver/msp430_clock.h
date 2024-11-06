@@ -11,17 +11,45 @@
 //*****************************************************************************
 // List of Includes
 //*****************************************************************************
-#include <global.h>
+#include "source/global.h"
 
-//*****************************************************************************
-// msp430 clock initialization
-// @brief initializes msp430 clock. Set clock frequency to 16MHz
-// @param none
-// @return none
-//*****************************************************************************
-void initClockTo16MHz
-(
-    void
-);
+/**
+ * ************************************************************************
+ * @brief Initialize the auxiliary clock frequency to 40 kHz
+ * @details Initialize the auxiliary clock of MSP430FR5994 to 40k MHz.
+ *  For more information, please check the MSP430FR5994 datasheet and it 
+ *  sample codes.
+ * @author Wayne Lee
+ * @date 2024-10-25
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] none
+ * 
+ * @return none
+ * 
+ * ************************************************************************
+ */
+void init_aclk_40k(void);
 
-#endif /* CLOCK_H_ */
+/**
+ * ************************************************************************
+ * @brief Initialize the clock frequency to 16 MHz
+ * @details Initialize the clock of MSP430FR5994 to 16 MHz.
+ *  For more information, please check the MSP430FR5994 datasheet and it 
+ *  sample codes.
+ * @author bensh
+ * @date 2023-07-23
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] none
+ * 
+ * @return none
+ * 
+ * ************************************************************************
+ */
+void initClockTo16MHz(void);
+
+
+#endif

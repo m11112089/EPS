@@ -18,6 +18,24 @@
 // List of Includes
 #include "source/global.h"
 
+/**
+ * ************************************************************************
+ * @brief Initialize the auxiliary clock frequency to 40 kHz
+ * @details Initialize the auxiliary clock of MSP430FR5994 to 40k MHz.
+ *  For more information, please check the MSP430FR5994 datasheet and it 
+ *  sample codes.
+ * @author Wayne Lee
+ * @date 2024-10-25
+ * 
+ * ************************************************************************
+ * 
+ * @param[in] none
+ * 
+ * @return none
+ * 
+ * ************************************************************************
+ */
+void init_aclk_40k(void);
 
 /**
  * ************************************************************************

@@ -58,6 +58,7 @@ __persistent keyword to be used.  See http://www.freertos.org/a00111.html#heap_4
 #define configUSE_ALTERNATIVE_API				0
 #define configNUM_THREAD_LOCAL_STORAGE_POINTERS	0
 #define configENABLE_BACKWARD_COMPATIBILITY		0
+#define configTASK_NOTIFICATION_ARRAY_ENTRIES   2
 
 /* Hook function related definitions. */
 #define configUSE_TICK_HOOK				1

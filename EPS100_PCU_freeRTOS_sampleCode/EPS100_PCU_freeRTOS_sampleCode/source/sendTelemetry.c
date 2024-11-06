@@ -10,6 +10,10 @@
 //*****************************************************************************
 #include <sendTelemetry.h>
 
+
+// Temporary variable for SOH interval
+extern uint8_t soh_interval;
+
 #pragma PERSISTENT( analogHkDataPckt )
 analogHkData_t analogHkDataPckt = {0x00};
 //#pragma PERSISTENT( digitalHkDataPckt )
@@ -185,19 +189,9 @@ void timerCallback(TimerHandle_t xTimer) {
 // ****************************************************************************
 // See sendTelemetry.h for details of how to use this function.
 // ****************************************************************************
-uint8_t setSohPeriod
-(
-    void
-)
+uint8_t setSohPeriod(void)
 {
-    // Allocate the received data
-
-    // Exe cmd
-    // TBD
-
-    // Prepare and send packet
-    //printk("Set SOH Period\n");
-
+    soh_interval = packetBuffer.data[1];
     return 0;
 }
 

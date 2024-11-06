@@ -223,6 +223,22 @@ void pcuUartProcessingTask(void *pvParameters) {
                                     printk("\n");
                                 #endif
                                 break;
+                            case 0xF0:
+                                // Temporary for testing
+                                #if DISPLAY_DEBUG_INFO == 1
+                                    printk("received from pcu.\n");
+                                    printk("\n");
+                                    uint8_to_hex_string(pcuPacketBuffer.packetLen, hex);printk(hex);printk(" ");
+                                    uint8_to_hex_string(pcuPacketBuffer.data[0], hex);printk(hex);printk(" ");
+                                    uint8_to_hex_string(pcuPacketBuffer.data[1], hex);printk(hex);printk(" ");
+                                    uint8_to_hex_string(pcuPacketBuffer.data[2], hex);printk(hex);printk(" ");
+                                    uint8_to_hex_string(pcuPacketBuffer.data[3], hex);printk(hex);printk(" ");
+                                    uint8_to_hex_string(pcuPacketBuffer.data[4], hex);printk(hex);printk(" ");
+                                    uint8_to_hex_string(pcuPacketBuffer.data[5], hex);printk(hex);printk(" ");
+                                    uint8_to_hex_string(pcuPacketBuffer.checksum, hex);printk(hex);printk(" ");
+                                    printk("\n");
+                                #endif
+                                break;
                             default:
                                 break;
                         }

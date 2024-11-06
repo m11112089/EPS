@@ -32,10 +32,14 @@ functionality in an interrupt. */
 #include "driverlib.h"
 
 /* Lisco includes. */
-#include <sysSetup.h>
+#include "source/sysSetup.h"
 #include <freeRtosFunctions.h>
-#include <msp430_uart.h>
-#include <taskCheck.h>
+#include "liscoDriver/msp430_uart.h"
+#include "source/taskCheck.h"
+#include "source/taskSoh.h"
+
+// xTaskSohNotify is defined in taskSoh.c
+extern TaskHandle_t xTaskSohNotify;
 
 // ****************************************************************************
 // List of Variables
@@ -82,12 +86,25 @@ int main( void )
 
     //  # Get all adc measurements #  //
 
-    xTaskCreate(taskInit,
-                "taskInit",
-                50,
+    //  # Print welcome message #  //
+    printk(liscotech);
+
+    //  # Create Tasks #  //
+    xTaskCreate(taskCmdCheck,
+                "taskCheck",
+                configMINIMAL_STACK_SIZE,
                 0,
-                tskIDLE_PRIORITY,
+                tskIDLE_PRIORITY+1,
                 NULL);
+
+    // Create the task to do SOH routine
+    xTaskCreate(taskSoh,
+                "taskSoh",
+                100,
+                0,
+                tskIDLE_PRIORITY+2,
+                &xTaskSohNotify);
+
 
     //  # Start Scheduler #  //
     vTaskStartScheduler();
@@ -101,19 +118,19 @@ int main( void )
 // @param none
 // @return none
 // ****************************************************************************
-void taskInit(void *param)
-{
-    //  # Print welcome message #  //
-    printk(liscotech);
+// void taskInit(void *param)
+// {
+//     //  # Print welcome message #  //
+//     printk(liscotech);
 
-    //  # Create Tasks #  //
-    xTaskCreate(taskCmdCheck,
-                "taskCheck",
-                configMINIMAL_STACK_SIZE,
-                0,
-                tskIDLE_PRIORITY+1,
-                NULL);
+//     //  # Create Tasks #  //
+//     xTaskCreate(taskCmdCheck,
+//                 "taskCheck",
+//                 configMINIMAL_STACK_SIZE,
+//                 0,
+//                 tskIDLE_PRIORITY+1,
+//                 NULL);
 
-    //  # Delete itself #  //
-    vTaskDelete(0);
-}
+//     //  # Delete itself #  //
+//     vTaskDelete(0);
+// }

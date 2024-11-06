@@ -171,10 +171,7 @@ typedef struct
     uint8_t checksum;
 } setSohTimer_t;
 
-void setSohPeriod
-(
-    void
-);
+void setSohPeriod(const uint8_t *buffer_value);
 
 // ****************************************************************************
 // (CODE 0xD1), SET HEATER CONFIG

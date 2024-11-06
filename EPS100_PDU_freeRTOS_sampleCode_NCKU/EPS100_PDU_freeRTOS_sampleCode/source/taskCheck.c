@@ -74,7 +74,7 @@ bool exeCmd(uint8_t opCode) {
             result = SUCCESSFUL;
             break;
         case SET_SOH_PERIOD:  // OpCode = 0xD0  //
-            setSohPeriod();
+            //setSohPeriod();
             result = SUCCESSFUL;
             break;
         case SET_BAT_HEATER_CONFIG:           // To PDU itself

@@ -112,6 +112,7 @@ void taskParse(void *pvParameters)
                         case(SET_IN_CHANNEL): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(SET_ALL_OUT_CHANNELS): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(SET_OUT_CHANNEL): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
+                        case(SET_SOH_PERIOD): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(GET_ANALOG_ADC): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(GET_DIGITAL_HK): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
                         case(GET_EPS_CONFIG): I2C_Slave_ProcessCMD(ReceiveRegAddr_B1); break;
@@ -264,6 +265,7 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
                 printk("Command 0xE0 received.\n");
             #endif
             set_DMA_transfer_size(BMU_ANAL_HK_BUFFER_SIZE);
+            stop_DMA(DMA1);
             SlaveMode_B1 = TX_DATA_MODE;
             TXByteCtr_B1 = ANALOG_HK_PCKT_LEN + 2;
             //Fill out the TransmitBuffer
@@ -286,6 +288,7 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
                 printk("Command 0xE1 received.\n");
             #endif
             set_DMA_transfer_size(BMU_DIGI_HK_BUFFER_SIZE);
+            stop_DMA(DMA1);
             SlaveMode_B1 = TX_DATA_MODE;
             TXByteCtr_B1 = DIGITAL_HK_PCKT_LEN + 2;
             //Fill out the TransmitBuffer
@@ -308,6 +311,7 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
                 printk("Command 0xE2 received.\n");
             #endif
             set_DMA_transfer_size(BMU_EPS_CONFIG_SIZE);
+            stop_DMA(DMA1);
             SlaveMode_B1 = TX_DATA_MODE;
             TXByteCtr_B1 = CONFIG_DATA_PCKT_LEN + 2;
             //Fill out the TransmitBuffer
@@ -394,7 +398,7 @@ void I2C_Slave_TransactionDone(uint8_t cmd)
             setOutputCmd(ReceiveBuffer1);
             break;
         case (SET_SOH_PERIOD):
-            setSohPeriod();
+            setSohPeriod(ReceiveBuffer1);
             break;
         case (SET_BAT_HEATER_CONFIG):
             setHeaterConfig();
