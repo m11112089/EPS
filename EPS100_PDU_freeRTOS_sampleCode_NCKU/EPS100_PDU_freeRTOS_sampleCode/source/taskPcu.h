@@ -23,7 +23,6 @@
 #include "liscoDriver/msp430_uart.h"
 #include "source/global.h"
 #include "source/sendTelecmd.h"
-#include "source/taskCheck.h"
 
 
 /**

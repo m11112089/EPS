@@ -82,10 +82,6 @@ void sysSetup( void )
     pduConfig.fullModeOutputConfig_Lsb = 0xFF;
     pduConfig.nrmlModeOutputConfig_Msb = 0xFF;
     pduConfig.nrmlModeOutputConfig_Lsb = 0xFF;
-    pduConfig.safeModeOutputConfig_Msb = 0xFF;
-    pduConfig.safeModeOutputConfig_Lsb = 0xFF;
-    pduConfig.ctrcModeOutputConfig_Msb = 0xFF;
-    pduConfig.ctrcModeOutputConfig_Lsb = 0xFF;
 
     digitalHkDataPckt.epsMode = FULL_MODE;
 

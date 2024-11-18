@@ -140,7 +140,7 @@ void i2cInit(
                     UCB1I2COA0 = SLAVE_ADDR | UCOAEN;
                     // clear reset register        
                     UCB1CTLW0 &= ~UCSWRST;                    
-                    UCB1IE |= UCRXIE + UCSTPIE; // + UCCLTOIE;
+                    UCB1IE |= UCRXIE; //+ UCSTPIE + UCCLTOIE; (!! Do not enable UCSTPIE in RX mode !!)
                     //__enable_interrupt();
                     break;
                 default:

@@ -10,6 +10,9 @@
 //*****************************************************************************
 #include <powerSourceControl.h>
 
+extern configData_t pcuConfig;
+
+
 //*****************************************************************************
 // See powerSourceControl.h for details of how to use this function.
 //*****************************************************************************
@@ -67,19 +70,25 @@ int powerInputSwitch
     uint8_t gpio_port;
     uint8_t gpio_pin;
 
+    // bit offset
+    uint8_t shift = 0;
+
     switch(inputChannel)
     {
     case INPUT_X_AXIS:
         gpio_port = GPIO_PORT_P3;
         gpio_pin = GPIO_PIN5;
+        shift = 6;
         break;
     case INPUT_Y_AXIS:
         gpio_port = GPIO_PORT_P3;
         gpio_pin = GPIO_PIN7;
+        shift = 4;
         break;
     case INPUT_Z_AXIS:
         gpio_port = GPIO_PORT_P4;
         gpio_pin = GPIO_PIN5;
+        shift = 2;
     default:
         break;
     }
@@ -90,9 +99,13 @@ int powerInputSwitch
     {
         case ENABLE_INPUT:
             GPIO_setOutputLowOnPin(gpio_port, gpio_pin);
+            pcuConfig.input_Channels_Msb &=~(0b11 << shift);
+            pcuConfig.input_Channels_Msb |= (0b10 << shift);
             break;
         case DISABLE_INPUT:
             GPIO_setOutputHighOnPin(gpio_port, gpio_pin);
+            pcuConfig.input_Channels_Msb &=~(0b11 << shift);
+            pcuConfig.input_Channels_Msb |= (0b01 << shift);
             break;
         default:
             break;

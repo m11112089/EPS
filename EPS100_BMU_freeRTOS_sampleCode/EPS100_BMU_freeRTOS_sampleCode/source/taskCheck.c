@@ -122,7 +122,7 @@ uint8_t exeCmd(uint8_t opCode) {
 // ****************************************************************************
 // See taskCheck.h for details of how to use this function.
 // ****************************************************************************
-bool cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t byte)
+bool cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t received_byte)
 {
     if ((obcUartByteCtrl == 0) || (obcUartByteCtrl >= 0x04)) {
         obcUartByteCtrl = LENGTH_BYTE;
@@ -130,29 +130,29 @@ bool cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t byte)
     switch(obcUartByteCtrl)
     {
         case LENGTH_BYTE:
-            if (byte == 0x00) {
+            if (received_byte == 0x00) {
                 break;
             } /*
-            if (byte >= 0x3F) {
+            if (received_byte >= 0x3F) {
                 break;
             }*/
-            cmdPacket->packetLen = byte;
-            obcUartLenCtrl = byte;
+            cmdPacket->packetLen = received_byte;
+            obcUartLenCtrl = received_byte;
             obcUartByteCtrl = DATA_BYTE;
-            obcUartPcktChecksum = checksumOperation(obcUartPcktChecksum, byte, XOR_MODE);
-            byte = 0x00;
+            obcUartPcktChecksum = checksumOperation(obcUartPcktChecksum, received_byte, XOR_MODE);
+            received_byte = 0x00;
             break;
         case DATA_BYTE:
-            cmdPacket->data[obcUartDataIndex++] = byte;
-            obcUartPcktChecksum = checksumOperation(obcUartPcktChecksum, byte, XOR_MODE);
+            cmdPacket->data[obcUartDataIndex++] = received_byte;
+            obcUartPcktChecksum = checksumOperation(obcUartPcktChecksum, received_byte, XOR_MODE);
             obcUartLenCtrl--;
             if (obcUartLenCtrl == 0) {
                 obcUartByteCtrl = CHECKSUM_BYTE;
             }
-            byte = 0x00;
+            received_byte = 0x00;
             break;
         case CHECKSUM_BYTE:
-            cmdPacket->checksum = byte;
+            cmdPacket->checksum = received_byte;
             if (obcUartPcktChecksum == cmdPacket->checksum) {
                 exeCmd(cmdPacket->data[0]);
             }
@@ -161,7 +161,7 @@ bool cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t byte)
             obcUartLenCtrl = 0;
             cmdPacket->checksum = 0x00;
             obcUartPcktChecksum = 0x00;
-            byte = 0x00;
+            received_byte = 0x00;
             break;
         default:
             obcUartByteCtrl = LENGTH_BYTE;
@@ -169,7 +169,7 @@ bool cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t byte)
             obcUartLenCtrl = 0;
             cmdPacket->checksum = 0x00;
             obcUartPcktChecksum = 0x00;
-            byte = 0x00;
+            received_byte = 0x00;
             break;
     }
     return SUCCESSFUL;
@@ -190,7 +190,6 @@ void taskCmdCheck(void *pvParameters)
     //initPacketBuffer(&packetBuffer);
     memset(&packetBuffer, 0x00, sizeof(cmdPacket_t));
 
-    byte = 0;
     obcUartByteCtrl = LENGTH_BYTE;
     obcUartLenCtrl = 0;
     obcUartPcktChecksum = 0x00;

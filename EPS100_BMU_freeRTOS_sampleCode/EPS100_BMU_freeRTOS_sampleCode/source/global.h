@@ -34,7 +34,7 @@
 
 // List of defines
 /** On / Off debugging information */
-#define DISPLAY_DEBUG_INFO (1)
+#define DISPLAY_DEBUG_INFO (0)
 /** Define the UART port for debugging information */
 #define CONSOLE_PORT (CN46_A1_UART) 
 /** Define the Depth of buffer size */
@@ -198,6 +198,7 @@ extern uint8_t ReceiveBuf[MAX_BUFFER_SIZE];
 extern uint8_t TransmitBuf[MAX_BUFFER_SIZE];
 extern uint8_t ReceiveBuffer[MAX_BUFFER_SIZE];
 extern uint8_t TransmitBuffer[MAX_BUFFER_SIZE];
+
 
 // Protection of BMU settings
 #if CN28_B0_I2C_MASTER_MODE == 0

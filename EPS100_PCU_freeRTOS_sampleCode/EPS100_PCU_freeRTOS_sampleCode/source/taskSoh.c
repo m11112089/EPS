@@ -54,7 +54,7 @@ void taskSoh(void *pvParameters)
     uint8_t count_notification = 0;
 
     // For testing purpose only
-    int iiii = 0;
+    // int iiii = 0;
 
     while (1){
         // Wait for the notification from the timer ISR (about 1 Hz)
@@ -66,7 +66,7 @@ void taskSoh(void *pvParameters)
             count_notification = 0;
 
             // Testing block (on/off the pack 3 battery heater)
-            switch(iiii){
+            /* switch(iiii){
             case 0:
                 iiii++;
                 #if DISPLAY_DEBUG_INFO == 1
@@ -79,7 +79,7 @@ void taskSoh(void *pvParameters)
                     printk("off\n");
                 #endif
                 break;
-            }
+            } */
 
             // Do the SOH routine here
 

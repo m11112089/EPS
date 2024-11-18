@@ -73,15 +73,20 @@ uint8_t set_battery_heater(uint8_t heater_ch, uint8_t heater_state)
 {
     // Get heater channel
     pack_list_t channel;
+    // bit offset
+    uint8_t shift = 0;
     switch(heater_ch){
         case(0x00):
             channel = PACK_1;
+            shift = 6;
             break;
         case(0x40):
             channel = PACK_2;
+            shift = 4;
             break;
         case(0x80):
             channel = PACK_3;
+            shift = 2;
             break;
     }
 
@@ -90,9 +95,15 @@ uint8_t set_battery_heater(uint8_t heater_ch, uint8_t heater_state)
     switch (heater_state){
         case 0x80:
             state = TURN_ON_HEATER;
+            // Update the BMU Configuration
+            bmuConfig.heaterConfig &=~(0b11 << shift);
+            bmuConfig.heaterConfig |= (0b10 << shift);
             break;
         case 0x00:
             state = TURN_OFF_HEATER;
+            // Update the BMU Configuration
+            bmuConfig.heaterConfig &=~(0b11 << shift);
+            bmuConfig.heaterConfig |= (0b01 << shift);
             break;
     }
 

@@ -10,6 +10,8 @@
 // ****************************************************************************
 #include <sysSetup.h>
 
+extern configData_t pcuConfig;
+
 // ****************************************************************************
 // See sysSetup.h for details of how to use this function.
 // ****************************************************************************
@@ -35,9 +37,44 @@ void sysSetup( void )
     // mpptEnable(MPPT_Z_AXIS, ENABLE_MPPT);
 
     //  # Enable input channels #  //
-    powerInputSwitch(INPUT_X_AXIS, ENABLE_INPUT);
-    powerInputSwitch(INPUT_Y_AXIS, ENABLE_INPUT);
-    powerInputSwitch(INPUT_Z_AXIS, ENABLE_INPUT);
+    uint8_t last_setting_input_channel = pcuConfig.input_Channels_Msb;
+
+    switch ( (last_setting_input_channel >> 6) & 0b11 ) {
+        case (0b10):
+            powerInputSwitch(INPUT_X_AXIS, ENABLE_INPUT);
+            break;
+        case (0b01):
+            powerInputSwitch(INPUT_X_AXIS, DISABLE_INPUT);
+            break;
+        default:
+            powerInputSwitch(INPUT_X_AXIS, ENABLE_INPUT);
+            break;
+    }
+
+    switch ( (last_setting_input_channel >> 4) & 0b11 ) {
+        case (0b10):
+            powerInputSwitch(INPUT_Y_AXIS, ENABLE_INPUT);
+            break;
+        case (0b01):
+            powerInputSwitch(INPUT_Y_AXIS, DISABLE_INPUT);
+            break;
+        default:
+            powerInputSwitch(INPUT_Y_AXIS, ENABLE_INPUT);
+            break;
+    }
+
+    switch ( (last_setting_input_channel >> 2) & 0b11 ) {
+        case (0b10):
+            powerInputSwitch(INPUT_Z_AXIS, ENABLE_INPUT);
+            break;
+        case (0b01):
+            powerInputSwitch(INPUT_Z_AXIS, DISABLE_INPUT);
+            break;
+        default:
+            powerInputSwitch(INPUT_Z_AXIS, ENABLE_INPUT);
+            break;
+    }
+
 
     //  # Enable output channels #  //
     powerOutputSwitch(CN4_TO_PDU, ENABLE_OUTPUT);

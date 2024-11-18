@@ -334,17 +334,19 @@ void uartTransmitData(
         switch(baseAddress)
         {
         case A0_uart:
+            // Function defined in manufacterer's library
             EUSCI_A_UART_transmitData(EUSCI_A0_BASE, buf[i]);
             break;
         case A1_uart:
+            // Function defined in manufacterer's library
             EUSCI_A_UART_transmitData(EUSCI_A1_BASE, buf[i]);
-            vTaskDelay(50);  // for BMU
             break;
         case A2_uart:
+            // Function defined in manufacterer's library
             EUSCI_A_UART_transmitData(EUSCI_A2_BASE, buf[i]);
-            vTaskDelay(50);
             break;
         case A3_uart:
+            // Function defined in manufacterer's library
             EUSCI_A_UART_transmitData(EUSCI_A3_BASE, buf[i]);
             break;
         default:

@@ -106,6 +106,9 @@ void resetCmd(void)
     // Record the last boot reason
     digitalHkDataPckt.lastBootReason = 0b11000000; // software reset command code (1100_0000)
 
+    // Wait for the command to be sent to complete
+    wait_ms(10);
+
     // Software reboot
     // PMM = Power Management Module
     // PMM Password | PMM Software Power-On Reset

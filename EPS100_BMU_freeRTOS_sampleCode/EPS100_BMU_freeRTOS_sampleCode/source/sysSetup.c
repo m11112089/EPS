@@ -20,6 +20,7 @@
 #include "source/sysSetup.h"
 #include "source/adc.h"
 
+extern configData_t bmuConfig;
 
 void sysSetup(void) {
     // Stop Watchdog Timer
@@ -76,14 +77,45 @@ void sysSetup(void) {
         printk("success.\n");
     #endif
 
-    // Set the battery heater to off
-    enableBatHeater(PACK_1, TURN_OFF_HEATER);
-    enableBatHeater(PACK_2, TURN_OFF_HEATER);
-    enableBatHeater(PACK_3, TURN_OFF_HEATER);
+    // Set the battery heater to on/off
+    // Get previous setting
+    uint8_t last_setting_heater = bmuConfig.heaterConfig;
 
-    // enableBatHeater(PACK_1, TURN_ON_HEATER);
-    // enableBatHeater(PACK_2, TURN_ON_HEATER);
-    // enableBatHeater(PACK_3, TURN_ON_HEATER);
+    switch ( (last_setting_heater >> 6) & 0b11 ) {
+        case (0b10):
+            enableBatHeater(PACK_1, TURN_ON_HEATER);
+            break;
+        case (0b01):
+            enableBatHeater(PACK_1, TURN_OFF_HEATER);
+            break;
+        default:
+            enableBatHeater(PACK_1, TURN_OFF_HEATER);
+            break;
+    }
+
+    switch ( (last_setting_heater >> 4) & 0b11 ) {
+        case (0b10):
+            enableBatHeater(PACK_2, TURN_ON_HEATER);
+            break;
+        case (0b01):
+            enableBatHeater(PACK_2, TURN_OFF_HEATER);
+            break;
+        default:
+            enableBatHeater(PACK_2, TURN_OFF_HEATER);
+            break;
+    }
+
+    switch ( (last_setting_heater >> 2) & 0b11 ) {
+        case (0b10):
+            enableBatHeater(PACK_3, TURN_ON_HEATER);
+            break;
+        case (0b01):
+            enableBatHeater(PACK_3, TURN_OFF_HEATER);
+            break;
+        default:
+            enableBatHeater(PACK_3, TURN_OFF_HEATER);
+            break;
+    }
 
     //  # Self-Healter Check #
     //TBD

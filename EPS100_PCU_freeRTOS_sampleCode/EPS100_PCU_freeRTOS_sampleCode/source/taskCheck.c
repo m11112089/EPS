@@ -114,27 +114,27 @@ uint8_t checksumOperation(uint8_t checksumData, uint8_t byte, uint8_t checksumMo
 // ****************************************************************************
 // See taskCheck.h for details of how to use this function.
 // ****************************************************************************
-void cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t byte)
+void cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t received_byte)
 {
     switch(obcUartByteCtrl)
     {
         case LENGTH_BYTE:
-            if (byte == 0x00) {
+            if (received_byte == 0x00) {
                 break;
             }
-            if (byte >= 0x10) {
+            if (received_byte >= 0x10) {
                 break;
             }
             //printk("len\n");
-            cmdPacket->packetLen = byte;
-            obcUartLenCtrl = byte;
+            cmdPacket->packetLen = received_byte;
+            obcUartLenCtrl = received_byte;
             obcUartByteCtrl = DATA_BYTE;
-            obcUartPcktChecksum = checksumOperation(obcUartPcktChecksum, byte, XOR_MODE);
+            obcUartPcktChecksum = checksumOperation(obcUartPcktChecksum, received_byte, XOR_MODE);
             break;
         case DATA_BYTE:
             //printk("data\n");
-            cmdPacket->data[obcUartDataIndex++] = byte;
-            obcUartPcktChecksum = checksumOperation(obcUartPcktChecksum, byte, XOR_MODE);
+            cmdPacket->data[obcUartDataIndex++] = received_byte;
+            obcUartPcktChecksum = checksumOperation(obcUartPcktChecksum, received_byte, XOR_MODE);
             obcUartLenCtrl--;
             if (obcUartLenCtrl == 0) {
                 obcUartByteCtrl = CHECKSUM_BYTE;
@@ -142,7 +142,7 @@ void cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t byte)
             break;
         case CHECKSUM_BYTE:
             //printk("check\n");
-            cmdPacket->checksum = byte;
+            cmdPacket->checksum = received_byte;
             if (obcUartPcktChecksum == cmdPacket->checksum) {
                 //uartTransmitData(CN48_A3_uart, (uint8_t*)cmdPacket, sizeof(cmdPacket_t));
                 exeCmd(cmdPacket->data[0]);
