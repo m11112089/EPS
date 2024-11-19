@@ -461,17 +461,17 @@ void setSohPeriod(const uint8_t *buffer_value)
     //printk("Set SOH Period\n");
 }
 
-void setHeaterConfig(void)
+void setHeaterConfig(const uint8_t *buffer_value)
 {
     // Prepare packet
     heaterConfig_t heaterConfigPckt;
     heaterConfigPckt.pcktLen = HEATER_CONFIG_PCKT_LEN;
     heaterConfigPckt.cmdCode = SET_BAT_HEATER_CONFIG;
-    heaterConfigPckt.heaterConfig = packetBuffer.data[1];
-    heaterConfigPckt.minTempHeaterActivation_Msb = packetBuffer.data[2];
-    heaterConfigPckt.minTempHeaterActivation_Lsb = packetBuffer.data[3];
-    heaterConfigPckt.maxTempHeaterDeactivation_Msb = packetBuffer.data[4];
-    heaterConfigPckt.maxTempHeaterDeactivation_Lsb = packetBuffer.data[5];
+    heaterConfigPckt.heaterConfig = buffer_value[0];
+    heaterConfigPckt.minTempHeaterActivation_Msb = buffer_value[1];
+    heaterConfigPckt.minTempHeaterActivation_Lsb = buffer_value[2];
+    heaterConfigPckt.maxTempHeaterDeactivation_Msb = buffer_value[3];
+    heaterConfigPckt.maxTempHeaterDeactivation_Lsb = buffer_value[4];
     heaterConfigPckt.checksum = packetBuffer.checksum;
 
     // Send cmd to BMU board (via CN58)

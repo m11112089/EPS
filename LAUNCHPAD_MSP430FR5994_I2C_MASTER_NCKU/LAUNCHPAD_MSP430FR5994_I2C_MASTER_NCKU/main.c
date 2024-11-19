@@ -46,8 +46,12 @@
 
 uint8_t byte;
 uint8_t index;
-uint8_t MasterType0[2] = {0x00, 0x00};
-uint8_t MasterType1[3] = {0x02, 0x80, 0x03};
+uint8_t MasterType0[2] = {0xFF, 0xFF};
+uint8_t MasterType1[3] = {0x00, 0x00, 0x05};//0xC1
+uint8_t MasterType2[1] = {0x05};
+uint8_t MasterType3[5] = {0x00, 0xFF, 0xFF, 0xFF, 0xFF}; //0xD1
+
+uint8_t MasterType4[16] = {0x05, 0x03, 0x03, 0x01, 0x01, 0x00, 0x00 , 0x00, 0xFF, 0xFF, 0x0F, 0x0F, 0x08 , 0x08, 0x01, 0x00}; //0xD2
 uint8_t SlaveTypeE0 [0x9D] = {0x00};
 uint8_t SlaveTypeE1 [0x4C] = {0x00};
 uint8_t SlaveTypeE2 [0x24] = {0x00};
@@ -55,6 +59,15 @@ uint8_t SlaveTypeE3 [0x05] = {0x00};
 
 #define SLAVE_ADDR  0x48
 //#define CMD_E0
+
+#ifdef CMD_C4
+#define TYPE_0_LENGTH   0x02 //1
+#define CMD_TYPE_0_MASTER      0xC4 //0
+uint8_t MasterType0 [TYPE_0_LENGTH] = {0xFF, 0xFF};
+#endif
+
+
+
 #ifdef CMD_A1
 #define TYPE_0_LENGTH   0x00 //1
 #define CMD_TYPE_0_MASTER      0xA1 //0
@@ -72,22 +85,61 @@ uint8_t MasterType0 [TYPE_0_LENGTH] = {0x00};
 #ifdef CMD_B1
 #define TYPE_0_LENGTH   0x00 //1
 #define CMD_TYPE_0_MASTER      0xB1 //0
-uint8_t MasterType0 [TYPE_0_LENGTH] = {0x00};
+uint8_t MasterType1 [TYPE_0_LENGTH] = {0x00};
 #endif
+
 
 #ifdef CMD_C1
 #define TYPE_0_LENGTH   0x03 //1
 #define CMD_TYPE_0_MASTER      0xC1 //0
-uint8_t MasterType1 [TYPE_0_LENGTH] = {0x00 0x80 0x05};
+uint8_t MasterType1 [TYPE_0_LENGTH] = {0x00 0x80 0x00};
+#endif
+
+#ifdef CMD_C3
+#define TYPE_0_LENGTH   0x03 //1
+#define CMD_TYPE_0_MASTER      0xC3 //0
+uint8_t MasterType1 [TYPE_0_LENGTH] = {0x00 0x80 0x00};
+#endif
+
+#ifdef CMD_C5
+#define TYPE_0_LENGTH   0x03 //1
+#define CMD_TYPE_0_MASTER      0xC5 //0
+uint8_t MasterType1 [TYPE_0_LENGTH] = {0x00 0x80 0x00};
+#endif
+
+#ifdef CMD_D0
+#define TYPE_0_LENGTH   0x01 //1
+#define CMD_TYPE_0_MASTER      0xD0 //0
+uint8_t MasterType2 [TYPE_0_LENGTH] = {0x10};
+#endif
+
+    
+#ifdef CMD_D1
+#define TYPE_0_LENGTH   0x05 //1
+#define CMD_TYPE_0_MASTER      0xD1 //0
+uint8_t MasterType3 [TYPE_0_LENGTH] = {0x00, 0xFF, 0xFF, 0xFF, 0xFF};
+#endif
+
+
+#ifdef CMD_D2
+#define TYPE_0_LENGTH   0x10 //1
+#define CMD_TYPE_0_MASTER      0xD2 //0
+uint8_t MasterType4 [TYPE_0_LENGTH] = {0x05, 0x03, 0x03, 0x01, 0x01, 0x00, 0x00 , 0x00, 0xFF, 0xFF, 0x0F, 0x0F, 0x08 , 0x08, 0x01, 0x00};
+#endif
+
+
+#ifdef CMD_D3
+#define TYPE_0_LENGTH   0x03 //1
+#define CMD_TYPE_0_MASTER      0xD3 //0
+uint8_t MasterType1 [TYPE_0_LENGTH] = {0x00 0x80 0x00};
 #endif
 
 
 
-#ifdef CMD_C4
-#define TYPE_0_LENGTH   0x02 //1
-#define CMD_TYPE_0_MASTER      0xC4 //0
-uint8_t MasterType0 [TYPE_0_LENGTH] = {0xFF, 0xFF};
-#endif
+
+
+
+
 
 #ifdef CMD_E0
 #define TYPE_0_LENGTH   0x9D //1
@@ -337,13 +389,36 @@ int main(void) {
         #endif
 
         #ifdef CMD_C1
-            I2C_Master_WriteReg(SLAVE_ADDR, CMD_TYPE_0_MASTER, MasterType1, TYPE_0_LENGTH);
+            I2C_Master_WriteReg(SLAVE_ADDR, CMD_TYPE_0_MASTER, MasterType1, TYPE_0_LENGTH );
         #endif
     
 
         #ifdef CMD_C4
             I2C_Master_WriteReg(SLAVE_ADDR, CMD_TYPE_0_MASTER, MasterType0, TYPE_0_LENGTH);
         #endif
+
+        #ifdef CMD_C5
+            I2C_Master_WriteReg(SLAVE_ADDR, CMD_TYPE_0_MASTER, MasterType0, TYPE_0_LENGTH);
+        #endif
+        #ifdef CMD_D0
+            I2C_Master_WriteReg(SLAVE_ADDR, CMD_TYPE_0_MASTER, MasterType2, TYPE_0_LENGTH);
+        #endif
+        #ifdef CMD_D1
+            I2C_Master_WriteReg(SLAVE_ADDR, CMD_TYPE_0_MASTER, MasterType3, TYPE_0_LENGTH);
+        #endif
+        #ifdef CMD_D2
+            I2C_Master_WriteReg(SLAVE_ADDR, CMD_TYPE_0_MASTER, MasterType4, TYPE_0_LENGTH);
+        #endif
+        #ifdef CMD_D3
+            I2C_Master_WriteReg(SLAVE_ADDR, CMD_TYPE_0_MASTER, MasterType0, TYPE_0_LENGTH);
+        #endif
+
+
+
+
+
+
+
 
         #ifdef CMD_E0
             I2C_Master_ReadReg(SLAVE_ADDR, CMD_TYPE_0_SLAVE, TYPE_0_LENGTH);
@@ -401,6 +476,7 @@ void USCI_A0_ISR(void)
             byte = UCA0RXBUF;
             switch(byte) {
 
+            //Write
             case (0xA1):
                 I2C_Master_WriteReg(SLAVE_ADDR, 0xA1, MasterType0, 0);
                 break;
@@ -415,12 +491,42 @@ void USCI_A0_ISR(void)
             case (0xC1):
                 I2C_Master_WriteReg(SLAVE_ADDR, 0xC1, MasterType1, 4);
                 break;
-                
+
+            case (0xC3):
+                //EUSCI_A_UART_transmitData(EUSCI_A0_BASE, byte);
+                I2C_Master_WriteReg(SLAVE_ADDR, 0xC3, MasterType0, 4);
+                break;
                 
             case (0xC4):
                 //EUSCI_A_UART_transmitData(EUSCI_A0_BASE, byte);
                 I2C_Master_WriteReg(SLAVE_ADDR, 0xC4, MasterType0, 2);
                 break;
+
+            case (0xC5):
+                //EUSCI_A_UART_transmitData(EUSCI_A0_BASE, byte);
+                I2C_Master_WriteReg(SLAVE_ADDR, 0xC5, MasterType0, 4);
+                break;
+
+            case (0xD0):
+                //EUSCI_A_UART_transmitData(EUSCI_A0_BASE, byte);
+                I2C_Master_WriteReg(SLAVE_ADDR, 0xD0, MasterType2, 1);
+                break;
+            case (0xD1):
+                //EUSCI_A_UART_transmitData(EUSCI_A0_BASE, byte);
+                I2C_Master_WriteReg(SLAVE_ADDR, 0xD1, MasterType3, 6);
+                break;
+            case (0xD2):
+                //EUSCI_A_UART_transmitData(EUSCI_A0_BASE, byte);
+                I2C_Master_WriteReg(SLAVE_ADDR, 0xD2, MasterType4, 17);
+                break;
+            case (0xD3):
+                //EUSCI_A_UART_transmitData(EUSCI_A0_BASE, byte);
+                I2C_Master_WriteReg(SLAVE_ADDR, 0xD3, MasterType0, 11);
+                break;
+    
+
+
+            //Read
             case (0xE0):
                 //EUSCI_A_UART_transmitData(EUSCI_A0_BASE, byte);
                 I2C_Master_ReadReg(SLAVE_ADDR, 0xE0, 0x9D);

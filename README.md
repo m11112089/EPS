@@ -10,7 +10,7 @@ The repository includes the firmwares of the power distribution unit (PDU), powe
       <a href="#read-before-using-this-repository">Read before Using this Repository</a>
     </li>
     <li>
-      <a href="#current-action-item-update-2024-10-21">Current Action Item (update 2024-10-21)</a>
+      <a href="#current-action-item-update-2024-11-18">Current Action Item (update 2024-11-18)</a>
       <ul>
         <!-- <li><a href="#telecommand-list">Telecommand List</a></li> -->
         <!-- <li><a href="#implementation">Implementation</a></li> -->
@@ -48,7 +48,7 @@ The repository includes the firmwares of the power distribution unit (PDU), powe
 
 10. Always use "pull request" to update the public branch "dev_NCKU".
 
-## Current Action Item (update 2024-10-21)
+## Current Action Item (update 2024-11-18)
 
 ### Telecommand List 
 
@@ -62,7 +62,7 @@ The repository includes the firmwares of the power distribution unit (PDU), powe
 | 0xC4 |   Write   | Switch all output channels.                  | Ben       | Working   |
 | 0xC5 |   Write   | Switch target output channel.                | Wayne     | Working   |
 | 0xD0 |   Write   | Set SOH time interval.                       |           |           |
-| 0xD1 |   Write   | Set heater configuration.                    |           |           |
+| 0xD1 |   Write   | Set heater configuration.                    | Henry     | Working   |
 | 0xD2 |   Write   | Set operation modes.                         |           |           |
 | 0xD3 |   Write   | Set power source and charging configuration. |           |           |
 | 0xE0 |   Read    | Request analog housekeeping.                 | Ben       | Working   |

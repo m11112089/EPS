@@ -82,6 +82,8 @@ void taskSoh(void *pvParameters)
             } */
 
             // Do the SOH routine here
+        //Check the battery temperature and turn on/off the heater controller
+            heaterSelfCheck();
 
         }
     }

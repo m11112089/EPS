@@ -18,6 +18,15 @@
 
 uint8_t heaterPackStatus[3] = {0, 0, 0}; // Initialize all heater statuses to 0
 
+uint8_t batTemp1_1[2];  // Array to store two temperature values for batTemp1 pack 1
+uint8_t batTemp2_1[2];  // Array to store two temperature values for batTemp2 pack 1
+
+uint8_t batTemp1_2[2];  // Array to store two temperature values for batTemp1 pack 2
+uint8_t batTemp2_2[2];  // Array to store two temperature values for batTemp2 pack 2
+
+uint8_t batTemp1_3[2];  // Array to store two temperature values for batTemp1 pack 3
+uint8_t batTemp2_3[2];  // Array to store two temperature values for batTemp2 pack 3
+
 //*****************************************************************************
 // See batHeater.h for details of how to use this function.
 //*****************************************************************************
@@ -52,11 +61,20 @@ uint8_t enableBatHeater(uint8_t batPack, uint8_t heaterStatus)
             GPIO_setOutputHighOnPin(gpio_port, gpio_pin);
             heaterPackStatus[batPack-1] = 1 ;
             result = SUCCESSFUL;
+            #if DISPLAY_DEBUG_INFO == 1
+            printk("Heater on\n");
+            #endif 
+
             break;
         case TURN_OFF_HEATER:
             GPIO_setOutputLowOnPin(gpio_port, gpio_pin);
             heaterPackStatus[batPack-1] = 0 ;
             result = SUCCESSFUL;
+            #if DISPLAY_DEBUG_INFO == 1
+            printk("Heater off\n");
+            #endif
+
+
             break;
         case AUTO_HEATER:
             // TBD
@@ -107,8 +125,22 @@ uint8_t set_battery_heater(uint8_t heater_ch, uint8_t heater_state)
             break;
     }
 
+
+    //Turn off auto controller
+    if (channel == PACK_1) {
+           bmuConfig.heaterConfig = (bmuConfig.heaterConfig & 0x3F) | (0x01 << 6);
+        } 
+        else if (channel == PACK_2) {
+            bmuConfig.heaterConfig = (bmuConfig.heaterConfig & 0xCF) | (0x01 << 4);
+        } 
+        else if (channel == PACK_3) {
+            bmuConfig.heaterConfig = (bmuConfig.heaterConfig & 0xF3) | (0x01 << 2);
+        }
+    
     // Do the command
     enableBatHeater(channel, state);
+    
+
 
     return 0;
 }
@@ -127,132 +159,149 @@ uint8_t heaterController
 )
 {
     //convert temperature data to 16-bit value
-    // uint16_t TS1_temp = (batTemp1[0] << 8) | batTemp1[1];
-    // uint16_t TS3_temp = (batTemp2[0] << 8) | batTemp2[1];
+    uint16_t TS1_temp = (batTemp1[0] << 8) | batTemp1[1];
+    uint16_t TS3_temp = (batTemp2[0] << 8) | batTemp2[1];
+
+    // // Combine heater_minTempActivation_Msb and heater_minTempActivation_Lsb into 16-bit value
+    uint16_t minTempActivation = (bmuConfig.heater_minTempActivation_Msb << 8) | bmuConfig.heater_minTempActivation_Lsb;
+    // // Combine heater_maxTempDeactivation_Msb and heater_maxTempDeactivation_Lsb into 16-bit value 
+    uint16_t maxTempDeactivation = (bmuConfig.heater_maxTempDeactivation_Msb << 8) | bmuConfig.heater_maxTempDeactivation_Lsb;
+
+    // Determine which temperature sensor to use based on the battery pack
+    // The temperature to determine the status of heaters requires negotiation
+    // uint16_t currentTemp = (batPack == PACK_3) ? TS3_temp : TS1_temp;
+    uint16_t currentTemp = TS3_temp;
 
 
+    // Check heater status and control the heater
+    if (currentTemp < MIN_VALID_TEMP || currentTemp > MAX_VALID_TEMP) { // 2081 = -65 deg, 3981 = 125 deg
+        return 1;
+    }
+
+    if (currentTemp < minTempActivation && heaterPackStatus[batPack - 1] == 0) {
+        // Turn on the heater if below the minimum temperature
+        enableBatHeater(batPack, TURN_ON_HEATER);
+        heaterPackStatus[batPack - 1] = 1; 
+        #if DISPLAY_DEBUG_INFO == 1
+            char buffer[50];
+            snprintf(buffer, sizeof(buffer), "Auto Heater %d is on\n",batPack);
+            printk(buffer);      
+        #endif
+    } else if (currentTemp > maxTempDeactivation && heaterPackStatus[batPack - 1] == 1) {
+        // Turn off the heater if above the maximum temperature
+        enableBatHeater(batPack, TURN_OFF_HEATER);
+        heaterPackStatus[batPack - 1] = 0; 
+        #if DISPLAY_DEBUG_INFO == 1
+            char buffer[50];
+            snprintf(buffer, sizeof(buffer), "Auto Heater %d is off\n",batPack);
+            printk(buffer);      
+        #endif
+    }
 
 
-    // // // Combine heater_minTempActivation_Msb and heater_minTempActivation_Lsb into 16-bit value
-    // uint16_t minTempActivation = (bmuConfig.heater_minTempActivation_Msb << 8) | bmuConfig.heater_minTempActivation_Lsb;
-    // // // Combine heater_maxTempDeactivation_Msb and heater_maxTempDeactivation_Lsb into 16-bit value 
-    // uint16_t maxTempDeactivation = (bmuConfig.heater_maxTempDeactivation_Msb << 8) | bmuConfig.heater_maxTempDeactivation_Lsb;
-
-    // // Get battery temperature data from BQ40z50
-    // //uint8_t* batteryData = batteryDAStatus2(CN42_B2_I2C);
-
-
-    // switch(batPack) {
-    //     case(PACK_1):
-    //         // Check if either temperature exceeds the minimum activation threshold to turn on the heater
-    //         if ((TS1_temp < minTempActivation) && heaterPackStatus[PACK_1-1] == 0)
-    //         {
-    //             enableBatHeater(PACK_1, TURN_ON_HEATER); // Turn on heater for Pack 1
-    //             #if DISPLAY_DEBUG_INFO == 1
-    //                 printk("Heater Pack 1 is ON auto\n");
-    //             #endif
-
-    //         }
-    //         // Check if both temperatures exceed the maximum deactivation threshold to turn off the heater
-    //         else if ((TS1_temp > maxTempDeactivation) && heaterPackStatus[PACK_1-1] == 1) {
-    //             enableBatHeater(PACK_1, TURN_OFF_HEATER); // Turn off heater for Pack 1
-    //             #if DISPLAY_DEBUG_INFO == 1
-    //                 printk("Heater Pack 1 is OFF auto\n");
-    //             #endif
-    //         }
-    //         break;
-
-    //     case(PACK_2):
-            
-    //         if ((TS1_temp < minTempActivation) && heaterPackStatus[PACK_2-1] == 0) {
-    //             enableBatHeater(PACK_2, TURN_ON_HEATER); // Turn on heater for Pack 2
-    //             #if DISPLAY_DEBUG_INFO == 1
-    //                 printk("Heater Pack 2 is ON auto\n ");
-    //             #endif
-
-    //         }
-    //         else if ((TS1_temp > maxTempDeactivation) && heaterPackStatus[PACK_2-1] == 1) {
-    //             enableBatHeater(PACK_2, TURN_OFF_HEATER); // Turn off heater for Pack 2
-
-    //             #if DISPLAY_DEBUG_INFO == 1
-    //                 printk("Heater Pack 2 is OFF auto\n");
-    //             #endif
-    //         }
-    //         break;
-
-    //     case(PACK_3):
-            
-    //         if ((TS3_temp < minTempActivation) && heaterPackStatus[PACK_3-1] == 0) {
-    //             enableBatHeater(PACK_3, TURN_ON_HEATER); // Turn on heater for Pack 3
-    //             #if DISPLAY_DEBUG_INFO == 1
-    //                 printk("Heater Pack 3 is ON auto\n");
-    //             #endif
-
-    //         }
-    //         else if ((TS3_temp > maxTempDeactivation) && heaterPackStatus[PACK_3-1] == 1) 
-    //          {
-    //             enableBatHeater(PACK_3, TURN_OFF_HEATER); // Turn off heater for Pack 3
-    //             #if DISPLAY_DEBUG_INFO == 1
-    //                 printk("Heater Pack 3 is OFF auto\n");
-    //             #endif
-    //         }
-    //         break;
-
-    //     default:
-            
-    //         return 1; 
-    // }
-
-    // // Return success code
-    // return 0;
+    
+    return 0;
 }
+
 
 
 
 //*****************************************************************************
 
-// uint8_t heaterSelfCheck()
-// {
-//         // uint8_t batTemp1[2];  // Array to store two temperature values for batTemp1
-//         // uint8_t batTemp2[2];  // Array to store two temperature values for batTemp2
+uint8_t heaterSelfCheck()
+{
+        TempCheck();
 
-
-//         uint8_t batTemp1_1[2];  // Array to store two temperature values for batTemp1
-//         uint8_t batTemp2_1[2];  // Array to store two temperature values for batTemp2
-
-//         uint8_t batTemp1_2[2];  // Array to store two temperature values for batTemp1
-//         uint8_t batTemp2_2[2];  // Array to store two temperature values for batTemp2
-
-//         uint8_t batTemp1_3[2];  // Array to store two temperature values for batTemp1
-//         uint8_t batTemp2_3[2];  // Array to store two temperature values for batTemp2
-
-//         batTemp1_1[0] = analogHkDataPckt.pack1Temp1_Msb;
-//         batTemp1_1[1] = analogHkDataPckt.pack1Temp1_Lsb;
-//         batTemp2_1[0] = analogHkDataPckt.pack1Temp2_Msb;
-//         batTemp2_1[1] = analogHkDataPckt.pack1Temp2_Lsb;
-//         batTemp1_2[0] = analogHkDataPckt.pack2Temp1_Msb;
-//         batTemp1_2[1] = analogHkDataPckt.pack2Temp1_Lsb;
-//         batTemp2_2[0] = analogHkDataPckt.pack2Temp2_Msb;
-//         batTemp2_2[1] = analogHkDataPckt.pack2Temp2_Lsb;
-//         batTemp1_3[0] = analogHkDataPckt.pack3Temp1_Msb;
-//         batTemp1_3[1] = analogHkDataPckt.pack3Temp1_Lsb;
-//         batTemp2_3[0] = analogHkDataPckt.pack3Temp2_Msb;
-//         batTemp2_3[1] = analogHkDataPckt.pack3Temp2_Lsb;
         
+        batTemp1_1[0] = analogHkDataPckt.pack1Temp1_Msb;
+        batTemp1_1[1] = analogHkDataPckt.pack1Temp1_Lsb;
+        batTemp2_1[0] = analogHkDataPckt.pack1Temp2_Msb;
+        batTemp2_1[1] = analogHkDataPckt.pack1Temp2_Lsb;
+        batTemp1_2[0] = analogHkDataPckt.pack2Temp1_Msb;
+        batTemp1_2[1] = analogHkDataPckt.pack2Temp1_Lsb;
+        batTemp2_2[0] = analogHkDataPckt.pack2Temp2_Msb;
+        batTemp2_2[1] = analogHkDataPckt.pack2Temp2_Lsb;
+        batTemp1_3[0] = analogHkDataPckt.pack3Temp1_Msb;
+        batTemp1_3[1] = analogHkDataPckt.pack3Temp1_Lsb;
+        batTemp2_3[0] = analogHkDataPckt.pack3Temp2_Msb;
+        batTemp2_3[1] = analogHkDataPckt.pack3Temp2_Lsb;
 
-//         // For PACK_1
-//         if (((bmuConfig.heaterConfig >> 6) & 0x03) == 0x00){
-//             heaterController(PACK_1, batTemp1_1, batTemp2_1);
-//         }
-//         else if (((bmuConfig.heaterConfig >> 4) & 0x03) == 0x00){
-//         // For PACK_2
-//             heaterController(PACK_2, batTemp1_2, batTemp2_2);
-//         }
-//         // For PACK_3
-//         else if (((bmuConfig.heaterConfig >> 2 ) & 0x03) == 0x00){
-//             heaterController(PACK_3, batTemp1_3, batTemp2_3);
-//         }
-//         return 0;
-// } //
+        #if DISPLAY_DEBUG_INFO == 1
+        char hex1[5];
+        #endif
+
+        #if DISPLAY_DEBUG_INFO == 1
+        uint8_to_hex_string(batTemp2_2[0],hex1); printk(hex1);
+        uint8_to_hex_string(batTemp2_2[1],hex1); printk(hex1); printk("\n");
+        #endif
+
+        // For testing only 
+        // batTemp1_1[0] = 0x0A;
+        // batTemp1_1[1] = 0xAC;
+        // batTemp2_1[0] = 0x0A;
+        // batTemp2_1[1] = 0xAC;
+        // batTemp1_2[0] = 0x0A;
+        // batTemp1_2[1] = 0x00;
+        // batTemp2_2[0] = 0x00;
+        // batTemp2_2[1] = 0x00;
+        // batTemp1_3[0] = 0x00;
+        // batTemp1_3[1] = 0x00;
+        // batTemp2_3[0] = 0x00;
+        // batTemp2_3[1] = 0x00;
+
+        // For PACK_1
+        if (((bmuConfig.heaterConfig >> 6) & 0x03) == 0x00){
+            heaterController(PACK_1, batTemp1_1, batTemp2_1);
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("P1 control open\n");
+            #endif       
+
+        }
+        if (((bmuConfig.heaterConfig >> 4) & 0x03) == 0x00){
+        // For PACK_2
+            heaterController(PACK_2, batTemp1_2, batTemp2_2);
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("P2 control open\n");
+            #endif
+        }
+        // For PACK_3
+        if (((bmuConfig.heaterConfig >> 2 ) & 0x03) == 0x00){
+            heaterController(PACK_3, batTemp1_3, batTemp2_3);
+
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("P3 control open\n");
+            #endif
+        }
+        return 0;
+} //
 
 
+uint8_t TempCheck()
+{
+
+    uint8_t *pack1Temp = NULL;
+    pack1Temp = batteryDAStatus2(CN28_B0_I2C);
+    analogHkDataPckt.pack1Temp1_Msb = pack1Temp[4];
+    analogHkDataPckt.pack1Temp1_Lsb = pack1Temp[3];
+    analogHkDataPckt.pack1Temp2_Msb = pack1Temp[8];
+    analogHkDataPckt.pack1Temp2_Lsb = pack1Temp[7];
+
+    // BPU2 package temperature
+    uint8_t *pack2Temp = NULL;
+    pack2Temp = batteryDAStatus2(CN32_B1_I2C);
+    analogHkDataPckt.pack2Temp1_Msb = pack2Temp[4];
+    analogHkDataPckt.pack2Temp1_Lsb = pack2Temp[3];
+    analogHkDataPckt.pack2Temp2_Msb = pack2Temp[8];
+    analogHkDataPckt.pack2Temp2_Lsb = pack2Temp[7];
+
+    // BPU3 package temperature
+    uint8_t *pack3Temp = NULL;
+    pack3Temp = batteryDAStatus2(CN42_B2_I2C);
+    analogHkDataPckt.pack3Temp1_Msb = pack3Temp[4];
+    analogHkDataPckt.pack3Temp1_Lsb = pack3Temp[3];
+    analogHkDataPckt.pack3Temp2_Msb = pack3Temp[8];
+    analogHkDataPckt.pack3Temp2_Lsb = pack3Temp[7];
+
+    return 0;
+
+}

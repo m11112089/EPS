@@ -228,7 +228,9 @@ uint8_t setHeaterConfig
     bmuConfig.heater_maxTempDeactivation_Lsb = packetBuffer.data[5];
 
     // Print
-    //printk("Set SOH Period\n");
+    #if DISPLAY_DEBUG_INFO == 1
+        printk("Set Heater Config\n");
+    #endif
 
     return 0;
 }

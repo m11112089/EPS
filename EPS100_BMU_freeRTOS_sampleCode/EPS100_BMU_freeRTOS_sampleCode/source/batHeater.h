@@ -13,6 +13,9 @@
 //*****************************************************************************
 #include <global.h>
 
+#define MIN_VALID_TEMP 2081  // -65 deg
+#define MAX_VALID_TEMP 3981  // 125 deg
+
 //*****************************************************************************
 // Battery Pack
 // @brief This enumeration specifies the target battery pack.
@@ -73,6 +76,28 @@ uint8_t set_battery_heater
 
 
 
+//*****************************************************************************
+//Heater Self Check
+// @brief Check the battery temperature and turn on/off the heater controller
+//*****************************************************************************
+
+
+uint8_t heaterSelfCheck(
+    void
+);
+
+
+//*****************************************************************************
+// TempCheck
+// @brief Update the battery temperature
+//*****************************************************************************
+
+
+uint8_t TempCheck(
+    void
+);
+
+
 #endif /* LISCOAPI_BATHEATER_H_ */
 
 
@@ -82,4 +107,5 @@ uint8_t set_battery_heater
 // @param heaterPackStatus .:. To know each heater is ON or OFF
 // ****************************************************************************
  extern uint8_t heaterPackStatus[3];
+ 
 

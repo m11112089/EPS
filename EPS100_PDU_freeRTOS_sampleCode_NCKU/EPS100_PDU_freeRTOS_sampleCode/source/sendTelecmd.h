@@ -195,7 +195,7 @@ typedef struct
 
 void setHeaterConfig
 (
-    void
+    const uint8_t *buffer_value
 );
 
 // ****************************************************************************

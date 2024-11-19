@@ -78,7 +78,7 @@ bool exeCmd(uint8_t opCode) {
             result = SUCCESSFUL;
             break;
         case SET_BAT_HEATER_CONFIG:           // To PDU itself
-            setHeaterConfig();
+            //setHeaterConfig();
             result = SUCCESSFUL;
             break;
         case SET_OPERATIONAL_MODE:              // To PDU itself

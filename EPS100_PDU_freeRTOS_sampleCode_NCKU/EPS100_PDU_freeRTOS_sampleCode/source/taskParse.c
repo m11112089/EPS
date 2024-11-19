@@ -409,7 +409,7 @@ void I2C_Slave_TransactionDone(uint8_t cmd)
             setSohPeriod(ReceiveBuffer1);
             break;
         case (SET_BAT_HEATER_CONFIG):
-            setHeaterConfig();
+            setHeaterConfig(ReceiveBuffer1);
             break;
         case (SET_OPERATIONAL_MODE):
             setOperationalMode();
