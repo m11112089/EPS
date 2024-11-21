@@ -284,7 +284,7 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             // Back to RX_REG_ADDRESS_MODE
             SlaveMode_B1 = RX_REG_ADDRESS_MODE;
             UCB1IE &= ~UCRXIE;                       // Disable RX interrupt
-            UCB1IE |= UCTXIE;                        // Enable TX interrupt
+            UCB1IE |= UCTXIE + UCSTPIE;                        // Enable TX interrupt
             break;
         case (GET_DIGITAL_HK):
             #if DISPLAY_DEBUG_INFO == 1
@@ -312,7 +312,7 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             // Back to RX_REG_ADDRESS_MODE
             SlaveMode_B1 = RX_REG_ADDRESS_MODE;
             UCB1IE &= ~UCRXIE;                       // Disable RX interrupt
-            UCB1IE |= UCTXIE;                        // Enable TX interrupt
+            UCB1IE |= UCTXIE + UCSTPIE;                        // Enable TX interrupt
             break;
         case (GET_EPS_CONFIG):
             #if DISPLAY_DEBUG_INFO == 1
@@ -342,7 +342,7 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             // Back to RX_REG_ADDRESS_MODE
             SlaveMode_B1 = RX_REG_ADDRESS_MODE;
             UCB1IE &= ~UCRXIE;                       // Disable RX interrupt
-            UCB1IE |= UCTXIE;                        // Enable TX interrupt
+            UCB1IE |= UCTXIE + UCSTPIE;                        // Enable TX interrupt
             break;
         case (GET_EPS_VERSION):                        //Send slave device id (This device's id)
             #if DISPLAY_DEBUG_INFO == 1
@@ -361,7 +361,7 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             // Back to RX_REG_ADDRESS_MODE
             SlaveMode_B1 = RX_REG_ADDRESS_MODE;
             UCB1IE &= ~UCRXIE;                       // Disable RX interrupt
-            UCB1IE |= UCTXIE;                        // Enable TX interrupt
+            UCB1IE |= UCTXIE + UCSTPIE;                        // Enable TX interrupt
             break;
         default:
             __no_operation();

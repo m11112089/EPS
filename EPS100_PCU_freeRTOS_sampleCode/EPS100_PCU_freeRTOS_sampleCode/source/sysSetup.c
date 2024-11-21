@@ -81,7 +81,8 @@ void sysSetup( void )
     powerOutputSwitch(CN3_TO_EXT_DEVICE, DISABLE_OUTPUT);
 
     //  # Power Path Select #  //
-    powerPathSelect(SWITCH_TO_BATTERIES);
+    // powerPathSelect(SWITCH_TO_BATTERIES);
+    powerPathSelect(SWITCH_TO_PANELS);
 
     //  # Disable the GPIO power-on default high-impedance mode. #  //
     PM5CTL0 &= ~LOCKLPM5;
