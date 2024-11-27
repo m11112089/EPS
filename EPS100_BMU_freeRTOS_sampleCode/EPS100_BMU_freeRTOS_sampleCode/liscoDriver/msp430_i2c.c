@@ -134,10 +134,11 @@ void bmu_i2c_init(
 //*****************************************************************************
 I2C_Mode I2C_Master_WriteReg
 (
-        uint8_t dev_addr,   //slave_addr
-        uint8_t reg_addr,   //reg_addr
-        uint8_t *reg_data,  //txdata
-        uint8_t count       //len
+    i2c_BaseAddress_t bus,
+    uint8_t dev_addr,   //slave_addr
+    uint8_t reg_addr,   //reg_addr
+    uint8_t *reg_data,  //txdata
+    uint8_t count       //len
 )
 {
     /* Initialize state machine */
@@ -152,32 +153,38 @@ I2C_Mode I2C_Master_WriteReg
     ReceiveIndex = 0;
     TransmitIndex = 0;
 
-    // Initialize slave address and interrupts
-    /*UCB0I2CSA = dev_addr;
-    UCB0IFG &= ~(UCTXIFG + UCRXIFG);       // Clear any pending interrupts
-    UCB0IE &= ~UCRXIE;                       // Disable RX interrupt
-    UCB0IE |= UCTXIE;                        // Enable TX interrupt
+    switch (bus) {
+    case (CN28_B0_I2C):
+        // Initialize slave address and interrupts
+        UCB0I2CSA = dev_addr;
+        UCB0IFG &= ~(UCTXIFG + UCRXIFG);       // Clear any pending interrupts
+        UCB0IE &= ~UCRXIE;                       // Disable RX interrupt
+        UCB0IE |= UCTXIE;                        // Enable TX interrupt
 
-    UCB0CTLW0 |= UCTR + UCTXSTT;             // I2C TX, start condition
-    __bis_SR_register(LPM0_bits + GIE);              // Enter LPM0 w/ interrupts*/
+        UCB0CTLW0 |= UCTR + UCTXSTT;             // I2C TX, start condition
+        // __bis_SR_register(LPM0_bits + GIE);              // Enter LPM0 w/ interrupts
+        break;
+    case (CN32_B1_I2C):
+        // Initialize slave address and interrupts
+        UCB1I2CSA = dev_addr;
+        UCB1IFG &= ~(UCTXIFG + UCRXIFG);       // Clear any pending interrupts
+        UCB1IE &= ~UCRXIE;                       // Disable RX interrupt
+        UCB1IE |= UCTXIE;                        // Enable TX interrupt
 
-    // Initialize slave address and interrupts
-    //UCB1I2CSA = dev_addr;
-    //UCB1IFG &= ~(UCTXIFG + UCRXIFG);       // Clear any pending interrupts
-    //UCB1IE &= ~UCRXIE;                       // Disable RX interrupt
-    //UCB1IE |= UCTXIE;                        // Enable TX interrupt
-//
-    //UCB1CTLW0 |= UCTR + UCTXSTT;             // I2C TX, start condition
-    //__bis_SR_register(LPM0_bits + GIE);              // Enter LPM0 w/ interrupts
+        UCB1CTLW0 |= UCTR + UCTXSTT;             // I2C TX, start condition
+        //__bis_SR_register(LPM0_bits + GIE);              // Enter LPM0 w/ interrupts
+        break;
+    case (CN42_B2_I2C):
+        // Initialize slave address and interrupts
+        UCB2I2CSA = dev_addr;
+        UCB2IFG &= ~(UCTXIFG + UCRXIFG);       // Clear any pending interrupts
+        UCB2IE &= ~UCRXIE;                       // Disable RX interrupt
+        UCB2IE |= UCTXIE;                        // Enable TX interrupt
 
-    // Initialize slave address and interrupts
-    UCB2I2CSA = dev_addr;
-    UCB2IFG &= ~(UCTXIFG + UCRXIFG);       // Clear any pending interrupts
-    UCB2IE &= ~UCRXIE;                       // Disable RX interrupt
-    UCB2IE |= UCTXIE;                        // Enable TX interrupt
-
-    UCB2CTLW0 |= UCTR + UCTXSTT;             // I2C TX, start condition
-    // __bis_SR_register(LPM0_bits + GIE);              // Enter LPM0 w/ interrupts
+        UCB2CTLW0 |= UCTR + UCTXSTT;             // I2C TX, start condition
+        // __bis_SR_register(LPM0_bits + GIE);              // Enter LPM0 w/ interrupts
+        break;
+    }
     __bis_SR_register(GIE);
 
     return MasterMode;

@@ -260,10 +260,7 @@ uint8_t setOperationalMode
 // ****************************************************************************
 // See sendTelemetry.h for details of how to use this function.
 // ****************************************************************************
-uint8_t setChargingConfig
-(
-    void
-)
+uint8_t setChargingConfig(void)
 {
     // Prepare packet
     bmuConfig.chargerConfig = packetBuffer.data[4];
@@ -275,8 +272,96 @@ uint8_t setChargingConfig
     bmuConfig.pack3_currentLimit_Msb = packetBuffer.data[9];
     bmuConfig.pack3_currentLimit_Lsb = packetBuffer.data[10];
 
-    // Exe
-    //printk("Set Heater Config\n");
+#if DISPLAY_DEBUG_INFO == 1
+    // bit 7
+    switch ((bmuConfig.chargerConfig >> 7) & 0b01)
+    {
+        case (0b00) :
+            printk("(not working) bmuConfig enable SW MPPT\n");
+            break;
+        case (0b01) :
+            printk("(not working) bmuConfig disable SW MPPT\n");
+            break;
+        default:
+            break;
+    }
+
+    // bit 6
+    switch ((bmuConfig.chargerConfig >> 6) & 0b01)
+    {
+        case (0b00) :
+            printk("(not working) bmuConfig enable JEITA\n");
+            break;
+        case (0b01) :
+            printk("(not working) bmuConfig disable JEITA\n");
+            break;
+        default:
+            break;
+    }
+
+    // bit 5 - 4
+    switch ((bmuConfig.chargerConfig >> 4) & 0b11)
+    {
+        case (0b00) :
+            printk("bmuConfig enable charging#1 controller (enable charging#1)\n");
+            break;
+        case (0b01) :
+            printk("bmuConfig disable charging#1\n");
+            break;
+        case (0b10) :
+            printk("bmuConfig enable charging#1\n");
+            break;
+        default:
+            printk("bmuConfig default enable charging#1\n");
+            break;
+    }
+
+    // bit 3 - 2
+    switch ((bmuConfig.chargerConfig >> 2) & 0b11)
+    {
+        case (0b00) :
+            printk("bmuConfig enable charging#2 controller (enable charging#2)\n");
+            break;
+        case (0b01) :
+            printk("bmuConfig disable charging#2\n");
+            break;
+        case (0b10) :
+            printk("bmuConfig enable charging#2\n");
+            break;
+        default:
+            printk("bmuConfig default enable charging#2\n");
+            break;
+    }
+
+    // bit 1 - 0
+    switch ((bmuConfig.chargerConfig) & 0b11)
+    {
+        case (0b00) :
+            printk("bmuConfig enable charging#3 controller (enable charging#3)\n");
+            break;
+        case (0b01) :
+            printk("bmuConfig disable charging#3\n");
+            break;
+        case (0b10) :
+            printk("bmuConfig enable charging#3\n");
+            break;
+        default:
+            printk("bmuConfig default enable charging#3\n");
+            break;
+    }
+
+    uint16_t ilim_p1 = ((bmuConfig.pack1_currentLimit_Msb << 8) | bmuConfig.pack1_currentLimit_Lsb);
+    uint16_t ilim_p2 = ((bmuConfig.pack2_currentLimit_Msb << 8) | bmuConfig.pack2_currentLimit_Lsb);
+    uint16_t ilim_p3 = ((bmuConfig.pack3_currentLimit_Msb << 8) | bmuConfig.pack3_currentLimit_Lsb);
+    char hex[6];
+    uint8x2_to_uint16_str(bmuConfig.pack1_currentLimit_Msb, bmuConfig.pack1_currentLimit_Lsb, hex);
+    printk("ilim_p1: "); printk(hex);printk("\n");
+    uint8x2_to_uint16_str(bmuConfig.pack2_currentLimit_Msb, bmuConfig.pack2_currentLimit_Lsb, hex);
+    printk("ilim_p2: "); printk(hex);printk("\n");
+    uint8x2_to_uint16_str(bmuConfig.pack3_currentLimit_Msb, bmuConfig.pack3_currentLimit_Lsb, hex);
+    printk("ilim_p3: "); printk(hex);printk("\n");
+
+#endif
 
     return 0;
 }

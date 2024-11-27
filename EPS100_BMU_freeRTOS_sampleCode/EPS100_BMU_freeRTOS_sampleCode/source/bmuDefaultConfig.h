@@ -9,13 +9,11 @@
 #define LISCOAPI_BMUDEFAULTCONFIG_H_
 
 // *** DEFAULT_CHARGING_CONFIG ************************************************
-// [bit     7]  0 - HW MPPTX enabled,     1 - SW MPPT CHG#1
-// [bit     6]  0 - HW MPPTY enabled,     1 - SW MPPT CHG#2
-// [bit     5]  0 - HW MPPTZ enabled,     1 - SW MPPT CHG#3
-// [bit     4]  0 - CHG#1 JEITA enabled , 1 - CHG#1 JEITA disabled
-// [bit     3]  0 - CHG#1 JEITA enabled , 1 - CHG#1 JEITA disabled
-// [bit     2]  0 - CHG#1 JEITA enabled , 1 - CHG#1 JEITA disabled
-// [bit 1 - 0]  RSVD
+// [bit     7]  0 - HW MPPTX enabled,     1 - disable SW MPPT  (for PCU)
+// [bit     6]  0 - JEITA enabled   ,     1 - JEITA disabled
+// [bit 5 - 4]  00 - CTRL enable charging#1 controller, 01 - DIS, 10 - EN, 11 - RSVD
+// [bit 3 - 2]  00 - CTRL enable charging#2 controller, 01 - DIS, 10 - EN, 11 - RSVD
+// [bit 1 - 0]  00 - CTRL enable charging#3 controller, 01 - DIS, 10 - EN, 11 - RSVD
 // ****************************************************************************
 #define DEFAULT_CHARGING_CONFIG   0x00
 

@@ -102,7 +102,7 @@ typedef struct uint8_t_2bytes{
 // @param batChargerSelect Select the target BQ25798 (battery_charger_list)
 // @return NONE
 //*****************************************************************************
-void batChargerInterfaceInit(uint8_t batChargerSelect);
+void batChargerInterfaceInit(i2c_BaseAddress_t bus, uint8_t batChargerSelect);
 
 //*****************************************************************************
 // Read configured minimal Vsys value
@@ -171,7 +171,7 @@ uint8_t* getChargerOCP(i2c_BaseAddress_t bus);
 // @param the desired current limit in mA (offset = 0mA, with step of 10mA)
 // @return NONE
 //*****************************************************************************
-void setChargerOCP(uint16_t current_limit);
+void setChargerOCP(i2c_BaseAddress_t bus, uint16_t current_limit);
 
 /******************************************************************************
  * @brief Returns USB Input Voltage Limit [7-0 bits]
@@ -208,6 +208,7 @@ typedef enum {
 
 void setPreChargeParam
 (
+    i2c_BaseAddress_t bus,
     uint8_t vbat_lowv_threshold,
     uint16_t iprechg_limit
 );
@@ -237,6 +238,7 @@ typedef enum {
 
 void setTerminationChargeParam
 (
+    i2c_BaseAddress_t bus,
     uint8_t reg_rst,
     uint8_t stop_wd_chg,
     uint16_t iterm
@@ -290,6 +292,7 @@ typedef enum {
 
 void setRechargeParam
 (
+    i2c_BaseAddress_t bus,
     uint8_t cell,
     uint8_t trechg,
     uint8_t vrechg
@@ -343,6 +346,7 @@ uint8_t* getChargerControl0Param(i2c_BaseAddress_t bus);
  */
 void setChargerControl0Param
 (
+    i2c_BaseAddress_t bus,
     uint8_t EN_AUTO_IBATDIS,
     uint8_t FORCE_IBATDIS,
     uint8_t EN_CHG,
@@ -359,7 +363,7 @@ void setChargerControl0Param
  * @return Register value
  */
 uint8_t* getChargerControl1Param(i2c_BaseAddress_t bus);
-void setChargerControl1Param(uint8_t data);
+void setChargerControl1Param(i2c_BaseAddress_t bus, uint8_t data);
 
 /******************************************************************************
  * @brief Returns content of REG11_Charger_Control_2 register
@@ -448,6 +452,7 @@ typedef enum {
 
 void setTempControlParam
 (
+    i2c_BaseAddress_t bus,
     uint8_t tReg,
     uint8_t tShut,
     uint8_t vbus_Pd_En,
@@ -489,6 +494,7 @@ typedef enum {
 
 void setNTCControl0Param
 (
+    i2c_BaseAddress_t bus,
     uint8_t jeitaVset,
     uint8_t jeita_IsetHot,
     uint8_t jeita_IsetCold
@@ -543,6 +549,7 @@ typedef enum {
 
 void setNTCControl1Param
 (
+    i2c_BaseAddress_t bus,
     uint8_t ts_cool,
     uint8_t ts_warm,
     uint8_t bHot,
@@ -742,6 +749,7 @@ typedef enum {
 
 void setChargerMask0
 (
+    i2c_BaseAddress_t bus,
     uint8_t iInDpm_mask,
     uint8_t vInDpm_mask,
     uint8_t wd_mask,
@@ -801,6 +809,7 @@ typedef enum {
 
 void setChargerMask1
 (
+    i2c_BaseAddress_t bus,
     uint8_t chg_mask,
     uint8_t ico_mask,
     uint8_t vbus_mask,
@@ -859,6 +868,7 @@ typedef enum {
 
 void setChargerMask3
 (
+    i2c_BaseAddress_t bus,
     uint8_t vbatOtg_low_mask,
     uint8_t ts_cold_mask,
     uint8_t ts_cool_mask,
@@ -927,6 +937,7 @@ typedef enum {
 
 void setChargerFaultMask0
 (
+    i2c_BaseAddress_t bus,
     uint8_t ibat_reg_mask,
     uint8_t vbus_ovp_mask,
     uint8_t vbat_ovp_mask,
@@ -980,6 +991,7 @@ typedef enum {
 
 void setChargerFaultMask1
 (
+    i2c_BaseAddress_t bus,
     uint8_t vsys_short_mask,
     uint8_t vsys_ovp_mask,
     uint8_t otg_ovp_mask,
@@ -1032,6 +1044,7 @@ uint8_t* getAdcControlParam(i2c_BaseAddress_t bus);
  */
 void setAdcControlParam
 (
+    i2c_BaseAddress_t bus,
     uint8_t adc_en,
     uint8_t adc_rate,
     uint8_t adc_sample,
@@ -1094,6 +1107,7 @@ typedef enum {
 
 void setAdcEnable0stat
 (
+    i2c_BaseAddress_t bus,
     uint8_t ibus_adc_dis,
     uint8_t ibat_adc_dis,
     uint8_t vbus_adc_dis,

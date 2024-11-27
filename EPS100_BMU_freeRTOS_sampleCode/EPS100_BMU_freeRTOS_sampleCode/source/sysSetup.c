@@ -59,7 +59,7 @@ void sysSetup(void) {
     // Initialize the battery chargers
     // batChargerInit(CHARGER_1);
     // batChargerInit(CHARGER_2);
-    batChargerInit(CHARGER_3);
+    // batChargerInit(CHARGER_3);
 
     // Initialize the battery monitors
     batMonitorInit(BAT_MONITOR_3);
@@ -76,6 +76,62 @@ void sysSetup(void) {
     #if DISPLAY_DEBUG_INFO == 1
         printk("success.\n");
     #endif
+
+    // Get previous setting
+    uint8_t last_setting_charger = bmuConfig.chargerConfig;
+
+    // Set the battery charger to on/off
+    switch ((bmuConfig.chargerConfig >> 4) & 0b11)
+    {
+        case (0b01) :
+            enableBatteryCharging(CHARGER_1, DISABLE_CHARGE);
+            break;
+        case (0b10) :
+            enableBatteryCharging(CHARGER_1, ENABLE_CHARGE);
+            break;
+        default:
+            enableBatteryCharging(CHARGER_1, ENABLE_CHARGE);
+            break;
+    }
+
+    switch ((bmuConfig.chargerConfig >> 2) & 0b11)
+    {
+        case (0b01) :
+            enableBatteryCharging(CHARGER_2, DISABLE_CHARGE);
+            break;
+        case (0b10) :
+            enableBatteryCharging(CHARGER_2, ENABLE_CHARGE);
+            break;
+        default:
+            enableBatteryCharging(CHARGER_2, ENABLE_CHARGE);
+            break;
+    }
+
+    switch ((bmuConfig.chargerConfig) & 0b11)
+    {
+        case (0b01) :
+            enableBatteryCharging(CHARGER_3, DISABLE_CHARGE);
+            break;
+        case (0b10) :
+            enableBatteryCharging(CHARGER_3, ENABLE_CHARGE);
+            break;
+        default:
+            enableBatteryCharging(CHARGER_3, ENABLE_CHARGE);
+            break;
+    }
+
+    // Set the battery charger current limit
+    uint16_t last_ilim_p1 = ((bmuConfig.pack1_currentLimit_Msb << 8) | bmuConfig.pack1_currentLimit_Lsb);
+    uint16_t last_ilim_p2 = ((bmuConfig.pack2_currentLimit_Msb << 8) | bmuConfig.pack2_currentLimit_Lsb);
+    uint16_t last_ilim_p3 = ((bmuConfig.pack3_currentLimit_Msb << 8) | bmuConfig.pack3_currentLimit_Lsb);
+    
+    setChargerOCP(CN28_B0_I2C, last_ilim_p1);
+    setChargerOCP(CN32_B1_I2C, last_ilim_p2);
+    setChargerOCP(CN42_B2_I2C, last_ilim_p3);
+    // getChargerOCP(CN28_B0_I2C);
+    // getChargerOCP(CN32_B1_I2C);
+    // getChargerOCP(CN42_B2_I2C);
+
 
     // Set the battery heater to on/off
     // Get previous setting

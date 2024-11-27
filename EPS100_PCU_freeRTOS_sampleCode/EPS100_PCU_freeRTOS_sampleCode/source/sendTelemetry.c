@@ -203,18 +203,116 @@ uint8_t setChgConfig
     void
 )
 {
-    // Allocate the received data
-    memcpy(&pcuConfig.input_Channels_Msb, &packetBuffer.data[1], 4);
-
     // Exe cmd
-    //pcuConfig.input_Channels_Msb = packetBuffer.data[1];
-    //pcuConfig.input_Channels_Lsb = packetBuffer.data[2];
-    //pcuConfig.powersource = packetBuffer.data[3];
-    //pcuConfig.chargerConfig = packetBuffer.data[4];
+    pcuConfig.input_Channels_Msb = packetBuffer.data[1];
+    pcuConfig.input_Channels_Lsb = packetBuffer.data[2];
+    pcuConfig.powersource = packetBuffer.data[3];
+    pcuConfig.chargerConfig = packetBuffer.data[4]; // dose not used
 
-    // Prepare and send packet
-    //printk("Set Charging Config\n");
+#if DISPLAY_DEBUG_INFO == 1
+    char hex[5];
+    printk("\n Set Charging Config: ");
+    uint8_to_hex_string(pcuConfig.input_Channels_Msb, hex); printk(hex); printk(" ");
+    uint8_to_hex_string(pcuConfig.input_Channels_Lsb, hex); printk(hex); printk(" ");
+    uint8_to_hex_string(pcuConfig.powersource, hex); printk(hex); printk(" ");
+    uint8_to_hex_string(pcuConfig.chargerConfig, hex); printk(hex); printk("\n");
 
+    // bit 15-14
+    switch ((pcuConfig.input_Channels_Msb >> 6) & 0b11)
+    {
+        case (0b00) :
+            printk("pcuConfig enable SPX power input controller (enable SPX channel)\n");
+            break;
+        case (0b01) :
+            printk("pcuConfig disable SPX channel\n");
+            break;
+        case (0b10) :
+            printk("pcuConfig enable SPX channel\n");
+            break;
+        default:
+            printk("pcuConfig default enable SPX channel\n");
+            break;
+    }
+
+    // bit 13-12
+    switch ((pcuConfig.input_Channels_Msb >> 4) & 0b11)
+    {
+        case (0b00) :
+            printk("pcuConfig enable SPY power input controller (enable SPY channel)\n");
+            break;
+        case (0b01) :
+            printk("pcuConfig disable SPY channel\n");
+            break;
+        case (0b10) :
+            printk("pcuConfig enable SPY channel\n");
+            break;
+        default:
+            printk("pcuConfig default enable SPY channel\n");
+            break;
+    }
+
+    // bit 11-10
+    switch ((pcuConfig.input_Channels_Msb >> 2) & 0b11)
+    {
+        case (0b00) :
+            printk("pcuConfig enable SPZ power input controller (enable SPZ channel)\n");
+            break;
+        case (0b01) :
+            printk("pcuConfig disable SPZ channel\n");
+            break;
+        case (0b10) :
+            printk("pcuConfig enable SPZ channel\n");
+            break;
+        default:
+            printk("pcuConfig default enable SPZ channel\n");
+            break;
+    }
+    // bit 9-0 is RSVD
+
+    // bit 7
+    switch ((pcuConfig.powersource >> 7) & 0b01)
+    {
+        case (0b00) :
+            printk("pcuConfig enable To L-PDU (CN4)\n");
+            break;
+        case (0b01) :
+            printk("pcuConfig (not working) disable To L-PDU (CN4)\n");
+            break;
+        default:
+            printk("pcuConfig default enable To L-PDU (CN4)\n");
+            break;
+    }
+    // bit 6
+    switch ((pcuConfig.powersource >> 6) & 0b01)
+    {
+        case (0b00) :
+            printk("pcuConfig To Ext Devices (CN3) switch ON\n");
+            break;
+        case (0b01) :
+            printk("pcuConfig To Ext Devices (CN3) switch OFF\n");
+            break;
+        default:
+            printk("pcuConfig default To Ext Devices (CN3) switch ON\n");
+            break;
+    }
+    // bit 5-4
+    switch ((pcuConfig.powersource >> 4) & 0b11)
+    {
+        case (0b00) :
+            printk("pcuConfig enable auto-switch power path (switch to solar panels)\n");
+            break;
+        case (0b01) :
+            printk("pcuConfig Power source switch to batteries\n");
+            break;
+        case (0b10) :
+            printk("pcuConfig Power source switch to solar panels\n");
+            break;
+        default:
+            printk("pcuConfig default Power source switch to solar panels\n");
+            break;
+    }
+    // bit 3-0 is RSVD
+#endif
     return 0;
 }
 

@@ -67,7 +67,7 @@ uint8_t exeCmd(uint8_t opCode)
             #endif
             setSohPeriod();
             break;
-        case SET_CHG_CONFIG:  // OpCode = 0xC3  // Clear HK cmd = {0x01, 0xB1, 0xB0)
+        case SET_CHG_CONFIG:  // OpCode = 0xD3  // Clear HK cmd = {0x01, 0xB1, 0xB0)
             #if DISPLAY_DEBUG_INFO == 1
                 printk("Command 0xD3 received.\n");
             #endif
@@ -123,6 +123,7 @@ void cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t received_byte)
                 break;
             }
             if (received_byte >= 0x10) {
+                printk("Invalid packet length > 10\n");
                 break;
             }
             //printk("len\n");

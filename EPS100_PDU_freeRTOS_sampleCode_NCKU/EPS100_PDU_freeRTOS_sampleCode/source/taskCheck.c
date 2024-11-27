@@ -86,7 +86,7 @@ bool exeCmd(uint8_t opCode) {
             result = SUCCESSFUL;
             break;
         case SET_CHG_CONFIG:            // To PDU itself
-            setChargingConfig();
+            // setChargingConfig();
             result = SUCCESSFUL;
             break;
         case GET_ANALOG_ADC:                // Send CMD to PCU&BMU

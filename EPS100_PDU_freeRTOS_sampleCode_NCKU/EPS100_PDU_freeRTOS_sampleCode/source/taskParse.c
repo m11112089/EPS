@@ -415,7 +415,7 @@ void I2C_Slave_TransactionDone(uint8_t cmd)
             setOperationalMode();
             break;
         case (SET_CHG_CONFIG):
-            setChargingConfig();
+            setChargingConfig(ReceiveBuffer1);
             break;
         case (GET_ANALOG_ADC):
             // Only Telemetry

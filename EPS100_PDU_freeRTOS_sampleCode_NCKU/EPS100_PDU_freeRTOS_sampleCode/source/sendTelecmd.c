@@ -504,25 +504,26 @@ void setOperationalMode(void)
     //printk("Set op modes \n");
 }
 
-void setChargingConfig(void)
+void setChargingConfig(const uint8_t *buffer_value)
 {
     // Prepare packet
     chgConfig_t chgConfigPckt;
     chgConfigPckt.pcktLen = CHG_CONFIG_PCKT_LEN;
     chgConfigPckt.cmdCode = SET_CHG_CONFIG;
-    chgConfigPckt.inChannel_Msb = packetBuffer.data[1];
-    chgConfigPckt.inChannel_Lsb = packetBuffer.data[2];
-    chgConfigPckt.powerSource = packetBuffer.data[3];
-    chgConfigPckt.chargerConfig = packetBuffer.data[4];
+    chgConfigPckt.inChannel_Msb = buffer_value[0];
+    chgConfigPckt.inChannel_Lsb = buffer_value[1];
+    chgConfigPckt.powerSource = buffer_value[2];
+    chgConfigPckt.chargerConfig = buffer_value[3];
 
-    chgConfigPckt.charger1CurrentLim_Msb = packetBuffer.data[5];
-    chgConfigPckt.charger1CurrentLim_Lsb = packetBuffer.data[6];
-    chgConfigPckt.charger2CurrentLim_Msb = packetBuffer.data[7];
-    chgConfigPckt.charger2CurrentLim_Lsb = packetBuffer.data[8];
-    chgConfigPckt.charger3CurrentLim_Msb = packetBuffer.data[9];
-    chgConfigPckt.charger3CurrentLim_Lsb = packetBuffer.data[10];
+    chgConfigPckt.charger1CurrentLim_Msb = buffer_value[4];
+    chgConfigPckt.charger1CurrentLim_Lsb = buffer_value[5];
+    chgConfigPckt.charger2CurrentLim_Msb = buffer_value[6];
+    chgConfigPckt.charger2CurrentLim_Lsb = buffer_value[7];
+    chgConfigPckt.charger3CurrentLim_Msb = buffer_value[8];
+    chgConfigPckt.charger3CurrentLim_Lsb = buffer_value[9];
 
-    // Send cmd to BMU board (via CN58)
+    // Send cmd to PCU board (via CN41) and to BMU board (via CN58)
+    sendData(CN41_A2_uart, (uint8_t*)&chgConfigPckt, sizeof(chgConfig_t));
     sendData(CN58_A1_uart, (uint8_t*)&chgConfigPckt, sizeof(chgConfig_t));
 
     // Exe

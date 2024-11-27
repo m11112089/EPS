@@ -77,12 +77,47 @@ void sysSetup( void )
 
 
     //  # Enable output channels #  //
-    powerOutputSwitch(CN4_TO_PDU, ENABLE_OUTPUT);
-    powerOutputSwitch(CN3_TO_EXT_DEVICE, DISABLE_OUTPUT);
+    uint8_t last_powersource = pcuConfig.powersource;
+    
+    switch ((pcuConfig.powersource >> 7) & 0b01)
+    {
+        case (0b00) :
+            powerOutputSwitch(CN4_TO_PDU, ENABLE_OUTPUT);
+            break;
+        case (0b01) :
+            powerOutputSwitch(CN4_TO_PDU, ENABLE_OUTPUT);
+            // powerOutputSwitch(CN4_TO_PDU, DISABLE_OUTPUT); // Do not disable the power output to the PDU
+            break;
+        default:
+            powerOutputSwitch(CN4_TO_PDU, ENABLE_OUTPUT);
+            break;
+    }
 
-    //  # Power Path Select #  //
-    // powerPathSelect(SWITCH_TO_BATTERIES);
-    powerPathSelect(SWITCH_TO_PANELS);
+    switch ((pcuConfig.powersource >> 6) & 0b01)
+    {
+        case (0b00) :
+            powerOutputSwitch(CN3_TO_EXT_DEVICE, ENABLE_OUTPUT);
+            break;
+        case (0b01) :
+            powerOutputSwitch(CN3_TO_EXT_DEVICE, DISABLE_OUTPUT);
+            break;
+        default:
+            powerOutputSwitch(CN3_TO_EXT_DEVICE, ENABLE_OUTPUT);
+            break;
+    }
+
+    switch ((pcuConfig.powersource >> 4) & 0b11)
+    {
+        case (0b01) :
+            powerPathSelect(SWITCH_TO_BATTERIES);
+            break;
+        case (0b10) :
+            powerPathSelect(SWITCH_TO_PANELS);
+            break;
+        default:
+            powerPathSelect(SWITCH_TO_PANELS);
+            break;
+    }
 
     //  # Disable the GPIO power-on default high-impedance mode. #  //
     PM5CTL0 &= ~LOCKLPM5;

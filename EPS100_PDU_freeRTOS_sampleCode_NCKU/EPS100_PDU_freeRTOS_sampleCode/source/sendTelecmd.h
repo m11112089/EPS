@@ -236,7 +236,7 @@ typedef struct
     uint8_t checksum;
 } chgConfig_t;
 
-void setChargingConfig(void);
+void setChargingConfig(const uint8_t *buffer_value);
 
 // ****************************************************************************
 // (CODE 0xE0) send Analog Adc

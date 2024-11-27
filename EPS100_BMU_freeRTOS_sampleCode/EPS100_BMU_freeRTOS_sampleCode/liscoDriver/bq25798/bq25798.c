@@ -76,7 +76,7 @@ void setMinVsys(i2c_BaseAddress_t bus, uint16_t voltage)
     uint8_t updatedValue[1] = {(currentValue & 0xC0) | (value & 0x3F)};
 
     // Write the updated value to the register
-    I2C_Master_WriteReg(BQ25798_ADDRESS, MIN_SYS_VOLTAGE, updatedValue, sizeof(updatedValue));
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, MIN_SYS_VOLTAGE, updatedValue, sizeof(updatedValue));
 
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A3_BASE, updatedValue);
@@ -115,8 +115,18 @@ uint8_t iChg[2];
 uint8_t* getChargerOCP(i2c_BaseAddress_t bus)
 {
     I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGE_CURRENT_LIM, sizeof(iChg));
+    wait_ms(2);
     CopyArray(ReceiveBuf, iChg, sizeof(iChg));
-
+#ifdef DISPLAY_DEBUG_INFO
+    char hex[5];
+    uint8_to_hex_string(iChg[0],hex);
+    printk("\niChg[0]: ");
+    printk(hex);
+    uint8_to_hex_string(iChg[1],hex);
+    printk("  iChg[1]: ");
+    printk(hex);
+    printk("\n");
+#endif
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A3_BASE, iChg[0]);
     EUSCI_A_UART_transmitData(EUSCI_A3_BASE, iChg[1]);
@@ -131,7 +141,7 @@ uint8_t* getChargerOCP(i2c_BaseAddress_t bus)
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-void setChargerOCP(uint16_t current_limit)
+void setChargerOCP(i2c_BaseAddress_t bus, uint16_t current_limit)
 {
     // Validate the current limit within the specified range
     if (current_limit < 50 || current_limit > 5000) {
@@ -146,8 +156,8 @@ void setChargerOCP(uint16_t current_limit)
     uint8_t reg_data[2] = {(reg_value >> 8) & 0xFF,reg_value & 0xFF};
     // uint8_t reg_data[2] = {reg_value & 0xFF, (reg_value >> 8) & 0xFF};
     // Write the data to the register
-    I2C_Master_WriteReg(BQ25798_ADDRESS, CHARGE_CURRENT_LIM, reg_data, sizeof(reg_data));
-
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, CHARGE_CURRENT_LIM, reg_data, sizeof(reg_data));
+    wait_ms(2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A3_BASE, reg_data[0]);
     EUSCI_A_UART_transmitData(EUSCI_A3_BASE, reg_data[1]);
@@ -225,7 +235,7 @@ uint8_t* getPreChargeParam(i2c_BaseAddress_t bus)
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-void setPreChargeParam(uint8_t vbat_lowv_threshold, uint16_t iprechg_limit)
+void setPreChargeParam(i2c_BaseAddress_t bus, uint8_t vbat_lowv_threshold, uint16_t iprechg_limit)
 {
     // Validate the input values
     if (vbat_lowv_threshold > 3 || iprechg_limit < 40 || iprechg_limit > 2000) {
@@ -243,7 +253,7 @@ void setPreChargeParam(uint8_t vbat_lowv_threshold, uint16_t iprechg_limit)
     uint8_t reg_data = (vbat_lowv << 6) | iprechg;
 
     // Write the data to the register
-    I2C_Master_WriteReg(BQ25798_ADDRESS, PRECHARGE_CTRL, &reg_data, sizeof(reg_data));
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, PRECHARGE_CTRL, &reg_data, sizeof(reg_data));
 
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, reg_data);
@@ -280,7 +290,7 @@ uint8_t* getTerminationChargeParam(i2c_BaseAddress_t bus)
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-void setTerminationChargeParam(uint8_t reg_rst, uint8_t stop_wd_chg, uint16_t iterm)
+void setTerminationChargeParam(i2c_BaseAddress_t bus, uint8_t reg_rst, uint8_t stop_wd_chg, uint16_t iterm)
 {
     // Validate the input values
     if (reg_rst > 1 || stop_wd_chg > 1 || iterm < 40 || iterm > 1000) {
@@ -292,7 +302,7 @@ void setTerminationChargeParam(uint8_t reg_rst, uint8_t stop_wd_chg, uint16_t it
     uint8_t reg_data = ((reg_rst & 0x01) << 6) | ((stop_wd_chg & 0x01) << 5) | ((iterm / 40) & 0x1F);
 
     // Write the data to the register
-    I2C_Master_WriteReg(BQ25798_ADDRESS, TERMINATION_CTRL, &reg_data, sizeof(reg_data));
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, TERMINATION_CTRL, &reg_data, sizeof(reg_data));
 
 #ifdef UART_transmitData
     //EUSCI_A_UART_transmitData(EUSCI_A0_BASE, reg_data);
@@ -348,7 +358,7 @@ uint8_t* getRechargeParam(i2c_BaseAddress_t bus)
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-void setRechargeParam(uint8_t cell, uint8_t trechg, uint8_t vrechg)
+void setRechargeParam(i2c_BaseAddress_t bus, uint8_t cell, uint8_t trechg, uint8_t vrechg)
 {
     // Validate the input values
     if (cell > 3 || trechg > 3 || vrechg > 15) {
@@ -360,7 +370,7 @@ void setRechargeParam(uint8_t cell, uint8_t trechg, uint8_t vrechg)
     uint8_t reg_data = ((cell & 0x03) << 6) | ((trechg & 0x03) << 4) | (vrechg & 0x0F);
 
     // Write the data to the register
-    I2C_Master_WriteReg(BQ25798_ADDRESS, RECHARGE_CTRL, &reg_data, sizeof(reg_data));
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, RECHARGE_CTRL, &reg_data, sizeof(reg_data));
 
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, reg_data);
@@ -499,6 +509,7 @@ uint8_t* getChargerControl0Param(i2c_BaseAddress_t bus)
 //*****************************************************************************
 void setChargerControl0Param
 (
+    i2c_BaseAddress_t bus,
     uint8_t EN_AUTO_IBATDIS,
     uint8_t FORCE_IBATDIS,
     uint8_t EN_CHG,
@@ -519,7 +530,7 @@ void setChargerControl0Param
     uint8_t reg_data = (EN_AUTO_IBATDIS << 7) | (FORCE_IBATDIS << 6) | (EN_CHG << 5) | (EN_ICO << 4) | (FORCE_ICO << 3) | (EN_HIZ << 2) | (EN_TERM << 1) | EN_BACKUP;
 
     // Write the data to the register
-    I2C_Master_WriteReg(BQ25798_ADDRESS, CHARGER_CTRL0, &reg_data, sizeof(reg_data));
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, CHARGER_CTRL0, &reg_data, sizeof(reg_data));
 
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, reg_data);
@@ -550,15 +561,12 @@ uint8_t* getChargerControl1Param(i2c_BaseAddress_t bus)
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-void setChargerControl1Param
-(
-    uint8_t data
-)
+void setChargerControl1Param(i2c_BaseAddress_t bus, uint8_t data)
 {
     uint8_t reg_data = 0x8F;
 
     // Write the data to the register
-    I2C_Master_WriteReg(BQ25798_ADDRESS, CHARGER_CTRL0, &reg_data, sizeof(reg_data));
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, CHARGER_CTRL0, &reg_data, sizeof(reg_data));
 }
 
 //*****************************************************************************
@@ -675,6 +683,7 @@ uint8_t* getTempControlParam(i2c_BaseAddress_t bus)
 //*****************************************************************************
 void setTempControlParam
 (
+    i2c_BaseAddress_t bus,
     uint8_t tReg,
     uint8_t tShut,
     uint8_t vbus_Pd_En,
@@ -693,7 +702,7 @@ void setTempControlParam
     uint8_t reg_data = ((tReg & 0x03) << 6) | ((tShut & 0x03) << 4) | (vbus_Pd_En << 3) | (vac1_Pd_En << 2) | (vac2_Pd_En << 1) | (bkup_Acfet1_On);
 
     // Write the data to the register
-    I2C_Master_WriteReg(BQ25798_ADDRESS, TEMP_CTRL, &reg_data, sizeof(reg_data));
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, TEMP_CTRL, &reg_data, sizeof(reg_data));
 
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, reg_data);
@@ -727,6 +736,7 @@ uint8_t* getNTCControl0Param(i2c_BaseAddress_t bus)
 //*****************************************************************************
 void setNTCControl0Param
 (
+    i2c_BaseAddress_t bus,
     uint8_t jeitaVset,
     uint8_t jeita_IsetHot,
     uint8_t jeita_IsetCold
@@ -742,7 +752,7 @@ void setNTCControl0Param
     uint8_t reg_data = ((jeitaVset & 0x07) << 5) | ((jeita_IsetHot & 0x03) << 3) | (jeita_IsetCold << 1);
 
     // Write the data to the register
-    I2C_Master_WriteReg(BQ25798_ADDRESS, NTC_CTRL0, &reg_data, sizeof(reg_data));
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, NTC_CTRL0, &reg_data, sizeof(reg_data));
 
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, reg_data);
@@ -776,6 +786,7 @@ uint8_t* getNTCControl1Param(i2c_BaseAddress_t bus)
 //*****************************************************************************
 void setNTCControl1Param
 (
+    i2c_BaseAddress_t bus,
     uint8_t ts_cool,
     uint8_t ts_warm,
     uint8_t bHot,
@@ -793,7 +804,7 @@ void setNTCControl1Param
     uint8_t reg_data = ((ts_cool & 0x03) << 6) | ((ts_warm & 0x03) << 4) | ((bHot & 0x03) << 2) | (bCold << 1)| (ts_ignore);
 
     // Write the data to the register
-    I2C_Master_WriteReg(BQ25798_ADDRESS, NTC_CTRL1, &reg_data, sizeof(reg_data));
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, NTC_CTRL1, &reg_data, sizeof(reg_data));
 
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, reg_data);
@@ -2254,6 +2265,7 @@ uint8_t* getChargerMask0(i2c_BaseAddress_t bus)
 //*****************************************************************************
 void setChargerMask0
 (
+    i2c_BaseAddress_t bus, 
     uint8_t iInDpm_mask,
     uint8_t vInDpm_mask,
     uint8_t wd_mask,
@@ -2274,7 +2286,7 @@ void setChargerMask0
     uint8_t reg_data = (iInDpm_mask << 7) | (vInDpm_mask << 6) | (wd_mask << 5) | (poorSrc_mask << 4) | (pg_mask << 3) | (ac2_present_mask << 2) | (ac1_present_mask << 1) | (vBus_present_mask);
 
     // Write the data to the register
-    I2C_Master_WriteReg(BQ25798_ADDRESS, CHARGER_MASK0, &reg_data, sizeof(reg_data));
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, CHARGER_MASK0, &reg_data, sizeof(reg_data));
 
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, reg_data);
@@ -2307,6 +2319,7 @@ uint8_t* getChargerMask1(i2c_BaseAddress_t bus)
 //*****************************************************************************
 void setChargerMask1
 (
+    i2c_BaseAddress_t bus,
     uint8_t chg_mask,
     uint8_t ico_mask,
     uint8_t vbus_mask,
@@ -2325,7 +2338,7 @@ void setChargerMask1
     uint8_t reg_data = (chg_mask << 7) | (ico_mask << 6) | (vbus_mask << 4) | (treg_mask << 2) | (vbat_present_mask << 1) | bc12_done_mask;
 
     // Write the data to the register
-    I2C_Master_WriteReg(BQ25798_ADDRESS, CHARGER_MASK1, &reg_data, sizeof(reg_data));
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, CHARGER_MASK1, &reg_data, sizeof(reg_data));
 
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, reg_data);
@@ -2376,6 +2389,7 @@ uint8_t* getChargerMask3(i2c_BaseAddress_t bus)
 //*****************************************************************************
 void setChargerMask3
 (
+    i2c_BaseAddress_t bus,
     uint8_t vbatOtg_low_mask,
     uint8_t ts_cold_mask,
     uint8_t ts_cool_mask,
@@ -2393,7 +2407,7 @@ void setChargerMask3
     uint8_t reg_data = (vbatOtg_low_mask << 4) | (ts_cold_mask << 3) | (ts_cool_mask << 2) | (ts_warm_mask << 1) | ts_hot_mask;
 
     // Write the data to the register
-    I2C_Master_WriteReg(BQ25798_ADDRESS, CHARGER_MASK3, &reg_data, sizeof(reg_data));
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, CHARGER_MASK3, &reg_data, sizeof(reg_data));
 
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, reg_data);
@@ -2426,6 +2440,7 @@ uint8_t* getChargerFaultMask0(i2c_BaseAddress_t bus)
 //*****************************************************************************
 void setChargerFaultMask0
 (
+    i2c_BaseAddress_t bus,
     uint8_t ibat_reg_mask,
     uint8_t vbus_ovp_mask,
     uint8_t vbat_ovp_mask,
@@ -2446,7 +2461,7 @@ void setChargerFaultMask0
     uint8_t reg_data = (ibat_reg_mask << 7) | (vbus_ovp_mask << 6) | (vbat_ovp_mask << 5) | (ibus_ocp_mask << 4) | (ibat_ocp_mask << 3) | (conv_ocp_mask << 2) | (vac2_ovp_mask << 1) | vac1_ovp_mask;
 
     // Write the data to the register
-    I2C_Master_WriteReg(BQ25798_ADDRESS, FAULT_MASK0, &reg_data, sizeof(reg_data));
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, FAULT_MASK0, &reg_data, sizeof(reg_data));
 
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, reg_data);
@@ -2479,6 +2494,7 @@ uint8_t* getChargerFaultMask1(i2c_BaseAddress_t bus)
 //*****************************************************************************
 void setChargerFaultMask1
 (
+    i2c_BaseAddress_t bus,
     uint8_t vsys_short_mask,
     uint8_t vsys_ovp_mask,
     uint8_t otg_ovp_mask,
@@ -2496,7 +2512,7 @@ void setChargerFaultMask1
     uint8_t reg_data = (vsys_short_mask << 7) | (vsys_ovp_mask << 6) | (otg_ovp_mask << 5) | (otg_uvp_mask << 4) | (tshut_mask << 2);
 
     // Write the data to the register
-    I2C_Master_WriteReg(BQ25798_ADDRESS, FAULT_MASK1, &reg_data, sizeof(reg_data));
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, FAULT_MASK1, &reg_data, sizeof(reg_data));
 
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, reg_data);
@@ -2529,6 +2545,7 @@ uint8_t* getAdcControlParam(i2c_BaseAddress_t bus)
 //*****************************************************************************
 void setAdcControlParam
 (
+    i2c_BaseAddress_t bus,
     uint8_t adc_en,
     uint8_t adc_rate,
     uint8_t adc_sample,
@@ -2546,7 +2563,7 @@ void setAdcControlParam
     uint8_t reg_data = (adc_en << 7) | (adc_rate << 6) | (adc_sample << 4) | (adc_avg << 3) | (adc_avg_init << 2);
 
     // Write the data to the register
-    I2C_Master_WriteReg(BQ25798_ADDRESS, ADC_CTRL, &reg_data, sizeof(reg_data));
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, ADC_CTRL, &reg_data, sizeof(reg_data));
 
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A3_BASE, reg_data);
@@ -2579,6 +2596,7 @@ uint8_t* getAdcEnable0stat(i2c_BaseAddress_t bus)
 //*****************************************************************************
 void setAdcEnable0stat
 (
+    i2c_BaseAddress_t bus,
     uint8_t ibus_adc_dis,
     uint8_t ibat_adc_dis,
     uint8_t vbus_adc_dis,
@@ -2598,7 +2616,7 @@ void setAdcEnable0stat
     uint8_t reg_data = (ibus_adc_dis << 7) | (ibat_adc_dis << 6) | (vbus_adc_dis << 5) | (vbat_adc_dis << 4) | (vsys_adc_dis << 3) | (ts_adc_dis << 2) | (tdie_adc_dis << 1);
 
     // Write the data to the register
-    I2C_Master_WriteReg(BQ25798_ADDRESS, ADC_FUNCTION_DISABLE0, &reg_data, sizeof(reg_data));
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, ADC_FUNCTION_DISABLE0, &reg_data, sizeof(reg_data));
 
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, reg_data);

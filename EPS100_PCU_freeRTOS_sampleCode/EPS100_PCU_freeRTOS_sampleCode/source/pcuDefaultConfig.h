@@ -34,10 +34,8 @@
 #define DEFAULT_PWR_SRC_CONFIG   0x50
 
 // *** DEFAULT_CHARGING_CONFIG ************************************************
-// [bit     7]  0 - HW MPPTX enabled
-// [bit     6]  0 - HW MPPTY enabled
-// [bit     5]  0 - HW MPPTZ enabled
-// [bit  4- 0] RSVD
+// [bit     7]  0 - HW MPPTX enabled,     1 - disable SW MPPT  
+// [bit 6 - 0]  RSVD
 // ****************************************************************************
 #define DEFAULT_CHARGING_CONFIG   0x00
 

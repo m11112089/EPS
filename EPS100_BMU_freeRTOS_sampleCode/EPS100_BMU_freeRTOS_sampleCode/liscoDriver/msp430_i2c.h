@@ -155,6 +155,7 @@ void bmu_i2c_init(
  * ************************************************************************
  */
 I2C_Mode I2C_Master_WriteReg(
+    i2c_BaseAddress_t bus,
     uint8_t dev_addr,   //slave_addr
     uint8_t reg_addr,   //reg_addr
     uint8_t *reg_data,  //txdata
