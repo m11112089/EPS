@@ -23,7 +23,7 @@ The repository includes the firmwares of the power distribution unit (PDU), powe
     <li>
       <a href="#hardware-issues-sort-by-discovery-time">Hardware Issues (sort by discovery time)</a>
     </li>
-    <li><a href="#reference">Reference</a></li>
+    <li><a href="#external-links">External Links</a></li>
     <li><a href="#contact">Contact</a></li>
   </ol>
 </details>
@@ -97,24 +97,11 @@ For debugging purposes, we have defined the BMU's debug physical interface as CN
   
 <p align="right">(<a href="#liscotech-eps">Back to Top</a>)</p>
 
-## Document
-- [Google Drive](https://drive.google.com/drive/folders/1nGYAt0ItfUF2rDQtmiQxui224ovhyRQR)
-  - PPT & tutorial
-    - BQ40Z50 (BPU setting tutorial)
-    - WatchDog
-    - 20241030InternalMeeting (SOH philosophy of design)
-  - L-EPS-MSP430_VB_sch_Debug_0923
-  - i2c_protocol
-  - datasheet
-  - developer_guide
-  - OBC_COMMAND2
-  - L-EPS-MSP430_VB_Brd-pdf
+## External Links
 
-
-## [Gantt Charts](http://svr.lisco:8083/gantt-charts/)
-## Reference
-
-EPS100-PDU function API: https://eps.ereshkigal0137.synology.me:3559 (ACC: eps100; PAS: 42611783)
+- [EPS100-PDU function API](https://eps.ereshkigal0137.synology.me:3559) (ACC: eps100; PAS: 42611783)
+- [Gantt Charts](http://svr.lisco:8083/gantt-charts/)
+- [Documents](https://drive.google.com/drive/folders/1nGYAt0ItfUF2rDQtmiQxui224ovhyRQR)
 
 <p align="right">(<a href="#liscotech-eps">Back to Top</a>)</p>
 
