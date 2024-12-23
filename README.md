@@ -94,6 +94,7 @@ For debugging purposes, we have defined the BMU's debug physical interface as CN
 6. (Solved) PDU - U10 and U12 (R739, R743) should be modified to avoid from ADC saturation.
 7. (Solved) PCU - The voltage difference between S1 and G1 in Q9 is too large, resulting in the malfunction of RBF and the deployment switch.
 8. (Solved) PCU - U3 (step-down converter) is not closed under RBF and the deployment switch.
+9. (Solved) BPU Number 03 - Shorted D30 because this diode was broken.
   
 <p align="right">(<a href="#liscotech-eps">Back to Top</a>)</p>
 
