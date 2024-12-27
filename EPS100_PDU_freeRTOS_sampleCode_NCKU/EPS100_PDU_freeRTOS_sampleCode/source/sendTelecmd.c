@@ -75,6 +75,8 @@ uint8_t enSwitch[2] = {0x00};
 // Temporary variable for SOH interval
 extern uint8_t soh_interval;
 
+extern soh_status_t soh_status;
+
 // for the use of delay actions
 callbackfunction_t action_command[TIMER_BUFFER_SIZE];
 uint8_t free_action_command_index = 0;
@@ -203,122 +205,74 @@ void setInputCmd(const uint8_t *buffer_value)
     // TBD
 }
 
-void setAllOutputCmd(void)
+void setAllOutputCmd(const uint8_t *buffer_value)
 {
-    // Check the battery state to determine the outputs is allowed to switch.
-    if (digitalHkDataPckt.epsMode == FULL_MODE) {
-        enSwitch[0] = pduConfig.fullModeOutputConfig_Msb;
-        enSwitch[1] = pduConfig.fullModeOutputConfig_Lsb;
-    } else if (digitalHkDataPckt.epsMode == NORMAL_MODE) {
-        enSwitch[0] = pduConfig.nrmlModeOutputConfig_Msb;
-        enSwitch[1] = pduConfig.nrmlModeOutputConfig_Lsb;
-    } else if (digitalHkDataPckt.epsMode == SAFE_MODE) {
-        enSwitch[0] = pduConfig.safeModeOutputConfig_Msb;
-        enSwitch[1] = pduConfig.safeModeOutputConfig_Lsb;
-    } else if (digitalHkDataPckt.epsMode == CRITICAL_MODE) {
-        enSwitch[0] = pduConfig.ctrcModeOutputConfig_Msb;
-        enSwitch[1] = pduConfig.ctrcModeOutputConfig_Lsb;
-    } else if (digitalHkDataPckt.epsMode == INIT_MODE) {
-        enSwitch[0] = pduConfig.initModeOutputConfig_Msb;
-        enSwitch[1] = pduConfig.initModeOutputConfig_Lsb;
+    // Set output from RX data
+    uint8_t output_MSB = buffer_value[0];
+    uint8_t output_LSB = buffer_value[1];
+
+
+    // Set mask
+    if (pduConfig.outputChannelController == 0x00) {
+        enSwitch[0] = 0xFF;
+        enSwitch[1] = 0xFF;
+    } else {
+        switch (digitalHkDataPckt.epsMode) {
+            case FULL_MODE:
+                enSwitch[0] = pduConfig.fullModeOutputConfig_Msb;
+                enSwitch[1] = pduConfig.fullModeOutputConfig_Lsb;
+                break;
+            case NORMAL_MODE:
+                enSwitch[0] = pduConfig.nrmlModeOutputConfig_Msb;
+                enSwitch[1] = pduConfig.nrmlModeOutputConfig_Lsb;
+                break;
+            case SAFE_MODE:
+                enSwitch[0] = pduConfig.safeModeOutputConfig_Msb;
+                enSwitch[1] = pduConfig.safeModeOutputConfig_Lsb;
+                break;
+            case CRITICAL_MODE:
+                enSwitch[0] = pduConfig.ctrcModeOutputConfig_Msb;
+                enSwitch[1] = pduConfig.ctrcModeOutputConfig_Lsb;
+                break;
+            case INIT_MODE:
+                enSwitch[0] = pduConfig.initModeOutputConfig_Msb;
+                enSwitch[1] = pduConfig.initModeOutputConfig_Lsb;
+                break;
+            default:
+                enSwitch[0] = 0;
+                enSwitch[1] = 0;
+                break;
+        }
     }
 
-    // EN/DIS 3V3 SW1 (CN30.48)
-    if ( ((packetBuffer.data[1] & (1 << 7))&&(enSwitch[0] & (1 << 7))) == 0x01 ) {
-        enableSwitchableOutput(CN30_3V3SW1, SWITCH_ON);
-    } else {
-        enableSwitchableOutput(CN30_3V3SW1, SWITCH_OFF);
-    }
-    // EN/DIS 3V3 SW2 (CN30.50)
-    if ( ((packetBuffer.data[1] & (1 << 6))&&(enSwitch[0] & (1 << 6))) == 0x01 ) {
-        enableSwitchableOutput(CN30_3V3SW2, SWITCH_ON);
-    } else {
-        enableSwitchableOutput(CN30_3V3SW2, SWITCH_OFF);
-    }
-    // EN/DIS 3V3 SW3 (CN30.52)
-    if ( ((packetBuffer.data[1] & (1 << 5))&&(enSwitch[0] & (1 << 5))) == 0x01 ) {
-        enableSwitchableOutput(CN30_3V3SW3, SWITCH_ON);
-    } else {
-        enableSwitchableOutput(CN30_3V3SW3, SWITCH_OFF);
-    }
-    // EN/DIS 3V3 SW4 (CN37)
-    if ( ((packetBuffer.data[1] & (1 << 4))&&(enSwitch[0] & (1 << 4))) == 0x01 ) {
-        enableSwitchableOutput(CN37_3V3SW4, SWITCH_ON);
-    } else {
-        enableSwitchableOutput(CN37_3V3SW4, SWITCH_OFF);
-    }
-    // EN/DIS 5V SW1 (CN30.47)
-    if ( ((packetBuffer.data[1] & (1 << 3))&&(enSwitch[0] & (1 << 3))) == 0x01 ) {
-        enableSwitchableOutput(CN30_5VSW1, SWITCH_ON);
-    } else {
-        enableSwitchableOutput(CN30_5VSW1, SWITCH_OFF);
-    }
-    // EN/DIS 5V SW2 (CN30.49)
-    if ( ((packetBuffer.data[1] & (1 << 2))&&(enSwitch[0] & (1 << 2))) == 0x01 ) {
-        enableSwitchableOutput(CN30_5VSW2, SWITCH_ON);
-    } else {
-        enableSwitchableOutput(CN30_5VSW2, SWITCH_OFF);
-    }
-    // EN/DIS 5V SW3 (CN30.51)
-    if ( ((packetBuffer.data[1] & (1 << 1))&&(enSwitch[0] & (1 << 1))) == 0x01 ) {
-        enableSwitchableOutput(CN30_5VSW3, SWITCH_ON);
-    } else {
-        enableSwitchableOutput(CN30_5VSW3, SWITCH_OFF);
-    }
-    // EN/DIS 5V SW4 (CN38)
-    if ( ((packetBuffer.data[1] & (1 << 0))&&(enSwitch[0] & (1 << 0))) == 0x01 ) {
-        enableSwitchableOutput(CN38_5VSW4, SWITCH_ON);
-    } else {
-        enableSwitchableOutput(CN38_5VSW4, SWITCH_OFF);
-    }
-    // EN/DIS 12V SW1 (CN33)
-    if ( ((packetBuffer.data[2] & (1 << 7))&&(enSwitch[1] & (1 << 7))) == 0x01 ) {
-        enableSwitchableOutput(CN33_12VSW1, SWITCH_ON);
-    } else {
-        enableSwitchableOutput(CN33_12VSW1, SWITCH_OFF);
-    }
-    // EN/DIS 12V SW2 (CN35)
-    if ( ((packetBuffer.data[2] & (1 << 6))&&(enSwitch[1] & (1 << 6))) == 0x01 ) {
-        enableSwitchableOutput(CN35_12VSW2, SWITCH_ON);
-    } else {
-        enableSwitchableOutput(CN35_12VSW2, SWITCH_OFF);
-    }
-    // EN/DIS 3V3 Alw1 (CN39)
-    if ( ((packetBuffer.data[2] & (1 << 5))&&(enSwitch[1] & (1 << 5))) == 0x01 ) {
-        enableAlwaysonOutput(CN39_3V3, SWITCH_ON);
-    } else {
-        enableAlwaysonOutput(CN39_3V3, SWITCH_OFF);
-    }
-    // EN/DIS 3V3 Alw2 (CN31.27/28)
-    if ( ((packetBuffer.data[2] & (1 << 4))&&(enSwitch[1] & (1 << 4))) == 0x01 ) {
-        enableAlwaysonOutput(CN31_3V3, SWITCH_ON);
-    } else {
-        enableAlwaysonOutput(CN31_3V3, SWITCH_OFF);
-    }
-    // EN/DIS 5V Alw1 (CN36)
-    if ( ((packetBuffer.data[2] & (1 << 3))&&(enSwitch[1] & (1 << 3))) == 0x01 ) {
-        enableAlwaysonOutput(CN36_5V, SWITCH_ON);
-    } else {
-        enableAlwaysonOutput(CN36_5V, SWITCH_OFF);
-    }
-    // EN/DIS 5V Alw2 (CN31.25/26)
-    if ( ((packetBuffer.data[2] & (1 << 2))&&(enSwitch[1] & (1 << 2))) == 0x01 ) {
-        enableAlwaysonOutput(CN31_5V, SWITCH_ON);
-    } else {
-        enableAlwaysonOutput(CN31_5V, SWITCH_OFF);
-    }
-    // EN/DIS Unreg Alw1 (CN26)
-    if ( ((packetBuffer.data[2] & (1 << 1))&&(enSwitch[1] & (1 << 1))) == 0x01 ) {
-        enableAlwaysonOutput(CN26_VBAT, SWITCH_ON);
-    } else {
-        enableAlwaysonOutput(CN26_VBAT, SWITCH_OFF);
-    }
-    // EN/DIS Unreg Alw2 (CN31.45/46)
-    if ( ((packetBuffer.data[2] & (1 << 0))&&(enSwitch[1] & (1 << 0))) == 0x01 ) {
-        enableAlwaysonOutput(CN31_VBAT, SWITCH_ON);
-    } else {
-        enableAlwaysonOutput(CN31_VBAT, SWITCH_OFF);
-    }
+    // 3V3 Switches
+    PROCESS_SWITCH(output_MSB, enSwitch[0], 7, enableSwitchableOutput, CN30_3V3SW1); // (CN30.48)
+    PROCESS_SWITCH(output_MSB, enSwitch[0], 6, enableSwitchableOutput, CN30_3V3SW2); // (CN30.50)
+    PROCESS_SWITCH(output_MSB, enSwitch[0], 5, enableSwitchableOutput, CN30_3V3SW3); // (CN30.52)
+    PROCESS_SWITCH(output_MSB, enSwitch[0], 4, enableSwitchableOutput, CN37_3V3SW4); // (CN37)
+
+    // 5V Switches
+    PROCESS_SWITCH(output_MSB, enSwitch[0], 3, enableSwitchableOutput, CN30_5VSW1); // (CN30.47)
+    PROCESS_SWITCH(output_MSB, enSwitch[0], 2, enableSwitchableOutput, CN30_5VSW2); // (CN30.49)
+    PROCESS_SWITCH(output_MSB, enSwitch[0], 1, enableSwitchableOutput, CN30_5VSW3); // (CN30.51)
+    PROCESS_SWITCH(output_MSB, enSwitch[0], 0, enableSwitchableOutput, CN38_5VSW4); // (CN38)
+
+    // 12V Switches
+    PROCESS_SWITCH(output_LSB, enSwitch[1], 7, enableSwitchableOutput, CN33_12VSW1); // (CN33)
+    PROCESS_SWITCH(output_LSB, enSwitch[1], 6, enableSwitchableOutput, CN35_12VSW2); // (CN35)
+
+    // 3V3 Always-on
+    PROCESS_SWITCH(output_LSB, enSwitch[1], 5, enableAlwaysonOutput, CN39_3V3); // (CN39)
+    PROCESS_SWITCH(output_LSB, enSwitch[1], 4, enableAlwaysonOutput, CN31_3V3); // (CN31.27/28)
+
+    // 5V Always-on
+    PROCESS_SWITCH(output_LSB, enSwitch[1], 3, enableAlwaysonOutput, CN36_5V); // (CN39)
+    PROCESS_SWITCH(output_LSB, enSwitch[1], 2, enableAlwaysonOutput, CN31_5V); // (CN31.25/26)
+
+    // Unregulated Always-on
+    PROCESS_SWITCH(output_LSB, enSwitch[1], 1, enableAlwaysonOutput, CN26_VBAT); // (CN26)
+    PROCESS_SWITCH(output_LSB, enSwitch[1], 0, enableAlwaysonOutput, CN31_VBAT); // (CN31.45/46)
+
 }
 
 void setOutputCmd(const uint8_t *buffer_value)
@@ -481,27 +435,26 @@ void setHeaterConfig(const uint8_t *buffer_value)
     //printk("Set Heater Config\n");
 }
 
-void setOperationalMode(void)
+void setOperationalMode(const uint8_t *buffer_value)
 {
     // Update PDU configuration
-    pduConfig.nrmlModeVoltageThreshold_Msb = packetBuffer.data[1];
-    pduConfig.nrmlModeVoltageThreshold_Lsb = packetBuffer.data[2];
-    pduConfig.safeModeVoltageThreshold_Msb = packetBuffer.data[3];
-    pduConfig.safeModeVoltageThreshold_Lsb = packetBuffer.data[4];
-    pduConfig.crtcModeVoltageThreshold_Msb = packetBuffer.data[5];
-    pduConfig.crtcModeVoltageThreshold_Lsb = packetBuffer.data[6];
+    pduConfig.nrmlModeVoltageThreshold_Msb = buffer_value[0];
+    pduConfig.nrmlModeVoltageThreshold_Lsb = buffer_value[1];
+    pduConfig.safeModeVoltageThreshold_Msb = buffer_value[2];
+    pduConfig.safeModeVoltageThreshold_Lsb = buffer_value[3];
+    pduConfig.crtcModeVoltageThreshold_Msb = buffer_value[4];
+    pduConfig.crtcModeVoltageThreshold_Lsb = buffer_value[5];
 
-    pduConfig.fullModeOutputConfig_Msb = packetBuffer.data[9];
-    pduConfig.fullModeOutputConfig_Lsb = packetBuffer.data[10];
-    pduConfig.nrmlModeOutputConfig_Msb = packetBuffer.data[11];
-    pduConfig.nrmlModeOutputConfig_Lsb = packetBuffer.data[12];
-    pduConfig.safeModeOutputConfig_Msb = packetBuffer.data[13];
-    pduConfig.safeModeOutputConfig_Lsb = packetBuffer.data[14];
-    pduConfig.ctrcModeOutputConfig_Msb = packetBuffer.data[15];
-    pduConfig.ctrcModeOutputConfig_Lsb = packetBuffer.data[16];
+    pduConfig.outputChannelController = buffer_value[7];
+    pduConfig.fullModeOutputConfig_Msb = buffer_value[8];
+    pduConfig.fullModeOutputConfig_Lsb = buffer_value[9];
+    pduConfig.nrmlModeOutputConfig_Msb = buffer_value[10];
+    pduConfig.nrmlModeOutputConfig_Lsb = buffer_value[11];
+    pduConfig.safeModeOutputConfig_Msb = buffer_value[12];
+    pduConfig.safeModeOutputConfig_Lsb = buffer_value[13];
+    pduConfig.ctrcModeOutputConfig_Msb = buffer_value[14];
+    pduConfig.ctrcModeOutputConfig_Lsb = buffer_value[15];
 
-    // Exe
-    //printk("Set op modes \n");
 }
 
 void setChargingConfig(const uint8_t *buffer_value)
@@ -614,4 +567,23 @@ void getVersion(void)
     uint8_t epsVersion[5] = {0x03, 0xE3, 0x01, 0x01, 0xE0};
     // Send the version to debug UART port
     sendData(CN59_A3_uart, (uint8_t*)&epsVersion, sizeof(epsVersion));
+}
+
+
+// This function should be carefully called because the protection does not implemented.
+void setOutputWorkHorse(void) {
+  // to monitor whether the eps mode is recently changed, if yes reset the mask.
+  static uint8_t prevEpsMode = 0x80; // 0x80 is the initial mode
+
+  // Initialization
+  uint8_t outputChannel[2] = {0x00, 0x00};
+
+  if (prevEpsMode != soh_status.op_mode) {
+    outputChannel[0] = 0xFF;
+    outputChannel[1] = 0xFF;
+    prevEpsMode = digitalHkDataPckt.epsMode;
+
+    // The function will turn on all channels that is allowed in the current mode
+    setOutputCmd(outputChannel);
+  }
 }

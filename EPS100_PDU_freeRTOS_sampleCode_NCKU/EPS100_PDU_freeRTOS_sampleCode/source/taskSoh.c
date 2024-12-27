@@ -32,6 +32,9 @@ soh_status_t soh_status = {
     .checksum = 0x00
 };
 
+// output channel mask
+#pragma PERSISTENT( outputChannelMask )
+uint16_t outputChannelMask = 0xffff;
 
 // Define the task handle
 TaskHandle_t xTaskSohNotify = NULL;
@@ -40,6 +43,8 @@ TaskHandle_t xTaskSohNotify = NULL;
 #pragma PERSISTENT( soh_interval )
 uint8_t soh_interval = 5;
 
+
+extern configData_t pduConfig;
 
 // Task to handle the SOH routine
 void taskSoh(void *pvParameters)
@@ -68,6 +73,12 @@ void taskSoh(void *pvParameters)
             // Temporary for testing
             sendData(CN41_A2_uart, (uint8_t *)&soh_status, sizeof(soh_status_t));
             sendData(CN58_A1_uart, (uint8_t *)&soh_status, sizeof(soh_status_t));
+            
+
+            if (pduConfig.outputChannelController == 0x80) {
+                //the routine to set the output channel.
+                setOutputWorkHorse();
+            }
         }
     }
 

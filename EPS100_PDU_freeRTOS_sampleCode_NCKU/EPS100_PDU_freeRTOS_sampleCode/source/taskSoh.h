@@ -22,7 +22,7 @@
 #include "source/global.h"
 #include "liscoDriver/msp430_uart.h"
 #include "liscoDriver/msp430_timer.h"
-
+#include "source/sendTelecmd.h"
 
 /**
  * ************************************************************************
@@ -47,6 +47,21 @@ typedef struct SOH_STATUS_T {
     uint8_t rsvd_1;             // Reserved
     uint8_t checksum;           // Checksum
 } soh_status_t;
+
+/**
+ * ************************************************************************
+ * @brief outputChannelMask: A global variable that is served as the mask of the output channel.
+ * @details This variable can be modifed by 0xC4, or would be reset when the epsMode is changed.
+ * @author Mike Hsu
+ * @date 2024-12-05
+ * 
+ * ************************************************************************
+ * 
+ * 
+ * ************************************************************************
+ */
+
+extern uint16_t outputChannelMask;
 
 /**
  * ************************************************************************

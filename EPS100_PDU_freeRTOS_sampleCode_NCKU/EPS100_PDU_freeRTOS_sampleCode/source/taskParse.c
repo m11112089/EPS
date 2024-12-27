@@ -77,7 +77,7 @@ void taskParse(void *pvParameters)
                 NULL);
 
     // Create the queue to receive the I2C data
-    i2cQueue = xQueueCreate(10, sizeof(uint8_t));
+    i2cQueue = xQueueCreate(I2C_QUEUE_SIZE, sizeof(uint8_t));
     // Check if the queue was created successfully
     configASSERT(i2cQueue != NULL);
 
@@ -472,10 +472,7 @@ void I2C_Slave_TransactionDone(uint8_t cmd)
             setInputCmd(ReceiveBuffer1);
             break;
         case (SET_ALL_OUT_CHANNELS):
-            //CopyArray_B1(ReceiveBuffer, MasterType0, E3_LENGTH);
-            packetBuffer.data[1] = ReceiveBuffer1[0];
-            packetBuffer.data[2] = ReceiveBuffer1[1];
-            setAllOutputCmd();
+            setAllOutputCmd(ReceiveBuffer1);
             break;
         case (SET_OUT_CHANNEL):
             setOutputCmd(ReceiveBuffer1);
@@ -487,7 +484,7 @@ void I2C_Slave_TransactionDone(uint8_t cmd)
             setHeaterConfig(ReceiveBuffer1);
             break;
         case (SET_OPERATIONAL_MODE):
-            setOperationalMode();
+            setOperationalMode(ReceiveBuffer1);
             break;
         case (SET_CHG_CONFIG):
             setChargingConfig(ReceiveBuffer1);

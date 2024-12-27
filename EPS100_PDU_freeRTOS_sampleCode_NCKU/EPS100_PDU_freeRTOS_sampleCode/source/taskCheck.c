@@ -66,7 +66,7 @@ bool exeCmd(uint8_t opCode) {
             result = SUCCESSFUL;
             break;
         case SET_ALL_OUT_CHANNELS:  // OpCode = 0xC4  //
-            setAllOutputCmd();
+            // setAllOutputCmd();
             result = SUCCESSFUL;
             break;
         case SET_OUT_CHANNEL:  // OpCode = 0xC5  //
@@ -82,7 +82,7 @@ bool exeCmd(uint8_t opCode) {
             result = SUCCESSFUL;
             break;
         case SET_OPERATIONAL_MODE:              // To PDU itself
-            setOperationalMode();
+            // setOperationalMode();
             result = SUCCESSFUL;
             break;
         case SET_CHG_CONFIG:            // To PDU itself

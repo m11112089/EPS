@@ -29,6 +29,14 @@
 #include "source/taskCheck.h"
 #include "source/taskPcu.h"
 #include "source/pduDefaultConfig.h"
+#include "source/taskSoh.h"
+
+#define PROCESS_SWITCH(data, en, bit, func, id) \
+    if (((data) & (1 << (bit))) && ((en) & (1 << (bit)))) { \
+        func((id), SWITCH_ON); \
+    } else { \
+        func((id), SWITCH_OFF); \
+    }
 
 
 // List of Enumerations
@@ -144,10 +152,7 @@ void setInputCmd(const uint8_t *buffer_value);
 // @test_cmd
 // - {0x03, 0xC4, 0xFF, 0xFF, 0x00}
 // ****************************************************************************
-void setAllOutputCmd
-(
-    void
-);
+void setAllOutputCmd(const uint8_t *buffer_value);
 
 // ****************************************************************************
 // (CODE 0xC5) Set output channel with time delay
@@ -206,10 +211,7 @@ void setHeaterConfig
 // @test_cmd
 // - {0x09, 0x25, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x2C}
 // ****************************************************************************
-void setOperationalMode
-(
-    void
-);
+void setOperationalMode(const uint8_t *buffer_value);
 
 // ****************************************************************************
 // (CODE 0xD3) SET CHARGING CONFIG
@@ -564,7 +566,7 @@ typedef struct
     uint8_t crtcModeVoltageThreshold_Msb;
     uint8_t crtcModeVoltageThreshold_Lsb;
     uint8_t RSVD_1;
-    uint8_t RSVD_2;
+    uint8_t outputChannelController;
     uint8_t fullModeOutputConfig_Msb;
     uint8_t fullModeOutputConfig_Lsb;
     uint8_t nrmlModeOutputConfig_Msb;
@@ -657,6 +659,17 @@ void initAnalogHkPckt
 // @return none
 // ****************************************************************************
 void initDigitalHkPckt(digitalHkData_t* digitalHk);
+
+
+
+// ****************************************************************************
+// @brief This is the function that would open/close the output port based on the criteria of 0xC4 and 0xD2
+//        It is used inside the taskSOH function
+// @param none
+// @return none
+// ****************************************************************************
+void setOutputWorkHorse(void);
+
 
 
 // List of Variables

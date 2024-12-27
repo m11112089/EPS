@@ -41,6 +41,8 @@
 #define MAX_BUFFER_SIZE (256)
 /** TIMER BUFFER SIZE */
 #define TIMER_BUFFER_SIZE (64)
+/** i2cQueue Size **/
+#define I2C_QUEUE_SIZE (30)
 
 /**
  * ************************************************************************
