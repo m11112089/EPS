@@ -29,12 +29,10 @@
 // For the use of USCI_B1_ISR() and taskParse()
 QueueHandle_t i2cQueue;
 
-
-
 /** @todo Modify the epsInfo if the firmware number changes. */
 const uint8_t epsInfo[5] = {EPS_VERSION_PCKT_LEN, GET_EPS_VERSION, 0x01, 0x02, 0xE3};
 
-volatile I2C_Mode SlaveMode_B1 = RX_REG_ADDRESS_MODE;
+volatile I2C_Mode SlaveMode_B1 = IDLE_MODE;
 
 // Record the received register address
 uint8_t ReceiveRegAddr_B1 = 0;
@@ -91,6 +89,8 @@ void taskParse(void *pvParameters)
         char hex[5];
     #endif
 
+    uint8_t WR = 0x00; // 0x00 = write, 0x08 = read
+
     while(1) {
         if(xQueueReceive( i2cQueue, &i2c_Byte, ( TickType_t ) portMAX_DELAY ) == pdTRUE) {
             // Used for debugging
@@ -99,11 +99,23 @@ void taskParse(void *pvParameters)
             #endif
 
             switch (SlaveMode_B1) {
+                case (IDLE_MODE):
+                    WR = i2c_Byte;
+                    SlaveMode_B1 = RX_REG_ADDRESS_MODE;
+                    break;
                 case (RX_REG_ADDRESS_MODE):
                     // Record the received register address
                     ReceiveRegAddr_B1 = i2c_Byte;
                     // Do corresponding operations
-                    I2C_Slave_ProcessCMD(i2c_Byte);
+                    if ((ReceiveRegAddr_B1 & 0xF0) == 0xE0) {
+                        SlaveMode_B1 = TX_REG_ADDRESS_MODE; // Go to TX_REG_ADDRESS_MODE to determine read or write
+                    } else {
+                        I2C_Slave_ProcessCMD(ReceiveRegAddr_B1);
+                    }
+                    break;
+                case (TX_REG_ADDRESS_MODE):
+                    ReceiveRegAddr_B1 += i2c_Byte;
+                    I2C_Slave_ProcessCMD(ReceiveRegAddr_B1);
                     break;
                 case (RX_DATA_MODE):
                     // Move to the data buffer
@@ -121,8 +133,8 @@ void taskParse(void *pvParameters)
                         // Done Receiving MSG
                         I2C_Slave_TransactionDone(ReceiveRegAddr_B1);
 
-                        // Set the parser mode back RX_REG_ADDRESS_MODE
-                        SlaveMode_B1 = RX_REG_ADDRESS_MODE;
+                        // Set the parser mode back IDLE_MODE
+                        SlaveMode_B1 = IDLE_MODE;
 
                         // Make sure the TX interrupt is disabled
                         UCB1IE &= ~(UCTXIE);
@@ -156,7 +168,7 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             #if DISPLAY_DEBUG_INFO == 1
                 printk("Command 0xA1 received.\n");
             #endif
-            SlaveMode_B1 = RX_REG_ADDRESS_MODE;
+            SlaveMode_B1 = IDLE_MODE;
             RXByteCtr_B1 = 0x00;            
             UCB1IE &= ~(UCTXIE);            // Disable TX interrupt
             UCB1IE |= UCRXIE;               // Enable RX interrupt
@@ -170,7 +182,7 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             #if DISPLAY_DEBUG_INFO == 1
                 printk("Command 0xB0 received.\n");
             #endif
-            SlaveMode_B1 = RX_REG_ADDRESS_MODE;
+            SlaveMode_B1 = IDLE_MODE;
             RXByteCtr_B1 = 0x00;            
             UCB1IE &= ~(UCTXIE);            // Disable TX interrupt
             UCB1IE |= UCRXIE;               // Enable RX interrupt
@@ -180,7 +192,7 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             #if DISPLAY_DEBUG_INFO == 1
                 printk("Command 0xB1 received.\n");
             #endif
-            SlaveMode_B1 = RX_REG_ADDRESS_MODE;
+            SlaveMode_B1 = IDLE_MODE;
             RXByteCtr_B1 = 0x00;            
             UCB1IE &= ~(UCTXIE);            // Disable TX interrupt
             UCB1IE |= UCRXIE;               // Enable RX interrupt
@@ -266,7 +278,7 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             set_DMA_transfer_size(BMU_ANAL_HK_BUFFER_SIZE);
             // Stop the DMA1 transfer (used by SOH) to avoid any conflict
             stop_DMA(DMA1);
-            SlaveMode_B1 = TX_DATA_MODE;
+            // SlaveMode_B1 = TX_DATA_MODE;
             TXByteCtr_B1 = ANALOG_HK_PCKT_LEN + 2;
             //Fill out the TransmitBuffer
             analogHkDataPckt.pcktLen = ANALOG_HK_PCKT_LEN;
@@ -276,15 +288,33 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             if ( xSohSem != NULL) {
                 if ( xSemaphoreTake( xSohSem, ( TickType_t )2500 == pdTRUE)) {
                     getAdcData();
+                    //CopyArray((uint8_t*)&analogHkDataPckt, TransmitBuffer1, ANALOG_HK_PCKT_LEN + 2);
+                    xSemaphoreGive( xSohSem);
+                }
+            }
+            UCB1IFG &= ~UCSTPIFG;
+            UCB1IE &= ~UCTXIE;                       // Disable TX interrupt
+            UCB1IE |= UCRXIE + UCSTTIE;                        // Enable RX interrupt
+            // Back to IDLE_MODE
+            SlaveMode_B1 = IDLE_MODE;
+            break;
+        case (GET_ANALOG_ADC_R):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xE8 received.\n");
+            #endif
+            // SlaveMode_B1 = TX_DATA_MODE;
+            TXByteCtr_B1 = ANALOG_HK_PCKT_LEN + 2;
+            if ( xSohSem != NULL) {
+                if ( xSemaphoreTake( xSohSem, ( TickType_t )2500 == pdTRUE)) {
                     CopyArray((uint8_t*)&analogHkDataPckt, TransmitBuffer1, ANALOG_HK_PCKT_LEN + 2);
                     xSemaphoreGive( xSohSem);
                 }
             }
-
-            // Back to RX_REG_ADDRESS_MODE
-            SlaveMode_B1 = RX_REG_ADDRESS_MODE;
+            SlaveMode_B1 = IDLE_MODE;
+            UCB1IFG &= ~UCSTPIFG;
             UCB1IE &= ~UCRXIE;                       // Disable RX interrupt
-            UCB1IE |= UCTXIE + UCSTPIE;                        // Enable TX interrupt
+            UCB1IE |= UCTXIE + UCSTPIE + UCSTTIE;    // UCSTPIE is needed in case midway truncations
+            // Back to IDLE_MODE
             break;
         case (GET_DIGITAL_HK):
             #if DISPLAY_DEBUG_INFO == 1
@@ -294,7 +324,7 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             set_DMA_transfer_size(BMU_DIGI_HK_BUFFER_SIZE);
             // Stop the DMA1 transfer (used by SOH) to avoid any conflict
             stop_DMA(DMA1);
-            SlaveMode_B1 = TX_DATA_MODE;
+            // SlaveMode_B1 = TX_DATA_MODE;
             TXByteCtr_B1 = DIGITAL_HK_PCKT_LEN + 2;
             //Fill out the TransmitBuffer
             digitalHkDataPckt.pcktLen = DIGITAL_HK_PCKT_LEN;
@@ -304,15 +334,35 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             if ( xSohSem != NULL) {
                 if ( xSemaphoreTake( xSohSem, ( TickType_t )2500 == pdTRUE)) {
                     getDigitalHkdata();
+                    // CopyArray((uint8_t*)&digitalHkDataPckt, TransmitBuffer1, DIGITAL_HK_PCKT_LEN + 2);
+                    xSemaphoreGive( xSohSem);
+                }
+            }
+
+            // Back to IDLE_MODE
+            SlaveMode_B1 = IDLE_MODE;
+            UCB1IFG &= ~UCSTPIFG;
+            break;
+        case (GET_DIGITAL_HK_R):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xE9 received.\n");
+            #endif
+
+            // SlaveMode_B1 = TX_DATA_MODE;
+            TXByteCtr_B1 = DIGITAL_HK_PCKT_LEN + 2;
+
+            if ( xSohSem != NULL) {
+                if ( xSemaphoreTake( xSohSem, ( TickType_t )2500 == pdTRUE)) {
                     CopyArray((uint8_t*)&digitalHkDataPckt, TransmitBuffer1, DIGITAL_HK_PCKT_LEN + 2);
                     xSemaphoreGive( xSohSem);
                 }
             }
 
-            // Back to RX_REG_ADDRESS_MODE
-            SlaveMode_B1 = RX_REG_ADDRESS_MODE;
+            // Back to IDLE_MODE
+            SlaveMode_B1 = IDLE_MODE;
+            UCB1IFG &= ~UCSTPIFG;
             UCB1IE &= ~UCRXIE;                       // Disable RX interrupt
-            UCB1IE |= UCTXIE + UCSTPIE;                        // Enable TX interrupt
+            UCB1IE |= UCTXIE + UCSTPIE + UCSTTIE;    // UCSTPIE is needed in case midway truncations
             break;
         case (GET_EPS_CONFIG):
             #if DISPLAY_DEBUG_INFO == 1
@@ -332,19 +382,43 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             if ( xSohSem != NULL) {
                 if ( xSemaphoreTake( xSohSem, ( TickType_t )2500 == pdTRUE)) {
                     getConfigData(); // A vTaskDelay is used in this function
-                    CopyArray((uint8_t*)&pduConfig, TransmitBuffer1, CONFIG_DATA_PCKT_LEN + 2);
+                    // CopyArray((uint8_t*)&pduConfig, TransmitBuffer1, CONFIG_DATA_PCKT_LEN + 2);
                     xSemaphoreGive( xSohSem);
                 }
             }
 
             pduConfig.checksum = computeTmChecksum((uint8_t*)&pduConfig, sizeof(configData_t));
 
-            // Back to RX_REG_ADDRESS_MODE
-            SlaveMode_B1 = RX_REG_ADDRESS_MODE;
-            UCB1IE &= ~UCRXIE;                       // Disable RX interrupt
-            UCB1IE |= UCTXIE + UCSTPIE;                        // Enable TX interrupt
+            // Back to IDLE_MODE
+            SlaveMode_B1 = IDLE_MODE;
+            UCB1IFG &= ~UCSTPIFG;
+            UCB1IE &= ~UCTXIE;
+            UCB1IE |= UCRXIE + UCSTTIE;
+
             break;
-        case (GET_EPS_VERSION):                        //Send slave device id (This device's id)
+        case (GET_EPS_CONFIG_R):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xEA received.\n");
+            #endif
+
+            SlaveMode_B1 = TX_DATA_MODE;
+            TXByteCtr_B1 = CONFIG_DATA_PCKT_LEN + 2;
+
+            if ( xSohSem != NULL) {
+                if ( xSemaphoreTake( xSohSem, ( TickType_t )2500 == pdTRUE)) {
+                    CopyArray((uint8_t*)&pduConfig, TransmitBuffer1, CONFIG_DATA_PCKT_LEN + 2);
+                    xSemaphoreGive( xSohSem);
+                }
+            }
+
+            // Back to IDLE_MODE
+            SlaveMode_B1 = IDLE_MODE;
+            UCB1IFG &= ~UCSTPIFG;
+            UCB1IE &= ~UCRXIE;                       // Disable RX interrupt
+            UCB1IE |= UCTXIE + UCSTPIE + UCSTTIE;    // UCSTPIE is needed in case midway truncations
+            break;
+
+        case (GET_EPS_VERSION_R):                        //Send slave device id (This device's id)
             #if DISPLAY_DEBUG_INFO == 1
                 printk("Command 0xE3 received.\n");
             #endif
@@ -358,10 +432,11 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
                 }
             }
 
-            // Back to RX_REG_ADDRESS_MODE
-            SlaveMode_B1 = RX_REG_ADDRESS_MODE;
+            // Back to IDLE_MODE
+            SlaveMode_B1 = IDLE_MODE;
+            UCB1IFG &= ~UCSTPIFG;
             UCB1IE &= ~UCRXIE;                       // Disable RX interrupt
-            UCB1IE |= UCTXIE + UCSTPIE;                        // Enable TX interrupt
+            UCB1IE |= UCTXIE + UCSTPIE + UCSTTIE;    // UCSTPIE is needed in case midway truncations
             break;
         default:
             __no_operation();
@@ -504,13 +579,26 @@ __attribute__ ((interrupt(USCI_B2_VECTOR)))
 void USCI_B1_ISR(void)
 {
     BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+    static uint8_t TM_read = 0x00;
 
     switch(__even_in_range(UCB1IV, USCI_I2C_UCBIT9IFG))
     {
         case USCI_NONE:          break;         // Vector 0: No interrupts
         case USCI_I2C_UCALIFG:   break;         // Vector 2: ALIFG
-        case USCI_I2C_UCNACKIFG: break;         // Vector 4: NACKIFG, usless in slave mode
-        case USCI_I2C_UCSTTIFG:  break;         // Vector 6: STTIFG
+        case USCI_I2C_UCNACKIFG: break;         // Vector 4: NACKIFG, useless in slave mode
+        case USCI_I2C_UCSTTIFG:                 // Vector 6: STTIFG
+            // !! Repeated start also triggers this interrupt !!
+            // Read operation detected
+            if (UCB1CTLW0 & UCTR) {
+                TM_read = 0x08;
+                xQueueSendFromISR( i2cQueue, &TM_read, &xHigherPriorityTaskWoken );
+            } else {
+                TM_read = 0x00;
+                xQueueSendFromISR( i2cQueue, &TM_read, &xHigherPriorityTaskWoken );
+            }
+
+            UCB1IFG &= ~UCSTTIFG;
+            break;         
         case USCI_I2C_UCSTPIFG:
             // Disable TX interrupt flag
             UCB1IFG &= ~(UCTXIFG0);
@@ -527,7 +615,7 @@ void USCI_B1_ISR(void)
             // clear reset register
             UCB1CTLW0 &= ~UCSWRST;
             // Enable RX interrupt
-            UCB1IE |= UCRXIE;
+            UCB1IE |= UCRXIE + UCSTTIE;
             break;                              // Vector 8: STPIFG
         case USCI_I2C_UCRXIFG3:  break;         // Vector 10: RXIFG3
         case USCI_I2C_UCTXIFG3:  break;         // Vector 12: TXIFG3

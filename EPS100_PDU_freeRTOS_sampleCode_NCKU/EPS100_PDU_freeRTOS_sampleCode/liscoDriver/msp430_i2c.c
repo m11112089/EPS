@@ -134,13 +134,15 @@ void i2cInit(
                     UCB1CTLW0 |= UCMODE_3 | UCSYNC;
                     // Set SCL low level timeout (UCCLTO_0 = disable timeout detection)
                     UCB1CTLW1 |= UCCLTO_0; // timeout = 1024 (UCCLTO_1), 32768 SCL(UCCLTO_2), 65536 (UCCLTO_3)
+                    // Set as slave mode
+                    UCB1CTLW0 &= ~UCMST; 
                     // Enable timeout interrupt
                     // UCB1IE |= UCCLTOIE;
                     // Own Address and enable           
                     UCB1I2COA0 = SLAVE_ADDR | UCOAEN;
                     // clear reset register        
                     UCB1CTLW0 &= ~UCSWRST;                    
-                    UCB1IE |= UCRXIE; //+ UCSTPIE + UCCLTOIE; (!! Do not enable UCSTPIE in RX mode !!)
+                    UCB1IE |= UCRXIE + UCSTTIE; //+ UCSTPIE + UCCLTOIE; (!! Do not enable UCSTPIE in RX mode !!)
                     //__enable_interrupt();
                     break;
                 default:

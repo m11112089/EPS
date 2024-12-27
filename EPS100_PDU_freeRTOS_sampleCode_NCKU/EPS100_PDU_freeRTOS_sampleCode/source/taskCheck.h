@@ -75,6 +75,10 @@ typedef enum {
     GET_DIGITAL_HK =            0xE1,
     GET_EPS_CONFIG =            0xE2,
     GET_EPS_VERSION =           0xE3,
+    GET_ANALOG_ADC_R =          0xE8, // for separation of write/read commands
+    GET_DIGITAL_HK_R =          0xE9, // for separation of write/read commands
+    GET_EPS_CONFIG_R =          0xEA, // for separation of write/read commands
+    GET_EPS_VERSION_R =         0xEB, // for separation of write/read commands
 } cmdList_t;
 
 /**
