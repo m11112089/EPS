@@ -95,6 +95,8 @@ For debugging purposes, we have defined the BMU's debug physical interface as CN
 7. (Solved) PCU - The voltage difference between S1 and G1 in Q9 is too large, resulting in the malfunction of RBF and the deployment switch.
 8. (Solved) PCU - U3 (step-down converter) is not closed under RBF and the deployment switch.
 9. (Solved) BPU Number 03 - Shorted D30 because this diode was broken.
+10. (Unknown) BMU - Inconsistent Resistance value at R974.
+11. (Solved) BMU - Rework of GPIO 6P3 to control e-fuse (U20).
   
 <p align="right">(<a href="#liscotech-eps">Back to Top</a>)</p>
 
