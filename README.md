@@ -61,14 +61,16 @@ The repository includes the firmwares of the power distribution unit (PDU), powe
 | 0xC3 |   Write   | Switch target input channel.                 | Wayne     | Working   |
 | 0xC4 |   Write   | Switch all output channels.                  | Ben       | Working   |
 | 0xC5 |   Write   | Switch target output channel.                | Wayne     | Working   |
-| 0xD0 |   Write   | Set SOH time interval.                       |           |           |
+| 0xD0 |   Write   | Set SOH time interval.                       | Wayne     | Working   |
 | 0xD1 |   Write   | Set heater configuration.                    | Henry     | Working   |
-| 0xD2 |   Write   | Set operation modes.                         |           |           |
-| 0xD3 |   Write   | Set power source and charging configuration. |           |           |
+| 0xD2 |   Write   | Set operation modes.                         | Mike      | Working*  |
+| 0xD3 |   Write   | Set power source and charging configuration. | Kevin     | Working   |
 | 0xE0 |   Read    | Request analog housekeeping.                 | Ben       | Working   |
 | 0xE1 |   Read    | Request digital housekeeping.                | Ben       | Working   |
 | 0xE2 |   Read    | Request EPS100 configuration.                | Ben       | Working   |
 | 0xE3 |   Read    | Request EPS100 version.                      | Ben       | Working   |
+
+*: partially
 
 <p align="right">(<a href="#liscotech-eps">Back to Top</a>)</p>
 
@@ -97,6 +99,7 @@ For debugging purposes, we have defined the BMU's debug physical interface as CN
 9. (Solved) BPU Number 03 - Shorted D30 because this diode was broken.
 10. (Unknown) BMU - Inconsistent Resistance value at R974.
 11. (Solved) BMU - Rework of GPIO 6P3 to control e-fuse (U20).
+12. (Solved) BPU - CN8-P3 add a NTC thermistor.
   
 <p align="right">(<a href="#liscotech-eps">Back to Top</a>)</p>
 
