@@ -112,6 +112,7 @@ uint8_t exeCmd(uint8_t opCode) {
                 printk("SOH packet 0xF0 received.\n");
             #endif
             soh_response_bmu();
+            break;
         default:
             break;
     }
