@@ -37,6 +37,8 @@ uint8_t pcuUartDataIndex = 0;
 #pragma PERSISTENT( pcuPacketBuffer )
 pcuPacket_t pcuPacketBuffer = {0x00};
 
+extern soh_status_t soh_status;
+
 // ****************************************************************************
 // See taskCheck.h for details of how to use this function.
 // ****************************************************************************
@@ -176,6 +178,13 @@ void pcuUartProcessingTask(void *pvParameters) {
         if(xQueueReceive(xQueuePCU, &pcuByte, portMAX_DELAY) == pdPASS) {
             switch(pcuUartByteCtrl) {
                 case LENGTH_BYTE:
+                    if (pcuByte == 0x00) {
+                        break;
+                    }
+                    if (pcuByte >= 0x10) {
+                        printk("Invalid packet length > 16\n");
+                        break;
+                    }
                     // Store the packet length to the packet buffer
                     pcuPacketBuffer.packetLen = pcuByte;
                     // Set the length control for the following data processing
@@ -225,18 +234,24 @@ void pcuUartProcessingTask(void *pvParameters) {
                                 break;
                             case 0xF0:
                                 // Temporary for testing
+                                // soh_status.op_mode = pcuPacketBuffer.data[1];
+                                // soh_status.solar_panel = pcuPacketBuffer.data[2];
+                                // soh_status.charging = pcuPacketBuffer.data[3];
+                                // soh_status.power_source = pcuPacketBuffer.data[4];
+                                soh_status.status = pcuPacketBuffer.data[5];
+                                // soh_status.checksum = pcuPacketBuffer.checksum;
                                 #if DISPLAY_DEBUG_INFO == 1
-                                    printk("received from pcu.\n");
-                                    printk("\n");
-                                    uint8_to_hex_string(pcuPacketBuffer.packetLen, hex);printk(hex);printk(" ");
-                                    uint8_to_hex_string(pcuPacketBuffer.data[0], hex);printk(hex);printk(" ");
-                                    uint8_to_hex_string(pcuPacketBuffer.data[1], hex);printk(hex);printk(" ");
-                                    uint8_to_hex_string(pcuPacketBuffer.data[2], hex);printk(hex);printk(" ");
-                                    uint8_to_hex_string(pcuPacketBuffer.data[3], hex);printk(hex);printk(" ");
-                                    uint8_to_hex_string(pcuPacketBuffer.data[4], hex);printk(hex);printk(" ");
-                                    uint8_to_hex_string(pcuPacketBuffer.data[5], hex);printk(hex);printk(" ");
-                                    uint8_to_hex_string(pcuPacketBuffer.checksum, hex);printk(hex);printk(" ");
-                                    printk("\n");
+//                                    printk("received from pcu.\n");
+//                                    printk("\n");
+//                                    uint8_to_hex_string(pcuPacketBuffer.packetLen, hex);printk(hex);printk(" ");
+//                                    uint8_to_hex_string(pcuPacketBuffer.data[0], hex);printk(hex);printk(" ");
+//                                    uint8_to_hex_string(pcuPacketBuffer.data[1], hex);printk(hex);printk(" ");
+//                                    uint8_to_hex_string(pcuPacketBuffer.data[2], hex);printk(hex);printk(" ");
+//                                    uint8_to_hex_string(pcuPacketBuffer.data[3], hex);printk(hex);printk(" ");
+//                                    uint8_to_hex_string(pcuPacketBuffer.data[4], hex);printk(hex);printk(" ");
+//                                    uint8_to_hex_string(pcuPacketBuffer.data[5], hex);printk(hex);printk(" ");
+//                                    uint8_to_hex_string(pcuPacketBuffer.checksum, hex);printk(hex);printk(" ");
+//                                    printk("\n");
                                 #endif
                                 break;
                             default:

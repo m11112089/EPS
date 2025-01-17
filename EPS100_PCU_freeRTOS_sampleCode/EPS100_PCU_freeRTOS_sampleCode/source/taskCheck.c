@@ -124,7 +124,9 @@ void cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t received_byte)
                 break;
             }
             if (received_byte >= 0x10) {
-                printk("Invalid packet length > 10\n");
+                #if DISPLAY_DEBUG_INFO == 1
+                    printk("Invalid packet length > 16\n");
+                #endif
                 break;
             }
             //printk("len\n");

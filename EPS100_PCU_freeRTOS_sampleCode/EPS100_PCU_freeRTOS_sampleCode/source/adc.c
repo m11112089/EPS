@@ -392,6 +392,10 @@ uint8_t* adc12Read
     }
 
     ADC12CTL0 &= ~ADC12ENC;
+
+    vol[0] = adc8[0];
+    vol[1] = adc8[1];
+
     return 0;
 }
 

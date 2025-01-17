@@ -227,14 +227,14 @@ uint8_t heaterSelfCheck()
         batTemp2_3[0] = analogHkDataPckt.pack3Temp2_Msb;
         batTemp2_3[1] = analogHkDataPckt.pack3Temp2_Lsb;
 
-        #if DISPLAY_DEBUG_INFO == 1
-        char hex1[5];
-        #endif
+        // #if DISPLAY_DEBUG_INFO == 1
+        // char hex1[5];
+        // #endif
 
-        #if DISPLAY_DEBUG_INFO == 1
-        uint8_to_hex_string(batTemp2_2[0],hex1); printk(hex1);
-        uint8_to_hex_string(batTemp2_2[1],hex1); printk(hex1); printk("\n");
-        #endif
+        // #if DISPLAY_DEBUG_INFO == 1
+        // uint8_to_hex_string(batTemp2_2[0],hex1); printk(hex1);
+        // uint8_to_hex_string(batTemp2_2[1],hex1); printk(hex1); printk("\n");
+        // #endif
 
         // For testing only 
         // batTemp1_1[0] = 0x0A;

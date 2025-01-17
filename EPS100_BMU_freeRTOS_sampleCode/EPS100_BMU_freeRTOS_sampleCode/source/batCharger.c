@@ -217,6 +217,25 @@ uint8_t selectShipMode
     return 0;
 }
 
+uint8_t enableCN21(uint8_t state) {
+    uint8_t gpio_port = GPIO_PORT_P6;
+    uint8_t gpio_pin = GPIO_PIN3;
+
+    GPIO_setAsOutputPin(GPIO_PORT_P6, gpio_pin);
+
+    switch(state)
+    {
+        case ENABLE_INPUT_CN21:
+            GPIO_setOutputLowOnPin(GPIO_PORT_P6, GPIO_PIN3);
+            break;
+        case DISABLE_INPUT_CN21:
+            GPIO_setOutputHighOnPin(GPIO_PORT_P6, GPIO_PIN3);
+            break;
+        default:
+            break;
+    }
+}
+
 //*****************************************************************************
 // See bmu_bq25798.h for details of how to use this function.
 //*****************************************************************************

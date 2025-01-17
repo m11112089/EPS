@@ -30,7 +30,7 @@
 QueueHandle_t i2cQueue;
 
 /** @todo Modify the epsInfo if the firmware number changes. */
-const uint8_t epsInfo[5] = {EPS_VERSION_PCKT_LEN, GET_EPS_VERSION, 0x01, 0x02, 0xE3};
+const uint8_t epsInfo[5] = {EPS_VERSION_PCKT_LEN, GET_EPS_VERSION, 0x02, 0x02, 0xE0};
 
 volatile I2C_Mode SlaveMode_B1 = IDLE_MODE;
 

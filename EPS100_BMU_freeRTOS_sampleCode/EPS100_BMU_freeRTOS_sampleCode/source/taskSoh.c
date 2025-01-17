@@ -36,7 +36,7 @@ soh_status_t soh_status = {
     .solar_panel = 0x00,
     .charging = 0x00,
     .power_source = 0x00,
-    .rsvd_1 = 0x00,
+    .status = 0x00,
     .checksum = 0x00
 };
 
@@ -62,6 +62,19 @@ void taskSoh(void *pvParameters)
         if (count_notification >= soh_interval) {
             // Clear the counter
             count_notification = 0;
+
+            //
+            if ((soh_status.status >> 7) == 0x1) {
+                enableCN21(ENABLE_INPUT_CN21);
+                #if DISPLAY_DEBUG_INFO == 1
+                    printk("ENABLE_INPUT_CN21\n");
+                #endif
+            } else {
+                enableCN21(DISABLE_INPUT_CN21);
+                #if DISPLAY_DEBUG_INFO == 1
+                    printk("DISABLE_INPUT_CN21\n");
+                #endif
+            }
 
             // Testing block (on/off the pack 3 battery heater)
             /* switch(iiii){
@@ -110,6 +123,11 @@ void soh_response_bmu(void) {
 
     if (packetBuffer.data[4] != soh_status.power_source) {
         soh_status.power_source = packetBuffer.data[4];
+        // Do corresponding response if needed
+    }
+
+    if (packetBuffer.data[5] != soh_status.status) {
+        soh_status.status = packetBuffer.data[5];
         // Do corresponding response if needed
     }
 

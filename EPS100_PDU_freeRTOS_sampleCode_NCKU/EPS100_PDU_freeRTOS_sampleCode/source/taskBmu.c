@@ -343,7 +343,6 @@ void DMA_ISR(void) {
             #endif
 
             #if DISPLAY_DEBUG_INFO == 1
-                printk("\n");
                 int dummy = 0;
                 char hex[5];
                 for (dummy = 0; dummy < 8; dummy++) {

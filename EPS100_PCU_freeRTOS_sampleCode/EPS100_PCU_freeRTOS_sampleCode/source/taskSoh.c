@@ -37,7 +37,7 @@ soh_status_t soh_status = {
     .solar_panel = 0x00,
     .charging = 0x00,
     .power_source = 0x00,
-    .rsvd_1 = 0x00,
+    .status = 0x00,
     .checksum = 0x00
 };
 
@@ -53,6 +53,9 @@ void taskSoh(void *pvParameters)
     // Counter for the timer ISR notification
     uint8_t count_notification = 0;
 
+    // Solar panel voltage
+    uint8_t voltage[2];
+
     // For testing purpose only
     // int iiii = 0;
 
@@ -64,6 +67,17 @@ void taskSoh(void *pvParameters)
         if (count_notification >= soh_interval) {
             // Clear the counter
             count_notification = 0;
+
+            // Check solar panels are working or not
+            adc12Read(SPX_VSNS, voltage);
+
+            if (voltage[0] >= 0x08) { // larger than 2048 mV
+                soh_status.status |= 0x80;
+                sendData(A3_uart,(uint8_t *) &soh_status, 8);
+            } else {
+                soh_status.status &= ~(0x80);
+            }
+
 
             // Testing block (on/off the pack 3 battery heater)
             /* switch(iiii){

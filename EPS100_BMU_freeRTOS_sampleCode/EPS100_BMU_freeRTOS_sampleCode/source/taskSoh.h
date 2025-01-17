@@ -43,7 +43,7 @@ typedef struct SOH_STATUS_T {
     uint8_t solar_panel;         // 0x00 = OFF, 0x40 = ON, 0x80 = AUTO
     uint8_t charging;            // 0x00 = OFF, 0x40 = ON, 0x80 = AUTO
     uint8_t power_source;        // 0x00 = BATTERY, 0x40 = SOLAR, 0x80 = AUTO
-    uint8_t rsvd_1;              // Reserved
+    uint8_t status;              // [bit 8] panel voltage is apply (1) or not (0)
     uint8_t checksum;            // Checksum
 } soh_status_t;
 

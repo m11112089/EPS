@@ -65,9 +65,9 @@ configData_t pduConfig = {CONFIG_DATA_PCKT_LEN,                     /* packet le
 #pragma PERSISTENT( epsVersion )
 epsVersion_t epsVersion = {EPS_VERSION_PCKT_LEN,
                            GET_EPS_VERSION,
-                           0x01,
-                           0x01,
-                          };
+                           0x02,
+                           0x02,
+                           0xE0};
 
 #pragma PERSISTENT( enSwitch )
 uint8_t enSwitch[2] = {0x00};
@@ -564,7 +564,7 @@ void getConfigData(void)
 void getVersion(void)
 {
     // Send version to OBC
-    uint8_t epsVersion[5] = {0x03, 0xE3, 0x01, 0x01, 0xE0};
+    // uint8_t epsVersion[5] = {0x03, 0xE3, 0x01, 0x01, 0xE0};
     // Send the version to debug UART port
     sendData(CN59_A3_uart, (uint8_t*)&epsVersion, sizeof(epsVersion));
 }

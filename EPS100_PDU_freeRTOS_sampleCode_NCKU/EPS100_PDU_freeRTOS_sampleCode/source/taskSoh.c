@@ -28,7 +28,7 @@ soh_status_t soh_status = {
     .solar_panel = 0x00,
     .charging = 0x00,
     .power_source = 0x00,
-    .rsvd_1 = 0x00,
+    .status = 0x00,
     .checksum = 0x00
 };
 
@@ -71,8 +71,8 @@ void taskSoh(void *pvParameters)
 
             // Do the SOH routine here
             // Temporary for testing
-            sendData(CN41_A2_uart, (uint8_t *)&soh_status, sizeof(soh_status_t));
-            sendData(CN58_A1_uart, (uint8_t *)&soh_status, sizeof(soh_status_t));
+            sendData(CN41_A2_uart, (uint8_t *)&soh_status, 8);
+            sendData(CN58_A1_uart, (uint8_t *)&soh_status, 8);
             
 
             if (pduConfig.outputChannelController == 0x80) {

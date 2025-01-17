@@ -57,6 +57,10 @@ void sysSetup(void) {
     // Initialize ADC for all the channels
     adc12Init();
 
+    // Initialize the e-fuse to enable charging 
+    // (ensure EPS100 is able to boot up when the battery is in ultra-low state)
+    enableCN21(ENABLE_INPUT_CN21);
+
     // Initialize the battery chargers
     // batChargerInit(CHARGER_1);
     // batChargerInit(CHARGER_2);
@@ -120,6 +124,19 @@ void sysSetup(void) {
             enableBatteryCharging(CHARGER_3, ENABLE_CHARGE);
             break;
     }
+
+    // enableBatteryCharging(CHARGER_1, DISABLE_CHARGE);
+    // enableBatteryCharging(CHARGER_2, DISABLE_CHARGE);
+    // enableBatteryCharging(CHARGER_3, DISABLE_CHARGE);
+    // enableCurrentLimiter(CHARGER_1, ENABLE_CURRENT_LIMIT);
+    // enableCurrentLimiter(CHARGER_2, ENABLE_CURRENT_LIMIT);
+    // enableCurrentLimiter(CHARGER_3, ENABLE_CURRENT_LIMIT);
+    // selectShipMode(CHARGER_1, ENABLE_SHIP_MODE);
+    // selectShipMode(CHARGER_2, ENABLE_SHIP_MODE);
+    // selectShipMode(CHARGER_3, ENABLE_SHIP_MODE);
+
+
+    enableCN21(DISABLE_INPUT_CN21);
 
     // Set the battery charger current limit
     uint16_t last_ilim_p1 = ((bmuConfig.pack1_currentLimit_Msb << 8) | bmuConfig.pack1_currentLimit_Lsb);

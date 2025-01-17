@@ -51,6 +51,11 @@ typedef enum {
     CHARGER_3 = 3,  // output to CN34
 } battery_charger_list;
 
+typedef enum {
+    ENABLE_INPUT_CN21,
+    DISABLE_INPUT_CN21,
+};
+
 //*****************************************************************************
 // Battery Charger Initialization
 // @brief performs charger initialization.
@@ -89,6 +94,8 @@ uint8_t selectShipMode
     uint8_t charger,
     uint8_t shipModeState
 );
+
+uint8_t enableCN21(uint8_t state);
 
 //*****************************************************************************
 // EN/DIS Charging
