@@ -38,6 +38,10 @@
 #include "task.h"
 #include "queue.h"
 
+#ifndef SIZE_MAX
+#define SIZE_MAX ((size_t)-1)
+#endif
+
 #if ( configUSE_CO_ROUTINES == 1 )
     #include "croutine.h"
 #endif
