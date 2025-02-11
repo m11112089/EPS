@@ -95,7 +95,7 @@ int uartInit
 // @note To disable this Debug mode output and save power consumption, 
 //       please set DISPLAY_DEBUG_INFO to 0 in global.h.
 //*****************************************************************************
-int printk
+int uart_send_str
 (
     const char *str
 );

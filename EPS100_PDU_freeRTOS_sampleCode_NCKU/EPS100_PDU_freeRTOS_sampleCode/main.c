@@ -19,6 +19,7 @@
 #include <sysSetup.h>
 #include <taskSoh.h>
 #include <taskParse.h>
+#include "source/printk.h"
 
 // xTaskSohNotify is defined in taskSoh.c
 extern TaskHandle_t xTaskSohNotify;
@@ -68,7 +69,7 @@ int main( void )
     sysSetup();
 
     //  # Print welcome message #  //
-    printk(liscotech);
+    printk_raw(liscotech);
 
     //  # Cross-Task communications variables #  //
     xSohSem = xSemaphoreCreateBinary();
@@ -77,7 +78,7 @@ int main( void )
     //  # Create Tasks #  //
     xTaskCreate(taskParse,
                 "taskParse",
-                2*configMINIMAL_STACK_SIZE,
+                4*configMINIMAL_STACK_SIZE,
                 0,
                 tskIDLE_PRIORITY+3,
                 NULL);

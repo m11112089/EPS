@@ -266,14 +266,13 @@ void set_DMA_transfer_size(uint16_t size){
 }
 
 #if (DISPLAY_DEBUG_INFO == 1)
-uart_result_t printk(const char *str)
+uart_result_t uart_send_str(const char *str)
 {
     int status = FAIL;
 
     if (str != NULL) {
         status = SUCCESS;
         while (*str != '\0') {
-
             switch(CONSOLE_PORT)
             {
                 case A0_uart:
@@ -316,7 +315,7 @@ uart_result_t printk(const char *str)
     return status;
 }
 #else
-uart_result_t printk(const char *str)
+uart_result_t uart_send_str(const char *str)
 {
     return FAIL;
 }

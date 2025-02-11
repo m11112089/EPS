@@ -23,6 +23,7 @@
 #include "liscoDriver/msp430_uart.h"
 #include "liscoDriver/msp430_timer.h"
 #include "source/sendTelecmd.h"
+#include "source/printk.h"
 
 /**
  * ************************************************************************

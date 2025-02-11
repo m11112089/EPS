@@ -17,6 +17,7 @@
 #include "source/global.h"
 #include "liscoDriver/msp430_uart.h"
 #include "source/sendTelemetry.h"
+#include "source/printk.h"
 
 
 void wait_ms(int waitingTime_in_ms)

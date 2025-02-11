@@ -38,6 +38,7 @@
 #include "source/sysSetup.h"
 #include "source/taskCheck.h"
 #include "source/taskSoh.h"
+#include "source/printk.h"
 
 // xTaskSohNotify is defined in taskSoh.c
 extern TaskHandle_t xTaskSohNotify;
@@ -130,7 +131,7 @@ int main(void){
 
     // Print welcome message
     #if DISPLAY_DEBUG_INFO == 1
-        printk(liscotech);
+        printk_raw(liscotech);
     #endif
 
     //  # Get all adc measurements #  //
@@ -161,7 +162,7 @@ int main(void){
     // Create the task to receive commands from PDU
     xTaskCreate(taskCmdCheck,
                 "taskCheck",
-                configMINIMAL_STACK_SIZE,
+                2*configMINIMAL_STACK_SIZE,
                 0,
                 tskIDLE_PRIORITY+1,
                 NULL);
