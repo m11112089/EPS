@@ -27,6 +27,30 @@
 typedef enum ADC_CHANNELS adcMeasurements_t;
 
 
+
+/**
+ * ************************************************************************
+ * @Structure of current amplifier parameters 
+ * @author Mike Hsu
+ * @date 2025-02-19
+ * 
+ * ************************************************************************
+ * 
+ * @note The adc measured voltage can be converted to the loading current with a current amplifier.
+ * Therefore, we collect all the parameters for each type of current amplifer.
+ * 
+ * ************************************************************************
+ */
+
+typedef struct {
+  float gain;
+  uint16_t gain2toExp;
+  uint8_t _2exponential;
+  int16_t offset;
+  uint16_t failureThreshold;
+}currentAmplifier;
+
+
 /**
  * ************************************************************************
  * @brief Structure of resistance table
@@ -137,24 +161,20 @@ uint16_t adcToMiliVolts(
  * 
  * ************************************************************************
  * 
- * @param[in] adcData : pointer of the ADC data array.
- * @param[in] vref : reference voltage of the ADC.
- * @param[in] adcResolution : resolution of the ADC.
- * @param[in] gain : gain of the ADC.
- * @param[in] div : divider of the ADC.
- * @param[in] offset : offset of the ADC.
- * 
+ * @param[in] uint8_t* adcData : pointer of the ADC data array.
+ * @param[in] uint16_t vref : reference voltage of the ADC.
+ * @param[in] uint8_t adcResolution : resolution of the ADC.
+ * @param[in] currentAmplifier amp :  Collection of the parameters of the ampplifier to transform the measured ADC MiliVolts into the estimated loading current (mA) 
  * @return current in mA (16-bit format).
  * 
  * ************************************************************************
  */
+
 uint16_t adcToMiliAmperes(
     uint8_t* adcData,
     uint16_t vref,
     uint8_t adcResolution,
-    uint16_t gain,
-    uint16_t div,
-    uint16_t offset
+    currentAmplifier amp
 );
 
 /**

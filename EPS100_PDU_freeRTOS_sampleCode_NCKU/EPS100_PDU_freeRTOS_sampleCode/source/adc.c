@@ -203,6 +203,32 @@ resistanceTable_t RT_table[] = {
     {125,   0.53756},
 };
 
+#pragma PERSISTENT( TPS26602_10K )
+currentAmplifier TPS26602_10K = {
+  .gain = 1.30899864,
+  .gain2toExp = 1340,
+  ._2exponential = 10,
+  .offset = -5,
+  .failureThreshold = 28
+};
+
+#pragma PERSISTENT( TPS26602_22K )
+currentAmplifier TPS22602_22K = {
+  .gain = 0.59067516,
+  .gain2toExp = 605, 
+  ._2exponential = 10,
+  .offset = -5,
+  .failureThreshold = 52
+};
+
+#pragma PERSISTENT( MAX4173_10m )
+currentAmplifier MAX4173_10m = {
+  .gain = 1.93050408,
+  .gain2toExp = 1977,
+  ._2exponential = 10,
+  .offset = -213,
+  .failureThreshold = 119
+};
 
 // List of Functions
 int getAllAdcData(void)
@@ -285,67 +311,55 @@ uint8_t* adc12Read(
         case CN22_VSYS_ISNS:  // ADC12 CH3  :: Gain 0.01*I*80
             //uartTransmitData(CN59_A3_uart, int16ToInt8(ADC12MEM3, adc8), sizeof(adc8));
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM3, adc8),
-                                     VREF_CUR,
+                                     VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     MAX4137_GAIN,
-                                     MAX4137_DIV,
-                                     MAX4137_ISNS_OFFSET);
-            //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+                                     MAX4173_10m);
+            // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             break;
         case CN26_VBAT_ISNS:  // ADC12 CH4 :: Gain 0.01*I*80
             //uartTransmitData(CN59_A3_uart, int16ToInt8(ADC12MEM4, adc8), sizeof(adc8));
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM4, adc8),
-                                     VREF_CUR,
+                                     VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     TPS26602_22K_GAIN,
-                                     TPS26602_22K_DIV,
-                                     TPS26602_22K_OFFSET);
-            //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+                                     TPS22602_22K);
+            // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.CN26ALW1_VBAT_current_Msb = adc8[0];
             analogHkDataPckt.CN26ALW1_VBAT_current_Lsb = adc8[1];
             break;
         case CN31_VBAT_ISNS:  // ADC12 CH5  :: Gain 0.01*I*80
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM5, adc8),
-                                     VREF_CUR,
+                                     VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     TPS26602_22K_GAIN,
-                                     TPS26602_22K_DIV,
-                                     TPS26602_22K_OFFSET);
-            //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+                                     TPS22602_22K);
+            // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.CN31ALW2_VBAT_current_Msb = adc8[0];
             analogHkDataPckt.CN31ALW2_VBAT_current_Lsb = adc8[1];
             break;
         case CONV_5V_ISNS:  // ADC12 CH6  :: Gain 0.01*I*80
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM6, adc8),
-                                     VREF_CUR,
+                                     VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     MAX4137_GAIN,
-                                     MAX4137_DIV,
-                                     MAX4137_ISNS_OFFSET);
-            //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+                                     MAX4173_10m);
+            // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             break;
         case CN36_5V_ALW1_ISNS:  // ADC12 CH7  :: Gain 0.01*I*80
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM7, adc8),
-                                     VREF_CUR,
+                                     VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     MAX4137_GAIN,
-                                     MAX4137_DIV,
-                                     MAX4137_ISNS_OFFSET);
-            //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+                                     MAX4173_10m);
+            // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.CN36ALW1_5V_current_Msb = adc8[0];
             analogHkDataPckt.CN36ALW1_5V_current_Lsb = adc8[1];
             break;
         case CN31_5V_ALW2_ISNS:  // ADC12 CH8  :: Gain 0.01*I*80
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM8, adc8),
-                                     VREF_CUR,
+                                     VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     TPS26602_10K_GAIN,
-                                     TPS26602_10K_DIV,
-                                     TPS26602_10K_OFFSET);
-            //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+                                     TPS26602_10K);
+            // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.CN31ALW2_5V_current_Msb = adc8[0];
             analogHkDataPckt.CN31ALW2_5V_current_Lsb = adc8[1];
@@ -353,130 +367,108 @@ uint8_t* adc12Read(
         case CN30_5V_SW1_ISNS:  // ADC12 CH9  :: Gain 0.01*I*80
             //uartTransmitData(CN59_A3_uart, int16ToInt8(ADC12MEM16, adc8), sizeof(adc8));
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM16, adc8),
-                                     VREF_CUR,
+                                     VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     TPS26602_10K_GAIN,
-                                     TPS26602_10K_DIV,
-                                     TPS26602_10K_OFFSET);
-            //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+                                     TPS26602_10K);
+            // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.CN30SW1_5V_current_Msb = adc8[0];
             analogHkDataPckt.CN30SW1_5V_current_Lsb = adc8[1];
             break;
         case CN30_5V_SW2_ISNS:  // ADC12 CH10  :: Gain 0.01*I*80
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM17, adc8),
-                                     VREF_CUR,
+                                     VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     TPS26602_10K_GAIN,
-                                     TPS26602_10K_DIV,
-                                     TPS26602_10K_OFFSET);
-            //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+                                     TPS26602_10K);
+            // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.CN30SW2_5V_current_Msb = adc8[0];
             analogHkDataPckt.CN30SW2_5V_current_Lsb = adc8[1];
             break;
         case CN30_5V_SW3_ISNS:  // ADC12 CH11  :: Gain 0.01*I*80
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM18, adc8),
-                                     VREF_CUR,
+                                     VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     TPS26602_10K_GAIN,
-                                     TPS26602_10K_DIV,
-                                     TPS26602_10K_OFFSET);
-            //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+                                     TPS26602_10K);
+            // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.CN30SW3_5V_current_Msb = adc8[0];
             analogHkDataPckt.CN30SW3_5V_current_Lsb = adc8[1];
             break;
         case CN38_5V_SW4_ISNS:  // ADC12 CH12  :: Gain 0.01*I*80
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM19, adc8),
-                                     VREF_CUR,
+                                     VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     TPS26602_10K_GAIN,
-                                     TPS26602_10K_DIV,
-                                     TPS26602_10K_OFFSET);
-            //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+                                     TPS26602_10K);
+            // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.CN38SW4_5V_current_Msb = adc8[0];
             analogHkDataPckt.CN38SW4_5V_current_Lsb = adc8[1];
             break;
         case CONV_3V3_ISNS:  // ADC12 CH13  :: Gain 0.01*I*80
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM9, adc8),
-                                     VREF_CUR,
+                                     VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     MAX4137_GAIN,
-                                     MAX4137_DIV,
-                                     MAX4137_ISNS_OFFSET);
-            //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+                                     MAX4173_10m);
+            // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             break;
         case CN39_3V3_ALW1_ISNS:  // ADC12 CH14  :: Gain 0.01*I*80
             //uartTransmitData(CN59_A3_uart, int16ToInt8(ADC12MEM10, adc8), sizeof(adc8));
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM10, adc8),
-                                     VREF_CUR,
+                                     VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     MAX4137_GAIN,
-                                     MAX4137_DIV,
-                                     MAX4137_ISNS_OFFSET);
-            //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+                                     MAX4173_10m);
+            // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.CN39ALW1_3V3_current_Msb = adc8[0];
             analogHkDataPckt.CN39ALW1_3V3_current_Lsb = adc8[1];
             break;
         case CN31_3V3_ALW2_ISNS:  // ADC12 CH15  :: Gain 0.01*I*80
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM11, adc8),
-                                     VREF_CUR,
+                                     VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     MAX4137_GAIN,
-                                     MAX4137_DIV,
-                                     MAX4137_ISNS_OFFSET);
-            //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+                                     MAX4173_10m);
+            // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.CN31ALW2_3V3_current_Msb = adc8[0];
             analogHkDataPckt.CN31ALW2_3V3_current_Lsb = adc8[1];
             break;
         case CN30_3V3_SW1_ISNS:  // ADC12 CH16  :: Gain 0.01*I*80
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM12, adc8),
-                                     VREF_CUR,
+                                     VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     MAX4137_GAIN,
-                                     MAX4137_DIV,
-                                     MAX4137_ISNS_OFFSET);
-            //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+                                     MAX4173_10m);
+            // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.CN30SW1_3V3_current_Msb = adc8[0];
             analogHkDataPckt.CN30SW1_3V3_current_Lsb = adc8[1];
             break;
         case CN30_3V3_SW2_ISNS:  // ADC12 CH17  :: Gain 0.01*I*80
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM13, adc8),
-                                     VREF_CUR,
+                                     VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     MAX4137_GAIN,
-                                     MAX4137_DIV,
-                                     MAX4137_ISNS_OFFSET);
-            //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+                                     MAX4173_10m);
+            // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.CN30SW2_3V3_current_Msb = adc8[0];
             analogHkDataPckt.CN30SW2_3V3_current_Lsb = adc8[1];
             break;
         case CN30_3V3_SW3_ISNS:  // ADC12 CH18  :: Gain 0.01*I*80
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM14, adc8),
-                                     VREF_CUR,
+                                     VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     MAX4137_GAIN,
-                                     MAX4137_DIV,
-                                     MAX4137_ISNS_OFFSET);
-            //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+                                     MAX4173_10m);
+            // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.CN30SW3_3V3_current_Msb = adc8[0];
             analogHkDataPckt.CN30SW3_3V3_current_Lsb = adc8[1];
             break;
         case CN37_3V3_SW4_ISNS:  // ADC12 CH19  :: Gain 0.01*I*80
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM15, adc8),
-                                     VREF_CUR,
+                                     VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     MAX4137_GAIN,
-                                     MAX4137_DIV,
-                                     MAX4137_ISNS_OFFSET);
-            //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+                                     MAX4173_10m);
+            // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.CN37SW4_3V3_current_Msb = adc8[0];
             analogHkDataPckt.CN37SW4_3V3_current_Lsb = adc8[1];
@@ -586,7 +578,7 @@ uint8_t* adc128Read(
         case adc128_0:
             //I2C_Master_WriteReg(ADC128_0_ADDR, CONFIG_REG, startADC, sizeof(startADC));
             vTaskDelay(10);
-            I2C_Master_ReadReg_with_timeout(ADC128_0_ADDR, transmitterBuffer, 4, 100);
+            I2C_Master_ReadReg_with_timeout(ADC128_0_ADDR, transmitterBuffer, 2, 100);
             CopyArray(ReceiveBuf, receiverBuffer, sizeof(receiverBuffer));
             if (adc128Channel == adc128_channel0) {
                 adc16 = adcToMiliVolts(receiverBuffer, VREF_12V, ADC128_RESOLUTION);
@@ -607,21 +599,17 @@ uint8_t* adc128Read(
                 adc16 = adcToMiliAmperes(receiverBuffer,
                                          VREF_CUR,
                                          ADC128_RESOLUTION,
-                                         TPS26602_12V_GAIN,
-                                         TPS26602_12V_DIV,
-                                         TPS26602_12V_OFFSET);
+                                         TPS26602_10K);
                 int16ToInt8(adc16, adc8);
                 analogHkDataPckt.CN33SW1_12V_current_Msb = adc8[0];
                 analogHkDataPckt.CN33SW1_12V_current_Lsb = adc8[1];
                 //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             } else if (adc128Channel == adc128_channel6) {
-                //uartTransmitData(CN59_A3_uart, receiverBuffer, 2);
+                // uartTransmitData(CN59_A3_uart, receiverBuffer, 2);
                 adc16 = adcToMiliAmperes(receiverBuffer,
                                          VREF_CUR,
                                          ADC128_RESOLUTION,
-                                         TPS26602_12V_GAIN,
-                                         TPS26602_12V_DIV,
-                                         TPS26602_12V_OFFSET);
+                                         TPS26602_10K);
                 int16ToInt8(adc16, adc8);
                 analogHkDataPckt.CN35SW2_12V_current_Msb = adc8[0];
                 analogHkDataPckt.CN35SW2_12V_current_Lsb = adc8[1];
@@ -776,22 +764,24 @@ uint16_t adcToMiliAmperes(
     uint8_t* adcData,
     uint16_t vref,
     uint8_t adcResolution,
-    uint16_t gain,
-    uint16_t div,
-    uint16_t offset
+    currentAmplifier amp
 )
 {
     uint16_t value1 = (adcData[1]) | (adcData[0] << 8);
+    int32_t value2 = ((uint32_t)value1*vref) >> adcResolution;
+    int32_t gainExp = amp.gain2toExp;
+    
 
-    uint16_t value2 = ((uint32_t)value1*vref) >> adcResolution;
-
-    if (value2 < offset) {
+    if (value2 <= amp.failureThreshold) {
         value2 = 0;
-    } else {
-        value2 = (gain*(value2 - offset))/div;
+    }else {
+        value2 = ((gainExp * value2) >> amp._2exponential) + amp.offset;
     }
-
-    return value2;
+    if(value2 < 0){
+        value2 = 0;
+    }
+     
+    return ((uint16_t) value2);
 }
 
 uint16_t findClosestTemperature(float rtResistance)

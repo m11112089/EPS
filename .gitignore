@@ -17,3 +17,8 @@
 /*/*/html/*
 
 
+testing/gui/env/*
+testing/__pycache__/*
+testing/gui/app/__pycache__/*
+testing/bq25798/log.db
+testing/bq25798/logBMU.db

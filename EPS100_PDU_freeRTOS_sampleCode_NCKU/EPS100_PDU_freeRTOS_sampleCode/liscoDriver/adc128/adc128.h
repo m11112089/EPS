@@ -193,18 +193,6 @@ typedef enum ADC128_CHANNELS{
 #define RESISTOR_10_NK 10
 #define SYS_3V3     3300
 
-#define TPS26602_10K_GAIN       3
-#define TPS26602_10K_DIV        2
-#define TPS26602_10K_OFFSET     26
-#define TPS26602_12V_GAIN       2
-#define TPS26602_12V_DIV        1
-#define TPS26602_12V_OFFSET     22
-#define TPS26602_22K_GAIN       5
-#define TPS26602_22K_DIV        8
-#define TPS26602_22K_OFFSET     50
-#define MAX4137_GAIN            2
-#define MAX4137_DIV             1
-#define MAX4137_ISNS_OFFSET     116
 
 
 /**
