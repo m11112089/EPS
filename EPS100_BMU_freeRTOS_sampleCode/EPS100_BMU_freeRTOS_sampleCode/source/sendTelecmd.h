@@ -20,6 +20,7 @@
 #include <batMonitor.h>
 #include <batHeater.h>
 #include <timers.h>
+#include "source/printk.h"
 
 //*****************************************************************************
 // DEFINITIONS
