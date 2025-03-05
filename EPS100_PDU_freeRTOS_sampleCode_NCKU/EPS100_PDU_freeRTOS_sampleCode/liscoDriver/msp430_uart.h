@@ -170,8 +170,8 @@ uart_result_t uartInit(
 
 /**
  * ************************************************************************
- * @brief Print a message on the Console port
- * @author bensh
+ * @brief Send out a string via the defined UART port
+ * @author Wayne Lee
  * @date 2023-07-20
  * 
  * ************************************************************************
@@ -182,7 +182,7 @@ uart_result_t uartInit(
  * 
  * ************************************************************************
  */
-uart_result_t printk(const char *str);
+uart_result_t uart_send_str(const char *str);
 
 
 /**

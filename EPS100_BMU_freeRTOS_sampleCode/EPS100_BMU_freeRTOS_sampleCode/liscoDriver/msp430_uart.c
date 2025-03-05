@@ -155,7 +155,7 @@ int uartInit
 // See msp430_uart.h for details of how to use this function.
 //*****************************************************************************
 #if (DISPLAY_DEBUG_INFO == 1)
-int printk(const char *str)
+int uart_send_str(const char *str)
 {
     int status = FAILED;
 
@@ -205,7 +205,7 @@ int printk(const char *str)
     return status;
 }
 #else
-int printk(const char *str)
+int uart_send_str(const char *str)
 {
     return FAILED;
 }

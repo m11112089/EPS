@@ -37,6 +37,7 @@ functionality in an interrupt. */
 #include "liscoDriver/msp430_uart.h"
 #include "source/taskCheck.h"
 #include "source/taskSoh.h"
+#include "source/printk.h"
 
 // xTaskSohNotify is defined in taskSoh.c
 extern TaskHandle_t xTaskSohNotify;
@@ -87,12 +88,12 @@ int main( void )
     //  # Get all adc measurements #  //
 
     //  # Print welcome message #  //
-    printk(liscotech);
+    printk_raw(liscotech);
 
     //  # Create Tasks #  //
     xTaskCreate(taskCmdCheck,
                 "taskCheck",
-                configMINIMAL_STACK_SIZE,
+                2*configMINIMAL_STACK_SIZE,
                 0,
                 tskIDLE_PRIORITY+1,
                 NULL);

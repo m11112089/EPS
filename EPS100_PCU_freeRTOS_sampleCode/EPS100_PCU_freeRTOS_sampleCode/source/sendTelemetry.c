@@ -9,6 +9,7 @@
 // INCLUDES
 //*****************************************************************************
 #include <sendTelemetry.h>
+#include "source/printk.h"
 
 
 // Temporary variable for SOH interval

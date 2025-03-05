@@ -19,6 +19,7 @@
 // List of Includes
 #include "source/sysSetup.h"
 #include "source/adc.h"
+#include "source/printk.h"
 
 extern configData_t bmuConfig;
 

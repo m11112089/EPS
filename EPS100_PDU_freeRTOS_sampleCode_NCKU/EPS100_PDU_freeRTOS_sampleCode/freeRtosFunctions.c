@@ -9,6 +9,7 @@
 // List of Includes
 // ****************************************************************************
 #include <freeRtosFunctions.h>
+#include "source/printk.h"
 
 // ****************************************************************************
 // List of Functions
@@ -41,9 +42,10 @@ void vApplicationStackOverflowHook( TaskHandle_t pxTask, char *pcTaskName )
     configCHECK_FOR_STACK_OVERFLOW is defined to 1 or 2.  This hook
     function is called if a stack overflow is detected.
     See http://www.freertos.org/Stacks-and-stack-overflow-checking.html */
+    printk("Stack Overflow: %s\n", pcTaskName);
 
     /* Force an assert. */
-    //configASSERT( ( volatile void * ) NULL );
+    configASSERT( ( volatile void * ) NULL );
 }
 
 // ****************************************************************************

@@ -15,6 +15,7 @@
 
 // List of Includes
 #include "source/global.h"
+#include "source/printk.h"
 
 
 void wait_ms(int waitingTime_in_ms)

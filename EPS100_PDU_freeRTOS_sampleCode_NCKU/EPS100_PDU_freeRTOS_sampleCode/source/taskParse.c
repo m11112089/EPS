@@ -63,7 +63,7 @@ void taskParse(void *pvParameters)
     // Create task
     xTaskCreate(bmuUartProcessingTask,
                 "bmuUartProcessingTask",
-                configMINIMAL_STACK_SIZE,
+                2*configMINIMAL_STACK_SIZE,
                 0,
                 tskIDLE_PRIORITY+3,
                 NULL);
@@ -71,7 +71,7 @@ void taskParse(void *pvParameters)
     // Create task
     xTaskCreate(pcuUartProcessingTask,
                 "pcuUartProcessingTask",
-                configMINIMAL_STACK_SIZE,
+                2*configMINIMAL_STACK_SIZE,
                 0,
                 tskIDLE_PRIORITY+3,
                 NULL);
