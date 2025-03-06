@@ -205,8 +205,7 @@ resistanceTable_t RT_table[] = {
 
 #pragma PERSISTENT( TPS26602_10K )
 currentAmplifier TPS26602_10K = {
-  .gain = 1.30899864,
-  .gain2toExp = 1340,
+  .gain2toExp = 1340, //gain = 1.30899864,
   ._2exponential = 10,
   .offset = -5,
   .failureThreshold = 28
@@ -214,8 +213,7 @@ currentAmplifier TPS26602_10K = {
 
 #pragma PERSISTENT( TPS26602_22K )
 currentAmplifier TPS22602_22K = {
-  .gain = 0.59067516,
-  .gain2toExp = 605, 
+  .gain2toExp = 605, //gain = 0.59067516,
   ._2exponential = 10,
   .offset = -5,
   .failureThreshold = 52
@@ -223,8 +221,7 @@ currentAmplifier TPS22602_22K = {
 
 #pragma PERSISTENT( MAX4173_10m )
 currentAmplifier MAX4173_10m = {
-  .gain = 1.93050408,
-  .gain2toExp = 1977,
+  .gain2toExp = 1977, //gain = 1.93050408,
   ._2exponential = 10,
   .offset = -213,
   .failureThreshold = 119

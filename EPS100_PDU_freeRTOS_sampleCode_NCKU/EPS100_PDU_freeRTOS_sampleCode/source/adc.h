@@ -43,7 +43,6 @@ typedef enum ADC_CHANNELS adcMeasurements_t;
  */
 
 typedef struct {
-  float gain;
   uint16_t gain2toExp;
   uint8_t _2exponential;
   int16_t offset;
