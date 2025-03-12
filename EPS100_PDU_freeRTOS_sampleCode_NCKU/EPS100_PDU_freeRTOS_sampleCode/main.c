@@ -20,6 +20,7 @@
 #include <taskSoh.h>
 #include <taskParse.h>
 #include "source/printk.h"
+#include "source/taskConsole.h"
 
 // xTaskSohNotify is defined in taskSoh.c
 extern TaskHandle_t xTaskSohNotify;
@@ -68,6 +69,9 @@ int main( void )
     //  # Configure the hardware #  //
     sysSetup();
 
+    //  # printk level #  //
+    set_log_level(KERN_DEBUG);
+
     //  # Print welcome message #  //
     printk_raw(liscotech);
 
@@ -90,6 +94,14 @@ int main( void )
                 0,
                 tskIDLE_PRIORITY+3,
                 &xTaskSohNotify);
+
+    //  # Create Tasks #  //
+    xTaskCreate(taskConsole,
+                "taskConsole",
+                2*configMINIMAL_STACK_SIZE,
+                0,
+                tskIDLE_PRIORITY+3,
+                NULL);
 
     //  # Start Scheduler #  //
     vTaskStartScheduler();

@@ -266,50 +266,93 @@ void set_DMA_transfer_size(uint16_t size){
 }
 
 #if (DISPLAY_DEBUG_INFO == 1)
-uart_result_t uart_send_str(const char *str)
+uart_result_t uart_send_str(const char *str, size_t max_length)
 {
     int status = FAIL;
 
     if (str != NULL) {
         status = SUCCESS;
-        while (*str != '\0') {
-            switch(CONSOLE_PORT)
-            {
-                case A0_uart:
-                    while(!(UCA0IFG & UCTXIFG));
-                    UCA0TXBUF = *str;
-                    if (*str == '\n') {
+        if (max_length == 0) {
+            while (*str != '\0') {
+                switch(CONSOLE_PORT)
+                {
+                    case A0_uart:
                         while(!(UCA0IFG & UCTXIFG));
-                        UCA0TXBUF = '\r';
-                    }
-                    break;
-                case A1_uart:
-                    while(!(UCA1IFG & UCTXIFG));
-                    UCA1TXBUF = *str;
-                    if (*str == '\n') {
+                        UCA0TXBUF = *str;
+                        if (*str == '\n') {
+                            while(!(UCA0IFG & UCTXIFG));
+                            UCA0TXBUF = '\r';
+                        }
+                        break;
+                    case A1_uart:
                         while(!(UCA1IFG & UCTXIFG));
-                        UCA1TXBUF = '\r';
-                    }
-                    break;
-                case A2_uart:
-                    while(!(UCA2IFG & UCTXIFG));
-                    UCA2TXBUF = *str;
-                    if (*str == '\n') {
+                        UCA1TXBUF = *str;
+                        if (*str == '\n') {
+                            while(!(UCA1IFG & UCTXIFG));
+                            UCA1TXBUF = '\r';
+                        }
+                        break;
+                    case A2_uart:
                         while(!(UCA2IFG & UCTXIFG));
-                        UCA2TXBUF = '\r';
-                    }
-                    break;
-                case A3_uart:
-                    while(!(UCA3IFG & UCTXIFG));
-                    UCA3TXBUF = *str;
-                    if (*str == '\n') {
+                        UCA2TXBUF = *str;
+                        if (*str == '\n') {
+                            while(!(UCA2IFG & UCTXIFG));
+                            UCA2TXBUF = '\r';
+                        }
+                        break;
+                    case A3_uart:
                         while(!(UCA3IFG & UCTXIFG));
-                        UCA3TXBUF = '\r';
-                    }
-                    break;
-            }
+                        UCA3TXBUF = *str;
+                        if (*str == '\n') {
+                            while(!(UCA3IFG & UCTXIFG));
+                            UCA3TXBUF = '\r';
+                        }
+                        break;
+                }
 
-            str++;
+                str++;
+            }
+        } else {
+            int index = 0;
+            for (index = 0; index < max_length; index++){
+                switch(CONSOLE_PORT)
+                {
+                    case A0_uart:
+                        while(!(UCA0IFG & UCTXIFG));
+                        UCA0TXBUF = *str;
+                        if (*str == '\n') {
+                            while(!(UCA0IFG & UCTXIFG));
+                            UCA0TXBUF = '\r';
+                        }
+                        break;
+                    case A1_uart:
+                        while(!(UCA1IFG & UCTXIFG));
+                        UCA1TXBUF = *str;
+                        if (*str == '\n') {
+                            while(!(UCA1IFG & UCTXIFG));
+                            UCA1TXBUF = '\r';
+                        }
+                        break;
+                    case A2_uart:
+                        while(!(UCA2IFG & UCTXIFG));
+                        UCA2TXBUF = *str;
+                        if (*str == '\n') {
+                            while(!(UCA2IFG & UCTXIFG));
+                            UCA2TXBUF = '\r';
+                        }
+                        break;
+                    case A3_uart:
+                        while(!(UCA3IFG & UCTXIFG));
+                        UCA3TXBUF = *str;
+                        if (*str == '\n') {
+                            while(!(UCA3IFG & UCTXIFG));
+                            UCA3TXBUF = '\r';
+                        }
+                        break;
+                }
+
+                str++;
+            }
         }
     }
     return status;

@@ -16,7 +16,84 @@
 
 #include "source/printk.h"
 
+extern SemaphoreHandle_t xRingBufferMutex;
+
 static int log_level = 6;
+
+
+static char ring_buffer[RING_BUFFER_SIZE] = {0};
+static size_t head = 0;
+static size_t tail = 0;
+
+
+static size_t ring_buffer_used(void) {
+    if (head >= tail)
+        return head - tail;
+    else
+        return (RING_BUFFER_SIZE - tail) + head;
+}
+
+static size_t ring_buffer_free(void) {
+    return RING_BUFFER_SIZE - ring_buffer_used() - 1;
+}
+
+// Write data to the ring buffer
+size_t ring_buffer_write(const char *data, size_t len) {
+    if (xSemaphoreTake(xRingBufferMutex, portMAX_DELAY) == pdTRUE) {
+        size_t free_space = ring_buffer_free();
+        if (len > free_space) len = free_space;  // write parts of data
+
+        if (len == 0) return 0;
+
+        // Calculate the first chunk size
+        size_t first_chunk = RING_BUFFER_SIZE - head;
+        if (first_chunk > len) first_chunk = len;
+
+        // Write the first chunk
+        memcpy(&ring_buffer[head], data, first_chunk);
+
+        // Write the second chunk
+        if (len > first_chunk) {
+            memcpy(ring_buffer, data + first_chunk, len - first_chunk);
+        }
+
+        // Update head pointer
+        head = (head + len) % RING_BUFFER_SIZE;
+        xSemaphoreGive(xRingBufferMutex);
+
+        return len;
+    }
+}
+
+// Read data from the ring buffer
+size_t ring_buffer_read(char *data, size_t len) {
+    size_t used = ring_buffer_used();
+    if (used == 0) return 0;  // no data
+
+    if (xSemaphoreTake(xRingBufferMutex, portMAX_DELAY) == pdTRUE) {
+        if (len > used) len = used;  // read parts of data
+
+        // Calculate the first chunk size
+        size_t first_chunk = RING_BUFFER_SIZE - tail;
+        if (first_chunk > len) first_chunk = len;
+
+        // Read the first chunk
+        // memcpy(data, &ring_buffer[tail], first_chunk);
+        uart_send_str(&ring_buffer[tail], first_chunk);
+
+        // Read the second chunk
+        if (len > first_chunk) {
+            // memcpy(data + first_chunk, ring_buffer, len - first_chunk);
+            uart_send_str(ring_buffer, len - first_chunk);
+        }
+
+        // Update tail pointer
+        tail = (tail + len) % RING_BUFFER_SIZE;
+        xSemaphoreGive(xRingBufferMutex);
+        return len;
+    }
+}
+
 
 void set_log_level(const char* level) {
     if (level[0] == '<' && level[1] >= '0' && level[1] <= '7' && level[2] == '>') {
@@ -50,7 +127,10 @@ int printk(const char *fmt, ...)
         return -1;  // format error
     }
 
-    uart_send_str(buffer);
+    // write to ring buffer
+    ring_buffer_write(buffer, length);
+
+//    uart_send_str(buffer);
     
     // Add a newline character at the end of the string
 //    uart_send_str("\n");
@@ -72,10 +152,10 @@ int printk_raw(const char *fmt)
         return 0;  
     }
 
-    uart_send_str(fmt);
+    uart_send_str(fmt, 0);
     
     // Add a newline character at the end of the string
-    uart_send_str("\n");
+    uart_send_str("\n", 0);
 
     return strlen(fmt);
 }

@@ -182,7 +182,7 @@ uart_result_t uartInit(
  * 
  * ************************************************************************
  */
-uart_result_t uart_send_str(const char *str);
+uart_result_t uart_send_str(const char *str, size_t max_length);
 
 
 /**

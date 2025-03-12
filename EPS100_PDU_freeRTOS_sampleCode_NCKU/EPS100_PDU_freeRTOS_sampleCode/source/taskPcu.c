@@ -229,25 +229,15 @@ void pcuUartProcessingTask(void *pvParameters) {
                                 break;
                             case 0xF0:
                                 // Temporary for testing
-                                // soh_status.op_mode = pcuPacketBuffer.data[1];
-                                // soh_status.solar_panel = pcuPacketBuffer.data[2];
-                                // soh_status.charging = pcuPacketBuffer.data[3];
-                                // soh_status.power_source = pcuPacketBuffer.data[4];
-                                soh_status.status = pcuPacketBuffer.data[5];
-                                // soh_status.checksum = pcuPacketBuffer.checksum;
-                                #if DISPLAY_DEBUG_INFO == 1
-//                                    printk("received from pcu.\n");
-//                                    printk("\n");
-//                                    uint8_to_hex_string(pcuPacketBuffer.packetLen, hex);printk(hex);printk(" ");
-//                                    uint8_to_hex_string(pcuPacketBuffer.data[0], hex);printk(hex);printk(" ");
-//                                    uint8_to_hex_string(pcuPacketBuffer.data[1], hex);printk(hex);printk(" ");
-//                                    uint8_to_hex_string(pcuPacketBuffer.data[2], hex);printk(hex);printk(" ");
-//                                    uint8_to_hex_string(pcuPacketBuffer.data[3], hex);printk(hex);printk(" ");
-//                                    uint8_to_hex_string(pcuPacketBuffer.data[4], hex);printk(hex);printk(" ");
-//                                    uint8_to_hex_string(pcuPacketBuffer.data[5], hex);printk(hex);printk(" ");
-//                                    uint8_to_hex_string(pcuPacketBuffer.checksum, hex);printk(hex);printk(" ");
-//                                    printk("\n");
-                                #endif
+                                printk(KERN_DEBUG "received from PCU: 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x\n",
+                                       pcuPacketBuffer.packetLen,
+                                       pcuPacketBuffer.data[0],
+                                       pcuPacketBuffer.data[1],
+                                       pcuPacketBuffer.data[2],
+                                       pcuPacketBuffer.data[3],
+                                       pcuPacketBuffer.data[4],
+                                       pcuPacketBuffer.data[5],
+                                       pcuPacketBuffer.checksum);
                                 break;
                             default:
                                 break;
