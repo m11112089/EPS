@@ -178,13 +178,8 @@ void pcuUartProcessingTask(void *pvParameters) {
         if(xQueueReceive(xQueuePCU, &pcuByte, portMAX_DELAY) == pdPASS) {
             switch(pcuUartByteCtrl) {
                 case LENGTH_BYTE:
-                    if (pcuByte == 0x00) {
-                        break;
-                    }
-                    if (pcuByte >= 0x10) {
-                        printk("Invalid packet length > 16\n");
-                        break;
-                    }
+                    if (pcuByte == 0x00) break;
+                    
                     // Store the packet length to the packet buffer
                     pcuPacketBuffer.packetLen = pcuByte;
                     // Set the length control for the following data processing
