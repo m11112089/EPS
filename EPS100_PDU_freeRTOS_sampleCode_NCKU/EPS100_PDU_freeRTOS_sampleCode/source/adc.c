@@ -223,7 +223,7 @@ currentAmplifier TPS22602_22K = {
 currentAmplifier MAX4173_10m = {
   .gain2toExp = 1977, //gain = 1.93050408,
   ._2exponential = 10,
-  .offset = -213,
+  .offset = -243, //-213,
   .failureThreshold = 119
 };
 

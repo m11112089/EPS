@@ -52,7 +52,7 @@ typedef struct SOH_STATUS_T {
 /**
  * ************************************************************************
  * @brief outputChannelMask: A global variable that is served as the mask of the output channel.
- * @details This variable can be modifed by 0xC4, or would be reset when the epsMode is changed.
+ * @details This variable can be modified by 0xC4, or would be reset when the epsMode is changed.
  * @author Mike Hsu
  * @date 2024-12-05
  * 
