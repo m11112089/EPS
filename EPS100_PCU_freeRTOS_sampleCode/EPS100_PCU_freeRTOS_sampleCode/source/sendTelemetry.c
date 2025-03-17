@@ -379,6 +379,28 @@ void initAnalogHk
     memset(analogHk, 0x00, sizeof(analogHkData_t));
 }
 
+
+void WatchdogControl(void){
+
+    uint8_t WD_state = packetBuffer.data[1];
+
+    // Use bit6 and bit7 to decide the state of WD_EN
+    uint8_t wd_enable = (WD_state & 0x20) >> 5;   // 0 or 1
+
+    //PDU board
+    //Set state of WD_EN
+    GPIO_setAsOutputPin(GPIO_PORT_P5, GPIO_PIN7);
+    if (wd_enable == 1) {
+        // Enable Watchdog
+        GPIO_setOutputHighOnPin(GPIO_PORT_P5, GPIO_PIN7);
+    } else {
+        // Disable Watchdog
+        GPIO_setOutputLowOnPin(GPIO_PORT_P5, GPIO_PIN7);
+    }
+
+}
+
+
 // ****************************************************************************
 // See sendTelemetry.h for details of how to use this function.
 // ****************************************************************************

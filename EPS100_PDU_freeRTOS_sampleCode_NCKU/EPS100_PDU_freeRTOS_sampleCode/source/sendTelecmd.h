@@ -671,6 +671,7 @@ void initDigitalHkPckt(digitalHkData_t* digitalHk);
 void setOutputWorkHorse(void);
 
 
+void WatchdogControl(const uint8_t *buffer_value);
 
 // List of Variables
 extern analogHkData_t analogHkDataPckt;

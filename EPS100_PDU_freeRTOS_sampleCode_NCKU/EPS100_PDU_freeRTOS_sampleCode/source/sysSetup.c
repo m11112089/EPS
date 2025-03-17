@@ -126,6 +126,9 @@ void sysSetup( void )
     adc128Init(adc128_1);
     adc128Init(adc128_2);
 
+    //Set state of Watch disable
+    GPIO_setAsOutputPin(GPIO_PORT_P2, GPIO_PIN2);
+    GPIO_setOutputLowOnPin(GPIO_PORT_P2, GPIO_PIN2);
 
     // Disable USCI_A2 interrupt
 //    UCA2IE &= ~UCRXIE;

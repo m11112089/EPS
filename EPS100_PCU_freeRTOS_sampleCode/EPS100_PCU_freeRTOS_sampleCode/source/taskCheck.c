@@ -91,6 +91,12 @@ uint8_t exeCmd(uint8_t opCode)
                 printk("SOH packet 0xF0 received.\n");
             #endif
             soh_response_pcu();
+            break;
+        case 0xF1:
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("SOH packet 0xF1 received.\n");
+            #endif
+            WatchdogControl();
         default:
             break;
     }
@@ -123,12 +129,12 @@ void cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t received_byte)
             if (received_byte == 0x00) {
                 break;
             }
-            if (received_byte >= 0x10) {
-                #if DISPLAY_DEBUG_INFO == 1
-                    printk("Invalid packet length > 16\n");
-                #endif
-                break;
-            }
+//            if (received_byte >= 0x10) {
+//                #if DISPLAY_DEBUG_INFO == 1
+//                    printk("Invalid packet length > 16\n");
+//                #endif
+//                break;
+//            }
             //printk("len\n");
             cmdPacket->packetLen = received_byte;
             obcUartLenCtrl = received_byte;

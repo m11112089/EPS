@@ -14,6 +14,7 @@
  * ************************************************************************
  */
 // List of Includes
+#include "source/global.h"
 #include "source/sendTelecmd.h"
 #include "liscoDriver/msp430_uart.h"
 
@@ -586,4 +587,31 @@ void setOutputWorkHorse(void) {
     // The function will turn on all channels that is allowed in the current mode
     setOutputCmd(outputChannel);
   }
+}
+
+//Enable watchdog
+void WatchdogControl(const uint8_t *buffer_value){
+    uint8_t watchdogPckt[4] = {0x02, 0xF1, 0x00, 0xF3};
+
+    watchdogPckt[2] = buffer_value[0];
+
+    sendData(CN41_A2_uart, (uint8_t*)&watchdogPckt, sizeof(watchdogPckt));
+
+
+    uint8_t WD_state = buffer_value[0];
+
+    // Use bit6 and bit7 to decide the state of WD_EN
+    uint8_t wd_enable = (WD_state & 0x40) >> 6;   // 0 or 1
+
+    //PDU board
+
+    if (wd_enable == 1) {
+        // Enable Watchdog
+        GPIO_setOutputHighOnPin(GPIO_PORT_P2, GPIO_PIN2);
+    } else {
+        // Disable Watchdog
+        GPIO_setOutputLowOnPin(GPIO_PORT_P2, GPIO_PIN2);
+
+    }
+
 }

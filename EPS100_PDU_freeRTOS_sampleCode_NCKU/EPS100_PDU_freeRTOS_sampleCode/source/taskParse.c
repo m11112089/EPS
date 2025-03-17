@@ -114,8 +114,12 @@ void taskParse(void *pvParameters)
                     }
                     break;
                 case (TX_REG_ADDRESS_MODE):
-                    ReceiveRegAddr_B1 += i2c_Byte;
-                    I2C_Slave_ProcessCMD(ReceiveRegAddr_B1);
+                    if ( (i2c_Byte == 0x00) || (i2c_Byte == 0x08)) {
+                        ReceiveRegAddr_B1 += i2c_Byte;
+                        I2C_Slave_ProcessCMD(ReceiveRegAddr_B1);
+                    } else {
+                        SlaveMode_B1 = IDLE_MODE;
+                    }
                     break;
                 case (RX_DATA_MODE):
                     // Move to the data buffer
@@ -144,6 +148,7 @@ void taskParse(void *pvParameters)
                     }
                     break;
                 default:
+                    SlaveMode_B1 = IDLE_MODE;
                     __no_operation();
                     break;
             }
@@ -438,7 +443,17 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             UCB1IE &= ~UCRXIE;                       // Disable RX interrupt
             UCB1IE |= UCTXIE + UCSTPIE + UCSTTIE;    // UCSTPIE is needed in case midway truncations
             break;
+        case (WD_CTRL):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xF1 received.\n");
+            #endif
+            SlaveMode_B1 = RX_DATA_MODE;
+            RXByteCtr_B1 = 0x01;
+            UCB1IE &= ~UCTXIE;                       // Disable TX interrupt
+            UCB1IE |= UCRXIE;                        // Enable RX interrupt
+            break;
         default:
+            SlaveMode_B1 = IDLE_MODE;
             __no_operation();
             break;
     }
@@ -500,6 +515,9 @@ void I2C_Slave_TransactionDone(uint8_t cmd)
             break;
         case (GET_EPS_VERSION):                        //Slave device id was sent(This device's id)
             // Only Telemetry
+            break;
+        case (WD_CTRL):
+            WatchdogControl(ReceiveBuffer1);
             break;
         default:
             __no_operation();

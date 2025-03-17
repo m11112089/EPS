@@ -77,6 +77,29 @@ const char liscotech[] =
 // ****************************************************************************
 void taskInit(void *param);
 
+void watchDog(void *pvParameters) {
+    //Set initial state of Watchdog enable pin
+    GPIO_setAsOutputPin(GPIO_PORT_P5, GPIO_PIN6);
+    GPIO_setOutputLowOnPin(GPIO_PORT_P5, GPIO_PIN6);
+
+    static uint8_t togglePin27 = 0;
+
+    while (1) {
+        if (togglePin27 == 0) {
+            GPIO_setOutputHighOnPin(GPIO_PORT_P5, GPIO_PIN6);
+            togglePin27 = 1;
+            // printk("tic\n",0);
+        } else {
+            GPIO_setOutputLowOnPin(GPIO_PORT_P5, GPIO_PIN6);
+            togglePin27 = 0;
+            // printk("toc\n",0);
+        }
+        vTaskDelay(pdMS_TO_TICKS(250));
+    }
+
+    vTaskDelete(NULL);
+}
+
 // ****************************************************************************
 // main function
 // ****************************************************************************
@@ -101,10 +124,17 @@ int main( void )
     // Create the task to do SOH routine
     xTaskCreate(taskSoh,
                 "taskSoh",
-                100,
+                2*configMINIMAL_STACK_SIZE,
                 0,
                 tskIDLE_PRIORITY+2,
                 &xTaskSohNotify);
+
+    xTaskCreate(watchDog,
+                "watchDog",
+                configMINIMAL_STACK_SIZE,
+                0,
+                tskIDLE_PRIORITY+3,
+                NULL);
 
 
     //  # Start Scheduler #  //

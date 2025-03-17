@@ -61,6 +61,29 @@ SemaphoreHandle_t xSohSem = NULL;
 // ****************************************************************************
 void taskInit(void *param);
 
+void watchDog(void *pvParameters) {
+    //Set initial state of Watchdog enable pin
+    GPIO_setAsOutputPin(GPIO_PORT_P2, GPIO_PIN7);
+    GPIO_setOutputLowOnPin(GPIO_PORT_P2, GPIO_PIN7);
+
+    static uint8_t togglePin27 = 0;
+
+    while (1) {
+        if (togglePin27 == 0) {
+            GPIO_setOutputHighOnPin(GPIO_PORT_P2, GPIO_PIN7);
+            togglePin27 = 1;
+            // printk("tic\n",0);
+        } else {
+            GPIO_setOutputLowOnPin(GPIO_PORT_P2, GPIO_PIN7);
+            togglePin27 = 0;
+            // printk("toc\n",0);
+        }
+        vTaskDelay(pdMS_TO_TICKS(250));
+    }
+
+    vTaskDelete(NULL);
+}
+
 // ****************************************************************************
 // main function
 // ****************************************************************************
@@ -75,9 +98,25 @@ int main( void )
     //  # Print welcome message #  //
     printk_raw(liscotech);
 
+
     //  # Cross-Task communications variables #  //
     xSohSem = xSemaphoreCreateBinary();
     xSemaphoreGive(xSohSem);
+
+    //  # Create Tasks #  //
+    xTaskCreate(taskConsole,
+                "taskConsole",
+                2*configMINIMAL_STACK_SIZE,
+                0,
+                tskIDLE_PRIORITY+3,
+                NULL);
+
+    xTaskCreate(watchDog,
+                "watchDog",
+                configMINIMAL_STACK_SIZE,
+                0,
+                tskIDLE_PRIORITY+3,
+                NULL);
 
     //  # Create Tasks #  //
     xTaskCreate(taskParse,
@@ -95,13 +134,7 @@ int main( void )
                 tskIDLE_PRIORITY+3,
                 &xTaskSohNotify);
 
-    //  # Create Tasks #  //
-    xTaskCreate(taskConsole,
-                "taskConsole",
-                2*configMINIMAL_STACK_SIZE,
-                0,
-                tskIDLE_PRIORITY+3,
-                NULL);
+
 
     //  # Start Scheduler #  //
     vTaskStartScheduler();
