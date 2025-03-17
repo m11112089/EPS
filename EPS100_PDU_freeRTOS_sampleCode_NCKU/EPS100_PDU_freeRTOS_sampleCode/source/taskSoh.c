@@ -65,12 +65,20 @@ void taskSoh(void *pvParameters)
             count_notification = 0;
 
             // Testing block
-            #if DISPLAY_DEBUG_INFO == 1
-                printk("Background: SOH routine...\n");
-            #endif
+            printk(KERN_DEBUG "Background: SOH routine...\n");
+
 
             // Do the SOH routine here
             // Temporary for testing
+            printk(KERN_DEBUG "Send: 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x\n",
+                   soh_status.packet_length,
+                   soh_status.op_code,
+                   soh_status.op_mode,
+                   soh_status.solar_panel,
+                   soh_status.charging,
+                   soh_status.power_source,
+                   soh_status.status,
+                   soh_status.checksum);
             sendData(CN41_A2_uart, (uint8_t *)&soh_status, 8);
             sendData(CN58_A1_uart, (uint8_t *)&soh_status, 8);
             

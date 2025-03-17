@@ -238,6 +238,7 @@ void pcuUartProcessingTask(void *pvParameters) {
                                        pcuPacketBuffer.data[4],
                                        pcuPacketBuffer.data[5],
                                        pcuPacketBuffer.checksum);
+                                soh_status.status = pcuPacketBuffer.data[5];
                                 break;
                             default:
                                 break;

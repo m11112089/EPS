@@ -18,6 +18,7 @@
 
 // Define the includes
 #include "taskSoh.h"
+#include "source/printk.h"
 
 extern cmdPacket_t packetBuffer;
 
@@ -71,9 +72,11 @@ void taskSoh(void *pvParameters)
             // Check solar panels are working or not
             adc12Read(SPX_VSNS, voltage);
 
-            if (voltage[0] >= 0x08) { // larger than 2048 mV
-                soh_status.status |= 0x80;
-                sendData(A3_uart,(uint8_t *) &soh_status, 8);
+            if ( voltage[0] >= 0x08 ) { // larger than 2048 mV
+                if (!(soh_status.status & 0x80)) {
+                    soh_status.status |= 0x80;
+                    sendData(A3_uart,(uint8_t *) &soh_status, 8);
+                }
             } else {
                 soh_status.status &= ~(0x80);
             }
@@ -126,6 +129,15 @@ void soh_response_pcu(void) {
     }
 
     // Test the communication
+    printk(KERN_INFO "Send: 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x, 0x%02x\n",
+                       soh_status.packet_length,
+                       soh_status.op_code,
+                       soh_status.op_mode,
+                       soh_status.solar_panel,
+                       soh_status.charging,
+                       soh_status.power_source,
+                       soh_status.status,
+                       soh_status.checksum);
     sendData(A3_uart,(uint8_t *) &soh_status, sizeof(soh_status_t));
 }
 
