@@ -39,6 +39,11 @@ static size_t ring_buffer_free(void) {
 
 // Write data to the ring buffer
 size_t ring_buffer_write(const char *data, size_t len) {
+    while (ring_buffer_free() < len) {
+        vTaskDelay(pdMS_TO_TICKS(10)); // non-blocking delay
+    }
+
+
     if (xSemaphoreTake(xRingBufferMutex, portMAX_DELAY) == pdTRUE) {
         size_t free_space = ring_buffer_free();
         if (len > free_space) len = free_space;  // write parts of data
