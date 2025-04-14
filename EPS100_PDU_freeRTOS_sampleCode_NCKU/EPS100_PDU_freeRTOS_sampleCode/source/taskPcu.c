@@ -218,13 +218,14 @@ void pcuUartProcessingTask(void *pvParameters) {
                             case GET_EPS_CONFIG:
                                 memcpy(&pduConfig.input_Channels_Msb, &pcuPacketBuffer.data[1], 4);
                                 #if (DISPLAY_DEBUG_INFO == 1)
-                                    printk("EPS Config for PCU: ");
-                                    char hex[5];
-                                    int i;
-                                    for (i=1; i < 5; i++) {
-                                        uint8_to_hex_string(pcuPacketBuffer.data[i], hex);printk(hex);printk(" ");
-                                    }
-                                    printk("\n");
+                                    printk("received from PCU: 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x\n",
+                                          pcuPacketBuffer.packetLen,
+                                          pcuPacketBuffer.data[0],
+                                          pcuPacketBuffer.data[1],
+                                          pcuPacketBuffer.data[2],
+                                          pcuPacketBuffer.data[3],
+                                          pcuPacketBuffer.checksum
+                                          );
                                 #endif
                                 break;
                             case 0xF0:
