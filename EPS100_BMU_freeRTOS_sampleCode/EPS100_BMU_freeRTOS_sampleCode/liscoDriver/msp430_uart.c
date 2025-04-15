@@ -155,51 +155,92 @@ int uartInit
 // See msp430_uart.h for details of how to use this function.
 //*****************************************************************************
 #if (DISPLAY_DEBUG_INFO == 1)
-int uart_send_str(const char *str)
+int uart_send_str(const char *str, size_t max_length)
 {
     int status = FAILED;
 
     if (str != NULL) {
         status = SUCCESSFUL;
-        while (*str != '\0') {
-
-            switch(CONSOLE_PORT)
-            {
-                case CN43_A0_UART:
-                    while(!(UCA0IFG & UCTXIFG));
-                    UCA0TXBUF = *str;
-                    if (*str == '\n') {
+        if (max_length == 0) {
+            while (*str != '\0') {
+                switch(CONSOLE_PORT)
+                {
+                    case CN43_A0_UART:
                         while(!(UCA0IFG & UCTXIFG));
-                        UCA0TXBUF = '\r';
-                    }
-                    break;
-                case CN46_A1_UART:
-                    while(!(UCA1IFG & UCTXIFG));
-                    UCA1TXBUF = *str;
-                    if (*str == '\n') {
+                        UCA0TXBUF = *str;
+                        if (*str == '\n') {
+                            while(!(UCA0IFG & UCTXIFG));
+                            UCA0TXBUF = '\r';
+                        }
+                        break;
+                    case CN46_A1_UART:
                         while(!(UCA1IFG & UCTXIFG));
-                        UCA1TXBUF = '\r';
-                    }
-                    break;
-                case CN61_A2_UART:
-                    while(!(UCA2IFG & UCTXIFG));
-                    UCA2TXBUF = *str;
-                    if (*str == '\n') {
+                        UCA1TXBUF = *str;
+                        if (*str == '\n') {
+                            while(!(UCA1IFG & UCTXIFG));
+                            UCA1TXBUF = '\r';
+                        }
+                        break;
+                    case CN61_A2_UART:
                         while(!(UCA2IFG & UCTXIFG));
-                        UCA2TXBUF = '\r';
-                    }
-                    break;
-                case CN45_A3_UART:
-                    while(!(UCA3IFG & UCTXIFG));
-                    UCA3TXBUF = *str;
-                    if (*str == '\n') {
+                        UCA2TXBUF = *str;
+                        if (*str == '\n') {
+                            while(!(UCA2IFG & UCTXIFG));
+                            UCA2TXBUF = '\r';
+                        }
+                        break;
+                    case CN45_A3_UART:
                         while(!(UCA3IFG & UCTXIFG));
-                        UCA3TXBUF = '\r';
-                    }
-                    break;
-            }
+                        UCA3TXBUF = *str;
+                        if (*str == '\n') {
+                            while(!(UCA3IFG & UCTXIFG));
+                            UCA3TXBUF = '\r';
+                        }
+                        break;
+                }
 
-            str++;
+                str++;
+            }
+        } else {
+            int index = 0;
+            for (index = 0; index < max_length; index++){
+                switch(CONSOLE_PORT) {
+                    case CN43_A0_UART:
+                        while(!(UCA0IFG & UCTXIFG));
+                        UCA0TXBUF = *str;
+                        if (*str == '\n') {
+                            while(!(UCA0IFG & UCTXIFG));
+                            UCA0TXBUF = '\r';
+                        }
+                        break;
+                    case CN46_A1_UART:
+                        while(!(UCA1IFG & UCTXIFG));
+                        UCA1TXBUF = *str;
+                        if (*str == '\n') {
+                            while(!(UCA1IFG & UCTXIFG));
+                            UCA1TXBUF = '\r';
+                        }
+                        break;
+                    case CN61_A2_UART:
+                        while(!(UCA2IFG & UCTXIFG));
+                        UCA2TXBUF = *str;
+                        if (*str == '\n') {
+                            while(!(UCA2IFG & UCTXIFG));
+                            UCA2TXBUF = '\r';
+                        }
+                        break;
+                    case CN45_A3_UART:
+                        while(!(UCA3IFG & UCTXIFG));
+                        UCA3TXBUF = *str;
+                        if (*str == '\n') {
+                            while(!(UCA3IFG & UCTXIFG));
+                            UCA3TXBUF = '\r';
+                        }
+                        break;
+                }
+
+                str++;
+            }
         }
     }
     return status;

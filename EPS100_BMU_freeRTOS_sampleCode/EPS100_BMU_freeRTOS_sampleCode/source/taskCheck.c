@@ -206,7 +206,7 @@ void taskCmdCheck(void *pvParameters)
     while(1){
         if(xQueueReceive( obcUartQueue, &received_byte, ( TickType_t ) portMAX_DELAY ) == pdTRUE) {
             #if DISPLAY_DEBUG_INFO == 1
-                uint8_to_hex_string(received_byte,hex); printk(hex); printk(" ");
+                printk("0x%02x ", received_byte);
             #endif
             cmdUartChecker(&packetBuffer, received_byte);
         }

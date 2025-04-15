@@ -129,8 +129,11 @@ int main(void){
     // Setup the system
     sysSetup();
 
+
+
     // Print welcome message
     #if DISPLAY_DEBUG_INFO == 1
+        set_log_level(KERN_INFO);
         printk_raw(liscotech);
     #endif
 
@@ -170,7 +173,7 @@ int main(void){
     // Create the task to do SOH routine
     xTaskCreate(taskSoh,
                 "taskSoh",
-                100,
+                2*configMINIMAL_STACK_SIZE,
                 0,
                 tskIDLE_PRIORITY+2,
                 &xTaskSohNotify);

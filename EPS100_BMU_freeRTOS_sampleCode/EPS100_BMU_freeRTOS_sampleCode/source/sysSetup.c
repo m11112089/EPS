@@ -71,7 +71,7 @@ void sysSetup(void) {
 
     
     #if DISPLAY_DEBUG_INFO == 1
-        printk("ADC warm up twice.\n");
+        printk(KERN_DEBUG "ADC warm up twice.\n");
     #endif
 
     // Warm up the ADC twice
@@ -79,7 +79,7 @@ void sysSetup(void) {
     getAllAdcData();
 
     #if DISPLAY_DEBUG_INFO == 1
-        printk("success.\n");
+        printk(KERN_DEBUG "success.\n");
     #endif
 
     // Get previous setting

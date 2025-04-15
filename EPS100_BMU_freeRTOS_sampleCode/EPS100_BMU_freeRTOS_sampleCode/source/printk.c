@@ -50,7 +50,7 @@ int printk(const char *fmt, ...)
         return -1;  // format error
     }
 
-    uart_send_str(buffer);
+    uart_send_str(buffer, length);
     
     // Add a newline character at the end of the string
 //    uart_send_str("\n");
@@ -72,10 +72,10 @@ int printk_raw(const char *fmt)
         return 0;  
     }
 
-    uart_send_str(fmt);
+    uart_send_str(fmt, 0);
     
     // Add a newline character at the end of the string
-    uart_send_str("\n");
+    uart_send_str("\n", 0);
 
     return strlen(fmt);
 }

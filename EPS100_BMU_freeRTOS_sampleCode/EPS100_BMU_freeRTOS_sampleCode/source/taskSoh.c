@@ -67,12 +67,12 @@ void taskSoh(void *pvParameters)
             if ((soh_status.status >> 7) == 0x1) {
                 enableCN21(ENABLE_INPUT_CN21);
                 #if DISPLAY_DEBUG_INFO == 1
-                    printk("ENABLE_INPUT_CN21\n");
+                    printk(KERN_DEBUG "enable BQ25798\n");
                 #endif
             } else {
                 enableCN21(DISABLE_INPUT_CN21);
                 #if DISPLAY_DEBUG_INFO == 1
-                    printk("DISABLE_INPUT_CN21\n");
+                    printk(KERN_DEBUG "disable BQ25798\n");
                 #endif
             }
 

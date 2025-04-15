@@ -119,14 +119,7 @@ uint8_t* getChargerOCP(i2c_BaseAddress_t bus)
     wait_ms(2);
     CopyArray(ReceiveBuf, iChg, sizeof(iChg));
 #ifdef DISPLAY_DEBUG_INFO
-    char hex[5];
-    uint8_to_hex_string(iChg[0],hex);
-    printk("\niChg[0]: ");
-    printk(hex);
-    uint8_to_hex_string(iChg[1],hex);
-    printk("  iChg[1]: ");
-    printk(hex);
-    printk("\n");
+    printk("\niChg[0]: 0x%02x  iChg[1]: 0x%02x\n", iChg[0], iChg[1]);
 #endif
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A3_BASE, iChg[0]);

@@ -63,7 +63,7 @@ uint8_t enableBatHeater(uint8_t batPack, uint8_t heaterStatus)
             heaterPackStatus[batPack-1] = 1 ;
             result = SUCCESSFUL;
             #if DISPLAY_DEBUG_INFO == 1
-            printk("Heater on\n");
+            printk(KERN_DEBUG "Heater on\n");
             #endif 
 
             break;
@@ -72,7 +72,7 @@ uint8_t enableBatHeater(uint8_t batPack, uint8_t heaterStatus)
             heaterPackStatus[batPack-1] = 0 ;
             result = SUCCESSFUL;
             #if DISPLAY_DEBUG_INFO == 1
-            printk("Heater off\n");
+            printk(KERN_DEBUG "Heater off\n");
             #endif
 
 
@@ -184,18 +184,14 @@ uint8_t heaterController
         enableBatHeater(batPack, TURN_ON_HEATER);
         heaterPackStatus[batPack - 1] = 1; 
         #if DISPLAY_DEBUG_INFO == 1
-            char buffer[50];
-            snprintf(buffer, sizeof(buffer), "Auto Heater %d is on\n",batPack);
-            printk(buffer);      
+            printk(KERN_DEBUG "Auto Heater %d is on\n", batPack);
         #endif
     } else if (currentTemp > maxTempDeactivation && heaterPackStatus[batPack - 1] == 1) {
         // Turn off the heater if above the maximum temperature
         enableBatHeater(batPack, TURN_OFF_HEATER);
         heaterPackStatus[batPack - 1] = 0; 
         #if DISPLAY_DEBUG_INFO == 1
-            char buffer[50];
-            snprintf(buffer, sizeof(buffer), "Auto Heater %d is off\n",batPack);
-            printk(buffer);      
+            printk(KERN_DEBUG "Auto Heater %d is off\n", batPack);
         #endif
     }
 
@@ -254,7 +250,7 @@ uint8_t heaterSelfCheck()
         if (((bmuConfig.heaterConfig >> 6) & 0x03) == 0x00){
             heaterController(PACK_1, batTemp1_1, batTemp2_1);
             #if DISPLAY_DEBUG_INFO == 1
-                printk("P1 control open\n");
+                printk(KERN_DEBUG "P1 control open\n");
             #endif       
 
         }
@@ -262,7 +258,7 @@ uint8_t heaterSelfCheck()
         // For PACK_2
             heaterController(PACK_2, batTemp1_2, batTemp2_2);
             #if DISPLAY_DEBUG_INFO == 1
-                printk("P2 control open\n");
+                printk(KERN_DEBUG "P2 control open\n");
             #endif
         }
         // For PACK_3
@@ -270,7 +266,7 @@ uint8_t heaterSelfCheck()
             heaterController(PACK_3, batTemp1_3, batTemp2_3);
 
             #if DISPLAY_DEBUG_INFO == 1
-                printk("P3 control open\n");
+                printk(KERN_DEBUG "P3 control open\n");
             #endif
         }
         return 0;
