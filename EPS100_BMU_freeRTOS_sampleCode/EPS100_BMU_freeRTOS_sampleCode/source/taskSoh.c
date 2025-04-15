@@ -63,14 +63,20 @@ void taskSoh(void *pvParameters)
             // Clear the counter
             count_notification = 0;
 
-            //
+            // Check the SOH status to determine whether to enable or disable chargers
             if ((soh_status.status >> 7) == 0x1) {
-                enableCN21(ENABLE_INPUT_CN21);
+                setChargerControl0Param(CN28_B0_I2C,1,0,1,0,0,0,1,0);
+                setChargerControl0Param(CN32_B1_I2C,1,0,1,0,0,0,1,0);
+                setChargerControl0Param(CN42_B2_I2C,1,0,1,0,0,0,1,0);
+                // enableCN21(ENABLE_INPUT_CN21); /* No longer used in hardware V1*/
                 #if DISPLAY_DEBUG_INFO == 1
                     printk(KERN_DEBUG "enable BQ25798\n");
                 #endif
             } else {
-                enableCN21(DISABLE_INPUT_CN21);
+                setChargerControl0Param(CN28_B0_I2C,1,0,1,0,0,1,1,0);
+                setChargerControl0Param(CN32_B1_I2C,1,0,1,0,0,1,1,0);
+                setChargerControl0Param(CN42_B2_I2C,1,0,1,0,0,1,1,0);
+                // enableCN21(DISABLE_INPUT_CN21); /* No longer used in hardware V1*/
                 #if DISPLAY_DEBUG_INFO == 1
                     printk(KERN_DEBUG "disable BQ25798\n");
                 #endif

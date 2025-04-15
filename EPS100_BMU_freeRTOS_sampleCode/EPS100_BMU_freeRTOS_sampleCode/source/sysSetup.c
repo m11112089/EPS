@@ -20,6 +20,7 @@
 #include "source/sysSetup.h"
 #include "source/adc.h"
 #include "source/printk.h"
+#include "liscoDriver/bq25798/bq25798.h"
 
 extern configData_t bmuConfig;
 
@@ -136,7 +137,11 @@ void sysSetup(void) {
     // selectShipMode(CHARGER_3, ENABLE_SHIP_MODE);
 
 
-    enableCN21(DISABLE_INPUT_CN21);
+    // Disable the charger HIZ mode
+    // enableCN21(DISABLE_INPUT_CN21); /* No longer used in Hardware V1 */
+    setChargerControl0Param(CN28_B0_I2C,1,0,1,0,0,0,1,0);
+    setChargerControl0Param(CN32_B1_I2C,1,0,1,0,0,0,1,0);
+    setChargerControl0Param(CN42_B2_I2C,1,0,1,0,0,0,1,0);
 
     // Set the battery charger current limit
     uint16_t last_ilim_p1 = ((bmuConfig.pack1_currentLimit_Msb << 8) | bmuConfig.pack1_currentLimit_Lsb);

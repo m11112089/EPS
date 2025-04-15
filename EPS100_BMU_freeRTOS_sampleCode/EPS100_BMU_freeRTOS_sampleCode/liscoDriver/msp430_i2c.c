@@ -185,7 +185,7 @@ I2C_Mode I2C_Master_WriteReg
         // __bis_SR_register(LPM0_bits + GIE);              // Enter LPM0 w/ interrupts
         break;
     }
-    __bis_SR_register(GIE);
+    __bis_SR_register(LPM0_bits + GIE);
 
     return MasterMode;
 }
@@ -328,7 +328,7 @@ I2C_Mode I2C_Master_ReadReg
 
 
 
-//    __bis_SR_register(LPM0_bits + GIE);              // Enter LPM0 w/ interrupts
+    __bis_SR_register(LPM0_bits + GIE);              // Enter LPM0 w/ interrupts
 
     return MasterMode;
 }

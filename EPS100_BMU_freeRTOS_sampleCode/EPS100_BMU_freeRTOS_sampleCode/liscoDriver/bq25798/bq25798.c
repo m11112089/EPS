@@ -14,6 +14,7 @@
 #include <msp430_i2c.h>
 #include <msp430_uart.h>
 #include "source/printk.h"
+#include "source/bmuUart.h"
 
 // ****************************************************************************
 // STRUCTS
