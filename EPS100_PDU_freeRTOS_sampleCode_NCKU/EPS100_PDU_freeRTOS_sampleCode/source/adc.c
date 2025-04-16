@@ -211,13 +211,26 @@ currentAmplifier TPS26602_10K = {
   .failureThreshold = 28
 };
 
-#pragma PERSISTENT( TPS26602_22K )
-currentAmplifier TPS22602_22K = {
-  .gain2toExp = 605, //gain = 0.59067516,
+
+
+// #pragma PERSISTENT( TPS26602_22K )
+// currentAmplifier TPS22602_22K = {
+//   .gain2toExp = 605,         // gain = 0.59067516,
+//   ._2exponential = 10,
+//   .offset = -5,
+//   .failureThreshold = 52
+// };
+
+
+#pragma PERSISTENT( TPS26602_4K7 )
+currentAmplifier TPS26602_4K7 = {
+  .gain2toExp = 2747,           //gain = 2.6826
   ._2exponential = 10,
-  .offset = -5,
+  .offset = 0,
   .failureThreshold = 52
 };
+
+
 
 #pragma PERSISTENT( MAX4173_10m )
 currentAmplifier MAX4173_10m = {
@@ -318,7 +331,7 @@ uint8_t* adc12Read(
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM4, adc8),
                                      VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     TPS22602_22K);
+                                     TPS26602_4K7);
             // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.CN26ALW1_VBAT_current_Msb = adc8[0];
@@ -328,7 +341,7 @@ uint8_t* adc12Read(
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM5, adc8),
                                      VREF_2V5,
                                      ADC12_RESOLUTION,
-                                     TPS22602_22K);
+                                     TPS26602_4K7);
             // uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.CN31ALW2_VBAT_current_Msb = adc8[0];
