@@ -305,6 +305,7 @@ I2C_Mode I2C_Master_ReadReg
         UCB0IE |= UCTXIE;                        // Enable TX interrupt
 
         UCB0CTLW0 |= UCTR + UCTXSTT;             // I2C TX, start condition
+        while (!(UCB0IFG & UCSTPIFG));
         break;
     case (CN32_B1_I2C):
         // Initialize slave address and interrupts
@@ -314,6 +315,7 @@ I2C_Mode I2C_Master_ReadReg
         UCB1IE |= UCTXIE;                        // Enable TX interrupt
 
         UCB1CTLW0 |= UCTR + UCTXSTT;             // I2C TX, start condition
+        while (!(UCB1IFG & UCSTPIFG));
         break;
     case (CN42_B2_I2C):
         // Initialize slave address and interrupts
@@ -323,12 +325,13 @@ I2C_Mode I2C_Master_ReadReg
         UCB2IE |= UCTXIE;                        // Enable TX interrupt
 
         UCB2CTLW0 |= UCTR + UCTXSTT;             // I2C TX, start condition
+        while (!(UCB2IFG & UCSTPIFG));
         break;
     }
 
 
 
-    __bis_SR_register(LPM0_bits + GIE);              // Enter LPM0 w/ interrupts
+    // __bis_SR_register(LPM0_bits + GIE);              // Enter LPM0 w/ interrupts
 
     return MasterMode;
 }
@@ -441,9 +444,8 @@ void __attribute__ ((interrupt(USCI_B0_VECTOR))) USCI_B0_ISR (void)
         #if DISPLAY_DEBUG_INFO == 1
             // printk("NACK0\n");
         #endif
-        __bic_SR_register_on_exit(LPM0_bits);
-//        UCB0CTL1 |= UCTXSTP; // Send I2C stop condition
-//        UCB0IFG = 0;
+        // __bic_SR_register_on_exit(LPM0_bits);
+        UCB0CTL1 |= UCTXSTP; // Send I2C stop condition
         break;
     case USCI_I2C_UCSTTIFG:                 // Vector 6: STTIFG
         break;
@@ -554,9 +556,8 @@ void __attribute__ ((interrupt(USCI_B1_VECTOR))) USCI_B1_ISR (void)
         #if DISPLAY_DEBUG_INFO == 1
             // printk("NACK1\n");
         #endif
-        __bic_SR_register_on_exit(LPM0_bits);
-//        UCB1CTL1 |= UCTXSTP; // Send I2C stop condition
-//        UCB1IFG = 0;
+        // __bic_SR_register_on_exit(LPM0_bits);
+        UCB1CTL1 |= UCTXSTP; // Send I2C stop condition
         break;
     case USCI_I2C_UCSTTIFG:                 // Vector 6: STTIFG
         break;
@@ -664,15 +665,14 @@ void __attribute__ ((interrupt(USCI_B2_VECTOR))) USCI_B2_ISR (void)
     case USCI_I2C_UCALIFG:                  // Vector 2: ALIFG
         break;
     case USCI_I2C_UCNACKIFG:                // Vector 4: NACKIFG
-//        UCB2CTL1 |= UCTXSTP; // Send I2C stop condition
-//        UCB2IFG = 0;
+        UCB2CTL1 |= UCTXSTP; // Send I2C stop condition
         // Reset I2C module by toggling SWRST (Software reset)
         #if DISPLAY_DEBUG_INFO == 1
             // printk("NACK2\n");
         #endif
 
         // Escape from the Low-Power Mode 0
-        __bic_SR_register_on_exit(LPM0_bits);
+        // __bic_SR_register_on_exit(LPM0_bits);
 
 //        // Disable TX interrupt flag
 //        UCB2IFG &= ~(UCTXIFG0);
