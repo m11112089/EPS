@@ -5,8 +5,8 @@
  * @brief This file contains functions of controlling the i2c interface in
  *  msp430fr5994.
  * @author bensh / Wayne Lee
- * @date 2024-08-12 (Created: 2023-07-21)
- * @version 0.1
+ * @date 2025-05-06 (Created: 2023-07-21)
+ * @version 1.0
  * 
  * ************************************************************************
  * @copyright 
@@ -143,6 +143,7 @@ void bmu_i2c_init(
  * 
  * ************************************************************************
  * 
+ * @param[in] bus : target i2c bus (CN28_B0_I2C, CN32_B1_I2C, CN42_B2_I2C).
  * @param[in] dev_addr : target slave address.
  * @param[in] reg_addr : target register.
  * @param[in] reg_data : the pointer to the register data.
@@ -162,6 +163,24 @@ I2C_Mode I2C_Master_WriteReg(
     uint8_t count       //len
 );
 
+
+/**
+ * *****************************************************************************
+ * @brief TBD
+ * @details TBD
+ * @author Wayne Lee
+ * @date 2025-05-06
+ * 
+ * *****************************************************************************
+ * 
+ * @param[in] TBD
+ * 
+ * @return TBD
+ * 
+ * @deprecated 
+ * 
+ * *****************************************************************************
+ */
 I2C_Mode I2C_Master_WriteBlock(
         uint8_t dev_addr,   //slave_addr
         uint8_t command,   //reg_addr
@@ -170,6 +189,30 @@ I2C_Mode I2C_Master_WriteBlock(
         uint8_t count       //len
 );
 
+
+/**
+ * *****************************************************************************
+ * @brief Read a value from the target register of the slave device via i2c.
+ * @details Start a i2c communication from the master to read values from the 
+ *  target register of the slave device.
+ * @author Wayne Lee
+ * @date 2025-05-06
+ * 
+ * *****************************************************************************
+ * 
+ * @param[in] bus : target i2c bus (CN28_B0_I2C, CN32_B1_I2C, CN42_B2_I2C).
+ * @param[in] dev_addr : target slave address.
+ * @param[in] reg_addr : target register.
+ * @param[in] count : size of the data to be transmitted (bytes).
+ * 
+ * @return the state of the i2c communication. (I2C_Mode)
+ * 
+ * @return 
+ * 
+ * @todo 
+ * 
+ * *****************************************************************************
+ */
 I2C_Mode I2C_Master_ReadReg
 (
         i2c_BaseAddress_t bus,
@@ -178,46 +221,6 @@ I2C_Mode I2C_Master_ReadReg
         uint8_t count
 );
 
-
-/**
- * ************************************************************************
- * @brief Read a value of the target device.
- * @details Start a i2c communication from the master to read a value 
- *  from the target register of the slave device.
- * @author bensh
- * @date 2023-07-21
- * 
- * ************************************************************************
- * 
- * @param[in] dev_addr : target slave address.
- * @param[in] reg_addr : target register.
- * @param[in] count : size of the data to be transmitted (bytes).
- * @param[in] timeout : out of the waiting time (ms).
- * 
- * @return the state of the i2c communication. (I2C_Mode)
- * 
- * @todo Need to be checked.
- * 
- * ************************************************************************
- */
-I2C_Mode I2C_Master_ReadReg_with_timeout(
-    uint8_t dev_addr,
-    uint8_t reg_addr,
-    uint8_t count,
-    uint32_t timeout
-);
-
-//*****************************************************************************
-// Enable the desired interrupt.
-//
-// @brief Enable the desired interrupt of UART interface.
-// @param interruptFlags The interrupt masked bit.
-// @return TBD
-//*****************************************************************************
-void I2C_Interrupt_Enable
-(
-    unsigned char interruptFlags
-);
 
 void CopyArray
 (
