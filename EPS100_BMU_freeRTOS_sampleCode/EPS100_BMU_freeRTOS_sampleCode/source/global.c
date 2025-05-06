@@ -108,112 +108,61 @@ void uint8x2_to_int16_str(uint8_t MSB, uint8_t LSB, char output[7]) {
 
 // Display debug information
 #if DISPLAY_DEBUG_INFO == 1
-    static const char PACK1_VSNS[] = "PACK1_VSNS[5]: [";
-    static const char PACK1_ISNS[] = "]\nPACK1_ISNS: ";
-    static const char PACK1_VSNS_HTR[] = "\nPACK1_VSNS_HTR: ";
-    static const char PACK1_ISNS_HTR[] = "\nPACK1_ISNS_HTR: ";
-    static const char PACK1_BAT_TEMP[] = "\nPACK1_TEMP[2]: [";
-    static const char PACK2_VSNS[] = "]\nPACK2_VSNS[5]: [";
-    static const char PACK2_ISNS[] = "]\nPACK2_ISNS: ";
-    static const char PACK2_VSNS_HTR[] = "\nPACK2_VSNS_HTR: ";
-    static const char PACK2_ISNS_HTR[] = "\nPACK2_ISNS_HTR: ";
-    static const char PACK2_BAT_TEMP[] = "\nPACK2_TEMP[2]: [";
-    static const char PACK3_VSNS[] = "]\nPACK3_VSNS[5]: [";
-    static const char PACK3_ISNS[] = "]\nPACK3_ISNS: ";
-    static const char PACK3_VSNS_HTR[] = "\nPACK3_VSNS_HTR: ";
-    static const char PACK3_ISNS_HTR[] = "\nPACK3_ISNS_HTR: ";
-    static const char PACK3_BAT_TEMP[] = "\nPACK3_TEMP[2]: [";
-    static const char PCBAS_TEMP[] = "]\nPCBA_TEMP[3]: [";
-    static const char comma[] = ", ";
-    static char pack1_tot[6];
-    static char pack1_cell1[6];
-    static char pack1_cell2[6];
-    static char pack1_cell3[6];
-    static char pack1_cell4[6];
-    static char pack1_isns[7];
-    static char pack1_htr_vsns[6];
-    static char pack1_htr_isns[7];
-    static char pack1_htr_vsns[6];
-    static char pack1_temp1[6];
-    static char pack1_temp2[6];
-    static char pack2_tot[6];
-    static char pack2_cell1[6];
-    static char pack2_cell2[6];
-    static char pack2_cell3[6];
-    static char pack2_cell4[6];
-    static char pack2_isns[7];
-    static char pack2_htr_vsns[6];
-    static char pack2_htr_isns[7];
-    static char pack2_htr_vsns[6];
-    static char pack2_temp1[6];
-    static char pack2_temp2[6];
-    static char pack3_tot[6];
-    static char pack3_cell1[6];
-    static char pack3_cell2[6];
-    static char pack3_cell3[6];
-    static char pack3_cell4[6];
-    static char pack3_isns[7];
-    static char pack3_htr_vsns[6];
-    static char pack3_htr_isns[7];
-    static char pack3_htr_vsns[6];
-    static char pack3_temp1[6];
-    static char pack3_temp2[6];
-    static char pcba_temp_bmu[6];
-
     void debug_print_analog_housekeeping(void) {
-            uint8x2_to_uint16_str(analogHkDataPckt.pack1_voltage_Msb, analogHkDataPckt.pack1_voltage_Lsb, pack1_tot);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack1Cell1_voltage_Msb, analogHkDataPckt.pack1Cell1_voltage_Lsb, pack1_cell1);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack1Cell2_voltage_Msb, analogHkDataPckt.pack1Cell2_voltage_Lsb, pack1_cell2);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack1Cell3_voltage_Msb, analogHkDataPckt.pack1Cell3_voltage_Lsb, pack1_cell3);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack1Cell4_voltage_Msb, analogHkDataPckt.pack1Cell4_voltage_Lsb, pack1_cell4);
-            uint8x2_to_int16_str(analogHkDataPckt.pack1_current_Msb, analogHkDataPckt.pack1_current_Lsb, pack1_isns);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack1Heater_voltage_Msb, analogHkDataPckt.pack1Heater_voltage_Lsb, pack1_htr_vsns);
-            uint8x2_to_int16_str(analogHkDataPckt.pack1Heater_current_Msb, analogHkDataPckt.pack1Heater_current_Lsb, pack1_htr_isns);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack1Temp1_Msb, analogHkDataPckt.pack1Temp1_Lsb, pack1_temp1);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack1Temp2_Msb, analogHkDataPckt.pack1Temp2_Lsb, pack1_temp2);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack2_voltage_Msb, analogHkDataPckt.pack2_voltage_Lsb, pack2_tot);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack2Cell1_voltage_Msb, analogHkDataPckt.pack2Cell1_voltage_Lsb, pack2_cell1);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack2Cell2_voltage_Msb, analogHkDataPckt.pack2Cell2_voltage_Lsb, pack2_cell2);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack2Cell3_voltage_Msb, analogHkDataPckt.pack2Cell3_voltage_Lsb, pack2_cell3);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack2Cell4_voltage_Msb, analogHkDataPckt.pack2Cell4_voltage_Lsb, pack2_cell4);
-            uint8x2_to_int16_str(analogHkDataPckt.pack2_current_Msb, analogHkDataPckt.pack2_current_Lsb, pack2_isns);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack2Heater_voltage_Msb, analogHkDataPckt.pack2Heater_voltage_Lsb, pack2_htr_vsns);
-            uint8x2_to_int16_str(analogHkDataPckt.pack2Heater_current_Msb, analogHkDataPckt.pack2Heater_current_Lsb, pack2_htr_isns);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack2Temp1_Msb, analogHkDataPckt.pack2Temp1_Lsb, pack2_temp1);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack2Temp2_Msb, analogHkDataPckt.pack2Temp2_Lsb, pack2_temp2);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack3_voltage_Msb, analogHkDataPckt.pack3_voltage_Lsb, pack3_tot);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack3Cell1_voltage_Msb, analogHkDataPckt.pack3Cell1_voltage_Lsb, pack3_cell1);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack3Cell2_voltage_Msb, analogHkDataPckt.pack3Cell2_voltage_Lsb, pack3_cell2);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack3Cell3_voltage_Msb, analogHkDataPckt.pack3Cell3_voltage_Lsb, pack3_cell3);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack3Cell4_voltage_Msb, analogHkDataPckt.pack3Cell4_voltage_Lsb, pack3_cell4);
-            uint8x2_to_int16_str(analogHkDataPckt.pack3_current_Msb, analogHkDataPckt.pack3_current_Lsb, pack3_isns);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack3Heater_voltage_Msb, analogHkDataPckt.pack3Heater_voltage_Lsb, pack3_htr_vsns);
-            uint8x2_to_int16_str(analogHkDataPckt.pack3Heater_current_Msb, analogHkDataPckt.pack3Heater_current_Lsb, pack3_htr_isns);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack3Temp1_Msb, analogHkDataPckt.pack3Temp1_Lsb, pack3_temp1);
-            uint8x2_to_uint16_str(analogHkDataPckt.pack3Temp2_Msb, analogHkDataPckt.pack3Temp2_Lsb, pack3_temp2);
-            uint8x2_to_uint16_str(analogHkDataPckt.bmuPcbTemp_Msb, analogHkDataPckt.bmuPcbTemp_Lsb, pcba_temp_bmu);
+    #define U16(msb, lsb) ((uint16_t)(((msb) << 8) | (lsb)))
+    #define S16(msb, lsb) ((int16_t)(((msb) << 8) | (lsb)))
 
-            printk(PACK1_VSNS);
-            printk(pack1_tot); printk(comma); printk(pack1_cell1); printk(comma);
-            printk(pack1_cell2); printk(comma); printk(pack1_cell3); printk(comma); printk(pack1_cell4);
-            printk(PACK1_ISNS); printk(pack1_isns);
-            printk(PACK1_VSNS_HTR); printk(pack1_htr_vsns); printk(PACK1_ISNS_HTR); printk(pack1_htr_isns);
-            printk(PACK1_BAT_TEMP); printk(pack1_temp1); printk(comma); printk(pack1_temp2);
-            printk(PACK2_VSNS);
-            printk(pack2_tot); printk(comma); printk(pack2_cell1); printk(comma);
-            printk(pack2_cell2); printk(comma); printk(pack2_cell3); printk(comma); printk(pack2_cell4);
-            printk(PACK2_ISNS); printk(pack2_isns);
-            printk(PACK2_VSNS_HTR); printk(pack2_htr_vsns); printk(PACK2_ISNS_HTR); printk(pack2_htr_isns);
-            printk(PACK2_BAT_TEMP); printk(pack2_temp1); printk(comma); printk(pack2_temp2);
-            printk(PACK3_VSNS);
-            printk(pack3_tot); printk(comma); printk(pack3_cell1); printk(comma);
-            printk(pack3_cell2); printk(comma); printk(pack3_cell3); printk(comma); printk(pack3_cell4);
-            printk(PACK3_ISNS); printk(pack3_isns);
-            printk(PACK3_VSNS_HTR); printk(pack3_htr_vsns); printk(PACK3_ISNS_HTR); printk(pack3_htr_isns);
-            printk(PACK3_BAT_TEMP); printk(pack3_temp1); printk(comma); printk(pack3_temp2);
+    printk("PACK1_VSNS[5]: [%u, %u, %u, %u, %u]",
+        U16(analogHkDataPckt.pack1_voltage_Msb, analogHkDataPckt.pack1_voltage_Lsb),
+        U16(analogHkDataPckt.pack1Cell1_voltage_Msb, analogHkDataPckt.pack1Cell1_voltage_Lsb),
+        U16(analogHkDataPckt.pack1Cell2_voltage_Msb, analogHkDataPckt.pack1Cell2_voltage_Lsb),
+        U16(analogHkDataPckt.pack1Cell3_voltage_Msb, analogHkDataPckt.pack1Cell3_voltage_Lsb),
+        U16(analogHkDataPckt.pack1Cell4_voltage_Msb, analogHkDataPckt.pack1Cell4_voltage_Lsb)
+    );
 
-            printk(PCBAS_TEMP); printk("0"); printk(comma); printk("0"); printk(comma);
-            printk(pcba_temp_bmu);
-            printk("]\n\n");
-    }
+    printk("\nPACK1_ISNS: %d", S16(analogHkDataPckt.pack1_current_Msb, analogHkDataPckt.pack1_current_Lsb));
+    printk("\nPACK1_VSNS_HTR: %u", U16(analogHkDataPckt.pack1Heater_voltage_Msb, analogHkDataPckt.pack1Heater_voltage_Lsb));
+    printk("\nPACK1_ISNS_HTR: %d", S16(analogHkDataPckt.pack1Heater_current_Msb, analogHkDataPckt.pack1Heater_current_Lsb));
+    printk("\nPACK1_TEMP[2]: [%u, %u]",
+        U16(analogHkDataPckt.pack1Temp1_Msb, analogHkDataPckt.pack1Temp1_Lsb),
+        U16(analogHkDataPckt.pack1Temp2_Msb, analogHkDataPckt.pack1Temp2_Lsb)
+    );
+
+    printk("\nPACK2_VSNS[5]: [%u, %u, %u, %u, %u]",
+        U16(analogHkDataPckt.pack2_voltage_Msb, analogHkDataPckt.pack2_voltage_Lsb),
+        U16(analogHkDataPckt.pack2Cell1_voltage_Msb, analogHkDataPckt.pack2Cell1_voltage_Lsb),
+        U16(analogHkDataPckt.pack2Cell2_voltage_Msb, analogHkDataPckt.pack2Cell2_voltage_Lsb),
+        U16(analogHkDataPckt.pack2Cell3_voltage_Msb, analogHkDataPckt.pack2Cell3_voltage_Lsb),
+        U16(analogHkDataPckt.pack2Cell4_voltage_Msb, analogHkDataPckt.pack2Cell4_voltage_Lsb)
+    );
+
+    printk("\nPACK2_ISNS: %d", S16(analogHkDataPckt.pack2_current_Msb, analogHkDataPckt.pack2_current_Lsb));
+    printk("\nPACK2_VSNS_HTR: %u", U16(analogHkDataPckt.pack2Heater_voltage_Msb, analogHkDataPckt.pack2Heater_voltage_Lsb));
+    printk("\nPACK2_ISNS_HTR: %d", S16(analogHkDataPckt.pack2Heater_current_Msb, analogHkDataPckt.pack2Heater_current_Lsb));
+    printk("\nPACK2_TEMP[2]: [%u, %u]",
+        U16(analogHkDataPckt.pack2Temp1_Msb, analogHkDataPckt.pack2Temp1_Lsb),
+        U16(analogHkDataPckt.pack2Temp2_Msb, analogHkDataPckt.pack2Temp2_Lsb)
+    );
+
+    printk("\nPACK3_VSNS[5]: [%u, %u, %u, %u, %u]",
+        U16(analogHkDataPckt.pack3_voltage_Msb, analogHkDataPckt.pack3_voltage_Lsb),
+        U16(analogHkDataPckt.pack3Cell1_voltage_Msb, analogHkDataPckt.pack3Cell1_voltage_Lsb),
+        U16(analogHkDataPckt.pack3Cell2_voltage_Msb, analogHkDataPckt.pack3Cell2_voltage_Lsb),
+        U16(analogHkDataPckt.pack3Cell3_voltage_Msb, analogHkDataPckt.pack3Cell3_voltage_Lsb),
+        U16(analogHkDataPckt.pack3Cell4_voltage_Msb, analogHkDataPckt.pack3Cell4_voltage_Lsb)
+    );
+
+    printk("\nPACK3_ISNS: %d", S16(analogHkDataPckt.pack3_current_Msb, analogHkDataPckt.pack3_current_Lsb));
+    printk("\nPACK3_VSNS_HTR: %u", U16(analogHkDataPckt.pack3Heater_voltage_Msb, analogHkDataPckt.pack3Heater_voltage_Lsb));
+    printk("\nPACK3_ISNS_HTR: %d", S16(analogHkDataPckt.pack3Heater_current_Msb, analogHkDataPckt.pack3Heater_current_Lsb));
+    printk("\nPACK3_TEMP[2]: [%u, %u]",
+        U16(analogHkDataPckt.pack3Temp1_Msb, analogHkDataPckt.pack3Temp1_Lsb),
+        U16(analogHkDataPckt.pack3Temp2_Msb, analogHkDataPckt.pack3Temp2_Lsb)
+    );
+
+    printk("\nPCBA_TEMP[3]: [0, 0, %u]\n\n", U16(analogHkDataPckt.bmuPcbTemp_Msb, analogHkDataPckt.bmuPcbTemp_Lsb));
+
+    #undef U16
+    #undef S16
+}
 #endif
