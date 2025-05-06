@@ -346,7 +346,7 @@ int getAllAdcData(void)
 
     #if DISPLAY_DEBUG_INFO == 1
         // Print the analog housekeeping data
-        // debug_print_analog_housekeeping();
+        debug_print_analog_housekeeping();
     #endif
     return 0;
 }

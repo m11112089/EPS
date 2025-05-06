@@ -59,13 +59,9 @@ void taskSoh(void *pvParameters)
         count_notification += ulTaskNotifyTake(pdFALSE, portMAX_DELAY);
 
         // Check if the notification count is equal to the time interval
-        if (count_notification >= 1){// soh_interval) {
+        if (count_notification >= soh_interval) {
             // Clear the counter
             count_notification = 0;
-
-            // test
-            getAllAdcData();
-            debug_print_analog_housekeeping();
 
             // Check the SOH status to determine whether to enable or disable chargers
             if ((soh_status.status >> 7) == 0x1) {
