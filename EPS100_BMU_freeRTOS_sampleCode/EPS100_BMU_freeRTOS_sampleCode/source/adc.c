@@ -344,10 +344,6 @@ int getAllAdcData(void)
     analogHkDataPckt.pack3Temp2_Msb = pack3Temp[8];
     analogHkDataPckt.pack3Temp2_Lsb = pack3Temp[7];
 
-    #if DISPLAY_DEBUG_INFO == 1
-        // Print the analog housekeeping data
-        debug_print_analog_housekeeping();
-    #endif
     return 0;
 }
 

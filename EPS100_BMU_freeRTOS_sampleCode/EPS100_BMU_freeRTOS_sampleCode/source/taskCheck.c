@@ -100,6 +100,9 @@ uint8_t exeCmd(uint8_t opCode) {
                 printk("Command 0xE1 received.\n");
             #endif
             getDigitalHkdata();
+            #if DISPLAY_DEBUG_INFO == 1
+                debug_print_digital_housekeeping();
+            #endif
             break;
         case GET_EPS_CONFIG:
             #if DISPLAY_DEBUG_INFO == 1

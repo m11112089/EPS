@@ -41,6 +41,20 @@ soh_status_t soh_status = {
 };
 
 
+static inline void updateMinMax(uint16_t current, uint8_t* maxMsb, uint8_t* maxLsb, uint8_t* minMsb, uint8_t* minLsb) {
+    uint16_t max = (*maxMsb << 8) | *maxLsb;
+    uint16_t min = (*minMsb << 8) | *minLsb;
+
+    if (current > max) {
+        *maxMsb = (uint8_t)(current >> 8);
+        *maxLsb = (uint8_t)(current);
+    }
+    if (current < min) {
+        *minMsb = (uint8_t)(current >> 8);
+        *minLsb = (uint8_t)(current);
+    }
+}
+
 
 // Task to handle the SOH routine
 void taskSoh(void *pvParameters)
@@ -58,6 +72,44 @@ void taskSoh(void *pvParameters)
         // Wait for the notification from the timer ISR (about 1 Hz)
         count_notification += ulTaskNotifyTake(pdFALSE, portMAX_DELAY);
 
+        // Update temperature for 0xE1 periodically (1 Hz)
+        uint8_t *pack1Temp = NULL;
+        pack1Temp = batteryDAStatus2(CN28_B0_I2C);
+        uint16_t pack1Temp1 = (pack1Temp[4] << 8) | pack1Temp[3];
+        uint16_t pack1Temp2 = (pack1Temp[8] << 8) | pack1Temp[7];
+
+        uint8_t *pack2Temp = NULL;
+        pack2Temp = batteryDAStatus2(CN32_B1_I2C);
+        uint16_t pack2Temp1 = (pack2Temp[4] << 8) | pack2Temp[3];
+        uint16_t pack2Temp2 = (pack2Temp[8] << 8) | pack2Temp[7];
+
+        uint8_t *pack3Temp = NULL;
+        pack3Temp = batteryDAStatus2(CN42_B2_I2C);
+        uint16_t pack3Temp1 = (pack3Temp[4] << 8) | pack3Temp[3];
+        uint16_t pack3Temp2 = (pack3Temp[8] << 8) | pack3Temp[7];
+
+        updateMinMax(pack1Temp1,
+                     &digitalHkDataPckt.pack1_maxTemp1_Msb, &digitalHkDataPckt.pack1_maxTemp1_Lsb,
+                     &digitalHkDataPckt.pack1_minTemp1_Msb, &digitalHkDataPckt.pack1_minTemp1_Lsb);
+        updateMinMax(pack1Temp2,
+                     &digitalHkDataPckt.pack1_maxTemp2_Msb, &digitalHkDataPckt.pack1_maxTemp2_Lsb,
+                     &digitalHkDataPckt.pack1_minTemp2_Msb, &digitalHkDataPckt.pack1_minTemp2_Lsb);
+
+        updateMinMax(pack2Temp1,
+                     &digitalHkDataPckt.pack2_maxTemp1_Msb, &digitalHkDataPckt.pack2_maxTemp1_Lsb,
+                     &digitalHkDataPckt.pack2_minTemp1_Msb, &digitalHkDataPckt.pack2_minTemp1_Lsb);
+        updateMinMax(pack2Temp2,
+                     &digitalHkDataPckt.pack2_maxTemp2_Msb, &digitalHkDataPckt.pack2_maxTemp2_Lsb,
+                     &digitalHkDataPckt.pack2_minTemp2_Msb, &digitalHkDataPckt.pack2_minTemp2_Lsb);
+
+        updateMinMax(pack3Temp1,
+                     &digitalHkDataPckt.pack3_maxTemp1_Msb, &digitalHkDataPckt.pack3_maxTemp1_Lsb,
+                     &digitalHkDataPckt.pack3_minTemp1_Msb, &digitalHkDataPckt.pack3_minTemp1_Lsb);
+        updateMinMax(pack3Temp2,
+                     &digitalHkDataPckt.pack3_maxTemp2_Msb, &digitalHkDataPckt.pack3_maxTemp2_Lsb,
+                     &digitalHkDataPckt.pack3_minTemp2_Msb, &digitalHkDataPckt.pack3_minTemp2_Lsb);
+
+
         // Check if the notification count is equal to the time interval
         if (count_notification >= soh_interval) {
             // Clear the counter
@@ -68,6 +120,10 @@ void taskSoh(void *pvParameters)
                 setChargerControl0Param(CN28_B0_I2C,1,0,1,0,0,0,1,0);
                 setChargerControl0Param(CN32_B1_I2C,1,0,1,0,0,0,1,0);
                 setChargerControl0Param(CN42_B2_I2C,1,0,1,0,0,0,1,0);
+
+                getChargerChargingStat(CN28_B0_I2C);
+                getChargerChargingStat(CN32_B1_I2C);
+                getChargerChargingStat(CN42_B2_I2C);
                 // enableCN21(ENABLE_INPUT_CN21); /* No longer used in hardware V1*/
                 #if DISPLAY_DEBUG_INFO == 1
                     printk(KERN_DEBUG "enable BQ25798\n");
@@ -76,6 +132,10 @@ void taskSoh(void *pvParameters)
                 setChargerControl0Param(CN28_B0_I2C,1,0,1,0,0,1,1,0);
                 setChargerControl0Param(CN32_B1_I2C,1,0,1,0,0,1,1,0);
                 setChargerControl0Param(CN42_B2_I2C,1,0,1,0,0,1,1,0);
+
+                getChargerChargingStat(CN28_B0_I2C);
+                getChargerChargingStat(CN32_B1_I2C);
+                getChargerChargingStat(CN42_B2_I2C);
                 // enableCN21(DISABLE_INPUT_CN21); /* No longer used in hardware V1*/
                 #if DISPLAY_DEBUG_INFO == 1
                     printk(KERN_DEBUG "disable BQ25798\n");

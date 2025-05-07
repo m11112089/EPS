@@ -17,7 +17,21 @@
 #pragma PERSISTENT( analogHkDataPckt )
 analogHkData_t analogHkDataPckt = {0x00};
 #pragma PERSISTENT( digitalHkDataPckt )
-digitalHkData_t digitalHkDataPckt = {0x00};
+digitalHkData_t digitalHkDataPckt = {
+    // set max_temp = 0x000 and min_temp = 0xFFFF manually
+    .pack1_minTemp1_Msb = 0xFF,
+    .pack1_minTemp1_Lsb = 0xFF,
+    .pack1_minTemp2_Msb = 0xFF,
+    .pack1_minTemp2_Lsb = 0xFF,
+    .pack2_minTemp1_Msb = 0xFF,
+    .pack2_minTemp1_Lsb = 0xFF,
+    .pack2_minTemp2_Msb = 0xFF,
+    .pack2_minTemp2_Lsb = 0xFF,
+    .pack3_minTemp1_Msb = 0xFF,
+    .pack3_minTemp1_Lsb = 0xFF,
+    .pack3_minTemp2_Msb = 0xFF,
+    .pack3_minTemp2_Lsb = 0xFF
+};
 
 // Temporary variable for SOH interval
 extern uint8_t soh_interval;
@@ -414,20 +428,27 @@ uint8_t getDigitalHkdata
     digitalHkDataPckt.cmdCode = GET_DIGITAL_HK;
 
     /** TODO: Implement the other battery package */
-    digitalHkDataPckt.pack3_soc = batteryRelativeSOC(CN42_B2_I2C)[0];
+    digitalHkDataPckt.pack1_soc = *batteryRelativeSOC(CN28_B0_I2C);
+    digitalHkDataPckt.pack2_soc = *batteryRelativeSOC(CN32_B1_I2C);
+    digitalHkDataPckt.pack3_soc = *batteryRelativeSOC(CN42_B2_I2C);
 
-    digitalHkDataPckt.pack3_nCycles_Msb = batteryCycleCount(CN42_B2_I2C)[1];
-    digitalHkDataPckt.pack3_nCycles_Lsb = batteryCycleCount(CN42_B2_I2C)[0];
+    uint8_t *nCycle_pack1 = NULL;
+    nCycle_pack1 = batteryCycleCount(CN28_B0_I2C);
+    digitalHkDataPckt.pack1_nCycles_Lsb = nCycle_pack1[0];
+    digitalHkDataPckt.pack1_nCycles_Msb = nCycle_pack1[1];
 
-    //digitalHkDataPckt.pack3_maxTemp1_Msb
-    //digitalHkDataPckt.pack3_maxTemp1_Lsb
-    //digitalHkDataPckt.pack3_maxTemp2_Msb
-    //digitalHkDataPckt.pack3_maxTemp2_Lsb
+    uint8_t *nCycle_pack2 = NULL;
+    nCycle_pack2 = batteryCycleCount(CN32_B1_I2C);
+    digitalHkDataPckt.pack2_nCycles_Lsb = nCycle_pack2[0];
+    digitalHkDataPckt.pack2_nCycles_Msb = nCycle_pack2[1];
 
-    //digitalHkDataPckt.pack3_minTemp1_Msb
-    //digitalHkDataPckt.pack3_minTemp1_Lsb
-    //digitalHkDataPckt.pack3_minTemp2_Msb
-    //digitalHkDataPckt.pack3_minTemp2_Lsb
+    uint8_t *nCycle_pack3 = NULL;
+    nCycle_pack3 = batteryCycleCount(CN42_B2_I2C);
+    digitalHkDataPckt.pack3_nCycles_Lsb = nCycle_pack3[0];
+    digitalHkDataPckt.pack3_nCycles_Msb = nCycle_pack3[1];
+
+    /* Max/Min temperature of BPUs is not provided by BQ40Z50, we should record manually */
+    /* The record of max/min temperature is implemented in taskSoh.c */
 
     digitalHkDataPckt.checksum = packetBuffer.checksum;
 

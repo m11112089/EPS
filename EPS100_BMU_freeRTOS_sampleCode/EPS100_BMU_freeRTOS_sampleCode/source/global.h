@@ -188,6 +188,8 @@ void uint8x2_to_int16_str(uint8_t high_byte, uint8_t low_byte, char output[7]);
      * ************************************************************************
      */
     void debug_print_analog_housekeeping(void);
+
+    void debug_print_digital_housekeeping(void);
 #endif
 
 // EXTERNS
