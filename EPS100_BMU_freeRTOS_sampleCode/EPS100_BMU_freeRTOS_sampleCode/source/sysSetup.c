@@ -42,11 +42,11 @@ void sysSetup(void) {
     digitalHkDataPckt.epsMode = FULL_MODE;
 
     // Initialize UART
-    uartInit(CN45_A3_UART, BAUDRATE_9600, NO_PARITY, ONE_STOP_BIT);
+    uart_init(CN45_A3_UART); // Settings of UART is moved to msp430_uart.c
 
     // If the debug information is enabled, initialize the console port
     #if DISPLAY_DEBUG_INFO == 1
-        uartInit(CONSOLE_PORT, BAUDRATE_9600, NO_PARITY, ONE_STOP_BIT);
+        uart_init(CONSOLE_PORT); // Settings of UART is moved to msp430_uart.c
     #endif
 
     // Initialize SMBus (I2C) to communicate with the BPUs (up to 3)

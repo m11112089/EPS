@@ -1,107 +1,100 @@
-/*
- * bmu_uart.h
- *
- *  Created on: Jul 20, 2023
- *      Author: bensh
+/**
+ * *****************************************************************************
+ * 
+ * @file msp430_uart.h
+ * @brief Driver for UART module
+ * @details This module is used to initialize the UART module and send/receive 
+ *  data. 
+ * @author Wayne Lee
+ * @date 2025-05-12
+ * @version 0.1
+ * 
+ * *****************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * *****************************************************************************
  */
 
-#ifndef BMU_UART_H_
-#define BMU_UART_H_
+#ifndef MSP430_UART_H_
+#define MSP430_UART_H_
 
-//*****************************************************************************
-// List of Includes
-//*****************************************************************************
-#include <global.h>
-#include <bmuUart.h>
+/* Standard include */
+#include "source/global.h"
+#include "source/bmuUart.h"
 
-//*****************************************************************************
-// UART Interface
-// @brief This enumeration specifies all selectable UART ports.
-//*****************************************************************************
+/* TI Driverlib include */
+#include "tiDriver/eusci_a_uart.h"
+
+
+/* UART alias name */
 typedef enum {
     A0_UART = 0,
     A1_UART = 1,
     A2_UART = 2,
     A3_UART = 3,
-} uart_Base_Address_t;
+} uart_BaseAddress_t;
 
-//*****************************************************************************
-// UART Baudrate
-// @brief This enumeration specifies all selectable UART baudrate speeds.
-//
-// For baudrate calculation, use the following link
-// https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSP430BaudRateConverter/index.html
-//*****************************************************************************
-typedef enum {
-    BAUDRATE_9600 = 0,
-    BAUDRATE_19200 = 1,
-    BAUDRATE_38400 = 2,
-    BAUDRATE_57600 = 3,
-    BAUDRATE_115200 = 4,
-} uart_Baudrate_Value_t;
 
-//*****************************************************************************
-// UART Parity
-// @brief This enumeration specifies all selectable UART ports.
-//*****************************************************************************
-typedef enum {
-    NO_PARITY = 0,
-    ODD_PARITY = 1,
-    EVEN_PARITY = 2,
-} uart_parity_mode_t;
+/**
+ * *****************************************************************************
+ * @brief UART initialization function
+ * @details This function initializes the UART module with the specified parameters.
+ *  The speicified parameters are configurable in the EUSCI_A_UART_initParam
+ *  structure. Please refer to the EUSCI_A_UART_initParam structure for more details.
+ *  Please feel free to modify the parameters in msp430_uart.c file to change the
+ *  desired UART settings.
+ * @author Wayne Lee
+ * @date 2025-05-13
+ * 
+ * *****************************************************************************
+ * 
+ * 
+ * *****************************************************************************
+ */
+void uart_init(uart_BaseAddress_t uartBaseAddress);
 
-//*****************************************************************************
-// UART Stop Bits
-// @brief This enumeration specifies all selectable UART ports.
-//*****************************************************************************
-typedef enum {
-    ONE_STOP_BIT = 0,
-    TWO_STOP_BITS = 1,
-} uart_stop_bits_t;
 
-//*****************************************************************************
-// UART Initialization
-//
-// @brief This function initializes the target UART interface. The initialization
-// configures baudrate speed, parity mode and number of stop bits.
-// @param uartBaseAddress The board has four possible choices (uart_Base_Address_t)
-// @param uartBaudrate The baudrate speed (uart_Baudrate_Value_t)
-// @param uartParity The parity mode (uart_parity_mode_t)
-// @oaram uartNumberStopBits (uart_stop_bits_t)
-// @return TBD
-//*****************************************************************************
-int uartInit
-(
-    uint8_t uartBaseAddress,
-    uint8_t uartBaudrate,
-    uint8_t uartParity,
-    uint8_t uartNumberStopBits
-);
-
-//*****************************************************************************
-// Print on the Console port
-//
-// @brief Print a message on the Console port.
-// @param str The target data
-// @return TBD
-// @note To disable this Debug mode output and save power consumption, 
-//       please set DISPLAY_DEBUG_INFO to 0 in global.h.
-//*****************************************************************************
+/**
+ * *****************************************************************************
+ * @brief send string via UART console port (debugging purpose)
+ * @details This function sends a string via the UART console port by MCU.
+ *  This function is not recommended for production use, as it is not efficient.
+ *  Please use UART + DMA for production use.
+ * @author Wayne Lee
+ * @date 2025-05-13
+ * 
+ * *****************************************************************************
+ * 
+ * @param[in] str: The pointer to the string to be sent.
+ * @param[in] max_length: The maximum length of the string to be sent. 0 means 
+ *  automatically detect the end of the string '\0'.
+ * 
+ * @return status
+ * 
+ * @todo legacy code, need to be optimized
+ * 
+ * *****************************************************************************
+ */
 int uart_send_str
 (
     const char *str,
     size_t max_length
 );
 
-//*****************************************************************************
-// Transmit Data
-//
-// @brief Transmit an array through the target UART interface.
-// @param uartBaseAddress The board has four possible choices (uart_Base_Address_t)
-// @param buf The data to be transmitted
-// @param size The size of data.
-// @return TBD
-//*****************************************************************************
+
+/**
+ * *****************************************************************************
+ * @brief send data via UART console port
+ * @details This function sends data to the specified UART console port.
+ * @author Wayne Lee
+ * @date 2025-05-13
+ * 
+ * *****************************************************************************
+ * 
+ * @todo legacy code, need to be optimized
+ * 
+ * *****************************************************************************
+ */
 void uartTransmitData
 (
     uint16_t baseAddress,
@@ -109,42 +102,6 @@ void uartTransmitData
     uint8_t size
 );
 
-//*****************************************************************************
-// Receive Data
-//
-// @brief Transmit an array through the target UART interface.
-// @param uartBaseAddress The board has four possible choices (uart_Base_Address_t)
-// @param buf The data to be transmitted
-// @param size The size of data.
-// @return TBD
-//*****************************************************************************
-uint8_t uartReceiveData
-(
-    uint8_t *buf,
-    uint8_t size
-);
-
-bool uartDataAvailable
-(
-    uint16_t baseAddress
-);
-
-void uartTransmitComplete(uint16_t baseAddress, const uint8_t* buf, uint32_t transmitSize);
-void uartReceiveByte(uint16_t baseAddress, uint8_t *buf, uint32_t size);
-void uartEnableInterrupt(uint16_t baseAddress, uint8_t interruptMask);
-void uartDisableInterrupt(uint16_t baseAddress, uint8_t interruptMask);
-uint8_t uartGetInterruptStatus(uint16_t baseAddress, uint8_t interruptMask);
-void uartClearInterrupt(uint16_t baseAddress, uint8_t interruptMask);
 
 
-/*void hex2dec_withOffset
-(
-    const char* name,
-    uint8_t value2,
-    uint8_t value1,
-    uint8_t bit_size,
-    uint16_t offset,
-    const char* unit
-);*/
-
-#endif /* BMU_UART_H_ */
+#endif

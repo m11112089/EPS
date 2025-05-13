@@ -1,160 +1,190 @@
-/*
- * bmu_uart.c
- *
- *  Created on: Jul 20, 2023
- *      Author: bensh
+/**
+ * *****************************************************************************
+ * 
+ * @file msp430_uart.c
+ * @brief Driver for UART module (with driverlib) 
+ * @details This module is used to initialize the UART module and send/receive
+ *  data.
+ * @author Wayne Lee
+ * @date 2025-05-13
+ * @version 0.1
+ * 
+ * *****************************************************************************
+ * @copyright 
+ * Copyright (c) 2024 Liscotech. All rights reserved.
+ * *****************************************************************************
  */
 
-//*****************************************************************************
-// List of Includes
-//*****************************************************************************
-#include <msp430_uart.h>
+/* header include */
+#include "liscoDriver/msp430_uart.h"
 
-//*****************************************************************************
-// List of Variables
-//*****************************************************************************
+/* Global variables (legacy, need to be optimized) */
 uint16_t i;
 uint8_t uartA0RxBuffer[];
 uint8_t uartA0RxCtrl = 0;
 uint8_t uartA0RxIndex = 0;
 
-//*****************************************************************************
-// See msp430_uart.h for details of how to use this function.
-//*****************************************************************************
-int uartInit
-(
-    uint8_t uartBaseAddress,
-    uint8_t uartBaudrate,
-    uint8_t uartParity,
-    uint8_t uartNumberStopBits
-)
-{
-    EUSCI_A_UART_initParam param = {0};
-    uint8_t gpio_port;
-    uint8_t gpio_pin;
-    uint8_t gpio_function;
+
+/* Instance for UART channel (eUSCI_Ax) initialization */
+
+/* To fill the values, please check slau367p.pdf */
+/* A quick list:                                 */
+/* SMCLK (Hz) overSampleing clockPrescalar firstModReg secondModReg baudRate
+ * 16000000   1             104            2           0xD6         9600
+ * 16000000   1             52             1           0x49         19200
+ * 16000000   1             26             0           0xB6         38400
+ * 16000000   1             17             5           0xDD         57600
+ * 16000000   1             8              10          0xF7         115200   */
+
+/* IMPORTANT: The configuration for baudRate 9600 (from slau367p.pdf) is 
+ * different from that given in the website (https://software-dl.ti.com/msp430/
+ * msp430_public_sw/mcu/msp430/MSP430BaudRateConverter/index.html). Both of them
+ * seem run properly.
+ */
+
+/* Settings of 8N1, baud rate = 9600, SMCLK = 16 MHz for EUSCI_A0 */
+static const EUSCI_A_UART_initParam param_eusci_A0 = {
+    .selectClockSource = EUSCI_A_UART_CLOCKSOURCE_SMCLK,
+    .clockPrescalar = 104,
+    .firstModReg = 2,
+    .secondModReg = 0xD6,
+    .parity = EUSCI_A_UART_NO_PARITY,
+    .msborLsbFirst = EUSCI_A_UART_LSB_FIRST,
+    .numberofStopBits = EUSCI_A_UART_ONE_STOP_BIT,
+    .uartMode = EUSCI_A_UART_MODE,
+    .overSampling = EUSCI_A_UART_OVERSAMPLING_BAUDRATE_GENERATION
+};
+
+/* Settings of 8N1, baud rate = 9600, SMCLK = 16 MHz for EUSCI_A1 */
+static const EUSCI_A_UART_initParam param_eusci_A1 = {
+    .selectClockSource = EUSCI_A_UART_CLOCKSOURCE_SMCLK,
+    .clockPrescalar = 104,
+    .firstModReg = 2,
+    .secondModReg = 0xD6,
+    .parity = EUSCI_A_UART_NO_PARITY,
+    .msborLsbFirst = EUSCI_A_UART_LSB_FIRST,
+    .numberofStopBits = EUSCI_A_UART_ONE_STOP_BIT,
+    .uartMode = EUSCI_A_UART_MODE,
+    .overSampling = EUSCI_A_UART_OVERSAMPLING_BAUDRATE_GENERATION
+};
+
+/* Settings of 8N1, baud rate = 9600, SMCLK = 16 MHz for EUSCI_A2 */
+static const EUSCI_A_UART_initParam param_eusci_A2 = {
+    .selectClockSource = EUSCI_A_UART_CLOCKSOURCE_SMCLK,
+    .clockPrescalar = 104,
+    .firstModReg = 2,
+    .secondModReg = 0xD6,
+    .parity = EUSCI_A_UART_NO_PARITY,
+    .msborLsbFirst = EUSCI_A_UART_LSB_FIRST,
+    .numberofStopBits = EUSCI_A_UART_ONE_STOP_BIT,
+    .uartMode = EUSCI_A_UART_MODE,
+    .overSampling = EUSCI_A_UART_OVERSAMPLING_BAUDRATE_GENERATION
+};
+
+/* Settings of 8N1, baud rate = 9600, SMCLK = 16 MHz for EUSCI_A3 */
+static const EUSCI_A_UART_initParam param_eusci_A3 = {
+    .selectClockSource = EUSCI_A_UART_CLOCKSOURCE_SMCLK,
+    .clockPrescalar = 104,
+    .firstModReg = 2,
+    .secondModReg = 0xD6,
+    .parity = EUSCI_A_UART_NO_PARITY,
+    .msborLsbFirst = EUSCI_A_UART_LSB_FIRST,
+    .numberofStopBits = EUSCI_A_UART_ONE_STOP_BIT,
+    .uartMode = EUSCI_A_UART_MODE,
+    .overSampling = EUSCI_A_UART_OVERSAMPLING_BAUDRATE_GENERATION
+};
+
+
+/* Structure to hold the UART hardware registers and GPIO configuration */
+typedef struct {
     uint16_t baseAddress;
+    uint8_t gpioPort;
+    uint16_t gpioPins;
+    uint8_t gpioFunction;
+} uart_hw_regs_t;
 
-    switch(uartBaseAddress)
-    {
-        case CN43_A0_UART:
-            baseAddress = EUSCI_A0_BASE;
-            gpio_port = GPIO_PORT_P2;
-            gpio_pin = GPIO_PIN0 + GPIO_PIN1;
-            gpio_function = GPIO_SECONDARY_MODULE_FUNCTION;
+/* UART hardware registers instances (eUSCI_A0) */
+static const uart_hw_regs_t UART_HW_A0 = {
+    .baseAddress = EUSCI_A0_BASE,
+    .gpioPort = GPIO_PORT_P2,
+    .gpioPins = GPIO_PIN0 | GPIO_PIN1,
+    .gpioFunction = GPIO_SECONDARY_MODULE_FUNCTION
+};
+
+/* UART hardware registers instances (eUSCI_A1) */
+static const uart_hw_regs_t UART_HW_A1 = {
+    .baseAddress = EUSCI_A1_BASE,
+    .gpioPort = GPIO_PORT_P2,
+    .gpioPins = GPIO_PIN5 | GPIO_PIN6,
+    .gpioFunction = GPIO_SECONDARY_MODULE_FUNCTION
+};
+
+/* UART hardware registers instances (eUSCI_A2) */
+static const uart_hw_regs_t UART_HW_A2 = {
+    .baseAddress = EUSCI_A2_BASE,
+    .gpioPort = GPIO_PORT_P5,
+    .gpioPins = GPIO_PIN4 | GPIO_PIN5,
+    .gpioFunction = GPIO_SECONDARY_MODULE_FUNCTION
+};
+
+/* UART hardware registers instances (eUSCI_A3) */
+static const uart_hw_regs_t UART_HW_A3 = {
+    .baseAddress = EUSCI_A3_BASE,
+    .gpioPort = GPIO_PORT_P6,
+    .gpioPins = GPIO_PIN0 | GPIO_PIN1,
+    .gpioFunction = GPIO_SECONDARY_MODULE_FUNCTION
+};
+
+
+/* UART initialization function */
+void uart_init(uart_BaseAddress_t uartBase)
+{
+    uart_hw_regs_t            *hw = NULL;
+    EUSCI_A_UART_initParam *param = NULL;
+
+    switch (uartBase) {
+        case A0_UART:
+            hw = &UART_HW_A0;
+            param = &param_eusci_A0;
             break;
-        case CN46_A1_UART:
-            baseAddress = EUSCI_A1_BASE;
-            gpio_port = GPIO_PORT_P2;
-            gpio_pin = GPIO_PIN5 + GPIO_PIN6;
-            gpio_function = GPIO_SECONDARY_MODULE_FUNCTION;
+        case A1_UART:
+            hw = &UART_HW_A1;
+            param = &param_eusci_A1;
             break;
-        case CN61_A2_UART:
-            baseAddress = EUSCI_A2_BASE;
-            gpio_port = GPIO_PORT_P5;
-            gpio_pin = GPIO_PIN4 + GPIO_PIN5;
-            gpio_function = GPIO_PRIMARY_MODULE_FUNCTION;
+        case A2_UART:
+            hw = &UART_HW_A2;
+            param = &param_eusci_A2;
             break;
-        case CN45_A3_UART:
-            baseAddress = EUSCI_A3_BASE;
-            gpio_port = GPIO_PORT_P6;
-            gpio_pin = GPIO_PIN0 + GPIO_PIN1;
-            gpio_function = GPIO_PRIMARY_MODULE_FUNCTION;
+        case A3_UART:
+            hw = &UART_HW_A3;
+            param = &param_eusci_A3;
             break;
         default:
-            break;
+            return;
     }
 
-    switch(uartBaudrate)
-    {
-        case BAUDRATE_9600:
-            param.clockPrescalar = 104;
-            param.firstModReg = 2;
-            param.secondModReg = 182;
-            param.overSampling = EUSCI_A_UART_OVERSAMPLING_BAUDRATE_GENERATION;
-            break;
-        case BAUDRATE_19200:
-            param.clockPrescalar = 52;
-            param.firstModReg = 1;
-            param.secondModReg = 73;
-            param.overSampling = EUSCI_A_UART_OVERSAMPLING_BAUDRATE_GENERATION;
-            break;
-        case BAUDRATE_38400:
-            param.clockPrescalar = 26;
-            param.firstModReg = 0;
-            param.secondModReg = 214;
-            param.overSampling = EUSCI_A_UART_OVERSAMPLING_BAUDRATE_GENERATION;
-            break;
-        case BAUDRATE_57600:
-            param.clockPrescalar = 17;
-            param.firstModReg = 5;
-            param.secondModReg = 221;
-            param.overSampling = EUSCI_A_UART_OVERSAMPLING_BAUDRATE_GENERATION;
-            break;
-        case BAUDRATE_115200:
-            param.clockPrescalar = 8;
-            param.firstModReg = 10;
-            param.secondModReg = 247;
-            param.overSampling = EUSCI_A_UART_OVERSAMPLING_BAUDRATE_GENERATION;
-            break;
-        default:
-            break;
-    }
-
-    switch(uartParity)
-    {
-        case NO_PARITY:
-            param.parity = EUSCI_A_UART_NO_PARITY;
-            break;
-        case ODD_PARITY:
-            param.parity = EUSCI_A_UART_ODD_PARITY;
-            break;
-        case EVEN_PARITY:
-            param.parity = EUSCI_A_UART_EVEN_PARITY ;
-            break;
-        default:
-            break;
-    }
-
-    switch(uartNumberStopBits)
-    {
-        case ONE_STOP_BIT:
-            param.numberofStopBits = EUSCI_A_UART_ONE_STOP_BIT;
-            break;
-        case TWO_STOP_BITS:
-            param.numberofStopBits = EUSCI_A_UART_TWO_STOP_BITS;
-            break;
-        default:
-            break;
-    }
-
-    param.selectClockSource = EUSCI_A_UART_CLOCKSOURCE_SMCLK;
-    param.msborLsbFirst = EUSCI_A_UART_LSB_FIRST;
-    param.uartMode = EUSCI_A_UART_MODE;
-
-    if (STATUS_FAIL == EUSCI_A_UART_init(baseAddress, &param)) {
-        return FAILED;
+    if ( STATUS_FAIL == EUSCI_A_UART_init(hw->baseAddress, param) ) {
+        return;
     }
 
     GPIO_setAsPeripheralModuleFunctionInputPin(
-        gpio_port,
-        gpio_pin,
-        gpio_function
+        hw->gpioPort,
+        hw->gpioPins,
+        hw->gpioFunction
     );
 
-    EUSCI_A_UART_enable(baseAddress);
-    UCA3IE |= UCRXIE;
-    //UCA2IE |= UCRXIE;
-    //UCA1IE |= UCRXIE;
-    __enable_interrupt();
+    EUSCI_A_UART_enable(hw->baseAddress);
 
-    return SUCCESSFUL;
+    // Enable RX interrupt
+    HWREG16(hw->baseAddress + OFS_UCAxIE) |= UCRXIE;
+
+    __enable_interrupt();
 }
 
-//*****************************************************************************
-// See msp430_uart.h for details of how to use this function.
-//*****************************************************************************
-#if (DISPLAY_DEBUG_INFO == 1)
+
+/* Legacy code, need to be optimized */ 
+#if (DISPLAY_DEBUG_INFO == 1) 
+/* UART send string function (by MCU, not recommend) */
 int uart_send_str(const char *str, size_t max_length)
 {
     int status = FAILED;
@@ -246,14 +276,14 @@ int uart_send_str(const char *str, size_t max_length)
     return status;
 }
 #else
-int uart_send_str(const char *str)
+int uart_send_str(const char *str, size_t max_length)
 {
     return FAILED;
 }
 #endif
-//*****************************************************************************
-// See lpdu_uart.h for details of how to use this function.
-//*****************************************************************************
+
+
+/* Legacy code, need to be optimized */
 void uartTransmitData
 (
     uint16_t baseAddress,

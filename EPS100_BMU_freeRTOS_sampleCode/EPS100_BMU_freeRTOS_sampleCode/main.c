@@ -38,10 +38,15 @@
 #include "source/sysSetup.h"
 #include "source/taskCheck.h"
 #include "source/taskSoh.h"
+#include "source/taskConsole.h"
 #include "source/printk.h"
+#include "msp430_uart_dma.h"
 
 // xTaskSohNotify is defined in taskSoh.c
 extern TaskHandle_t xTaskSohNotify;
+
+// Printk (Console UART) instance
+uart_dma_tx_t *uartA1_tx = NULL;
 
 
 // List of Variables
@@ -137,6 +142,31 @@ int main(void){
         printk_raw(liscotech);
     #endif
 
+    // test
+    uartA1_tx = uart_dma_init(DMA1);
+
+//    if (uartA1_tx == NULL) {
+//        while(1);
+//    }
+//
+//    __enable_interrupt();
+//
+//    while (1) {
+//        const char *msg = "(1) Hello DMA UART!\n\r\n\r";
+//        uart_dma_send(uartA1_tx, (const uint8_t *)msg, strlen(msg));
+//        wait_ms(30);
+//        const char *test_msg =
+//            "(2) The quick brown fox jumps over the lazy dog and tests DMA logic wrap\n\r"
+//            "(2) Another line fills the buffer space carefully and precisely.\n\r"
+//            "(2) Short lines add variability and help ensure alignment is correct.\n\r"
+//            "(2) Long buffers may overflow if ring size checks are not enforced!\n\r"
+//            "(2) Ending with a double newline ensures we test final flush behavior.\n\r\n\r";
+//        uart_dma_send(uartA1_tx, (const uint8_t *)test_msg, strlen(test_msg));
+//
+//        wait_ms(400);
+//    }
+
+
     //  # Get all adc measurements #  //
 
     /*xTaskCreate(taskInit,
@@ -163,6 +193,13 @@ int main(void){
     // #endif
 
     // Create the task to receive commands from PDU
+    xTaskCreate(taskConsole,
+                "taskConsole",
+                2*configMINIMAL_STACK_SIZE,
+                0,
+                tskIDLE_PRIORITY+3,
+                NULL);
+
     xTaskCreate(taskCmdCheck,
                 "taskCheck",
                 2*configMINIMAL_STACK_SIZE,
