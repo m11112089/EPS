@@ -132,7 +132,7 @@ static const uart_hw_regs_t UART_HW_A3 = {
     .baseAddress = EUSCI_A3_BASE,
     .gpioPort = GPIO_PORT_P6,
     .gpioPins = GPIO_PIN0 | GPIO_PIN1,
-    .gpioFunction = GPIO_SECONDARY_MODULE_FUNCTION
+    .gpioFunction = GPIO_PRIMARY_MODULE_FUNCTION
 };
 
 
