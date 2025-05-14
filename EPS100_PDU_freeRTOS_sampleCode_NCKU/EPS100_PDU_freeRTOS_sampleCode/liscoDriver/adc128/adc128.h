@@ -177,6 +177,7 @@ typedef enum ADC128_CHANNELS{
 #define ISNS_RESISTOR       0.01  // MAX4173 measures the resistor voltage
 #define ADC128_VREF         2.56
 
+#define VREF_BAT            28160 // 28160 = 2.56 * 1000 * 11
 #define VREF_12V            14592
 #define VREF_LT3120_PROG    4670
 #define VREF_5V             5120

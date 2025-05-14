@@ -643,13 +643,13 @@ uint8_t* adc128Read(
             CopyArray(ReceiveBuf, receiverBuffer, sizeof(receiverBuffer));
 
             if (adc128Channel == adc128_channel0) {
-                adc16 = adcToMiliVolts(receiverBuffer, VREF_12V, ADC128_RESOLUTION);
+                adc16 = adcToMiliVolts(receiverBuffer, VREF_BAT, ADC128_RESOLUTION);
                 int16ToInt8(adc16, adc8);
                 analogHkDataPckt.CN26ALW1_VBAT_voltage_Msb = adc8[0];
                 analogHkDataPckt.CN26ALW1_VBAT_voltage_Lsb = adc8[1];
                 //uartTransmitData(CN59_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             } else if (adc128Channel == adc128_channel1) {
-                adc16 = adcToMiliVolts(receiverBuffer, VREF_12V, ADC128_RESOLUTION);
+                adc16 = adcToMiliVolts(receiverBuffer, VREF_BAT , ADC128_RESOLUTION);
                 int16ToInt8(adc16, adc8);
                 analogHkDataPckt.CN31ALW2_VBAT_voltage_Msb = adc8[0];
                 analogHkDataPckt.CN31ALW2_VBAT_voltage_Lsb = adc8[1];
