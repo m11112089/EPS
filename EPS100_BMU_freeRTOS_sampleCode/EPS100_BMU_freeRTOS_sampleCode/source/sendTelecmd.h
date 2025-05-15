@@ -21,6 +21,7 @@
 #include <batHeater.h>
 #include <timers.h>
 #include "source/printk.h"
+#include "liscoDriver/msp430_uart_dma.h"
 
 //*****************************************************************************
 // DEFINITIONS

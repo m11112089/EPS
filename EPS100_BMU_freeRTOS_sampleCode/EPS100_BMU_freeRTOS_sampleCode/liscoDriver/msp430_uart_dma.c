@@ -31,7 +31,15 @@ static uart_dma_tx_t dma_tx_instances[MAX_DMA_CHANNELS];
 static DMA_initParam param_eusci_A1 = {
     .channelSelect = DMA_CHANNEL_1,
     .transferModeSelect = DMA_TRANSFER_REPEATED_SINGLE,
-    .triggerSourceSelect = DMA_TRIGGERSOURCE_17, // see msp430fr5994 datasheet
+    .triggerSourceSelect = DMA_TRIGGERSOURCE_17, // UCA1TXIFG (see msp430fr5994 datasheet)
+    .transferUnitSelect = DMA_SIZE_SRCBYTE_DSTBYTE,
+    .triggerTypeSelect = DMA_TRIGGER_HIGH
+};
+
+static DMA_initParam param_eusci_A3 = {
+    .channelSelect = DMA_CHANNEL_3,
+    .transferModeSelect = DMA_TRANSFER_REPEATED_SINGLE,
+    .triggerSourceSelect = DMA_TRIGGERSOURCE_17, // UCA3TXIFG (see msp430fr5994 datasheet)
     .transferUnitSelect = DMA_SIZE_SRCBYTE_DSTBYTE,
     .triggerTypeSelect = DMA_TRIGGER_HIGH
 };
@@ -56,7 +64,10 @@ uart_dma_tx_t *uart_dma_init(dma_channel_t channel) {
             instance->UCAxBUF = &UCA1TXBUF; // eUSCI_A1 TX Buffer
             break;
         case DMA2: break; // TODO: implement
-        case DMA3: break; // TODO: implement
+        case DMA3:
+            instance->param = &param_eusci_A3;
+            instance->UCAxBUF = &UCA3TXBUF; // eUSCI_A3 TX Buffer
+            break;
         case DMA4: break; // TODO: implement
         case DMA5: break; // TODO: implement
     default:

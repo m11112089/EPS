@@ -47,6 +47,7 @@ extern TaskHandle_t xTaskSohNotify;
 
 // Printk (Console UART) instance
 uart_dma_tx_t *uartA1_tx = NULL;
+uart_dma_tx_t *uartA3_tx = NULL;
 
 
 // List of Variables
@@ -144,6 +145,7 @@ int main(void){
 
     // test
     uartA1_tx = uart_dma_init(DMA1);
+    uartA3_tx = uart_dma_init(DMA3);
 
 //    if (uartA1_tx == NULL) {
 //        while(1);

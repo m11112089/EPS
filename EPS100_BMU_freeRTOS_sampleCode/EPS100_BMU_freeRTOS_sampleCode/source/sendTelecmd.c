@@ -64,6 +64,9 @@ callbackfunction_t action_command[TIMER_BUFFER_SIZE];
 uint8_t free_action_command_index = 0;
 
 
+// DMA instance to PDU
+extern uart_dma_tx_t *uartA3_tx;
+
 
 // ****************************************************************************
 // See sendTelecmd.h for details of how to use this function.
@@ -80,8 +83,8 @@ uint8_t sendData
     for (index = 0; index < pcktLen - 1; index++) {
         pcktdata[pcktLen-1] ^= pcktdata[index];
     }
-    uartTransmitData(uartPort, (uint8_t*)pcktdata, pcktLen);
-
+    uart_dma_send(uartA3_tx, (uint8_t*)pcktdata, pcktLen);
+    
     return 0;
 }
 

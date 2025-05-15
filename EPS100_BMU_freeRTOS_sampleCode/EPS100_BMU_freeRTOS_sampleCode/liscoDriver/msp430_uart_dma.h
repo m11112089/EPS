@@ -29,7 +29,7 @@
 
 /* Macro settings for the module */
 #define UART_INTERNAL_RING_BUFFER 0 // 0 = disable, 1 = enable
-#define MAX_DMA_CHANNELS 3 // depends on the resource you have
+#define MAX_DMA_CHANNELS 5 // depends on the resource you have
 #define USE_PRINTK_RING_BUFFER 1 // if printk.h is used, this should be 1
 
 /* UART DMA internal buffer size */
