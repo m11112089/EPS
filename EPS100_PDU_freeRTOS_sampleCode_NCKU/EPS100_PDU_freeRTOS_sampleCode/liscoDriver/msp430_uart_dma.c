@@ -21,8 +21,7 @@
 
 
 // Set the RX buffer size (UART DMA)
-#define BMU_ANAL_HK_BUFFER_SIZE 65
-#define BMU_SOH_STATUS_BUFFER_SIZE 8
+
 
 uint8_t RX_DMA_Buffer[BMU_ANAL_HK_BUFFER_SIZE] = {0};
 uint8_t RX_DMA_Buffer1[BMU_SOH_STATUS_BUFFER_SIZE] = {0};

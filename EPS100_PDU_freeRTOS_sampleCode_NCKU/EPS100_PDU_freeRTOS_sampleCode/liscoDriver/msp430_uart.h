@@ -27,7 +27,7 @@
 
 
 /* UART alias name */
-typedef enum {
+typedef enum UART_ADDRESS {
     A0_UART = 0,
     A1_UART = 1,
     A2_UART = 2,

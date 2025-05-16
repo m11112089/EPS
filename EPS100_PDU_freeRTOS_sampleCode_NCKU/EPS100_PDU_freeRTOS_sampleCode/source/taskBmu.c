@@ -27,7 +27,7 @@ uint8_t bmuByte = 0;
 
 
 extern uint8_t RX_DMA_Buffer[BMU_ANAL_HK_BUFFER_SIZE];
-extern uint8_t RX_DMA_Buffer1[8];
+extern uint8_t RX_DMA_Buffer1[BMU_SOH_STATUS_BUFFER_SIZE];
 
 extern uart_dma_tx_t *uartA1_rx;
 

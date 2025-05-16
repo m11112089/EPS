@@ -84,7 +84,7 @@ uint8_t free_action_command_index = 0;
 
 // List of Functions
 void sendData(
-    uint8_t uartPort,
+    uart_BaseAddress_t uartPort,
     uint8_t* pcktData,
     uint8_t pcktLen
 )

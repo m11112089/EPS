@@ -34,6 +34,9 @@
 #define MAX_DMA_CHANNELS 5 // depends on the resource you have
 #define USE_PRINTK_RING_BUFFER 1 // if printk.h is used, this should be 1
 
+#define BMU_ANAL_HK_BUFFER_SIZE 65
+#define BMU_SOH_STATUS_BUFFER_SIZE 8
+
 /* UART DMA internal buffer size */
 #if UART_INTERNAL_RING_BUFFER == 1
 #define UART_RINGBUF_SIZE 512
