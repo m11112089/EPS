@@ -127,14 +127,14 @@ uint8_t checksumOperation(
     return checksumData;
 }
 
-uart_result_t cmdUartGetByte(uint8_t *byte)
-{
-    if(xQueueReceive( obcUartQueue, &byte, ( TickType_t ) portMAX_DELAY ) == pdTRUE) {
-        return SUCCESS;
-    } else {
-        return FAIL;
-    }
-}
+//uart_result_t cmdUartGetByte(uint8_t *byte)
+//{
+//    if(xQueueReceive( obcUartQueue, &byte, ( TickType_t ) portMAX_DELAY ) == pdTRUE) {
+//        return SUCCESS;
+//    } else {
+//        return FAIL;
+//    }
+//}
 
 void cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t byte)
 {
@@ -190,30 +190,30 @@ void cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t byte)
     }
 }
 
-void taskCmdCheck(void *pvParameters)
-{
-    obcUartQueue = xQueueCreate(64, sizeof(uint8_t));
-    configASSERT(obcUartQueue != NULL);
-
-    memset(&packetBuffer, 0x00, sizeof(cmdPacket_t));
-
-    byte = 0;
-    obcUartByteCtrl = LENGTH_BYTE;
-    obcUartLenCtrl = 0;
-    obcUartPcktChecksum = 0x00;
-    obcUartDataIndex = 0;
-
-    while(1)
-    {
-        if( cmdUartGetByte(&byte) == SUCCESS)
-        {
-            cmdUartChecker(&packetBuffer, byte);
-        }
-        vTaskDelay(50);
-    }
-
-    vTaskDelete(0);
-}
+//void taskCmdCheck(void *pvParameters)
+//{
+//    obcUartQueue = xQueueCreate(64, sizeof(uint8_t));
+//    configASSERT(obcUartQueue != NULL);
+//
+//    memset(&packetBuffer, 0x00, sizeof(cmdPacket_t));
+//
+//    byte = 0;
+//    obcUartByteCtrl = LENGTH_BYTE;
+//    obcUartLenCtrl = 0;
+//    obcUartPcktChecksum = 0x00;
+//    obcUartDataIndex = 0;
+//
+//    while(1)
+//    {
+//        if( cmdUartGetByte(&byte) == SUCCESS)
+//        {
+//            cmdUartChecker(&packetBuffer, byte);
+//        }
+//        vTaskDelay(50);
+//    }
+//
+//    vTaskDelete(0);
+//}
 
 // Interrupt Service Routine (Debug UART)
 /**

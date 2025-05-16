@@ -84,7 +84,7 @@ uint8_t free_action_command_index = 0;
 
 // List of Functions
 void sendData(
-    uart_Base_Address_t uartPort,
+    uint8_t uartPort,
     uint8_t* pcktData,
     uint8_t pcktLen
 )
@@ -103,8 +103,8 @@ void resetCmd(void)
     uint8_t rstCmdPckt[3] = {0x01, 0xA1, 0xA0};
 
     // Send cmd to PCU board (via CN41) and to BMU board (via CN58)
-    sendData(CN41_A2_uart, (uint8_t*)&rstCmdPckt, sizeof(rstCmdPckt));
-    sendData(CN58_A1_uart, (uint8_t*)&rstCmdPckt, sizeof(rstCmdPckt));
+    sendData(CN41_A2_UART, (uint8_t*)&rstCmdPckt, sizeof(rstCmdPckt));
+    sendData(CN58_A1_UART, (uint8_t*)&rstCmdPckt, sizeof(rstCmdPckt));
 
     // Record the last boot reason
     digitalHkDataPckt.lastBootReason = 0b11000000; // software reset command code (1100_0000)
@@ -125,8 +125,8 @@ void clearHkCmd(void)
     uint8_t clearHkCmdPckt[3] = {0x01, 0xB0, 0xB1};
 
     // Send cmd to PCU board (via CN41) and to BMU board (via CN58)
-    sendData(CN41_A2_uart, (uint8_t*)&clearHkCmdPckt, sizeof(clearHkCmdPckt));
-    sendData(CN58_A1_uart, (uint8_t*)&clearHkCmdPckt, sizeof(clearHkCmdPckt));
+    sendData(CN41_A2_UART, (uint8_t*)&clearHkCmdPckt, sizeof(clearHkCmdPckt));
+    sendData(CN58_A1_UART, (uint8_t*)&clearHkCmdPckt, sizeof(clearHkCmdPckt));
 
     // Exe
     initAnalogHkPckt(&analogHkDataPckt);
@@ -143,8 +143,8 @@ void restoreConfig(void)
     uint8_t restoreConfig[3] = {0x01, 0xB1, 0xB0};
 
     // Send cmd to PCU board (via CN41) and to BMU board (via CN58)
-    sendData(CN41_A2_uart, (uint8_t*)&restoreConfig, sizeof(restoreConfig));
-    sendData(CN58_A1_uart, (uint8_t*)&restoreConfig, sizeof(restoreConfig));
+    sendData(CN41_A2_UART, (uint8_t*)&restoreConfig, sizeof(restoreConfig));
+    sendData(CN58_A1_UART, (uint8_t*)&restoreConfig, sizeof(restoreConfig));
 
     // Exe
     pduConfig.nrmlModeVoltageThreshold_Msb = DEFAULT_NRML_MODE_VOLT_THRESHOLD_MSB;
@@ -176,7 +176,7 @@ void setHeaterCmd(const uint8_t *buffer_value)
     setHeaterPckt.checksum = packetBuffer.checksum;
 
     // Send cmd to BMU board (via CN58)
-    sendData(CN58_A1_uart, (uint8_t*)&setHeaterPckt, sizeof(setHeaterCmd_t));
+    sendData(CN58_A1_UART, (uint8_t*)&setHeaterPckt, sizeof(setHeaterCmd_t));
 
     // Exe
     //printk("Set Heater Cmd\n");
@@ -197,7 +197,7 @@ void setInputCmd(const uint8_t *buffer_value)
     setInputPckt.checksum = 0x00;
 
     // Send cmd to PCU board (via CN41, checksum is calculated in the function)
-    sendData(CN41_A2_uart, (uint8_t*)&setInputPckt, sizeof(setInputCmd_t));
+    sendData(CN41_A2_UART, (uint8_t*)&setInputPckt, sizeof(setInputCmd_t));
 
     // Exe
     //printk("Set Input Cmd\n");
@@ -406,8 +406,8 @@ void setSohPeriod(const uint8_t *buffer_value)
     setSohTimerPckt.checksum = 0x00;
 
     // Send cmd to PCU board (via CN41) and to BMU board (via CN58)
-    sendData(CN41_A2_uart, (uint8_t*)&setSohTimerPckt, sizeof(setSohTimer_t));
-    sendData(CN58_A1_uart, (uint8_t*)&setSohTimerPckt, sizeof(setSohTimer_t));
+    sendData(CN41_A2_UART, (uint8_t*)&setSohTimerPckt, sizeof(setSohTimer_t));
+    sendData(CN58_A1_UART, (uint8_t*)&setSohTimerPckt, sizeof(setSohTimer_t));
 
     // Configure timer for SOH
     soh_interval = buffer_value[0];
@@ -430,7 +430,7 @@ void setHeaterConfig(const uint8_t *buffer_value)
     heaterConfigPckt.checksum = packetBuffer.checksum;
 
     // Send cmd to BMU board (via CN58)
-    sendData(CN58_A1_uart, (uint8_t*)&heaterConfigPckt, sizeof(heaterConfig_t));
+    sendData(CN58_A1_UART, (uint8_t*)&heaterConfigPckt, sizeof(heaterConfig_t));
 
     // Exe
     //printk("Set Heater Config\n");
@@ -477,8 +477,8 @@ void setChargingConfig(const uint8_t *buffer_value)
     chgConfigPckt.charger3CurrentLim_Lsb = buffer_value[9];
 
     // Send cmd to PCU board (via CN41) and to BMU board (via CN58)
-    sendData(CN41_A2_uart, (uint8_t*)&chgConfigPckt, sizeof(chgConfig_t));
-    sendData(CN58_A1_uart, (uint8_t*)&chgConfigPckt, sizeof(chgConfig_t));
+    sendData(CN41_A2_UART, (uint8_t*)&chgConfigPckt, sizeof(chgConfig_t));
+    sendData(CN58_A1_UART, (uint8_t*)&chgConfigPckt, sizeof(chgConfig_t));
 
     // Exe
     //printk("Set Heater Config\n");
@@ -497,8 +497,8 @@ void getAdcData(void)
     uint8_t getAdcCmd[3] = {0x01, 0xE0, 0x00};
 
     // Send cmd to PCU and BMU boards
-    sendData(CN41_A2_uart, (uint8_t*)&getAdcCmd, sizeof(getAdcCmd));
-    sendData(CN58_A1_uart, (uint8_t*)&getAdcCmd, sizeof(getAdcCmd));
+    sendData(CN41_A2_UART, (uint8_t*)&getAdcCmd, sizeof(getAdcCmd));
+    sendData(CN58_A1_UART, (uint8_t*)&getAdcCmd, sizeof(getAdcCmd));
 
     // Prepare the soh packet
     analogHkDataPckt.pcktLen = ANALOG_HK_PCKT_LEN;
@@ -526,7 +526,7 @@ void getDigitalHkdata(void)
 
     // Send cmd to PCU board (via CN41) and to BMU board (via CN58)
     //sendData(CN41_A2_uart, (uint8_t*)&getHkCmd, sizeof(getHkCmd));
-    sendData(CN58_A1_uart, (uint8_t*)&getHkCmd, sizeof(getHkCmd));
+    sendData(CN58_A1_UART, (uint8_t*)&getHkCmd, sizeof(getHkCmd));
 
     // Prepare the soh packet
     digitalHkDataPckt.pcktLen = DIGITAL_HK_PCKT_LEN;
@@ -547,8 +547,8 @@ void getConfigData(void)
     uint8_t getConfig[3] = {0x01, 0xE2, 0x00};
 
     // Send cmd to PCU board (via CN41) and to BMU board (via CN58)
-    sendData(CN41_A2_uart, (uint8_t*)&getConfig, sizeof(getConfig));
-    sendData(CN58_A1_uart, (uint8_t*)&getConfig, sizeof(getConfig));
+    sendData(CN41_A2_UART, (uint8_t*)&getConfig, sizeof(getConfig));
+    sendData(CN58_A1_UART, (uint8_t*)&getConfig, sizeof(getConfig));
 
     // Prepare packet
     pduConfig.pcktLen = CONFIG_DATA_PCKT_LEN;
@@ -567,7 +567,7 @@ void getVersion(void)
     // Send version to OBC
     // uint8_t epsVersion[5] = {0x03, 0xE3, 0x01, 0x01, 0xE0};
     // Send the version to debug UART port
-    sendData(CN59_A3_uart, (uint8_t*)&epsVersion, sizeof(epsVersion));
+    sendData(CN59_A3_UART, (uint8_t*)&epsVersion, sizeof(epsVersion));
 }
 
 
@@ -595,7 +595,7 @@ void WatchdogControl(const uint8_t *buffer_value){
 
     watchdogPckt[2] = buffer_value[0];
 
-    sendData(CN41_A2_uart, (uint8_t*)&watchdogPckt, sizeof(watchdogPckt));
+    sendData(CN41_A2_UART, (uint8_t*)&watchdogPckt, sizeof(watchdogPckt));
 
 
     uint8_t WD_state = buffer_value[0];

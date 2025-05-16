@@ -24,6 +24,11 @@
 
 // xTaskSohNotify is defined in taskSoh.c
 extern TaskHandle_t xTaskSohNotify;
+extern uint8_t RX_DMA_Buffer1[8];
+
+// Printk (Console UART) instance
+uart_dma_tx_t *uartA3_tx = NULL;
+uart_dma_tx_t *uartA1_rx = NULL;
 
 // ****************************************************************************
 // List of Variables
@@ -97,6 +102,13 @@ int main( void )
 
     //  # Print welcome message #  //
     printk_raw(liscotech);
+
+
+    // debugging port
+    uartA3_tx = uart_dma_init(DMA3);
+    uartA1_rx = uart_dma_init(DMA1);
+//    enable_DMA(uartA1_rx);
+    uart_dma_receive(uartA1_rx, RX_DMA_Buffer1, 8);
 
 
     //  # Cross-Task communications variables #  //

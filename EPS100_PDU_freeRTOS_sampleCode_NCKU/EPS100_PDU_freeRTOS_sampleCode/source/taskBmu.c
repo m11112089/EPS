@@ -19,6 +19,7 @@
 #include "source/taskBmu.h"
 #include "source/taskCheck.h"
 #include "liscoDriver/msp430_uart.h"
+#include "liscoDriver/msp430_uart_dma.h"
 
 // List of Variables
 // #pragma PERSISTENT( bmuByte )
@@ -26,7 +27,9 @@ uint8_t bmuByte = 0;
 
 
 extern uint8_t RX_DMA_Buffer[BMU_ANAL_HK_BUFFER_SIZE];
-extern uint8_t RX_DMA_Buffer1[BMU_SOH_STATUS_BUFFER_SIZE];
+extern uint8_t RX_DMA_Buffer1[8];
+
+extern uart_dma_tx_t *uartA1_rx;
 
 //#pragma PERSISTENT( bmuUartByteCtrl )
 //byteControl_t bmuUartByteCtrl = LENGTH_BYTE;
@@ -45,7 +48,7 @@ QueueHandle_t xQueueBMU = NULL;
 
 SemaphoreHandle_t xDMASemaphore;
 
-static int DMA_channel = 1;
+int DMA_channel = 1;
 
 //TaskHandle_t xDMATaskHandle = NULL;
 
@@ -148,6 +151,7 @@ void bmuUartProcessingTask(void *pvParameters) {
                            RX_DMA_Buffer1[7]);
                 break;
                 case 0:
+                    DMA_channel = 1;
                     // Fill the data
                     bmuPacketBuffer.packetLen = RX_DMA_Buffer[0];
                     // Calculate the checksum
@@ -252,132 +256,132 @@ void USCI_A1_ISR(void)
     }
 }
 
-#if defined(__TI_COMPILER_VERSION__) || defined(__IAR_SYSTEMS_ICC__)
-#pragma vector=DMA_VECTOR
-__interrupt
-#elif defined(__GUNC__)
-__attribute__((interrupt(DMA_VECTOR)))
-#else
-#error Compiler does not support!
-#endif
-void DMA_ISR(void) {
-    switch (__even_in_range(DMAIV, DMAIV_DMA2IFG)) {
-        case DMAIV_DMA0IFG:  // DMA completed
-            DMA_channel = 1;
-
-            // Close DMA0
-            stop_DMA(DMA0);
-
-            // Start DMA1
-            start_DMA(DMA1);
-
-            // Deal with the data
-            #if DISPLAY_DEBUG_INFO == 1
-//                printk("interrupt DMA0 triggered\n");
-            #endif
-
-            // Tmp
-            // Fill the data
-            bmuPacketBuffer.packetLen = RX_DMA_Buffer[0];
-            // Total length of the packet
-            uint16_t total_packet_length = RX_DMA_Buffer[0] + 2;
-            // Clear the checksum value
-            bmuUartPcktChecksum = 0x00;
-            // Calculate the checksum
-            bmuUartPcktChecksum = checksumOperation(bmuUartPcktChecksum, RX_DMA_Buffer[0], XOR_MODE);
-            int ii;
-            for (ii = 1; ii < (total_packet_length - 1); ++ii){
-                // Fill the data
-                bmuPacketBuffer.data[ii-1] = RX_DMA_Buffer[ii];
-                // Calculate the checksum
-                bmuUartPcktChecksum = checksumOperation(bmuUartPcktChecksum, RX_DMA_Buffer[ii], XOR_MODE);
-            }
-            bmuPacketBuffer.checksum = RX_DMA_Buffer[total_packet_length-1];
-
-            if (bmuUartPcktChecksum == bmuPacketBuffer.checksum) {
-                // Copy data to the corresponding packet according to the received command
-                switch(bmuPacketBuffer.data[0]) {
-                    // Command 0xE0
-                    case GET_ANALOG_ADC:
-                        memcpy(&analogHkDataPckt.pack1_voltage_Msb, &bmuPacketBuffer.data[1], 60);
-                        memcpy(&analogHkDataPckt.bmuPcbTemp_Msb, &bmuPacketBuffer.data[61], 2);
-                        break;
-                    // Command 0xE1
-                    case GET_DIGITAL_HK:
-                        memcpy(&digitalHkDataPckt.epsMode, &bmuPacketBuffer.data[1], 1);
-                        memcpy(&digitalHkDataPckt.pack1_soc, &bmuPacketBuffer.data[2], 33);
-                        #if (DISPLAY_DEBUG_INFO == 1)
-//                            printk("I am info from BMU (TBC): ");
-                            // char hex[5];
-                            //  int i;
-                            // for (i=2; i < (2+11); i++) {
-                            //     uint8_to_hex_string(bmuPacketBuffer.data[i], hex);printk(hex);printk(" ");
-                            // }
-                            // printk("\n");
-                        #endif
-                        break;
-                    // Command 0xE2
-                    case GET_EPS_CONFIG:
-                        memcpy(&pduConfig.charger1_current_Msb, &bmuPacketBuffer.data[2], 11);
-                        #if (DISPLAY_DEBUG_INFO == 1)
-//                            printk("EPS Config for BMU: ");
-//                            char hex[5];
-//                            int i;
-//                            for (i=2; i < (2+11); i++) {
-//                                uint8_to_hex_string(bmuPacketBuffer.data[i], hex);printk(hex);printk(" ");
-//                            }
-//                            printk("\n");
-                        #endif
-                        break;
-                    default:
-                        break;
-                }
-            }
-
-            // Deal with the data
-            // printk("success.\n");
-
-            BaseType_t xHigherPriorityTaskWoken = pdFALSE;
-            xSemaphoreGiveFromISR(xDMASemaphore, &xHigherPriorityTaskWoken);
-            portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
-
-//            BaseType_t xHigherPriorityTaskWoken = pdFALSE;
-//            // Notify bmuUartProcessingTask
-//            vTaskNotifyGiveFromISR(xDMATaskHandle, &xHigherPriorityTaskWoken);
-//            // Context switching
-//            portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
-
-
-            // Clear the interrupt flag (the DMA interrupt flag is automatically reset)
-            // DMA0CTL &= ~DMAIFG;
-            // Re-initialize the DMA routine if necessary
-            // init_DMA();
-            // Start DMA if re-initialization is uncomment
-            // start_DMA();
-            break;
-        case DMAIV_DMA1IFG:
-            DMA_channel = 1;
-            // Print debug info
-            #if DISPLAY_DEBUG_INFO == 1
-                // printk("interrupt DMA1 triggered\n");
-            #endif
-
-            #if DISPLAY_DEBUG_INFO == 1
-//                printk("\n");
-//                int dummy = 0;
-//                char hex[5];
-//                for (dummy = 0; dummy < 8; dummy++) {
-//                    uint8_to_hex_string(RX_DMA_Buffer1[dummy],hex); printk(hex); printk(" ");
+//#if defined(__TI_COMPILER_VERSION__) || defined(__IAR_SYSTEMS_ICC__)
+//#pragma vector=DMA_VECTOR
+//__interrupt
+//#elif defined(__GUNC__)
+//__attribute__((interrupt(DMA_VECTOR)))
+//#else
+//#error Compiler does not support!
+//#endif
+//void DMA_ISR(void) {
+//    switch (__even_in_range(DMAIV, DMAIV_DMA2IFG)) {
+//        case DMAIV_DMA0IFG:  // DMA completed
+//            DMA_channel = 1;
+//
+//            // Close DMA0
+//            stop_DMA(DMA0);
+//
+//            // Start DMA1
+//            start_DMA(DMA1);
+//
+//            // Deal with the data
+//            #if DISPLAY_DEBUG_INFO == 1
+////                printk("interrupt DMA0 triggered\n");
+//            #endif
+//
+//            // Tmp
+//            // Fill the data
+//            bmuPacketBuffer.packetLen = RX_DMA_Buffer[0];
+//            // Total length of the packet
+//            uint16_t total_packet_length = RX_DMA_Buffer[0] + 2;
+//            // Clear the checksum value
+//            bmuUartPcktChecksum = 0x00;
+//            // Calculate the checksum
+//            bmuUartPcktChecksum = checksumOperation(bmuUartPcktChecksum, RX_DMA_Buffer[0], XOR_MODE);
+//            int ii;
+//            for (ii = 1; ii < (total_packet_length - 1); ++ii){
+//                // Fill the data
+//                bmuPacketBuffer.data[ii-1] = RX_DMA_Buffer[ii];
+//                // Calculate the checksum
+//                bmuUartPcktChecksum = checksumOperation(bmuUartPcktChecksum, RX_DMA_Buffer[ii], XOR_MODE);
+//            }
+//            bmuPacketBuffer.checksum = RX_DMA_Buffer[total_packet_length-1];
+//
+//            if (bmuUartPcktChecksum == bmuPacketBuffer.checksum) {
+//                // Copy data to the corresponding packet according to the received command
+//                switch(bmuPacketBuffer.data[0]) {
+//                    // Command 0xE0
+//                    case GET_ANALOG_ADC:
+//                        memcpy(&analogHkDataPckt.pack1_voltage_Msb, &bmuPacketBuffer.data[1], 60);
+//                        memcpy(&analogHkDataPckt.bmuPcbTemp_Msb, &bmuPacketBuffer.data[61], 2);
+//                        break;
+//                    // Command 0xE1
+//                    case GET_DIGITAL_HK:
+//                        memcpy(&digitalHkDataPckt.epsMode, &bmuPacketBuffer.data[1], 1);
+//                        memcpy(&digitalHkDataPckt.pack1_soc, &bmuPacketBuffer.data[2], 33);
+//                        #if (DISPLAY_DEBUG_INFO == 1)
+////                            printk("I am info from BMU (TBC): ");
+//                            // char hex[5];
+//                            //  int i;
+//                            // for (i=2; i < (2+11); i++) {
+//                            //     uint8_to_hex_string(bmuPacketBuffer.data[i], hex);printk(hex);printk(" ");
+//                            // }
+//                            // printk("\n");
+//                        #endif
+//                        break;
+//                    // Command 0xE2
+//                    case GET_EPS_CONFIG:
+//                        memcpy(&pduConfig.charger1_current_Msb, &bmuPacketBuffer.data[2], 11);
+//                        #if (DISPLAY_DEBUG_INFO == 1)
+////                            printk("EPS Config for BMU: ");
+////                            char hex[5];
+////                            int i;
+////                            for (i=2; i < (2+11); i++) {
+////                                uint8_to_hex_string(bmuPacketBuffer.data[i], hex);printk(hex);printk(" ");
+////                            }
+////                            printk("\n");
+//                        #endif
+//                        break;
+//                    default:
+//                        break;
 //                }
-//                printk("\n");
-            #endif
-
-            break;
-        default: break;
-    }
-    BaseType_t xHigherPriorityTaskWoken = pdFALSE;
-    xSemaphoreGiveFromISR(xDMASemaphore, &xHigherPriorityTaskWoken);
-    portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
-}
-
-
+//            }
+//
+//            // Deal with the data
+//            // printk("success.\n");
+//
+//            BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+//            xSemaphoreGiveFromISR(xDMASemaphore, &xHigherPriorityTaskWoken);
+//            portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+//
+////            BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+////            // Notify bmuUartProcessingTask
+////            vTaskNotifyGiveFromISR(xDMATaskHandle, &xHigherPriorityTaskWoken);
+////            // Context switching
+////            portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+//
+//
+//            // Clear the interrupt flag (the DMA interrupt flag is automatically reset)
+//            // DMA0CTL &= ~DMAIFG;
+//            // Re-initialize the DMA routine if necessary
+//            // init_DMA();
+//            // Start DMA if re-initialization is uncomment
+//            // start_DMA();
+//            break;
+//        case DMAIV_DMA1IFG:
+//            DMA_channel = 1;
+//            // Print debug info
+//            #if DISPLAY_DEBUG_INFO == 1
+//                // printk("interrupt DMA1 triggered\n");
+//            #endif
+//
+//            #if DISPLAY_DEBUG_INFO == 1
+////                printk("\n");
+////                int dummy = 0;
+////                char hex[5];
+////                for (dummy = 0; dummy < 8; dummy++) {
+////                    uint8_to_hex_string(RX_DMA_Buffer1[dummy],hex); printk(hex); printk(" ");
+////                }
+////                printk("\n");
+//            #endif
+//
+//            break;
+//        default: break;
+//    }
+//    BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+//    xSemaphoreGiveFromISR(xDMASemaphore, &xHigherPriorityTaskWoken);
+//    portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+//}
+//
+//

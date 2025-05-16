@@ -20,13 +20,13 @@
 
 // List of Defines
 /** UART port for CN60 */
-#define CN60_A0_uart    A0_uart
+#define CN60_A0_UART    A0_UART
 /** UART port for CN58 (to BMU) */
-#define CN58_A1_uart    A1_uart
+#define CN58_A1_UART    A1_UART
 /** UART port for CN41 (to PCU) */
-#define CN41_A2_uart    A2_uart
+#define CN41_A2_UART    A2_UART
 /** UART port for CN59 (to PC, debug) */
-#define CN59_A3_uart    A3_uart
+#define CN59_A3_UART    A3_UART
 
 
 #endif /* PDUUART_H_ */

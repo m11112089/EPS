@@ -79,8 +79,8 @@ void taskSoh(void *pvParameters)
                    soh_status.power_source,
                    soh_status.status,
                    soh_status.checksum);
-            sendData(CN41_A2_uart, (uint8_t *)&soh_status, 8);
-            sendData(CN58_A1_uart, (uint8_t *)&soh_status, 8);
+            sendData(CN41_A2_UART, (uint8_t *)&soh_status, 8);
+            sendData(CN58_A1_UART, (uint8_t *)&soh_status, 8);
             
 
             if (pduConfig.outputChannelController == 0x80) {

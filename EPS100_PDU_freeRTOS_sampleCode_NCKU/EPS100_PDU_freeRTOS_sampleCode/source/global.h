@@ -36,7 +36,7 @@
 /** On / Off debugging information */
 #define DISPLAY_DEBUG_INFO (1)
 /** Define the UART port for console communication */
-#define CONSOLE_PORT (CN59_A3_uart)
+#define CONSOLE_PORT (CN59_A3_UART)
 /** Define the Depth of buffer size */
 #define MAX_BUFFER_SIZE (256)
 /** TIMER BUFFER SIZE */

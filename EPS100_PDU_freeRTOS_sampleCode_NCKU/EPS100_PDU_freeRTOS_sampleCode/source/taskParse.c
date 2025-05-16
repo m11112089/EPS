@@ -24,6 +24,7 @@
 #include "source/taskPcu.h"
 #include "source/taskCheck.h"
 #include "source/global.h"
+#include "liscoDriver/msp430_uart_dma.h"
 
 // List of Variables
 // For the use of USCI_B1_ISR() and taskParse()
@@ -33,6 +34,11 @@ QueueHandle_t i2cQueue;
 const uint8_t epsInfo[5] = {EPS_VERSION_PCKT_LEN, GET_EPS_VERSION, 0x02, 0x02, 0xE0};
 
 volatile I2C_Mode SlaveMode_B1 = IDLE_MODE;
+
+extern uart_dma_tx_t *uartA1_rx;
+
+extern uint8_t RX_DMA_Buffer[BMU_ANAL_HK_BUFFER_SIZE];
+extern int DMA_channel;
 
 // Record the received register address
 uint8_t ReceiveRegAddr_B1 = 0;
@@ -280,9 +286,11 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
                 printk("Command 0xE0 received.\n");
             #endif
             // Set the DMA transfer size for controller DMA0
-            set_DMA_transfer_size(BMU_ANAL_HK_BUFFER_SIZE);
+            uart_dma_receive(uartA1_rx, RX_DMA_Buffer, BMU_ANAL_HK_BUFFER_SIZE);
+            DMA_channel = 0;
+//            set_DMA_transfer_size(BMU_ANAL_HK_BUFFER_SIZE);
             // Stop the DMA1 transfer (used by SOH) to avoid any conflict
-            stop_DMA(DMA1);
+//            stop_DMA(DMA1);
             // SlaveMode_B1 = TX_DATA_MODE;
             TXByteCtr_B1 = ANALOG_HK_PCKT_LEN + 2;
             //Fill out the TransmitBuffer
@@ -326,9 +334,11 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
                 printk("Command 0xE1 received.\n");
             #endif
             // Set the DMA transfer size for controller DMA0
-            set_DMA_transfer_size(BMU_DIGI_HK_BUFFER_SIZE);
+//            set_DMA_transfer_size(BMU_DIGI_HK_BUFFER_SIZE);
+            uart_dma_receive(uartA1_rx, RX_DMA_Buffer, BMU_DIGI_HK_BUFFER_SIZE);
+            DMA_channel = 0;
             // Stop the DMA1 transfer (used by SOH) to avoid any conflict
-            stop_DMA(DMA1);
+//            stop_DMA(DMA1);
             // SlaveMode_B1 = TX_DATA_MODE;
             TXByteCtr_B1 = DIGITAL_HK_PCKT_LEN + 2;
             //Fill out the TransmitBuffer
@@ -374,9 +384,11 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
                 printk("Command 0xE2 received.\n");
             #endif
             // Set the DMA transfer size for controller DMA0
-            set_DMA_transfer_size(BMU_EPS_CONFIG_SIZE);
+//            set_DMA_transfer_size(BMU_EPS_CONFIG_SIZE);
+            uart_dma_receive(uartA1_rx, RX_DMA_Buffer, BMU_EPS_CONFIG_SIZE);
+            DMA_channel = 0;
             // Stop the DMA1 transfer (used by SOH) to avoid any conflict
-            stop_DMA(DMA1);
+//            stop_DMA(DMA1);
             SlaveMode_B1 = TX_DATA_MODE;
             TXByteCtr_B1 = CONFIG_DATA_PCKT_LEN + 2;
             //Fill out the TransmitBuffer

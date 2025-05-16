@@ -1,298 +1,107 @@
 /**
- * ************************************************************************
+ * *****************************************************************************
  * 
  * @file msp430_uart.h
- * @brief Tihs file contains functions of controlling the UART interface in
- *  msp430fr5994.
+ * @brief Driver for UART module
+ * @details This module is used to initialize the UART module and send/receive 
+ *  data. 
  * @author Wayne Lee
- * @date 2024-08-13
+ * @date 2025-05-12
  * @version 0.1
  * 
- * ************************************************************************
+ * *****************************************************************************
  * @copyright 
  * Copyright (c) 2024 Liscotech. All rights reserved.
- * ************************************************************************
+ * *****************************************************************************
  */
 
+#ifndef MSP430_UART_H_
+#define MSP430_UART_H_
 
-#ifndef INTERFACEUART_H_
-#define INTERFACEUART_H_
-
-
-// List of Includes
+/* Standard include */
 #include "source/global.h"
+#include "source/pduUart.h"
 
-#define BMU_ANAL_HK_BUFFER_SIZE 65
-extern uint8_t RX_DMA_BUFFER[BMU_ANAL_HK_BUFFER_SIZE];
-#define BMU_SOH_STATUS_BUFFER_SIZE 8
-//extern uint8_t RX_DMA_BUFFER1[BMU_ANAL_HK_BUFFER_SIZE];
+/* TI Driverlib include */
+#include "tiDriver/eusci_a_uart.h"
+
+
+/* UART alias name */
+typedef enum {
+    A0_UART = 0,
+    A1_UART = 1,
+    A2_UART = 2,
+    A3_UART = 3,
+} uart_BaseAddress_t;
 
 
 /**
- * ************************************************************************
- * @brief Enumerate the DMA channels
- * @details 
+ * *****************************************************************************
+ * @brief UART initialization function
+ * @details This function initializes the UART module with the specified parameters.
+ *  The speicified parameters are configurable in the EUSCI_A_UART_initParam
+ *  structure. Please refer to the EUSCI_A_UART_initParam structure for more details.
+ *  Please feel free to modify the parameters in msp430_uart.c file to change the
+ *  desired UART settings.
  * @author Wayne Lee
- * @date 2024-10-29
+ * @date 2025-05-13
  * 
- * ************************************************************************
+ * *****************************************************************************
+ * 
+ * 
+ * *****************************************************************************
  */
-typedef enum DMA_T {
-    DMA0,
-    DMA1,
-} dma_t;
+void uart_init(uart_BaseAddress_t uartBaseAddress);
 
 
 /**
- * ************************************************************************
- * @brief Enumerate the results of UART operations
- * @author bensh
- * @date 2023-07-20
+ * *****************************************************************************
+ * @brief send string via UART console port (debugging purpose)
+ * @details This function sends a string via the UART console port by MCU.
+ *  This function is not recommended for production use, as it is not efficient.
+ *  Please use UART + DMA for production use.
+ * @author Wayne Lee
+ * @date 2025-05-13
  * 
- * ************************************************************************
+ * *****************************************************************************
+ * 
+ * @param[in] str: The pointer to the string to be sent.
+ * @param[in] max_length: The maximum length of the string to be sent. 0 means 
+ *  automatically detect the end of the string '\0'.
+ * 
+ * @return status
+ * 
+ * @todo legacy code, need to be optimized
+ * 
+ * *****************************************************************************
  */
-typedef enum UART_RESULT{
-    /** Fail */
-    FAIL = 0,
-    /** Success */
-    SUCCESS = 1,
-} uart_result_t;
-
-
-/**
- * ************************************************************************
- * @brief Enumerate the available UART ports
- * @author bensh
- * @date 2023-07-20
- * 
- * ************************************************************************
- * 
- * @todo Complete the documentation
- * 
- * ************************************************************************
- */
-typedef enum UART_ADDRESS {
-    /** TBD */
-    A0_uart = 0,
-    /** TBD */
-    A1_uart = 1,
-    /** TBD */
-    A2_uart = 2,
-    /** TBD */
-    A3_uart = 3,
-} uart_Base_Address_t;
-
-
-/**
- * ************************************************************************
- * @brief Enumerate the available UART baudrate speeds
- * @details For baudrate calculation, use the following link
- *  https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSP430BaudRateConverter/index.html
- * @author bensh
- * @date 2023-07-20
- * 
- * ************************************************************************
- */
-typedef enum UART_BAUDRATE_SPEED{
-    /** 9600 baudrate */
-    BAUDRATE_9600 = 0,
-    /** 19200 baudrate */
-    BAUDRATE_19200 = 1,
-    /** 38400 baudrate */
-    BAUDRATE_38400 = 2,
-    /** 57600 baudrate */
-    BAUDRATE_57600 = 3,
-    /** 115200 baudrate */
-    BAUDRATE_115200 = 4,
-} uart_Baudrate_Value_t;
-
-
-/**
- * ************************************************************************
- * @brief Enumerate the parity of the UART communication
- * @author bensh
- * @date 2023-07-20
- * 
- * ************************************************************************
- */
-typedef enum UART_PARITY_MODE {
-    /** No parity */
-    NO_PARITY = 0,
-    /** Odd parity */
-    ODD_PARITY = 1,
-    /** Even parity */
-    EVEN_PARITY = 2,
-} uart_parity_mode_t;
-
-
-/**
- * ************************************************************************
- * @brief Enumerate the stop bit(s) of the UART communication
- * @author bensh
- * @date 2023-07-20
- * 
- * ************************************************************************
- */
-typedef enum UART_STOP_BITS {
-    /** One stop bit */
-    ONE_STOP_BIT = 0,
-    /** Two stop bits */
-    TWO_STOP_BITS = 1,
-} uart_stop_bits_t;
-
-
-/**
- * ************************************************************************
- * @brief Initialize the UART interface
- * @details This function initializes the target UART interface, including
- *  the settings of baudrate speed, parity mode, and number of stop bits. 
- * @author bensh
- * @date 2023-07-20
- * 
- * ************************************************************************
- * 
- * @param[in] uartBaseAddress : uart address
- * @param[in] uartBaudrate : baudrate speed
- * @param[in] uartParity : parity mode
- * @param[in] uartNumberStopBits : number of stop bits
- * 
- * @return SUCCESS on success; otherwise, FAIL (uart_result_t)
- * 
- * ************************************************************************
- */
-uart_result_t uartInit(
-    uart_Base_Address_t uartBaseAddress, // original: uint8_t
-    uart_Baudrate_Value_t uartBaudrate, // original: uint8_t
-    uart_parity_mode_t uartParity, // original: uint8_t
-    uart_stop_bits_t uartNumberStopBits // original: uint8_t
+int uart_send_str
+(
+    const char *str,
+    size_t max_length
 );
 
 
 /**
- * ************************************************************************
- * @brief Send out a string via the defined UART port
+ * *****************************************************************************
+ * @brief send data via UART console port
+ * @details This function sends data to the specified UART console port.
  * @author Wayne Lee
- * @date 2023-07-20
+ * @date 2025-05-13
  * 
- * ************************************************************************
+ * *****************************************************************************
  * 
- * @param[in] str : the pointer of the character array (string) to be printed
- 
- * @return SUCCESS on success; otherwise, FAIL (uart_result_t)
+ * @todo legacy code, need to be optimized
  * 
- * ************************************************************************
+ * *****************************************************************************
  */
-uart_result_t uart_send_str(const char *str, size_t max_length);
-
-
-/**
- * ************************************************************************
- * @brief Transmit an array through the target UART interface.
- * @author bensh
- * @date 2023-07-20
- * 
- * @note vTaskDelay(50) occurs in the function.
- * 
- * ************************************************************************
- * 
- * @param[in] uartBaseAddress : uart address
- * @param[in] buf : the pointer of the data array to be transmitted
- * @param[in] size : the size of the data array (bytes)
- * 
- * @return none
- * 
- * ************************************************************************
- */
-void uartTransmitData(
-    uart_Base_Address_t baseAddress, // original: uint16_t
+void uartTransmitData
+(
+    uint16_t baseAddress,
     uint8_t *buf,
     uint8_t size
 );
 
 
-/**
- * ************************************************************************
- * @brief Receive an array through the target UART interface.
- * @author bensh
- * @date 2023-07-20
- * 
- * ************************************************************************
- * 
- * @param[in] buf : TBD
- * @param[in] size : the size of the data array (bytes)
- * 
- * @return TBD
- * 
- * @todo The functions is not implemented yet.
- * 
- * ************************************************************************
- */
-uint8_t uartReceiveData(
-    uint8_t *buf,
-    uint8_t size
-);
-
-
-/**
- * ************************************************************************
- * @brief Initialize the selected DMA channel
- * @details 
- * @author Wayne Lee
- * @date 2024-10-29
- * 
- * ************************************************************************
- * 
- * @param[in] dma_channel : type of DMA channel
- * 
- * ************************************************************************
- */
-void init_DMA(dma_t dma_channel);
-
-
-/**
- * ************************************************************************
- * @brief Start the selected DMA channel
- * @details 
- * @author Wayne Lee
- * @date 2024-10-29
- * 
- * ************************************************************************
- * 
- * @param[in] dma_channel : type of DMA channel
- * 
- * ************************************************************************
- */
-void start_DMA(dma_t dma_channel);
-
-/**
- * ************************************************************************
- * @brief Stop the selected DMA channel
- * @details 
- * @author Wayne Lee
- * @date 2024-10-29
- * 
- * ************************************************************************
- * 
- * @param[in] dma_channel : type of DMA channel
- * 
- * ************************************************************************
- */
-void stop_DMA(dma_t dma_channel);
-
-
-/**
- * ************************************************************************
- * @brief Set the transfer size of the DMA0 channel
- * @details 
- * @author Wayne Lee
- * @date 2024-10-29
- * 
- * ************************************************************************
- * 
- * @param[in] size : number of transfered data (uint8_t)
- * 
- * ************************************************************************
- */
-void set_DMA_transfer_size(uint16_t size);
 
 #endif

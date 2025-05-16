@@ -89,27 +89,18 @@ void sysSetup( void )
     PM5CTL0 &= ~LOCKLPM5;
 
 #if (DISPLAY_DEBUG_INFO == 1)
-    uartInit(CN59_A3_uart,
-             BAUDRATE_9600,
-             NO_PARITY,
-             ONE_STOP_BIT);  // Debug
+    uart_init(A3_UART);
 #endif
-    uartInit(CN58_A1_uart,
-             BAUDRATE_9600,
-             NO_PARITY,
-             ONE_STOP_BIT);  // To BMU
+    uart_init(A1_UART);
 
     // Initialize DMA for UART RX from BMU
-    init_DMA(DMA0);
-    init_DMA(DMA1);
+//    init_DMA(DMA0);
+//    init_DMA(DMA1);
 
     // Start the DMA routine
-    start_DMA(DMA1);
+//    start_DMA(DMA1);
 
-    uartInit(CN41_A2_uart,
-             BAUDRATE_9600,
-             NO_PARITY,
-             ONE_STOP_BIT);  // To PCU
+    uart_init(A2_UART);
 
     i2cInit(CN40_B1_I2C,
             I2C_BAUDRATE_100KHZ,
