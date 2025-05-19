@@ -134,6 +134,27 @@ bool uart_dma_send(uart_dma_tx_t *instance, const uint8_t *data, uint16_t len)
     return true;
 }
 
+void uart_dma_receive(uart_dma_tx_t *instance, uint8_t *buffer, uint16_t buffer_size) {
+    DMA_disableTransfers(instance->param->channelSelect);
+    DMA_setSrcAddress(instance->param->channelSelect, (uint32_t)(instance->UCAxBUF), DMA_DIRECTION_UNCHANGED);
+    DMA_setDstAddress(instance->param->channelSelect, (uint32_t)(buffer), DMA_DIRECTION_INCREMENT);
+    DMA_setTransferSize(instance->param->channelSelect, buffer_size);
+    DMA_enableInterrupt(instance->param->channelSelect);
+    DMA_enableTransfers(instance->param->channelSelect);
+}
+
+
+void set_DMA_transfer_size(uart_dma_tx_t *instance, uint16_t size) {
+    DMA_setTransferSize(instance->param->channelSelect, size);
+}
+
+void enable_DMA(uart_dma_tx_t *instance) {
+    DMA_enableTransfers(instance->param->channelSelect);
+}
+
+void disable_DMA(uart_dma_tx_t *instance) {
+    DMA_disableTransfers(instance->param->channelSelect);
+}
 
 /* DMA interrupt handler */
 #if defined(__TI_COMPILER_VERSION__) || defined(__IAR_SYSTEMS_ICC__)
@@ -166,7 +187,7 @@ void __attribute__((interrupt(DMA_VECTOR))) DMA_ISR(void)
             instance->nextChunkPtr = NULL;
             instance->nextChunkLen = 0;
             instance->dmaActive = 2; // second chunk
-            uart_dma_send(instance, next_chunk, next_chunk_len);
+            // uart_dma_send(instance, next_chunk, next_chunk_len);
         } else {
             instance->dmaActive = 0;
         }

@@ -103,24 +103,29 @@ size_t ring_buffer_read(uart_dma_tx_t * instance, char *data, size_t len) {
         // while (uartA1_tx->dmaActive) vTaskDelay(pdMS_TO_TICKS(10));
 
         // Read the second chunk
-        if (len > first_chunk) {
-            instance->nextChunkPtr = ring_buffer;
-            instance->nextChunkLen = len - first_chunk;
-            // memcpy(data + first_chunk, ring_buffer, len - first_chunk);
-            // uart_send_str(ring_buffer, len - first_chunk);
-            // while (uartA1_tx->dmaActive) vTaskDelay(pdMS_TO_TICKS(10));
-            // uart_dma_send(uartA1_tx, ring_buffer, len - first_chunk);
-        } else {
+        // if (len > first_chunk) {
+        //     instance->nextChunkPtr = ring_buffer;
+        //     instance->nextChunkLen = len - first_chunk;
+        //     // memcpy(data + first_chunk, ring_buffer, len - first_chunk);
+        //     // uart_send_str(ring_buffer, len - first_chunk);
+        //     // while (uartA1_tx->dmaActive) vTaskDelay(pdMS_TO_TICKS(10));
+        //     // uart_dma_send(uartA1_tx, ring_buffer, len - first_chunk);
+        // } else {
             instance->nextChunkPtr = NULL;
             instance->nextChunkLen = 0;
-        }
-
+        // }
+        // Due to the property of DMA, the second chunk will be sent in the next run
+        // But I left the two-chunk structure for other use.
         uart_dma_send(instance, &ring_buffer[tail], first_chunk);
 
+        while (instance->dmaActive) {
+            vTaskDelay(pdMS_TO_TICKS(10)); // wait for DMA complete
+        }
+
         // Update tail pointer
-        tail = (tail + len) & PRINTK_RING_BUFFER_MASK;
+        tail = (tail + first_chunk) & PRINTK_RING_BUFFER_MASK;
         xSemaphoreGive(xRingBufferMutex);
-        return len;
+        return first_chunk; // len
     }
 
     return 0;
