@@ -26,7 +26,6 @@
 #include "source/global.h"
 #include "source/adc.h"
 #include "source/pduPowerDistributionControl.h"
-#include "source/taskCheck.h"
 #include "source/taskPcu.h"
 #include "source/pduDefaultConfig.h"
 #include "source/taskSoh.h"

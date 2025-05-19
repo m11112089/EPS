@@ -16,6 +16,9 @@
 // List of includes
 #include "source/global.h"
 
+// Global variables
+#pragma PERSISTENT( packetBuffer )
+cmdPacket_t packetBuffer = {0x00};
 
 void wait_ms(int waitingTime_in_ms)
 {
@@ -349,7 +352,7 @@ void uint8x2_to_int16_str(uint8_t MSB, uint8_t LSB, char output[7])
         printk("PACK3_ISNS: %hd\n", pack3_isns);
         printk("PACK3_VSNS_HTR: %hu\n", pack3_htr_vsns);
         printk("PACK3_ISNS_HTR: %hd\n", pack3_htr_isns);
-        printk("PACK3_TEMP[2]: [%hu, %hu]\n", pack3_temp1, pack3_cell2);
+        printk("PACK3_TEMP[2]: [%hu, %hu]\n", pack3_temp1, pack3_temp2);
 
         // Print PCBA temperature (PDU, PCU, and BMU)
         printk("\nPCBA_TEMP[3]: [%hu, %hu, %hu]\n", pcba_temp_pdu, pcba_temp_pcu, pcba_temp_bmu);

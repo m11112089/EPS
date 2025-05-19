@@ -44,6 +44,51 @@
 /** i2cQueue Size **/
 #define I2C_QUEUE_SIZE (30)
 
+// typedef
+typedef struct {
+    /** length of a packet */
+    uint8_t packetLen;
+    /** data of a packet */
+    uint8_t data[126];
+    /** checksum of a packet */
+    uint8_t checksum;
+} cmdPacket_t;
+
+typedef enum {
+    LENGTH_BYTE =   1,
+    DATA_BYTE =     2,
+    CHECKSUM_BYTE = 3,
+} byteControl_t;
+
+typedef enum {
+    SW_RST =                    0xA1,
+    HW_RST =                    0xA2,
+    CLEAR_HK =                  0xB0,
+    RESTORE_DEFAULT_CONFIG =    0xB1,
+    SET_BAT_HEATER =            0xC1,
+    SET_IN_CHANNEL =            0xC3,
+    SET_ALL_OUT_CHANNELS  =     0xC4,
+    SET_OUT_CHANNEL =           0xC5,
+    SET_SOH_PERIOD =            0xD0,
+    SET_BAT_HEATER_CONFIG =     0xD1,
+    SET_OPERATIONAL_MODE =      0xD2,
+    SET_CHG_CONFIG =            0xD3,
+    GET_ANALOG_ADC =            0xE0,
+    GET_DIGITAL_HK =            0xE1,
+    GET_EPS_CONFIG =            0xE2,
+    GET_EPS_VERSION =           0xE3,
+    GET_ANALOG_ADC_R =          0xE8, // for separation of write/read commands
+    GET_DIGITAL_HK_R =          0xE9, // for separation of write/read commands
+    GET_EPS_CONFIG_R =          0xEA, // for separation of write/read commands
+    GET_EPS_VERSION_R =         0xEB, // for separation of write/read commands
+    WD_CTRL =                   0xF1,
+} cmdList_t;
+
+
+// Global variables
+extern cmdPacket_t packetBuffer;
+
+
 /**
  * ************************************************************************
  * @brief Enumerate the status of command execution

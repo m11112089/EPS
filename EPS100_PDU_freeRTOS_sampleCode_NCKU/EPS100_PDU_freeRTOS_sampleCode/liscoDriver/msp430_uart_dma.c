@@ -55,9 +55,9 @@ static uart_dma_tx_t dma_tx_instances[MAX_DMA_CHANNELS];
 static DMA_initParam param_eusci_A1 = {
     .channelSelect = DMA_CHANNEL_1,
     .transferModeSelect = DMA_TRANSFER_REPEATED_SINGLE,
-    .triggerSourceSelect = DMA_TRIGGERSOURCE_16, // UCA1TXIFG (see msp430fr5994 datasheet)
+    .triggerSourceSelect = DMA_TRIGGERSOURCE_16, // UCA1RXIFG (see msp430fr5994 datasheet)
     .transferUnitSelect = DMA_SIZE_SRCBYTE_DSTBYTE,
-    .triggerTypeSelect = DMA_TRIGGER_RISINGEDGE
+    .triggerTypeSelect = DMA_TRIGGER_RISINGEDGE // RX should be trggered by rising edge
 };
 
 static DMA_initParam param_eusci_A3 = {
@@ -65,7 +65,7 @@ static DMA_initParam param_eusci_A3 = {
     .transferModeSelect = DMA_TRANSFER_REPEATED_SINGLE,
     .triggerSourceSelect = DMA_TRIGGERSOURCE_17, // UCA3TXIFG (see msp430fr5994 datasheet)
     .transferUnitSelect = DMA_SIZE_SRCBYTE_DSTBYTE,
-    .triggerTypeSelect = DMA_TRIGGER_HIGH
+    .triggerTypeSelect = DMA_TRIGGER_HIGH // TX should be triggered by high level
 };
 
 
@@ -222,7 +222,7 @@ void __attribute__((interrupt(DMA_VECTOR))) DMA_ISR(void)
             instance->nextChunkPtr = NULL;
             instance->nextChunkLen = 0;
             instance->dmaActive = 2; // second chunk
-//            uart_dma_send(instance, next_chunk, next_chunk_len);
+            // uart_dma_send(instance, next_chunk, next_chunk_len);
         } else {
             instance->dmaActive = 0;
         }

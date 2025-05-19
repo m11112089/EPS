@@ -17,7 +17,6 @@
 
 // List of Includes
 #include "source/taskBmu.h"
-#include "source/taskCheck.h"
 #include "liscoDriver/msp430_uart.h"
 #include "liscoDriver/msp430_uart_dma.h"
 
@@ -155,15 +154,16 @@ void bmuUartProcessingTask(void *pvParameters) {
                     // Fill the data
                     bmuPacketBuffer.packetLen = RX_DMA_Buffer[0];
                     // Calculate the checksum
+                    bmuUartPcktChecksum = 0x00;
                     bmuUartPcktChecksum = checksumOperation(bmuUartPcktChecksum, RX_DMA_Buffer[0], XOR_MODE);
                     int ii;
-                    for (ii = 1; ii < (BMU_ANAL_HK_BUFFER_SIZE-1); ++ii){
+                    for (ii = 1; ii < (bmuPacketBuffer.packetLen+1); ++ii) {
                         // Fill the data
                         bmuPacketBuffer.data[ii-1] = RX_DMA_Buffer[ii];
                         // Calculate the checksum
                         bmuUartPcktChecksum = checksumOperation(bmuUartPcktChecksum, RX_DMA_Buffer[ii], XOR_MODE);
                     }
-                    bmuPacketBuffer.checksum = RX_DMA_Buffer[BMU_ANAL_HK_BUFFER_SIZE-1];
+                    bmuPacketBuffer.checksum = RX_DMA_Buffer[bmuPacketBuffer.packetLen+1];
 
                     if (bmuUartPcktChecksum == bmuPacketBuffer.checksum) {
                         // Copy data to the corresponding packet according to the received command
@@ -185,7 +185,7 @@ void bmuUartProcessingTask(void *pvParameters) {
                             default:
                                 break;
                         }
-                    }
+                    } else printk(KERN_DEBUG "wrong checksum!\n");
                 break;
             }
         }

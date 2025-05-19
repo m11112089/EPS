@@ -23,7 +23,7 @@
 #include "liscoDriver/msp430_uart.h"
 #include "source/global.h"
 #include "source/sendTelecmd.h"
-#include "source/taskCheck.h"
+#include "checksum.h"
 
 #define BMU_ANAL_HK_BUFFER_SIZE 65
 #define BMU_DIGI_HK_BUFFER_SIZE 37

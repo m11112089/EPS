@@ -22,7 +22,6 @@
 #include "source/pdui2c.h"
 #include "source/taskBmu.h"
 #include "source/taskPcu.h"
-#include "source/taskCheck.h"
 #include "source/global.h"
 #include "liscoDriver/msp430_uart_dma.h"
 
