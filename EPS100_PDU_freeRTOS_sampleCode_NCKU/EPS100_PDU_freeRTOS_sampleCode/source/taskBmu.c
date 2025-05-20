@@ -28,6 +28,8 @@ uint8_t bmuByte = 0;
 extern uint8_t RX_DMA_Buffer[BMU_ANAL_HK_BUFFER_SIZE];
 extern uint8_t RX_DMA_Buffer1[BMU_SOH_STATUS_BUFFER_SIZE];
 
+#define MAX_PAYLOAD_SIZE 70
+
 extern uart_dma_tx_t *uartA1_rx;
 
 //#pragma PERSISTENT( bmuUartByteCtrl )
@@ -60,43 +62,132 @@ void initBmuPacket(bmuPacket_t* bmuPacket) {
 void bmuUartProcessingTask(void *pvParameters) {
     xDMASemaphore = xSemaphoreCreateBinary();
 
-//    // Create a queue for UART data from BMU
-//    xQueueBMU = xQueueCreate(128, sizeof(uint8_t));
-//    // Assertion
-//    configASSERT(xQueueBMU != NULL);
+    // Create a queue for UART data from BMU
+    xQueueBMU = xQueueCreate(128, sizeof(uint8_t));
+    // Assertion
+    configASSERT(xQueueBMU != NULL);
 
 
     // Initialize byte state to the length of packet (LENGTH_BYTE)
-    byteControl_t bmuUartByteCtrl = LENGTH_BYTE;
+    byteControl_t bmuUartByteCtrl = HEADER_1;
 
     // Main Task
     while(1) {
-//        if (xQueueReceive(xQueueBMU, &bmuByte, portMAX_DELAY) == pdPASS) {
-//            switch(bmuUartByteCtrl) {
-//                case LENGTH_BYTE:
-//                    // Store the packet length to the packet buffer
-//                    bmuPacketBuffer.packetLen = bmuByte;
-//                    // Set the length control for the following data processing
-//                    bmuUartLenCtrl = bmuByte;
-//                    // Compute the checksum bitwisely
-//                    bmuUartPcktChecksum = checksumOperation(bmuUartPcktChecksum, bmuByte, XOR_MODE);
-//                    // Change the bmu packet state to DATA_BYTE
-//                    bmuUartByteCtrl = DATA_BYTE;
-//                    break;
-//                case DATA_BYTE:
-//                    // Store the data to the packet buffer
-//                    bmuPacketBuffer.data[bmuUartDataIndex++] = bmuByte;
-//                    // Compute the checksum bitwisely
-//                    bmuUartPcktChecksum = checksumOperation(bmuUartPcktChecksum, bmuByte, XOR_MODE);
-//                    // Length minus one
-//                    bmuUartLenCtrl--;
-//                    // Change the bmu packet state to CHECKSUM_BYTE if no more data
-//                    if (bmuUartLenCtrl == 0) bmuUartByteCtrl = CHECKSUM_BYTE;
-//                    break;
-//                case CHECKSUM_BYTE:
-//                    // Store the checksum to the packet buffer
-//                    bmuPacketBuffer.checksum = bmuByte;
-//                    // Check the correctness of packet via the checksum byte
+        if (xQueueReceive(xQueueBMU, &bmuByte, portMAX_DELAY) == pdPASS) {
+            switch(bmuUartByteCtrl) {
+                case HEADER_1:
+                    if (bmuByte == 0x5A) bmuUartByteCtrl = HEADER_2;
+                    break;
+                case HEADER_2:
+                    bmuUartByteCtrl = (bmuByte == 0xA5) ? LENGTH_BYTE : HEADER_1;
+                    break;
+                case LENGTH_BYTE:
+                    if (bmuByte > MAX_PAYLOAD_SIZE) {
+                        bmuUartByteCtrl = HEADER_1;
+                    }
+                    // Store the packet length to the packet buffer
+                    bmuPacketBuffer.packetLen = bmuByte;
+                    // Set the length control for the following data processing
+                    bmuUartLenCtrl = bmuByte;
+                    // Compute the checksum bitwisely
+                    bmuUartPcktChecksum = checksumOperation(bmuUartPcktChecksum, bmuByte, XOR_MODE);
+                    // Change the bmu packet state to DATA_BYTE
+                    bmuUartByteCtrl = DATA_BYTE;
+                    break;
+                case DATA_BYTE:
+                    // Store the data to the packet buffer
+                    bmuPacketBuffer.data[bmuUartDataIndex++] = bmuByte;
+                    // Compute the checksum bitwisely
+                    bmuUartPcktChecksum = checksumOperation(bmuUartPcktChecksum, bmuByte, XOR_MODE);
+                    // Length minus one
+                    bmuUartLenCtrl--;
+                    // Change the bmu packet state to CHECKSUM_BYTE if no more data
+                    if (bmuUartLenCtrl == 0) bmuUartByteCtrl = CHECKSUM_BYTE;
+                    break;
+                case CHECKSUM_BYTE:
+                    // Store the checksum to the packet buffer
+                    bmuPacketBuffer.checksum = bmuByte;
+                    // Check the correctness of packet via the checksum byte
+                    if (bmuUartPcktChecksum == bmuPacketBuffer.checksum) {
+                        // Copy data to the corresponding packet according to the received command
+                        switch(bmuPacketBuffer.data[0]) {
+                            // Command 0xE0
+                            case GET_ANALOG_ADC:
+                                memcpy(&analogHkDataPckt.pack1_voltage_Msb, &bmuPacketBuffer.data[1], 60);
+                                memcpy(&analogHkDataPckt.bmuPcbTemp_Msb, &bmuPacketBuffer.data[61], 2);
+                                break;
+                            // Command 0xE1
+                            case GET_DIGITAL_HK:
+                                memcpy(&digitalHkDataPckt.epsMode, &bmuPacketBuffer.data[1], 1);
+                                memcpy(&digitalHkDataPckt.pack1_soc, &bmuPacketBuffer.data[2], 33);
+                                break;
+                            // Command 0xE2
+                            case GET_EPS_CONFIG:
+                                memcpy(&pduConfig.chargerConfig, &bmuPacketBuffer.data[1], 12);
+                                break;
+                            // Command 0xE2
+                            case 0xF0:
+                                printk(KERN_DEBUG "received from BMU: 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x\n",
+                                       bmuPacketBuffer.packetLen,
+                                       bmuPacketBuffer.data[0],
+                                       bmuPacketBuffer.data[1],
+                                       bmuPacketBuffer.data[2],
+                                       bmuPacketBuffer.data[3],
+                                       bmuPacketBuffer.data[4],
+                                       bmuPacketBuffer.data[5],
+                                       bmuPacketBuffer.checksum);
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                    // Clear indicators and counters
+                    bmuUartDataIndex = 0;
+                    bmuUartLenCtrl = 0;
+                    bmuPacketBuffer.checksum = 0x00;
+                    bmuUartPcktChecksum = 0x00;
+                    // Change the bmu packet state back to LENGTH_BYTE
+                    bmuUartByteCtrl = HEADER_1;
+                    break;
+                default:
+                    bmuUartByteCtrl = HEADER_1;
+                    bmuUartDataIndex = 0;
+                    bmuUartLenCtrl = 0;
+                    bmuPacketBuffer.checksum = 0x00;
+                    bmuUartPcktChecksum = 0x00;
+                    break;
+            }
+        }
+
+//        if (xSemaphoreTake(xDMASemaphore, portMAX_DELAY) == pdTRUE) {
+//            switch (DMA_channel) {
+//                case 1:
+//                    printk(KERN_DEBUG "received from BMU: 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x\n",
+//                           RX_DMA_Buffer1[0],
+//                           RX_DMA_Buffer1[1],
+//                           RX_DMA_Buffer1[2],
+//                           RX_DMA_Buffer1[3],
+//                           RX_DMA_Buffer1[4],
+//                           RX_DMA_Buffer1[5],
+//                           RX_DMA_Buffer1[6],
+//                           RX_DMA_Buffer1[7]);
+//                break;
+//                case 0:
+//                    DMA_channel = 1;
+//                    // Fill the data
+//                    bmuPacketBuffer.packetLen = RX_DMA_Buffer[0];
+//                    // Calculate the checksum
+//                    bmuUartPcktChecksum = 0x00;
+//                    bmuUartPcktChecksum = checksumOperation(bmuUartPcktChecksum, RX_DMA_Buffer[0], XOR_MODE);
+//                    int ii;
+//                    for (ii = 1; ii < (bmuPacketBuffer.packetLen+1); ++ii) {
+//                        // Fill the data
+//                        bmuPacketBuffer.data[ii-1] = RX_DMA_Buffer[ii];
+//                        // Calculate the checksum
+//                        bmuUartPcktChecksum = checksumOperation(bmuUartPcktChecksum, RX_DMA_Buffer[ii], XOR_MODE);
+//                    }
+//                    bmuPacketBuffer.checksum = RX_DMA_Buffer[bmuPacketBuffer.packetLen+1];
+//
 //                    if (bmuUartPcktChecksum == bmuPacketBuffer.checksum) {
 //                        // Copy data to the corresponding packet according to the received command
 //                        switch(bmuPacketBuffer.data[0]) {
@@ -117,78 +208,10 @@ void bmuUartProcessingTask(void *pvParameters) {
 //                            default:
 //                                break;
 //                        }
-//                    }
-//                    // Clear indicators and counters
-//                    bmuUartDataIndex = 0;
-//                    bmuUartLenCtrl = 0;
-//                    bmuPacketBuffer.checksum = 0x00;
-//                    bmuUartPcktChecksum = 0x00;
-//                    // Change the bmu packet state back to LENGTH_BYTE
-//                    bmuUartByteCtrl = LENGTH_BYTE;
-//                    break;
-//                default:
-//                    bmuUartByteCtrl = LENGTH_BYTE;
-//                    bmuUartDataIndex = 0;
-//                    bmuUartLenCtrl = 0;
-//                    bmuPacketBuffer.checksum = 0x00;
-//                    bmuUartPcktChecksum = 0x00;
-//                    break;
+//                    } else printk(KERN_DEBUG "wrong checksum!\n");
+//                break;
 //            }
 //        }
-
-        if (xSemaphoreTake(xDMASemaphore, portMAX_DELAY) == pdTRUE) {
-            switch (DMA_channel) {
-                case 1:
-                    printk(KERN_DEBUG "received from BMU: 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x\n",
-                           RX_DMA_Buffer1[0],
-                           RX_DMA_Buffer1[1],
-                           RX_DMA_Buffer1[2],
-                           RX_DMA_Buffer1[3],
-                           RX_DMA_Buffer1[4],
-                           RX_DMA_Buffer1[5],
-                           RX_DMA_Buffer1[6],
-                           RX_DMA_Buffer1[7]);
-                break;
-                case 0:
-                    DMA_channel = 1;
-                    // Fill the data
-                    bmuPacketBuffer.packetLen = RX_DMA_Buffer[0];
-                    // Calculate the checksum
-                    bmuUartPcktChecksum = 0x00;
-                    bmuUartPcktChecksum = checksumOperation(bmuUartPcktChecksum, RX_DMA_Buffer[0], XOR_MODE);
-                    int ii;
-                    for (ii = 1; ii < (bmuPacketBuffer.packetLen+1); ++ii) {
-                        // Fill the data
-                        bmuPacketBuffer.data[ii-1] = RX_DMA_Buffer[ii];
-                        // Calculate the checksum
-                        bmuUartPcktChecksum = checksumOperation(bmuUartPcktChecksum, RX_DMA_Buffer[ii], XOR_MODE);
-                    }
-                    bmuPacketBuffer.checksum = RX_DMA_Buffer[bmuPacketBuffer.packetLen+1];
-
-                    if (bmuUartPcktChecksum == bmuPacketBuffer.checksum) {
-                        // Copy data to the corresponding packet according to the received command
-                        switch(bmuPacketBuffer.data[0]) {
-                            // Command 0xE0
-                            case GET_ANALOG_ADC:
-                                memcpy(&analogHkDataPckt.pack1_voltage_Msb, &bmuPacketBuffer.data[1], 60);
-                                memcpy(&analogHkDataPckt.bmuPcbTemp_Msb, &bmuPacketBuffer.data[61], 2);
-                                break;
-                            // Command 0xE1
-                            case GET_DIGITAL_HK:
-                                memcpy(&digitalHkDataPckt.epsMode, &bmuPacketBuffer.data[1], 1);
-                                memcpy(&digitalHkDataPckt.pack1_soc, &bmuPacketBuffer.data[2], 33);
-                                break;
-                            // Command 0xE2
-                            case GET_EPS_CONFIG:
-                                memcpy(&pduConfig.chargerConfig, &bmuPacketBuffer.data[1], 12);
-                                break;
-                            default:
-                                break;
-                        }
-                    } else printk(KERN_DEBUG "wrong checksum!\n");
-                break;
-            }
-        }
 
 
 //        // Wait for notification
@@ -231,21 +254,10 @@ void USCI_A1_ISR(void)
         case USCI_NONE:
             break;
         case USCI_UART_UCRXIFG:
-//            printk("interrupt UART triggered\n");
-            DMA0CTL |= DMAREQ;  // Manually trigger DMA channel 0
-            if (DMA0CTL & DMAIFG) {
-//                printk("DMA triggered\n");
-            }
-
-//            while(!(UCA1IFG & UCTXIFG));
-//            // Read out the received bytes
-//            bmuByte = UCA1RXBUF;
-//            // Send the received bytes to BMU queue
-//            xQueueSendFromISR(xQueueBMU, &bmuByte, &xHigherPriorityTaskWoken);
-//            // Context switching
-//            portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
-//            // Debugging
-//            // EUSCI_A_UART_transmitData(EUSCI_A3_BASE, bmuByte);
+            // Send the received bytes to BMU queue
+            xQueueSendFromISR(xQueueBMU, &UCA1RXBUF, &xHigherPriorityTaskWoken);
+            // Context switching
+            portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
             break;
         case USCI_UART_UCTXIFG:
             break;

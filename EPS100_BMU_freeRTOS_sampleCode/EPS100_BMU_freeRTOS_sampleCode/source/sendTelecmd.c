@@ -71,6 +71,7 @@ extern uart_dma_tx_t *uartA3_tx;
 // ****************************************************************************
 // See sendTelecmd.h for details of how to use this function.
 // ****************************************************************************
+uint8_t sendData_buffer[128] = {0};
 uint8_t sendData
 (
     uint8_t uartPort,
@@ -79,11 +80,14 @@ uint8_t sendData
 )
 {
     uint8_t index;
-    pcktdata[pcktLen-1] = 0x00;
+    sendData_buffer[0] = 0x5A; // UART Header
+    sendData_buffer[1] = 0xA5; // UART Header
+    sendData_buffer[pcktLen+1] = 0x00;
     for (index = 0; index < pcktLen - 1; index++) {
-        pcktdata[pcktLen-1] ^= pcktdata[index];
+        sendData_buffer[index+2] = pcktdata[index];
+        sendData_buffer[pcktLen+1] ^= pcktdata[index];
     }
-    uart_dma_send(uartA3_tx, (uint8_t*)pcktdata, pcktLen);
+    uart_dma_send(uartA3_tx, (uint8_t*)sendData_buffer, pcktLen+2);
     
     return 0;
 }

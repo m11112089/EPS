@@ -25,19 +25,21 @@ extern QueueHandle_t xQueuePCU = NULL;
 #pragma PERSISTENT( pcuByte )
 uint8_t pcuByte = 0;
 
-#pragma PERSISTENT( pcuUartByteCtrl )
-uint8_t pcuUartByteCtrl = LENGTH_BYTE;
-#pragma PERSISTENT( pcuUartLenCtrl )
+//#pragma PERSISTENT( pcuUartByteCtrl )
+uint8_t pcuUartByteCtrl = HEADER_1;
+//#pragma PERSISTENT( pcuUartLenCtrl )
 uint8_t pcuUartLenCtrl = 0;
-#pragma PERSISTENT( pcuUartPcktChecksum )
+//#pragma PERSISTENT( pcuUartPcktChecksum )
 uint8_t pcuUartPcktChecksum = 0x00;
-#pragma PERSISTENT( pcuUartDataIndex )
+//#pragma PERSISTENT( pcuUartDataIndex )
 uint8_t pcuUartDataIndex = 0;
 
 #pragma PERSISTENT( pcuPacketBuffer )
 pcuPacket_t pcuPacketBuffer = {0x00};
 
 extern soh_status_t soh_status;
+
+#define MAX_PAYLOAD_SIZE 70
 
 // ****************************************************************************
 // See taskCheck.h for details of how to use this function.
@@ -177,9 +179,16 @@ void pcuUartProcessingTask(void *pvParameters) {
     while(1) {
         if(xQueueReceive(xQueuePCU, &pcuByte, portMAX_DELAY) == pdPASS) {
             switch(pcuUartByteCtrl) {
+                case HEADER_1:
+                    if (pcuByte == 0x5A) pcuUartByteCtrl = HEADER_2;
+                    break;
+                case HEADER_2:
+                    pcuUartByteCtrl = (pcuByte == 0xA5) ? LENGTH_BYTE : HEADER_1;
+                    break;
                 case LENGTH_BYTE:
-                    if (pcuByte == 0x00) break;
-                    
+                    if (pcuByte > MAX_PAYLOAD_SIZE) {
+                        pcuUartByteCtrl = HEADER_1;
+                    }
                     // Store the packet length to the packet buffer
                     pcuPacketBuffer.packetLen = pcuByte;
                     // Set the length control for the following data processing
@@ -251,10 +260,10 @@ void pcuUartProcessingTask(void *pvParameters) {
                     pcuPacketBuffer.checksum = 0x00;
                     pcuUartPcktChecksum = 0x00;
                     // Change the pcu packet state to LENGTH_BYTE
-                    pcuUartByteCtrl = LENGTH_BYTE;
+                    pcuUartByteCtrl = HEADER_1;
                     break;
                 default:
-                    pcuUartByteCtrl = LENGTH_BYTE;
+                    pcuUartByteCtrl = HEADER_1;
                     pcuUartDataIndex = 0;
                     pcuUartLenCtrl = 0;
                     pcuPacketBuffer.checksum = 0x00;
@@ -303,11 +312,7 @@ void USCI_A2_ISR(void)
         case USCI_NONE:
             break;
         case USCI_UART_UCRXIFG: // USCI Receive Interrupt Flag
-            while(!(UCA2IFG & UCTXIFG));
-            pcuByte = UCA2RXBUF;
-            //EUSCI_A_UART_transmitData(EUSCI_A3_BASE, pcuByte);
-            xQueueSendFromISR(xQueuePCU, &pcuByte, & xHigherPriorityTaskWoken);
-            //
+            xQueueSendFromISR(xQueuePCU, &UCA2RXBUF, &xHigherPriorityTaskWoken);
             portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
             break;
         case USCI_UART_UCTXIFG:

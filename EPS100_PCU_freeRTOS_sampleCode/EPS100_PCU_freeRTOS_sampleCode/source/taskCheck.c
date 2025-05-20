@@ -19,16 +19,16 @@ QueueHandle_t obcUartQueue;
 #pragma PERSISTENT( byte )
 uint8_t byte = 0;
 
-#pragma PERSISTENT( obcUartByteCtrl )
+//#pragma PERSISTENT( obcUartByteCtrl )
 uint8_t obcUartByteCtrl = LENGTH_BYTE;
-#pragma PERSISTENT( obcUartLenCtrl )
+//#pragma PERSISTENT( obcUartLenCtrl )
 uint8_t obcUartLenCtrl = 0;
-#pragma PERSISTENT( obcUartPcktChecksum )
+//#pragma PERSISTENT( obcUartPcktChecksum )
 uint8_t obcUartPcktChecksum = 0;
-#pragma PERSISTENT( obcUartDataIndex )
+//#pragma PERSISTENT( obcUartDataIndex )
 uint8_t obcUartDataIndex = 0;
 
-#pragma PERSISTENT( packetBuffer )
+//#pragma PERSISTENT( packetBuffer )
 cmdPacket_t packetBuffer = {0x00};
 
 // ****************************************************************************
@@ -125,6 +125,12 @@ void cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t received_byte)
 {
     switch(obcUartByteCtrl)
     {
+        case HEADER_1:
+            if (received_byte == 0x5A) obcUartByteCtrl = HEADER_2;
+            break;
+        case HEADER_2:
+            obcUartByteCtrl = (received_byte == 0xA5) ? LENGTH_BYTE : HEADER_1;
+            break;
         case LENGTH_BYTE:
             if (received_byte == 0x00) {
                 break;
@@ -157,14 +163,14 @@ void cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t received_byte)
                 //uartTransmitData(CN48_A3_uart, (uint8_t*)cmdPacket, sizeof(cmdPacket_t));
                 exeCmd(cmdPacket->data[0]);
             }
-            obcUartByteCtrl = LENGTH_BYTE;
+            obcUartByteCtrl = HEADER_1;
             obcUartDataIndex = 0;
             obcUartLenCtrl = 0;
             cmdPacket->checksum = 0x00;
             obcUartPcktChecksum = 0x00;
             break;
         default:
-            obcUartByteCtrl = LENGTH_BYTE;
+            obcUartByteCtrl = HEADER_1;
             obcUartDataIndex = 0;
             obcUartLenCtrl = 0;
             cmdPacket->checksum = 0x00;
@@ -194,7 +200,7 @@ void taskCmdCheck(void *pvParameters)
     memset(&packetBuffer, 0x00, sizeof(cmdPacket_t));
 
     byte = 0;
-    obcUartByteCtrl = LENGTH_BYTE;
+    obcUartByteCtrl = HEADER_1;
     obcUartLenCtrl = 0;
     obcUartPcktChecksum = 0;
     obcUartDataIndex = 0;

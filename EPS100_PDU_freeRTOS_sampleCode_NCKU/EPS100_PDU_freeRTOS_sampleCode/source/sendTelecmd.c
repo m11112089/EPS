@@ -83,6 +83,7 @@ callbackfunction_t action_command[TIMER_BUFFER_SIZE];
 uint8_t free_action_command_index = 0;
 
 // List of Functions
+uint8_t sendData_buffer[128] = {0};
 void sendData(
     uart_BaseAddress_t uartPort,
     uint8_t* pcktData,
@@ -90,11 +91,14 @@ void sendData(
 )
 {
     uint8_t index;
-    pcktData[pcktLen-1] = 0x00;  // Ensure that the initial checksum value is 0
+    sendData_buffer[0] = 0x5A; // UART Header
+    sendData_buffer[1] = 0xA5; // UART Header
+    sendData_buffer[pcktLen+1] = 0x00;
     for (index = 0; index < pcktLen - 1; index++) {
-        pcktData[pcktLen-1] ^= pcktData[index];
+        sendData_buffer[index+2] = pcktData[index];
+        sendData_buffer[pcktLen+1] ^= pcktData[index];
     }
-    uartTransmitData(uartPort, (uint8_t*)pcktData, pcktLen);
+    uartTransmitData(uartPort, (uint8_t*)sendData_buffer, pcktLen+2);
 }
 
 void resetCmd(void)

@@ -404,6 +404,7 @@ void WatchdogControl(void){
 // ****************************************************************************
 // See sendTelemetry.h for details of how to use this function.
 // ****************************************************************************
+uint8_t sendData_buffer[128] = {0};
 void sendData
 (
     uint8_t uartPort,
@@ -412,10 +413,14 @@ void sendData
 )
 {
     uint8_t index;
+    sendData_buffer[0] = 0x5A; // UART Header
+    sendData_buffer[1] = 0xA5; // UART Header
     pcktdata[pcktLen-1] = 0x00;
+    sendData_buffer[pcktLen+1] = 0x00;
     for (index = 0; index < pcktLen - 1; index++) {
-        pcktdata[pcktLen-1] ^= pcktdata[index];
+        sendData_buffer[index+2] = pcktdata[index];
+        sendData_buffer[pcktLen+1] ^= pcktdata[index];
     }
 
-    uartTransmitData(uartPort, (uint8_t*)pcktdata, pcktLen);
+    uartTransmitData(uartPort, (uint8_t*)sendData_buffer, pcktLen+2);
 }

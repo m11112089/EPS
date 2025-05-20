@@ -68,7 +68,7 @@ void taskParse(void *pvParameters)
     // Create task
     xTaskCreate(bmuUartProcessingTask,
                 "bmuUartProcessingTask",
-                2*configMINIMAL_STACK_SIZE,
+                3*configMINIMAL_STACK_SIZE,
                 0,
                 tskIDLE_PRIORITY+3,
                 NULL);
@@ -76,7 +76,7 @@ void taskParse(void *pvParameters)
     // Create task
     xTaskCreate(pcuUartProcessingTask,
                 "pcuUartProcessingTask",
-                2*configMINIMAL_STACK_SIZE,
+                3*configMINIMAL_STACK_SIZE,
                 0,
                 tskIDLE_PRIORITY+3,
                 NULL);
@@ -285,8 +285,8 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
                 printk("Command 0xE0 received.\n");
             #endif
             // Set the DMA transfer size for controller DMA0
-            uart_dma_receive(uartA1_rx, RX_DMA_Buffer, BMU_ANAL_HK_BUFFER_SIZE);
-            DMA_channel = 0;
+//            uart_dma_receive(uartA1_rx, RX_DMA_Buffer, BMU_ANAL_HK_BUFFER_SIZE);
+//            DMA_channel = 0;
 //            set_DMA_transfer_size(BMU_ANAL_HK_BUFFER_SIZE);
             // Stop the DMA1 transfer (used by SOH) to avoid any conflict
 //            stop_DMA(DMA1);
@@ -334,8 +334,8 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             #endif
             // Set the DMA transfer size for controller DMA0
 //            set_DMA_transfer_size(BMU_DIGI_HK_BUFFER_SIZE);
-            uart_dma_receive(uartA1_rx, RX_DMA_Buffer, BMU_DIGI_HK_BUFFER_SIZE);
-            DMA_channel = 0;
+//            uart_dma_receive(uartA1_rx, RX_DMA_Buffer, BMU_DIGI_HK_BUFFER_SIZE);
+//            DMA_channel = 0;
             // Stop the DMA1 transfer (used by SOH) to avoid any conflict
 //            stop_DMA(DMA1);
             // SlaveMode_B1 = TX_DATA_MODE;
@@ -384,8 +384,8 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             #endif
             // Set the DMA transfer size for controller DMA0
 //            set_DMA_transfer_size(BMU_EPS_CONFIG_SIZE);
-            uart_dma_receive(uartA1_rx, RX_DMA_Buffer, BMU_EPS_CONFIG_SIZE);
-            DMA_channel = 0;
+//            uart_dma_receive(uartA1_rx, RX_DMA_Buffer, BMU_EPS_CONFIG_SIZE);
+//            DMA_channel = 0;
             // Stop the DMA1 transfer (used by SOH) to avoid any conflict
 //            stop_DMA(DMA1);
             SlaveMode_B1 = TX_DATA_MODE;

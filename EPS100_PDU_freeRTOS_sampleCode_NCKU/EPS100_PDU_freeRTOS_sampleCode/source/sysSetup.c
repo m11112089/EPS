@@ -123,7 +123,7 @@ void sysSetup( void )
 
     // Disable USCI_A2 interrupt
 //    UCA2IE &= ~UCRXIE;
-    UCA1IE &= ~UCRXIE;
+//    UCA1IE &= ~UCRXIE;
 }
 
 void setUnusedPins(void)

@@ -106,9 +106,9 @@ int main( void )
 
     // debugging port
     uartA3_tx = uart_dma_init(DMA3);
-    uartA1_rx = uart_dma_init(DMA1);
+//    uartA1_rx = uart_dma_init(DMA1);
 //    enable_DMA(uartA1_rx);
-    uart_dma_receive(uartA1_rx, RX_DMA_Buffer1, 8);
+//    uart_dma_receive(uartA1_rx, RX_DMA_Buffer, 256);
 
 
     //  # Cross-Task communications variables #  //
@@ -133,7 +133,7 @@ int main( void )
     //  # Create Tasks #  //
     xTaskCreate(taskParse,
                 "taskParse",
-                4*configMINIMAL_STACK_SIZE,
+                6*configMINIMAL_STACK_SIZE,
                 0,
                 tskIDLE_PRIORITY+3,
                 NULL);

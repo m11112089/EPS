@@ -25,9 +25,11 @@
 // package.
 // ****************************************************************************
 typedef enum {
-    LENGTH_BYTE =   1,
-    DATA_BYTE =     2,
-    CHECKSUM_BYTE = 3,
+    HEADER_1,
+    HEADER_2,
+    LENGTH_BYTE,
+    DATA_BYTE,
+    CHECKSUM_BYTE,
 } byteControl_t;
 
 // ****************************************************************************

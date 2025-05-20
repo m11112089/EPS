@@ -20,17 +20,17 @@
 QueueHandle_t obcUartQueue;
 
 //  # Variables stored in FRAM #  //
-#pragma PERSISTENT( byte )
+//#pragma PERSISTENT( byte )
 uint8_t byte = 0;
-#pragma PERSISTENT( obcUartByteCtrl )
-uint8_t obcUartByteCtrl = LENGTH_BYTE;
-#pragma PERSISTENT( obcUartLenCtrl )
+//#pragma PERSISTENT( obcUartByteCtrl )
+uint8_t obcUartByteCtrl = HEADER_1;
+//#pragma PERSISTENT( obcUartLenCtrl )
 uint8_t obcUartLenCtrl = 0;
-#pragma PERSISTENT( obcUartPcktChecksum )
+//#pragma PERSISTENT( obcUartPcktChecksum )
 uint8_t obcUartPcktChecksum = 0x00;
-#pragma PERSISTENT( obcUartDataIndex )
+//#pragma PERSISTENT( obcUartDataIndex )
 uint8_t obcUartDataIndex = 0;
-#pragma PERSISTENT( packetBuffer )
+//#pragma PERSISTENT( packetBuffer )
 cmdPacket_t packetBuffer = {0x00};
 
 // ****************************************************************************
@@ -129,18 +129,24 @@ uint8_t exeCmd(uint8_t opCode) {
 // ****************************************************************************
 bool cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t received_byte)
 {
-    if ((obcUartByteCtrl == 0) || (obcUartByteCtrl >= 0x04)) {
-        obcUartByteCtrl = LENGTH_BYTE;
-    }
+//    if ((obcUartByteCtrl == 0) || (obcUartByteCtrl >= 0x04)) {
+//        obcUartByteCtrl = HEADER_1;
+//    }
     switch(obcUartByteCtrl)
     {
+        case HEADER_1:
+            if (received_byte == 0x5A) obcUartByteCtrl = HEADER_2;
+            break;
+        case HEADER_2:
+            obcUartByteCtrl = (received_byte == 0xA5) ? LENGTH_BYTE : HEADER_1;
+            break;
         case LENGTH_BYTE:
-            if (received_byte == 0x00) {
-                break;
-            } /*
-            if (received_byte >= 0x3F) {
-                break;
-            }*/
+//            if (received_byte == 0x00) {
+//                break;
+//            } /*
+//            if (received_byte >= 0x3F) {
+//                break;
+//            }*/
             cmdPacket->packetLen = received_byte;
             obcUartLenCtrl = received_byte;
             obcUartByteCtrl = DATA_BYTE;
@@ -161,7 +167,7 @@ bool cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t received_byte)
             if (obcUartPcktChecksum == cmdPacket->checksum) {
                 exeCmd(cmdPacket->data[0]);
             }
-            obcUartByteCtrl = LENGTH_BYTE;
+            obcUartByteCtrl = HEADER_1;
             obcUartDataIndex = 0;
             obcUartLenCtrl = 0;
             cmdPacket->checksum = 0x00;
@@ -169,7 +175,7 @@ bool cmdUartChecker(cmdPacket_t* cmdPacket, uint8_t received_byte)
             received_byte = 0x00;
             break;
         default:
-            obcUartByteCtrl = LENGTH_BYTE;
+            obcUartByteCtrl = HEADER_1;
             obcUartDataIndex = 0;
             obcUartLenCtrl = 0;
             cmdPacket->checksum = 0x00;
@@ -195,7 +201,7 @@ void taskCmdCheck(void *pvParameters)
     //initPacketBuffer(&packetBuffer);
     memset(&packetBuffer, 0x00, sizeof(cmdPacket_t));
 
-    obcUartByteCtrl = LENGTH_BYTE;
+    obcUartByteCtrl = HEADER_1;
     obcUartLenCtrl = 0;
     obcUartPcktChecksum = 0x00;
     obcUartDataIndex = 0;
