@@ -250,6 +250,10 @@ void uint8x2_to_int16_str(uint8_t MSB, uint8_t LSB, char output[7]);
      * ************************************************************************
      */
     void debug_print_analog_housekeeping(void);
+
+    void debug_print_digital_housekeeping(void);
+    void debug_print_eps_version(void);
+    void debug_print_config(void);
 #endif
 
 // EXTERNS

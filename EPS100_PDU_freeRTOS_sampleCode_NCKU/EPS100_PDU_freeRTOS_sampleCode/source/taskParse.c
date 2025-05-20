@@ -448,6 +448,9 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
                 }
             }
 
+            #if DISPLAY_DEBUG_INFO == 1
+                debug_print_eps_version();
+            #endif
             // Back to IDLE_MODE
             SlaveMode_B1 = IDLE_MODE;
             UCB1IFG &= ~UCSTPIFG;

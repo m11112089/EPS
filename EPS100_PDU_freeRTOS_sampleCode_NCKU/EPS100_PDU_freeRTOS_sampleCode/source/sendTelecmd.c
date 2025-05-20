@@ -543,6 +543,9 @@ void getDigitalHkdata(void)
 
     // Before leaving this function, clean up all data.
     //initDigitalHkPckt(&digitalHkDataPckt);
+    #if DISPLAY_DEBUG_INFO == 1
+        debug_print_digital_housekeeping();
+    #endif
 }
 
 void getConfigData(void)
@@ -564,6 +567,10 @@ void getConfigData(void)
     // sendData(CN59_A3_uart, (uint8_t*)&pduConfig, sizeof(configData_t));
     // print
     //printk("Send EPS Config\n");
+    #if DISPLAY_DEBUG_INFO == 1
+        debug_print_config();
+    #endif
+
 }
 
 void getVersion(void)
