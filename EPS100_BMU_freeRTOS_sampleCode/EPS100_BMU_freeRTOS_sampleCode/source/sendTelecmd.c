@@ -420,6 +420,18 @@ uint8_t getAdcData(void)
 void initDigitalHkPckt(digitalHkData_t* digitalHk)
 {
     memset(digitalHk, 0x00, sizeof(digitalHkData_t));
+    digitalHk->pack1_minTemp1_Msb = 0xFF;
+    digitalHk->pack1_minTemp1_Lsb = 0xFF;
+    digitalHk->pack1_minTemp2_Msb = 0xFF;
+    digitalHk->pack1_minTemp2_Lsb = 0xFF;
+    digitalHk->pack2_minTemp1_Msb = 0xFF;
+    digitalHk->pack2_minTemp1_Lsb = 0xFF;
+    digitalHk->pack2_minTemp2_Msb = 0xFF;
+    digitalHk->pack2_minTemp2_Lsb = 0xFF;
+    digitalHk->pack3_minTemp1_Msb = 0xFF;
+    digitalHk->pack3_minTemp1_Lsb = 0xFF;
+    digitalHk->pack3_minTemp2_Msb = 0xFF;
+    digitalHk->pack3_minTemp2_Lsb = 0xFF;
 }
 
 // ****************************************************************************
