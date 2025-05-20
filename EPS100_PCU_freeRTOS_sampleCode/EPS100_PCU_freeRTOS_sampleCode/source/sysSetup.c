@@ -30,6 +30,10 @@ void sysSetup( void )
     //  # Set unused pins #  //
     setUnusedPins();
 
+    // Test to cut the power to the PDU (Customized feature for NCKU)
+    powerOutputSwitch(CN4_TO_PDU, DISABLE_OUTPUT);
+    wait_ms(20);
+
     //  # Enable MPPT channels # //
     /** The function is no longer used. The corresponding circuit is removed. */
     // mpptEnable(MPPT_X_AXIS, ENABLE_MPPT);
