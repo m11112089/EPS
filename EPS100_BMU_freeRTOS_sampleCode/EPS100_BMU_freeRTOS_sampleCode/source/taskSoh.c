@@ -49,7 +49,7 @@ static inline void updateMinMax(uint16_t current, uint8_t* maxMsb, uint8_t* maxL
         *maxMsb = (uint8_t)(current >> 8);
         *maxLsb = (uint8_t)(current);
     }
-    if (current < min) {
+    if ((current < min) && (current != 0)) {
         *minMsb = (uint8_t)(current >> 8);
         *minLsb = (uint8_t)(current);
     }
