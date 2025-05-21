@@ -448,7 +448,7 @@ uint8_t* adc128Read
         case adc128_0:
             //I2C_Master_WriteReg(ADC128_0_ADDR, CONFIG_REG, startADC, sizeof(startADC));
             // vTaskDelay(10);
-            I2C_Master_ReadReg_with_timeout(ADC128_0_ADDR, transmitterBuffer, 4, 100);
+            I2C_Master_ReadReg(ADC_B0_I2C, ADC128_0_ADDR, transmitterBuffer, 4);
             CopyArray(ReceiveBuf, receiverBuffer, sizeof(receiverBuffer));
             //EUSCI_A_UART_transmitData(EUSCI_A3_BASE, receiverBuffer[0]);
             //EUSCI_A_UART_transmitData(EUSCI_A3_BASE, receiverBuffer[1]);

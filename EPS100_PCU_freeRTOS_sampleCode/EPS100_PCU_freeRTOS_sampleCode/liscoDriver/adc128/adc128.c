@@ -54,9 +54,9 @@ uint8_t adc128Init(uint8_t adc128Device)
             //  @ channel#6 .:. MCU_ISNS
             //  @ channel#7 .:. VREF_ADC128_VSNS
             //  @ channel#8 .:. PCBA_TEMP
-            I2C_Master_WriteReg(ADC128_0_ADDR, ADV_CONFIG_REG, adc128_mode1, sizeof(adc128_mode1));
-            I2C_Master_WriteReg(ADC128_0_ADDR, CONVERSION_RATE_REG, measurement_mode, sizeof(measurement_mode));
-            I2C_Master_WriteReg(ADC128_0_ADDR, CONFIG_REG, startADC, sizeof(startADC));
+            I2C_Master_WriteReg(ADC_B0_I2C, ADC128_0_ADDR, ADV_CONFIG_REG, adc128_mode1, sizeof(adc128_mode1));
+            I2C_Master_WriteReg(ADC_B0_I2C, ADC128_0_ADDR, CONVERSION_RATE_REG, measurement_mode, sizeof(measurement_mode));
+            I2C_Master_WriteReg(ADC_B0_I2C, ADC128_0_ADDR, CONFIG_REG, startADC, sizeof(startADC));
             break;
         default:
             break;
@@ -71,7 +71,7 @@ uint8_t revisionIdReg[1];
 
 uint8_t checkAdc128Status(uint8_t adc128Device)
 {
-    I2C_Master_ReadReg_with_timeout(ADC128_2_ADDR, REVISION_ID_REG, sizeof(revisionIdReg), 100);
+    I2C_Master_ReadReg(ADC_B0_I2C, ADC128_2_ADDR, REVISION_ID_REG, sizeof(revisionIdReg));
     CopyArray(ReceiveBuf, revisionIdReg, sizeof(revisionIdReg));
 
 #ifdef ENABLE_DATA_TRANSMISSION

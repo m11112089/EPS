@@ -39,7 +39,7 @@ typedef enum {
 typedef enum {
     MASTER_MODE = 0,
     SLAVE_MODE = 1,
-} i2c_masterMode_t;
+} i2c_Mode_t;
 
 //*****************************************************************************
 // I2C Mode
@@ -67,11 +67,11 @@ typedef enum I2C_ModeEnum{
 // @param i2cMode Master/Slave Mode (i2c_masterMode_t)
 // @return TBD
 //*****************************************************************************
-void i2cInit
+void i2c_init
 (
-    uint16_t i2cBaseAddress,
-    uint8_t i2cBaudrate,
-    uint8_t i2cMode
+    i2c_BaseAddress_t i2cBaseAddress,
+    i2c_Baudrate_t i2cBaudrate,
+    i2c_Mode_t i2cMode
 );
 
 //*****************************************************************************
@@ -85,7 +85,8 @@ void i2cInit
 // @return TBD
 //*****************************************************************************
 I2C_Mode I2C_Master_WriteReg
-(
+(   
+    i2c_BaseAddress_t bus,
     uint8_t dev_addr,   //slave_addr
     uint8_t reg_addr,   //reg_addr
     uint8_t *reg_data,  //txdata
@@ -102,12 +103,12 @@ I2C_Mode I2C_Master_WriteReg
 // @param timeout
 // @return TBD
 //*****************************************************************************
-I2C_Mode I2C_Master_ReadReg_with_timeout
-(
+I2C_Mode I2C_Master_ReadReg
+(   
+    i2c_BaseAddress_t bus,
     uint8_t dev_addr,
     uint8_t reg_addr,
-    uint8_t count,
-    uint32_t timeout
+    uint8_t count
 );
 
 void CopyArray

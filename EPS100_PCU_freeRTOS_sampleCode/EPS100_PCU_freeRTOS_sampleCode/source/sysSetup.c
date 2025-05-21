@@ -145,7 +145,7 @@ void sysSetup( void )
                 ONE_STOP_BIT); // Debug
     #endif
     //  # I2C Initialization #  //
-    i2cInit(ADC_B0_I2C,
+    i2c_init(ADC_B0_I2C,
             I2C_BAUDRATE_100KHZ,
             MASTER_MODE);
 
