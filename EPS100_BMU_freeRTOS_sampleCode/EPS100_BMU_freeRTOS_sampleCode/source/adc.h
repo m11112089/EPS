@@ -25,6 +25,7 @@
 
 #define VREF_BAT            28160
 #define VREF_12V            14592
+
 #define VREF_LT3120_PROG    4670
 #define VREF_5V             5000 // = 2.5 * 1000 * 2// 5120
 #define VREF_3V3            5120
@@ -43,6 +44,9 @@
 #define MAX4137_GAIN            1
 #define MAX4137_DIV             1
 #define MAX4137_ISNS_OFFSET     0xC6
+#define MAX4137_ISNS_OFFSET_2   0xC9
+#define MAX4137_ISNS_OFFSET_3   0xCB
+
 
 //*****************************************************************************
 // STRUCTS
