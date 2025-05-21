@@ -93,11 +93,13 @@ int getAllAdcData(void);
 // @param none
 // @return TBD
 //*****************************************************************************
-uint8_t* adc12Read
+void adc12Read
 (
     uint8_t adc12Channel,
     uint8_t *vol
 );
+
+void adc12_read_all(void);
 
 //*****************************************************************************
 // @brief reads the target ADC via adc128.

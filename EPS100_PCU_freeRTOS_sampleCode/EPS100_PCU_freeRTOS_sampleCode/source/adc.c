@@ -214,23 +214,23 @@ int getAllAdcData(void)
 
     //I2C_Master_WriteReg(ADC128_0_ADDR, CONFIG_REG, endADC, sizeof(endADC));
     //wait_ms(500);
-
+    adc12_read_all();
     //adc12Read(VREF_2V5_VSNS, adcValue);     //  @ channelA2 .:. VREF_2V5        :: 0x09C2 ==  2498 mV
-    adc12Read(SPX_VSNS, adcValue);          //  @ channelA3 .:. SPX_VSNS        :: 0x059C ==  1436 mV
-    adc12Read(SPX_MPPT_VSNS, adcValue);     //  @ channelA4 .:. SPX_MPPT_VSNS   :: 0x0059 ==  89 mV
-    //adc12Read(SPX_BCR_VSNS, adcValue);      //  @ channelA5 .:. SPX_BCR_VSNS    :: 0x01C5 ==  453 mV
-    adc12Read(SPX_ISNS, adcValue);          //  @ channelA6 .:. SPX_ISNS        :: 0x0002 ==  2 mA
-    //adc12Read(SPX_MPPT_ISNS, adcValue);     //  @ channelA7 .:. SPX_MPPT_ISNS   :: 0x0000 ==  0 mA
-    adc12Read(SPY_VSNS, adcValue);          //  @ channelA8 .:. SPY_VSNS        :: 0x2F6D ==  12141 mV
-    adc12Read(SPY_MPPT_VSNS, adcValue);     //  @ channelA9 .:. SPY_MPPT_VSNS   :: 0x4452 ==  17490 mV
-    //adc12Read(SPY_BCR_VSNS, adcValue);      //  @ channelA10.:. SPY_BCR_VSNS    :: 0x4496 ==  17558 mV
-    adc12Read(SPY_ISNS, adcValue);          //  @ channelA11.:. SPY_ISNS        :: 0x0037 ==  55 mA
-    //adc12Read(SPY_MPPT_ISNS, adcValue);     //  @ channelA12.:. SPY_MPPT_ISNS   :: 0x0002 ==  2 mA
-    adc12Read(SPZ_VSNS, adcValue);          //  @ channelA13.:. SPZ_VSNS        :: 0x05B8 ==  1464 mV
-    adc12Read(SPZ_MPPT_VSNS, adcValue);     //  @ channelA14.:. SPZ_MPPT_VSNS   :: 0x0037 ==  55 mV
-    //adc12Read(SPZ_BCR_VSNS, adcValue);      //  @ channelA15.:. SPZ_BCR_VSNS    :: 0x019C ==  412 mV
-    adc12Read(SPZ_ISNS, adcValue);          //  @ channelA16.:. SPZ_ISNS        :: 0x0002 ==  2 mA
-    //adc12Read(SPZ_MPPT_ISNS, adcValue);     //  @ channelA17.:. SPZ_MPPT_ISNS   :: 0x0000 ==  0 mA
+//    adc12Read(SPX_VSNS, adcValue);          //  @ channelA3 .:. SPX_VSNS        :: 0x059C ==  1436 mV
+//    adc12Read(SPX_MPPT_VSNS, adcValue);     //  @ channelA4 .:. SPX_MPPT_VSNS   :: 0x0059 ==  89 mV
+//    //adc12Read(SPX_BCR_VSNS, adcValue);      //  @ channelA5 .:. SPX_BCR_VSNS    :: 0x01C5 ==  453 mV
+//    adc12Read(SPX_ISNS, adcValue);          //  @ channelA6 .:. SPX_ISNS        :: 0x0002 ==  2 mA
+//    //adc12Read(SPX_MPPT_ISNS, adcValue);     //  @ channelA7 .:. SPX_MPPT_ISNS   :: 0x0000 ==  0 mA
+//    adc12Read(SPY_VSNS, adcValue);          //  @ channelA8 .:. SPY_VSNS        :: 0x2F6D ==  12141 mV
+//    adc12Read(SPY_MPPT_VSNS, adcValue);     //  @ channelA9 .:. SPY_MPPT_VSNS   :: 0x4452 ==  17490 mV
+//    //adc12Read(SPY_BCR_VSNS, adcValue);      //  @ channelA10.:. SPY_BCR_VSNS    :: 0x4496 ==  17558 mV
+//    adc12Read(SPY_ISNS, adcValue);          //  @ channelA11.:. SPY_ISNS        :: 0x0037 ==  55 mA
+//    //adc12Read(SPY_MPPT_ISNS, adcValue);     //  @ channelA12.:. SPY_MPPT_ISNS   :: 0x0002 ==  2 mA
+//    adc12Read(SPZ_VSNS, adcValue);          //  @ channelA13.:. SPZ_VSNS        :: 0x05B8 ==  1464 mV
+//    adc12Read(SPZ_MPPT_VSNS, adcValue);     //  @ channelA14.:. SPZ_MPPT_VSNS   :: 0x0037 ==  55 mV
+//    //adc12Read(SPZ_BCR_VSNS, adcValue);      //  @ channelA15.:. SPZ_BCR_VSNS    :: 0x019C ==  412 mV
+//    adc12Read(SPZ_ISNS, adcValue);          //  @ channelA16.:. SPZ_ISNS        :: 0x0002 ==  2 mA
+//    //adc12Read(SPZ_MPPT_ISNS, adcValue);     //  @ channelA17.:. SPZ_MPPT_ISNS   :: 0x0000 ==  0 mA
 
     return 0;
 }
@@ -238,7 +238,7 @@ int getAllAdcData(void)
 //*****************************************************************************
 // See adc.h for details of how to use this function.
 //*****************************************************************************
-uint8_t* adc12Read
+void adc12Read
 (
     uint8_t adc12Channel,
     uint8_t *vol
@@ -247,37 +247,35 @@ uint8_t* adc12Read
     uint8_t adc8[2] = {0x00, 0x00};
     uint16_t adc16 = {0x0000};
 
-    ADC12CTL0 &= ~ADC12SC;
-    ADC12CTL0 |= ADC12SC | ADC12ENC;
+//    ADC12CTL0 &= ~ADC12SC;
+    ADC12CTL0 &= ~ADC12ENC;
     ADC12CTL1 |= ADC12CONSEQ_1;
-    while(!(ADC12BUSY));
+    ADC12CTL0 |= ADC12SC | ADC12ENC;
+
+//    while(!(ADC12BUSY));
+    while (ADC12CTL1 & ADC12BUSY);
 
     switch(adc12Channel)
     {
         case VREF_2V5_VSNS:     // ADC12 CH2  :: Gain 1
             adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM2, adc8), VREF_2V5, ADC12_RESOLUTION);
-            //uartTransmitData(CN48_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+            int16ToInt8(adc16, adc8);
             break;
         case SPX_VSNS:          // ADC12 CH3  :: SPX * Gain
-            // adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM3, adc8), VREF_17V, ADC12_RESOLUTION);
-            // adc16 = ADC12MEM3;
-            adc16 = ((uint32_t) ADC12MEM3 * VREF_17V) >> ADC12_RESOLUTION;
-
-            uartTransmitData(CN18_A0_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+            adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM3, adc8), VREF_17V, ADC12_RESOLUTION);
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.spx_voltage_Msb = adc8[0];
             analogHkDataPckt.spx_voltage_Lsb = adc8[1];
             break;
         case SPX_MPPT_VSNS:     // ADC12 CH4  :: SPX_MPPT * Gain
             adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM4, adc8), VREF_17V, ADC12_RESOLUTION);
-            uartTransmitData(CN18_A0_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.mpptx_voltage_Msb = adc8[0];
             analogHkDataPckt.mpptx_voltage_Lsb = adc8[1];
             break;
         case SPX_BCR_VSNS:      // ADC12 CH5  :: SPX_BCR * Gain
             adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM5, adc8), VREF_17V, ADC12_RESOLUTION);
-            //uartTransmitData(CN48_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+            int16ToInt8(adc16, adc8);
             break;
         case SPX_ISNS:          // ADC12 CH6  :: Gain 0.01*I*50
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM6, adc8),
@@ -286,7 +284,6 @@ uint8_t* adc12Read
                                      MAX4137_GAIN,
                                      MAX4137_DIV,
                                      MAX4137_ISNS_OFFSET);
-            uartTransmitData(CN18_A0_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.spx_current_Msb = adc8[0];
             analogHkDataPckt.spx_current_Lsb = adc8[1];
@@ -298,28 +295,25 @@ uint8_t* adc12Read
                                      MAX4137_GAIN,
                                      MAX4137_DIV,
                                      MAX4137_ISNS_OFFSET);
-            uartTransmitData(CN18_A0_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.mpptx_current_Msb = adc8[0];
             analogHkDataPckt.mpptx_current_Lsb = adc8[1];
             break;
         case SPY_VSNS:          // ADC12 CH8  :: SPY * Gain
             adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM8, adc8), VREF_17V, ADC12_RESOLUTION);
-            uartTransmitData(CN18_A0_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.spy_voltage_Msb = adc8[0];
             analogHkDataPckt.spy_voltage_Lsb = adc8[1];
             break;
         case SPY_MPPT_VSNS:     // ADC12 CH9  :: SPY_MPPT * Gain
             adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM9, adc8), VREF_17V, ADC12_RESOLUTION);
-            uartTransmitData(CN18_A0_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.mppty_voltage_Msb = adc8[0];
             analogHkDataPckt.mppty_voltage_Lsb = adc8[1];
             break;
         case SPY_BCR_VSNS:      // ADC12 CH10  :: SPY_BCR * Gain
             adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM10, adc8), VREF_17V, ADC12_RESOLUTION);
-            //uartTransmitData(CN48_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+            int16ToInt8(adc16, adc8);
             break;
         case SPY_ISNS:          // ADC12 CH11  :: Gain 0.01*I*50
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM11, adc8),
@@ -328,7 +322,6 @@ uint8_t* adc12Read
                                      MAX4137_GAIN,
                                      MAX4137_DIV,
                                      MAX4137_ISNS_OFFSET);
-            uartTransmitData(CN18_A0_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.spy_current_Msb = adc8[0];
             analogHkDataPckt.spy_current_Lsb = adc8[1];
@@ -340,28 +333,25 @@ uint8_t* adc12Read
                                      MAX4137_GAIN,
                                      MAX4137_DIV,
                                      MAX4137_ISNS_OFFSET);
-            uartTransmitData(CN18_A0_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.mppty_current_Msb = adc8[0];
             analogHkDataPckt.mppty_current_Lsb = adc8[1];
             break;
         case SPZ_VSNS:          // ADC12 CH13  :: SPZ * Gain
             adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM13, adc8), VREF_17V, ADC12_RESOLUTION);
-            uartTransmitData(CN18_A0_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.spz_voltage_Msb = adc8[0];
             analogHkDataPckt.spz_voltage_Lsb = adc8[1];
             break;
         case SPZ_MPPT_VSNS:     // ADC12 CH14  :: SPZ_MPPT * Gain
             adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM14, adc8), VREF_17V, ADC12_RESOLUTION);
-            uartTransmitData(CN18_A0_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.mpptz_voltage_Msb = adc8[0];
             analogHkDataPckt.mpptz_voltage_Lsb = adc8[1];
             break;
         case SPZ_BCR_VSNS:      // ADC12 CH15  :: SPZ_BCR * Gain
             adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM15, adc8), VREF_17V, ADC12_RESOLUTION);
-            //uartTransmitData(CN48_A3_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
+            int16ToInt8(adc16, adc8);
             break;
         case SPZ_ISNS:          // ADC12 CH16  :: Gain 0.01*I*50
             adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM16, adc8),
@@ -370,7 +360,6 @@ uint8_t* adc12Read
                                      MAX4137_GAIN,
                                      MAX4137_DIV,
                                      MAX4137_ISNS_OFFSET);
-            uartTransmitData(CN18_A0_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.spz_current_Msb = adc8[0];
             analogHkDataPckt.spz_current_Lsb = adc8[1];
@@ -382,7 +371,6 @@ uint8_t* adc12Read
                                      MAX4137_GAIN,
                                      MAX4137_DIV,
                                      MAX4137_ISNS_OFFSET);
-            uartTransmitData(CN18_A0_uart, int16ToInt8(adc16, adc8), sizeof(adc8));
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.mpptz_current_Msb = adc8[0];
             analogHkDataPckt.mpptz_current_Lsb = adc8[1];
@@ -395,8 +383,73 @@ uint8_t* adc12Read
 
     vol[0] = adc8[0];
     vol[1] = adc8[1];
+}
 
-    return 0;
+void adc12_read_all(void)
+{
+    // Enable sequence-of-channels
+    ADC12CTL0 &= ~ADC12ENC;             // Disable ADC module
+    ADC12CTL1 |= ADC12CONSEQ_1;         // Sequence-of-channels
+    ADC12CTL0 |= ADC12ENC | ADC12SC;    // Start conversion
+
+    // Wait for complete
+    while (ADC12CTL1 & ADC12BUSY);
+
+    uint8_t adc8[2];
+    uint16_t adc16;
+
+    // CH3 - SPX_VSNS
+    adc16 = ((uint32_t) ADC12MEM3 * VREF_17V) >> ADC12_RESOLUTION;
+    analogHkDataPckt.spx_voltage_Msb = (uint8_t)(adc16 >> 8);
+    analogHkDataPckt.spx_voltage_Lsb = (uint8_t)(adc16 & 0x00FF);
+
+    // CH4 - SPX_MPPT_VSNS
+    adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM4, adc8), VREF_17V, ADC12_RESOLUTION);
+    analogHkDataPckt.mpptx_voltage_Msb = (uint8_t)(adc16 >> 8);
+    analogHkDataPckt.mpptx_voltage_Lsb = (uint8_t)(adc16 & 0x00FF);
+
+    // CH6 - SPX_ISNS
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM6, adc8),
+                             VREF_CUR, ADC12_RESOLUTION,
+                             MAX4137_GAIN, MAX4137_DIV, MAX4137_ISNS_OFFSET);
+    analogHkDataPckt.spx_current_Msb = (uint8_t)(adc16 >> 8);
+    analogHkDataPckt.spx_current_Lsb = (uint8_t)(adc16 & 0x00FF);
+
+    // CH8 - SPY_VSNS
+    adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM8, adc8), VREF_17V, ADC12_RESOLUTION);
+    analogHkDataPckt.spy_voltage_Msb = (uint8_t)(adc16 >> 8);
+    analogHkDataPckt.spy_voltage_Lsb = (uint8_t)(adc16 & 0x00FF);
+
+    // CH9 - SPY_MPPT_VSNS
+    adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM9, adc8), VREF_17V, ADC12_RESOLUTION);
+    analogHkDataPckt.mppty_voltage_Msb = (uint8_t)(adc16 >> 8);
+    analogHkDataPckt.mppty_voltage_Lsb = (uint8_t)(adc16 & 0x00FF);
+
+    // CH11 - SPY_ISNS
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM11, adc8),
+                             VREF_CUR, ADC12_RESOLUTION,
+                             MAX4137_GAIN, MAX4137_DIV, MAX4137_ISNS_OFFSET);
+    analogHkDataPckt.spy_current_Msb = (uint8_t)(adc16 >> 8);
+    analogHkDataPckt.spy_current_Lsb = (uint8_t)(adc16 & 0x00FF);
+
+    // CH13 - SPZ_VSNS
+    adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM13, adc8), VREF_17V, ADC12_RESOLUTION);
+    analogHkDataPckt.spz_voltage_Msb = (uint8_t)(adc16 >> 8);
+    analogHkDataPckt.spz_voltage_Lsb = (uint8_t)(adc16 & 0x00FF);
+
+    // CH14 - SPZ_MPPT_VSNS
+    adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM14, adc8), VREF_17V, ADC12_RESOLUTION);
+    analogHkDataPckt.mpptz_voltage_Msb = (uint8_t)(adc16 >> 8);
+    analogHkDataPckt.mpptz_voltage_Lsb = (uint8_t)(adc16 & 0x00FF);
+
+    // CH16 - SPZ_ISNS
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM16, adc8),
+                             VREF_CUR, ADC12_RESOLUTION,
+                             MAX4137_GAIN, MAX4137_DIV, MAX4137_ISNS_OFFSET);
+    analogHkDataPckt.spz_current_Msb = (uint8_t)(adc16 >> 8);
+    analogHkDataPckt.spz_current_Lsb = (uint8_t)(adc16 & 0x00FF);
+
+    // CH7, CH10, CH12, CH15, CH17 are not implemented currently
 }
 
 //*****************************************************************************
