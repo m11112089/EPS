@@ -32,7 +32,7 @@ void sysSetup( void )
 
     // Test to cut the power to the PDU (Customized feature for NCKU)
     powerOutputSwitch(CN4_TO_PDU, DISABLE_OUTPUT);
-    wait_ms(20);
+    wait_ms(30);
 
     //  # Enable MPPT channels # //
     /** The function is no longer used. The corresponding circuit is removed. */
