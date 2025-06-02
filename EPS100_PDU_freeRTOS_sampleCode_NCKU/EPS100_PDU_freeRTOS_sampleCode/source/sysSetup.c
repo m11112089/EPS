@@ -46,27 +46,27 @@ void sysSetup( void )
     enableAlwaysonOutput(CN31_VBAT, SWITCH_ON);
 
     //  # Disable all switchables power outputs #  //
-//    enableSwitchableOutput(CN30_3V3SW1, SWITCH_OFF);
-//    enableSwitchableOutput(CN30_3V3SW2, SWITCH_OFF);
-//    enableSwitchableOutput(CN30_3V3SW3, SWITCH_OFF);
-//    enableSwitchableOutput(CN37_3V3SW4, SWITCH_OFF);
-//    enableSwitchableOutput(CN30_5VSW1, SWITCH_OFF);
-//    enableSwitchableOutput(CN30_5VSW2, SWITCH_OFF);
-//    enableSwitchableOutput(CN30_5VSW3, SWITCH_OFF);
-//    enableSwitchableOutput(CN38_5VSW4, SWITCH_OFF);
-//    enableSwitchableOutput(CN33_12VSW1, SWITCH_OFF);
-//    enableSwitchableOutput(CN35_12VSW2, SWITCH_OFF);
+    enableSwitchableOutput(CN30_3V3SW1, SWITCH_OFF);
+    enableSwitchableOutput(CN30_3V3SW2, SWITCH_OFF);
+    enableSwitchableOutput(CN30_3V3SW3, SWITCH_OFF);
+    enableSwitchableOutput(CN37_3V3SW4, SWITCH_OFF);
+    enableSwitchableOutput(CN30_5VSW1, SWITCH_OFF);
+    enableSwitchableOutput(CN30_5VSW2, SWITCH_OFF);
+    enableSwitchableOutput(CN30_5VSW3, SWITCH_OFF);
+    enableSwitchableOutput(CN38_5VSW4, SWITCH_OFF);
+    enableSwitchableOutput(CN33_12VSW1, SWITCH_OFF);
+    enableSwitchableOutput(CN35_12VSW2, SWITCH_OFF);
 
-    enableSwitchableOutput(CN30_3V3SW1, SWITCH_ON);
-    enableSwitchableOutput(CN30_3V3SW2, SWITCH_ON);
-    enableSwitchableOutput(CN30_3V3SW3, SWITCH_ON);
-    enableSwitchableOutput(CN37_3V3SW4, SWITCH_ON);
-    enableSwitchableOutput(CN30_5VSW1, SWITCH_ON);
-    enableSwitchableOutput(CN30_5VSW2, SWITCH_ON);
-    enableSwitchableOutput(CN30_5VSW3, SWITCH_ON);
-    enableSwitchableOutput(CN38_5VSW4, SWITCH_ON);
-    enableSwitchableOutput(CN33_12VSW1, SWITCH_ON);
-    enableSwitchableOutput(CN35_12VSW2, SWITCH_ON);
+//    enableSwitchableOutput(CN30_3V3SW1, SWITCH_ON);
+//    enableSwitchableOutput(CN30_3V3SW2, SWITCH_ON);
+//    enableSwitchableOutput(CN30_3V3SW3, SWITCH_ON);
+//    enableSwitchableOutput(CN37_3V3SW4, SWITCH_ON);
+//    enableSwitchableOutput(CN30_5VSW1, SWITCH_ON);
+//    enableSwitchableOutput(CN30_5VSW2, SWITCH_ON);
+//    enableSwitchableOutput(CN30_5VSW3, SWITCH_ON);
+//    enableSwitchableOutput(CN38_5VSW4, SWITCH_ON);
+//    enableSwitchableOutput(CN33_12VSW1, SWITCH_ON);
+//    enableSwitchableOutput(CN35_12VSW2, SWITCH_ON);
 
 
     //  # Initialize SOH packet #  //
@@ -102,14 +102,11 @@ void sysSetup( void )
 
     uart_init(A2_UART);
 
-    i2cInit(CN40_B1_I2C,
-            I2C_BAUDRATE_100KHZ,
-            SLAVE_MODE);  // To OBC*/
+    /* To OBC */
+    i2c_init(CN40_B1_I2C,I2C_BAUDRATE_100KHZ,SLAVE_MODE);
 
-    //  # I2C Initialization #  //
-    i2cInit(ADC_B0_I2C,
-                 I2C_BAUDRATE_100KHZ,
-                 MASTER_MODE);
+    /* To on-board I2C device (ADC128D818) */
+    i2c_init(ADC_B0_I2C, I2C_BAUDRATE_100KHZ, MASTER_MODE);
 
     adc12Init();
 

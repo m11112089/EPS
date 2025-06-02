@@ -5,8 +5,8 @@
  * @brief This file contains functions of controlling the i2c interface in
  *  msp430fr5994.
  * @author bensh / Wayne Lee
- * @date 2024-08-12
- * @version 0.1
+ * @date 2025-05-06 (Created: 2023-07-21)
+ * @version 1.0
  * 
  * ************************************************************************
  * @copyright 
@@ -15,12 +15,11 @@
  */
 
 
-#ifndef INTERFACEI2C_H_
-#define INTERFACEI2C_H_
+#ifndef MSP430_I2C_H_
+#define MSP430_I2C_H_
 
 
 // List of Includes
-#include "msp430_uart.h"
 #include "source/global.h"
 
 
@@ -29,10 +28,6 @@
  * @brief Enumerate the available i2c ports
  * @author bensh
  * @date 2023-07-21
- * 
- * ************************************************************************
- * 
- * @todo Complete the documentation
  * 
  * ************************************************************************
  */
@@ -83,13 +78,8 @@ typedef enum I2C_MODE {
 /**
  * ************************************************************************
  * @brief Enumerate the state machine of the i2c communication 
- *  (maybe? annotated by Wayne Lee)
  * @author bensh
  * @date 2023-07-21
- * 
- * ************************************************************************
- * 
- * @todo Complete the documentation
  * 
  * ************************************************************************
  */
@@ -98,19 +88,19 @@ typedef enum I2C_ModeEnum{
     IDLE_MODE,
     /** I2C bus does not acknowledge */
     NACK_MODE,
-    /** TBC */
+    /** Transmitting register address */
     TX_REG_ADDRESS_MODE,
-    /** TBC */
+    /** Receiving register address */
     RX_REG_ADDRESS_MODE,
-    /** TBC */
+    /** Transmitting Data */
     TX_DATA_MODE,
-    /** TBC */
+    /** Receiving Data */
     RX_DATA_MODE,
-    /** TBC */
+    /** Switch to RX mode */
     SWITCH_TO_RX_MODE,
-    /** TBC */
-    SWITCH_TO_TX_MODE,
-    /** I2C bus is timeout (TBC) */
+    /** Switch to TX mode */
+    SWITHC_TO_TX_MODE,
+    /** I2C bus is timeout */
     TIMEOUT_MODE,
 } I2C_Mode;
 
@@ -151,11 +141,9 @@ typedef enum I2C_SlaveByteCtrl{
  * 
  * @return none
  * 
- * @todo functionality of B3_I2C is not implemented yet.
- * 
  * ************************************************************************
  */
-void i2cInit(
+void i2c_init(
     i2c_BaseAddress_t i2cBaseAddress,
     i2c_Baudrate_t i2cBaudrate,
     i2c_Mode_t i2cMode
@@ -172,6 +160,7 @@ void i2cInit(
  * 
  * ************************************************************************
  * 
+ * @param[in] bus : target i2c bus (CN28_B0_I2C, CN32_B1_I2C, CN42_B2_I2C).
  * @param[in] dev_addr : target slave address.
  * @param[in] reg_addr : target register.
  * @param[in] reg_data : the pointer to the register data.
@@ -184,105 +173,74 @@ void i2cInit(
  * ************************************************************************
  */
 I2C_Mode I2C_Master_WriteReg(
-    uint8_t dev_addr,   
-    uint8_t reg_addr,   
-    uint8_t *reg_data,  
-    uint8_t count
+    i2c_BaseAddress_t bus,
+    uint8_t dev_addr,   //slave_addr
+    uint8_t reg_addr,   //reg_addr
+    uint8_t *reg_data,  //txdata
+    uint8_t count       //len
 );
 
 
 /**
- * ************************************************************************
- * @brief Read a value of the target device.
- * @details Start a i2c communication from the master to read a value 
- *  from the target register of the slave device.
- * @author bensh
- * @date 2023-07-21
+ * *****************************************************************************
+ * @brief TBD
+ * @details TBD
+ * @author Wayne Lee
+ * @date 2025-05-06
  * 
- * ************************************************************************
+ * *****************************************************************************
  * 
- * @param[in] dev_addr : target slave address.
- * @param[in] reg_addr : target register.
- * @param[in] count : size of the data to be transmitted (bytes).
- * @param[in] timeout : out of the waiting time (ms).
- * 
- * @return the state of the i2c communication. (I2C_Mode)
- * 
- * @todo The timeout termination is not implemented.
- * 
- * ************************************************************************
- */
-I2C_Mode I2C_Master_ReadReg_with_timeout(
-    uint8_t dev_addr,
-    uint8_t reg_addr,
-    uint8_t count,
-    uint32_t timeout
-);
-
-
-/**
- * ************************************************************************
- * @brief Slave returns telemetry after receving read command.
- * @author bensh
- * @date 2023-07-21
- * 
- * ************************************************************************
- * 
- * @param[in] TBD TBD
+ * @param[in] TBD
  * 
  * @return TBD
  * 
- * @todo The function is not implemented.
+ * @deprecated 
  * 
- * ************************************************************************
+ * *****************************************************************************
  */
-void I2C_Slave_ProcessAsohCmd(void);
-
-
-/**
- * ************************************************************************
- * @brief Copy/Paste array contents.
- * @details Copy the source array (or part of it) and move it to destination
- *  array.
- * @author bensh
- * @date 2023-07-21
- * 
- * ************************************************************************
- * 
- * @param[in] source : pointer of the source array.
- * @param[in] dest : pointer of the destination array.
- * @param[in] count : size of the data to be received (bytes).
- * 
- * @return the state of the i2c communication. (I2C_Mode)
- * 
- * ************************************************************************
- */
-void CopyArray(
-    uint8_t *source,
-    uint8_t *dest,
-    uint8_t count
+I2C_Mode I2C_Master_WriteBlock(
+        uint8_t dev_addr,   //slave_addr
+        uint8_t command,   //reg_addr
+        uint8_t *reg_addr,   //reg_addr
+        uint8_t *reg_data,  //txdata
+        uint8_t count       //len
 );
 
+
 /**
- * ************************************************************************
- * @brief Copy/Paste array contents with a delay time
- *  Please use CopyArray().
+ * *****************************************************************************
+ * @brief Read a value from the target register of the slave device via i2c.
+ * @details Start a i2c communication from the master to read values from the 
+ *  target register of the slave device.
  * @author Wayne Lee
- * @date 2024-08-13
+ * @date 2025-05-06
  * 
- * ************************************************************************
+ * *****************************************************************************
  * 
- * @param[in] source : pointer of the source array.
- * @param[in] dest : pointer of the destination array.
- * @param[in] count : size of the data to be received (bytes).
+ * @param[in] bus : target i2c bus (CN28_B0_I2C, CN32_B1_I2C, CN42_B2_I2C).
+ * @param[in] dev_addr : target slave address.
+ * @param[in] reg_addr : target register.
+ * @param[in] count : size of the data to be transmitted (bytes).
  * 
  * @return the state of the i2c communication. (I2C_Mode)
  * 
- * @deprecated The function seems to be deprecated and not be implemented.
+ * @return 
  * 
- * ************************************************************************
+ * @todo 
+ * 
+ * *****************************************************************************
  */
-void CopyArray_with_delay(
+I2C_Mode I2C_Master_ReadReg
+(
+        i2c_BaseAddress_t bus,
+        uint8_t dev_addr,
+        uint8_t reg_addr,
+        uint8_t count
+);
+
+
+void CopyArray
+(
     uint8_t *source,
     uint8_t *dest,
     uint8_t count

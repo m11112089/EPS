@@ -110,6 +110,8 @@ uint8_t* adc12Read(
     uint8_t *vol
 );
 
+void adc12ReadAll(void);
+
 //*****************************************************************************
 // Get the target  ADC measurement via adc128.
 //

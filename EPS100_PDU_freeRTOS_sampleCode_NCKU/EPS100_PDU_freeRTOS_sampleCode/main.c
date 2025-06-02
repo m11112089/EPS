@@ -98,7 +98,7 @@ int main( void )
     sysSetup();
 
     //  # printk level #  //
-    set_log_level(KERN_DEBUG);
+    set_log_level(KERN_INFO);
 
     //  # Print welcome message #  //
     printk_raw(liscotech);
@@ -116,12 +116,14 @@ int main( void )
     xSemaphoreGive(xSohSem);
 
     //  # Create Tasks #  //
+#if DISPLAY_DEBUG_INFO == 1
     xTaskCreate(taskConsole,
                 "taskConsole",
                 2*configMINIMAL_STACK_SIZE,
                 0,
                 tskIDLE_PRIORITY+3,
                 NULL);
+#endif
 
     xTaskCreate(watchDog,
                 "watchDog",

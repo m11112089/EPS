@@ -277,26 +277,131 @@ int getAllAdcData(void)
     adc128Read(CN37_3V3_SW4_VSNS, adcValue);    //  @ channel#7 .:. 3V3 Switchable1 Voltage  :: 0x0CE5 == 3301 mV
     //I2C_Master_WriteReg(ADC128_2_ADDR, CONFIG_REG, endADC, sizeof(endADC));
 
-    //adc12Read(VREF_2V5_VSNS, adcValue);
-    adc12Read(CN22_VSYS_ISNS, adcValue);
-    adc12Read(CN26_VBAT_ISNS, adcValue);
-    adc12Read(CN31_VBAT_ISNS, adcValue);
-    //adc12Read(CONV_5V_ISNS, adcValue);
-    adc12Read(CN36_5V_ALW1_ISNS, adcValue);
-    adc12Read(CN31_5V_ALW2_ISNS, adcValue);
-    adc12Read(CN30_5V_SW1_ISNS, adcValue);
-    adc12Read(CN30_5V_SW2_ISNS, adcValue);
+    adc12ReadAll();
 
-    adc12Read(CN30_5V_SW3_ISNS, adcValue);
-    adc12Read(CN38_5V_SW4_ISNS, adcValue);
-    //adc12Read(CONV_3V3_ISNS, adcValue);
-    adc12Read(CN39_3V3_ALW1_ISNS, adcValue);
-    adc12Read(CN31_3V3_ALW2_ISNS, adcValue);
-    adc12Read(CN30_3V3_SW1_ISNS, adcValue);
-    adc12Read(CN30_3V3_SW2_ISNS, adcValue);
-    adc12Read(CN30_3V3_SW3_ISNS, adcValue);
-    adc12Read(CN37_3V3_SW4_ISNS, adcValue);
+//    //adc12Read(VREF_2V5_VSNS, adcValue);
+//    adc12Read(CN22_VSYS_ISNS, adcValue);
+//    adc12Read(CN26_VBAT_ISNS, adcValue);
+//    adc12Read(CN31_VBAT_ISNS, adcValue);
+//    //adc12Read(CONV_5V_ISNS, adcValue);
+//    adc12Read(CN36_5V_ALW1_ISNS, adcValue);
+//    adc12Read(CN31_5V_ALW2_ISNS, adcValue);
+//    adc12Read(CN30_5V_SW1_ISNS, adcValue);
+//    adc12Read(CN30_5V_SW2_ISNS, adcValue);
+//
+//    adc12Read(CN30_5V_SW3_ISNS, adcValue);
+//    adc12Read(CN38_5V_SW4_ISNS, adcValue);
+//    //adc12Read(CONV_3V3_ISNS, adcValue);
+//    adc12Read(CN39_3V3_ALW1_ISNS, adcValue);
+//    adc12Read(CN31_3V3_ALW2_ISNS, adcValue);
+//    adc12Read(CN30_3V3_SW1_ISNS, adcValue);
+//    adc12Read(CN30_3V3_SW2_ISNS, adcValue);
+//    adc12Read(CN30_3V3_SW3_ISNS, adcValue);
+//    adc12Read(CN37_3V3_SW4_ISNS, adcValue);
     return 0;
+}
+
+void adc12ReadAll(void)
+{
+    // start a sequence-of-channels conversion
+    ADC12CTL0 &= ~ADC12ENC;
+    ADC12CTL1 |= ADC12CONSEQ_1;
+    ADC12CTL0 |= ADC12SC | ADC12ENC;
+    while (ADC12CTL1 & ADC12BUSY); // wait for completion
+
+    uint8_t adc8[2];
+    uint16_t adc16;
+
+    // CH4 :: CN26 VBAT ISNS
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM4, adc8), VREF_2V5, ADC12_RESOLUTION, TPS26602_4K7);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.CN26ALW1_VBAT_current_Msb = adc8[0];
+    analogHkDataPckt.CN26ALW1_VBAT_current_Lsb = adc8[1];
+
+    // CH5 :: CN31 VBAT ISNS
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM5, adc8), VREF_2V5, ADC12_RESOLUTION, TPS26602_4K7);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.CN31ALW2_VBAT_current_Msb = adc8[0];
+    analogHkDataPckt.CN31ALW2_VBAT_current_Lsb = adc8[1];
+
+    // CH7 :: CN36 5V ALW1
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM7, adc8), VREF_2V5, ADC12_RESOLUTION, MAX4173_10m);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.CN36ALW1_5V_current_Msb = adc8[0];
+    analogHkDataPckt.CN36ALW1_5V_current_Lsb = adc8[1];
+
+    // CH8 :: CN31 5V ALW2
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM8, adc8), VREF_2V5, ADC12_RESOLUTION, TPS26602_10K);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.CN31ALW2_5V_current_Msb = adc8[0];
+    analogHkDataPckt.CN31ALW2_5V_current_Lsb = adc8[1];
+
+    // CH9 :: CN30 SW1 5V
+    // adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM9, adc8), VREF_2V5, ADC12_RESOLUTION, MAX4173_10m);
+    // int16ToInt8(adc16, adc8);
+
+    // CH10 :: CN39 ALW1 3V3
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM10, adc8), VREF_2V5, ADC12_RESOLUTION, MAX4173_10m);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.CN39ALW1_3V3_current_Msb = adc8[0];
+    analogHkDataPckt.CN39ALW1_3V3_current_Lsb = adc8[1];
+
+    // CH11 :: CN31 ALW2 3V3
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM11, adc8), VREF_2V5, ADC12_RESOLUTION, MAX4173_10m);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.CN31ALW2_3V3_current_Msb = adc8[0];
+    analogHkDataPckt.CN31ALW2_3V3_current_Lsb = adc8[1];
+
+    // CH12 :: CN30 SW1 3V3
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM12, adc8), VREF_2V5, ADC12_RESOLUTION, MAX4173_10m);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.CN30SW1_3V3_current_Msb = adc8[0];
+    analogHkDataPckt.CN30SW1_3V3_current_Lsb = adc8[1];
+
+    // CH13 :: CN30 SW2 3V3
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM13, adc8), VREF_2V5, ADC12_RESOLUTION, MAX4173_10m);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.CN30SW2_3V3_current_Msb = adc8[0];
+    analogHkDataPckt.CN30SW2_3V3_current_Lsb = adc8[1];
+
+    // CH14 :: CN30 SW3 3V3
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM14, adc8), VREF_2V5, ADC12_RESOLUTION, MAX4173_10m);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.CN30SW3_3V3_current_Msb = adc8[0];
+    analogHkDataPckt.CN30SW3_3V3_current_Lsb = adc8[1];
+
+    // CH15 :: CN37 SW4 3V3
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM15, adc8), VREF_2V5, ADC12_RESOLUTION, MAX4173_10m);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.CN37SW4_3V3_current_Msb = adc8[0];
+    analogHkDataPckt.CN37SW4_3V3_current_Lsb = adc8[1];
+
+    // CH16 :: CN30 SW1 5V
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM16, adc8), VREF_2V5, ADC12_RESOLUTION, TPS26602_10K);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.CN30SW1_5V_current_Msb = adc8[0];
+    analogHkDataPckt.CN30SW1_5V_current_Lsb = adc8[1];
+
+    // CH17 :: CN30 SW2 5V
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM17, adc8), VREF_2V5, ADC12_RESOLUTION, TPS26602_10K);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.CN30SW2_5V_current_Msb = adc8[0];
+    analogHkDataPckt.CN30SW2_5V_current_Lsb = adc8[1];
+
+    // CH18 :: CN30 SW3 5V
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM18, adc8), VREF_2V5, ADC12_RESOLUTION, TPS26602_10K);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.CN30SW3_5V_current_Msb = adc8[0];
+    analogHkDataPckt.CN30SW3_5V_current_Lsb = adc8[1];
+
+    // CH19 :: CN38 SW4 5V
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM19, adc8), VREF_2V5, ADC12_RESOLUTION, TPS26602_10K);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.CN38SW4_5V_current_Msb = adc8[0];
+    analogHkDataPckt.CN38SW4_5V_current_Lsb = adc8[1];
+
+    // Clear ENC
+    ADC12CTL0 &= ~ADC12ENC;
 }
 
 uint8_t* adc12Read(
@@ -587,8 +692,7 @@ uint8_t* adc128Read(
     switch(adc128Device) {
         case adc128_0:
             //I2C_Master_WriteReg(ADC128_0_ADDR, CONFIG_REG, startADC, sizeof(startADC));
-            vTaskDelay(10);
-            I2C_Master_ReadReg_with_timeout(ADC128_0_ADDR, transmitterBuffer, 2, 100);
+            I2C_Master_ReadReg(ADC_B0_I2C, ADC128_0_ADDR, transmitterBuffer, 2);
             CopyArray(ReceiveBuf, receiverBuffer, sizeof(receiverBuffer));
             if (adc128Channel == adc128_channel0) {
                 adc16 = adcToMiliVolts(receiverBuffer, VREF_12V, ADC128_RESOLUTION);
@@ -638,8 +742,7 @@ uint8_t* adc128Read(
             break;
         case adc128_1:
             //I2C_Master_WriteReg(ADC128_1_ADDR, CONFIG_REG, startADC, sizeof(startADC));
-            vTaskDelay(10);
-            I2C_Master_ReadReg_with_timeout(ADC128_1_ADDR, transmitterBuffer, 4, 100);
+            I2C_Master_ReadReg(ADC_B0_I2C, ADC128_1_ADDR, transmitterBuffer, 4);
             CopyArray(ReceiveBuf, receiverBuffer, sizeof(receiverBuffer));
 
             if (adc128Channel == adc128_channel0) {
@@ -696,8 +799,7 @@ uint8_t* adc128Read(
             break;
         case adc128_2:
             //I2C_Master_WriteReg(ADC128_2_ADDR, CONFIG_REG, startADC, sizeof(startADC));
-            vTaskDelay(10);
-            I2C_Master_ReadReg_with_timeout(ADC128_2_ADDR, transmitterBuffer, 4, 100);
+            I2C_Master_ReadReg(ADC_B0_I2C, ADC128_2_ADDR, transmitterBuffer, 4);
             CopyArray(ReceiveBuf, receiverBuffer, sizeof(receiverBuffer));
             if (adc128Channel == adc128_channel0) {
                 adc16 = adcToMiliVolts(receiverBuffer, VREF_5V, ADC128_RESOLUTION);

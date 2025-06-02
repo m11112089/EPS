@@ -23,6 +23,7 @@
 #include "liscoDriver/msp430_adc12.h"
 #include "liscoDriver/msp430_i2c.h"
 #include "liscoDriver/msp430_uart.h"
+#include "pdui2c.h"
 #include "source/global.h"
 
 

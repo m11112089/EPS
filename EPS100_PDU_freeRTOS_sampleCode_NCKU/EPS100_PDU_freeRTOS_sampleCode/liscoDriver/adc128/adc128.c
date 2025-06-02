@@ -58,9 +58,9 @@ void adc128Init(adc128_device_t adc128Device)
             //  @ channel#6 .:. 12V SW1 Current
             //  @ channel#7 .:. 12V SW2 Current
             //  @ channel#8 .:. PCBA Temperature
-            I2C_Master_WriteReg(ADC128_0_ADDR, ADV_CONFIG_REG, adc128_mode1, sizeof(adc128_mode1));
-            I2C_Master_WriteReg(ADC128_0_ADDR, CONVERSION_RATE_REG, measurement_mode, sizeof(measurement_mode));
-            I2C_Master_WriteReg(ADC128_0_ADDR, CONFIG_REG, startADC, sizeof(startADC));
+            I2C_Master_WriteReg(ADC_B0_I2C, ADC128_0_ADDR, ADV_CONFIG_REG, adc128_mode1, sizeof(adc128_mode1));
+            I2C_Master_WriteReg(ADC_B0_I2C, ADC128_0_ADDR, CONVERSION_RATE_REG, measurement_mode, sizeof(measurement_mode));
+            I2C_Master_WriteReg(ADC_B0_I2C, ADC128_0_ADDR, CONFIG_REG, startADC, sizeof(startADC));
             break;
         case adc128_1:
             //  # Initialize ADC128D818 #2 #  //
@@ -73,9 +73,9 @@ void adc128Init(adc128_device_t adc128Device)
             //  @ channel#6 .:. 5V AlwaysON2 Voltage
             //  @ channel#7 .:. 3V3 AlwaysON1 Voltage
             //  @ channel#8 .:. 3V3 AlwaysON2 Voltage
-            I2C_Master_WriteReg(ADC128_1_ADDR, ADV_CONFIG_REG, adc128_mode1, sizeof(adc128_mode1));
-            I2C_Master_WriteReg(ADC128_1_ADDR, CONVERSION_RATE_REG, measurement_mode, sizeof(measurement_mode));
-            I2C_Master_WriteReg(ADC128_1_ADDR, CONFIG_REG, startADC, sizeof(startADC));
+            I2C_Master_WriteReg(ADC_B0_I2C, ADC128_1_ADDR, ADV_CONFIG_REG, adc128_mode1, sizeof(adc128_mode1));
+            I2C_Master_WriteReg(ADC_B0_I2C, ADC128_1_ADDR, CONVERSION_RATE_REG, measurement_mode, sizeof(measurement_mode));
+            I2C_Master_WriteReg(ADC_B0_I2C, ADC128_1_ADDR, CONFIG_REG, startADC, sizeof(startADC));
             break;
         case adc128_2:
             //  # Initialize ADC128D818 #3 #  //
@@ -88,9 +88,9 @@ void adc128Init(adc128_device_t adc128Device)
             //  @ channel#6 .:. 3V3 Switchable1 Voltage
             //  @ channel#7 .:. 3V3 Switchable1 Voltage
             //  @ channel#8 .:. 3V3 Switchable1 Voltage
-            I2C_Master_WriteReg(ADC128_2_ADDR, ADV_CONFIG_REG, adc128_mode1, sizeof(adc128_mode1));
-            I2C_Master_WriteReg(ADC128_2_ADDR, CONVERSION_RATE_REG, measurement_mode, sizeof(measurement_mode));
-            I2C_Master_WriteReg(ADC128_2_ADDR, CONFIG_REG, startADC, sizeof(startADC));
+            I2C_Master_WriteReg(ADC_B0_I2C, ADC128_2_ADDR, ADV_CONFIG_REG, adc128_mode1, sizeof(adc128_mode1));
+            I2C_Master_WriteReg(ADC_B0_I2C, ADC128_2_ADDR, CONVERSION_RATE_REG, measurement_mode, sizeof(measurement_mode));
+            I2C_Master_WriteReg(ADC_B0_I2C, ADC128_2_ADDR, CONFIG_REG, startADC, sizeof(startADC));
             break;
         default:
             break;
@@ -101,7 +101,7 @@ void adc128Init(adc128_device_t adc128Device)
 uint8_t revisionIdReg[1];
 uint8_t checkAdc128Status(adc128_device_t adc128Device)
 {
-    I2C_Master_ReadReg_with_timeout(ADC128_2_ADDR, REVISION_ID_REG, sizeof(revisionIdReg), 100);
+    I2C_Master_ReadReg(ADC_B0_I2C, ADC128_2_ADDR, REVISION_ID_REG, sizeof(revisionIdReg));
     CopyArray(ReceiveBuf, revisionIdReg, sizeof(revisionIdReg));
 
     EUSCI_A_UART_transmitData(EUSCI_A3_BASE, revisionIdReg[0]);
