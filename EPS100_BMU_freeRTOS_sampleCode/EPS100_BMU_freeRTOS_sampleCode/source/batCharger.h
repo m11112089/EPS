@@ -62,10 +62,7 @@ typedef enum {
 // @param [charger] The target battery charger.
 // @return [result] The initialization result.
 //*****************************************************************************
-uint8_t batChargerInit
-(
-    uint8_t charger
-);
+uint8_t batChargerInit(battery_charger_list charger);
 
 //*****************************************************************************
 // Battery Charger Current Limiter

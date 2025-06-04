@@ -115,16 +115,43 @@ void taskSoh(void *pvParameters)
             // Clear the counter
             count_notification = 0;
 
+            // Reset BQ25798 timer to keep the it in host mode
+            setChargerControl1Param(CN28_B0_I2C);
+            setChargerControl1Param(CN32_B1_I2C);
+            setChargerControl1Param(CN42_B2_I2C);
+
+            getChargerOCP(CN28_B0_I2C);
+            getChargerOCP(CN32_B1_I2C);
+            getChargerOCP(CN42_B2_I2C);
+
             // Check the SOH status to determine whether to enable or disable chargers
             if ((soh_status.status >> 7) == 0x1) {
-                setChargerControl0Param(CN28_B0_I2C,1,0,1,0,0,0,1,0);
-                setChargerControl0Param(CN32_B1_I2C,1,0,1,0,0,0,1,0);
-                setChargerControl0Param(CN42_B2_I2C,1,0,1,0,0,0,1,0);
+                batChargerInit(CHARGER_1);
+                batChargerInit(CHARGER_2);
+                batChargerInit(CHARGER_3);
+
+//                setChargerControl0Param(CN28_B0_I2C,1,0,1,0,0,0,1,0);
+//                setChargerControl0Param(CN32_B1_I2C,1,0,1,0,0,0,1,0);
+//                setChargerControl0Param(CN42_B2_I2C,1,0,1,0,0,0,1,0);
 
                 getChargerChargingStat(CN28_B0_I2C);
                 getChargerChargingStat(CN32_B1_I2C);
                 getChargerChargingStat(CN42_B2_I2C);
                 // enableCN21(ENABLE_INPUT_CN21); /* No longer used in hardware V1*/
+
+//                uint16_t last_ilim_p1 = ((bmuConfig.pack1_currentLimit_Msb << 8) | bmuConfig.pack1_currentLimit_Lsb);
+//                uint16_t last_ilim_p2 = ((bmuConfig.pack2_currentLimit_Msb << 8) | bmuConfig.pack2_currentLimit_Lsb);
+//                uint16_t last_ilim_p3 = ((bmuConfig.pack3_currentLimit_Msb << 8) | bmuConfig.pack3_currentLimit_Lsb);
+//
+//                setChargerOCP(CN28_B0_I2C, last_ilim_p1);
+//                setChargerOCP(CN32_B1_I2C, last_ilim_p2);
+//                setChargerOCP(CN42_B2_I2C, last_ilim_p3);
+
+                getChargerFlag0(CN28_B0_I2C);
+                getChargerFlag0(CN32_B1_I2C);
+                getChargerFlag0(CN42_B2_I2C);
+
+
                 #if DISPLAY_DEBUG_INFO == 1
                     printk(KERN_DEBUG "enable BQ25798\n");
                 #endif

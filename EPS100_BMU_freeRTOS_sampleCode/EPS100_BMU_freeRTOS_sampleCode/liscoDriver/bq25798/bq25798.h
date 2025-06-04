@@ -155,6 +155,8 @@ void setMinVsys(i2c_BaseAddress_t bus, uint16_t voltage);
 //*****************************************************************************
 uint8_t* getChargerOVP(i2c_BaseAddress_t bus);
 
+void setChargerOVP(i2c_BaseAddress_t bus, uint16_t voltage);
+
 //*****************************************************************************
 // Get charger OCP value
 //
@@ -203,7 +205,7 @@ typedef enum {
     VBAT_LOWVOLTAGE_630MV = 0,
     VBAT_LOWVOLTAGE_2612MV = 1,
     VBAT_LOWVOLTAGE_2800MV = 2,
-    VBAT_LOWVOTLAGE_3000MV = 3,
+    VBAT_LOWVOLTAGE_3000MV = 3,
 } vbat_lowVoltage_t;
 
 void setPreChargeParam
@@ -363,7 +365,7 @@ void setChargerControl0Param
  * @return Register value
  */
 uint8_t* getChargerControl1Param(i2c_BaseAddress_t bus);
-void setChargerControl1Param(i2c_BaseAddress_t bus, uint8_t data);
+void setChargerControl1Param(i2c_BaseAddress_t bus);
 
 /******************************************************************************
  * @brief Returns content of REG11_Charger_Control_2 register

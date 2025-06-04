@@ -69,16 +69,11 @@ void setMinVsys(i2c_BaseAddress_t bus, uint16_t voltage)
     // Calculate the value to be written based on the voltage and step size
     uint8_t value = (voltage - 2500) / 250;
 
-    // Read the current value of the register to preserve the reserved bits
-    uint8_t currentValue;
-    I2C_Master_ReadReg(bus, BQ25798_ADDRESS, MIN_SYS_VOLTAGE, sizeof(currentValue));
-    CopyArray(ReceiveBuf, &currentValue, sizeof(currentValue));
-
     // Update the VSYSMIN bits with the new value
-    uint8_t updatedValue[1] = {(currentValue & 0xC0) | (value & 0x3F)};
+    uint8_t data[1] = { (value & 0x3F) };
 
     // Write the updated value to the register
-    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, MIN_SYS_VOLTAGE, updatedValue, sizeof(updatedValue));
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, MIN_SYS_VOLTAGE, data, sizeof(data));
 
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A3_BASE, updatedValue);
@@ -110,6 +105,23 @@ uint8_t* getChargerOVP(i2c_BaseAddress_t bus)
     return vReg;
 }
 
+void setChargerOVP(i2c_BaseAddress_t bus, uint16_t voltage) {
+    // Check if the voltage is within the valid range
+    if (voltage < 3000 || voltage > 18800) {
+        // Handle invalid voltage, you can choose to return or perform error handling
+        return;
+    }
+
+    // Calculate the value to be written based on the voltage and step size
+    uint16_t value = (voltage - 3000) / 10;
+
+    // Update the VREG bits with the new value
+    uint8_t data[2] = {((value >> 8) & 0x07), (value & 0xFF) };
+
+
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, CHARGE_VOLTAGE_LIM, data, sizeof(data));
+}
+
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
@@ -117,10 +129,11 @@ uint8_t iChg[2];
 uint8_t* getChargerOCP(i2c_BaseAddress_t bus)
 {
     I2C_Master_ReadReg(bus, BQ25798_ADDRESS, CHARGE_CURRENT_LIM, sizeof(iChg));
-    wait_ms(2);
     CopyArray(ReceiveBuf, iChg, sizeof(iChg));
+
 #ifdef DISPLAY_DEBUG_INFO
-    printk("\niChg[0]: 0x%02x  iChg[1]: 0x%02x\n", iChg[0], iChg[1]);
+     uint16_t iChg16 = iChg[0] << 8 | iChg[1];
+     printk(KERN_DEBUG "iChg = %u\n", iChg16*10);
 #endif
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A3_BASE, iChg[0]);
@@ -152,7 +165,7 @@ void setChargerOCP(i2c_BaseAddress_t bus, uint16_t current_limit)
     // uint8_t reg_data[2] = {reg_value & 0xFF, (reg_value >> 8) & 0xFF};
     // Write the data to the register
     I2C_Master_WriteReg(bus, BQ25798_ADDRESS, CHARGE_CURRENT_LIM, reg_data, sizeof(reg_data));
-    wait_ms(2);
+//    wait_ms(2);
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A3_BASE, reg_data[0]);
     EUSCI_A_UART_transmitData(EUSCI_A3_BASE, reg_data[1]);
@@ -556,12 +569,13 @@ uint8_t* getChargerControl1Param(i2c_BaseAddress_t bus)
 //*****************************************************************************
 // See bq25798.h for details of how to use this function.
 //*****************************************************************************
-void setChargerControl1Param(i2c_BaseAddress_t bus, uint8_t data)
+void setChargerControl1Param(i2c_BaseAddress_t bus)
 {
-    uint8_t reg_data = 0x8F;
+//    uint8_t reg_data = 0x8F;
+    uint8_t reg_data = 0x9D;
 
     // Write the data to the register
-    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, CHARGER_CTRL0, &reg_data, sizeof(reg_data));
+    I2C_Master_WriteReg(bus, BQ25798_ADDRESS, CHARGER_CTRL1, &reg_data, sizeof(reg_data));
 }
 
 //*****************************************************************************
@@ -1547,9 +1561,9 @@ bool getTshutFaultStat(i2c_BaseAddress_t bus)
 uint8_t chargerFlag0Reg[1] = {0};
 
 // Define the flags
-#define WD_FLAG           (1 << 5)
-#define PG_FLAG           (1 << 3)
-#define VBUS_PRESENT_FLAG (1 << 0)
+#define WD_FLAG           (1U << 5)
+#define PG_FLAG           (1U << 3)
+#define VBUS_PRESENT_FLAG (1U << 0)
 
 bool getChargerFlag0(i2c_BaseAddress_t bus)
 {
@@ -1562,18 +1576,18 @@ bool getChargerFlag0(i2c_BaseAddress_t bus)
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, chargerFlag0Reg);
 #endif
 
-#ifdef ENABLE_PRINT
-    if ((chargerFlag0Reg & WD_FLAG) || (chargerFlag0Reg & PG_FLAG) || (chargerFlag0Reg & VBUS_PRESENT_FLAG))
+//#ifdef ENABLE_PRINT
+    if ((chargerFlag0Reg[0] & WD_FLAG) || (chargerFlag0Reg[0] & PG_FLAG) || (chargerFlag0Reg[0] & VBUS_PRESENT_FLAG))
     {
-        if (chargerFlag0Reg & WD_FLAG)
+        if (chargerFlag0Reg[0] & WD_FLAG)
         {
             printk("WD timer signal rising edge detected\n");
         }
-        if (chargerFlag0Reg & PG_FLAG)
+        if (chargerFlag0Reg[0] & PG_FLAG)
         {
             printk("Any change in PG_STAT even\n");
         }
-        if (chargerFlag0Reg & VBUS_PRESENT_FLAG)
+        if (chargerFlag0Reg[0] & VBUS_PRESENT_FLAG)
         {
             printk("VBUS present status changed\n");
         }
@@ -1584,7 +1598,7 @@ bool getChargerFlag0(i2c_BaseAddress_t bus)
         printk("WD, PG, VBUS Normal\n");
     }
 
-#endif
+//#endif
     return charger_flag_0_status;
 }
 

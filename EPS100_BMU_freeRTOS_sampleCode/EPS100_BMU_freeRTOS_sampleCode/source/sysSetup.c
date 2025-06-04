@@ -60,7 +60,7 @@ void sysSetup(void) {
 
     // Initialize the e-fuse to enable charging 
     // (ensure EPS100 is able to boot up when the battery is in ultra-low state)
-    enableCN21(ENABLE_INPUT_CN21);
+    // enableCN21(ENABLE_INPUT_CN21);
 
     // Initialize the battery chargers
     // batChargerInit(CHARGER_1);
@@ -136,21 +136,25 @@ void sysSetup(void) {
     // selectShipMode(CHARGER_2, ENABLE_SHIP_MODE);
     // selectShipMode(CHARGER_3, ENABLE_SHIP_MODE);
 
+    batChargerInit(CHARGER_1);
+    batChargerInit(CHARGER_2);
+    batChargerInit(CHARGER_3);
+
 
     // Disable the charger HIZ mode
     // enableCN21(DISABLE_INPUT_CN21); /* No longer used in Hardware V1 */
-    setChargerControl0Param(CN28_B0_I2C,1,0,1,0,0,0,1,0);
-    setChargerControl0Param(CN32_B1_I2C,1,0,1,0,0,0,1,0);
-    setChargerControl0Param(CN42_B2_I2C,1,0,1,0,0,0,1,0);
+//    setChargerControl0Param(CN28_B0_I2C,1,0,1,0,0,0,1,0);
+//    setChargerControl0Param(CN32_B1_I2C,1,0,1,0,0,0,1,0);
+//    setChargerControl0Param(CN42_B2_I2C,1,0,1,0,0,0,1,0);
 
     // Set the battery charger current limit
-    uint16_t last_ilim_p1 = ((bmuConfig.pack1_currentLimit_Msb << 8) | bmuConfig.pack1_currentLimit_Lsb);
-    uint16_t last_ilim_p2 = ((bmuConfig.pack2_currentLimit_Msb << 8) | bmuConfig.pack2_currentLimit_Lsb);
-    uint16_t last_ilim_p3 = ((bmuConfig.pack3_currentLimit_Msb << 8) | bmuConfig.pack3_currentLimit_Lsb);
-    
-    setChargerOCP(CN28_B0_I2C, last_ilim_p1);
-    setChargerOCP(CN32_B1_I2C, last_ilim_p2);
-    setChargerOCP(CN42_B2_I2C, last_ilim_p3);
+//    uint16_t last_ilim_p1 = ((bmuConfig.pack1_currentLimit_Msb << 8) | bmuConfig.pack1_currentLimit_Lsb);
+//    uint16_t last_ilim_p2 = ((bmuConfig.pack2_currentLimit_Msb << 8) | bmuConfig.pack2_currentLimit_Lsb);
+//    uint16_t last_ilim_p3 = ((bmuConfig.pack3_currentLimit_Msb << 8) | bmuConfig.pack3_currentLimit_Lsb);
+//
+//    setChargerOCP(CN28_B0_I2C, last_ilim_p1);
+//    setChargerOCP(CN32_B1_I2C, last_ilim_p2);
+//    setChargerOCP(CN42_B2_I2C, last_ilim_p3);
     // getChargerOCP(CN28_B0_I2C);
     // getChargerOCP(CN32_B1_I2C);
     // getChargerOCP(CN42_B2_I2C);

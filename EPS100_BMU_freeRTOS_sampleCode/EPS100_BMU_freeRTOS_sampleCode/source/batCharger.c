@@ -13,115 +13,121 @@
 //*****************************************************************************
 // See bmu_bq25798.h for details of how to use this function.
 //*****************************************************************************
-uint8_t batChargerInit
-(
-    uint8_t charger
-)
+uint8_t batChargerInit(battery_charger_list charger)
 {
     uint8_t result = 0;
+    i2c_BaseAddress_t i2c_port;
+    uint16_t charge_current_lim = 0;
 
-    // switch(charger)
-    // {
-    //     case(CHARGER_3):
-    //         //  # Select I2C bus interface for BQ25798 #  //
-    //         //batChargerInterfaceInit(BQ25798_1);
-    //         //  # Set Vsys min as 12V  #  //
-    //         setMinVsys(CN42_B2_I2C,17000);
-    //         //  # Set charging current limit as 1625 mA #  //
-    //         setChargerOCP(300);
-    //         //  # Set Vprechg to 71.4% of Vovp and Iprechg to 120 mA #  //
-    //         setPreChargeParam(VBAT_LOWVOLTAGE_630MV,
-    //                           200);
-    //         //  # Set Iterm to 200 mA #  //
-    //         setTerminationChargeParam(NOT_RESET_REGISTERS,
-    //                                   NOT_RESET_CHG_EN,
-    //                                   0);
-    //         setChargerControl0Param(1, 0, 1, 0, 0, 0, 0, 0);
-    //         //  # Set pack config to 4 cell in series #  //
-    //         setRechargeParam(PACK_4S,
-    //                          DEGLITCH_1024MS,
-    //                          RECHARGE_THRESHOLD_200MV);
-    //         //setChargerControl1Param(0x8F);
-    //         //  # Set Thermal Regulation to 100C and Thermal Shutdown 120C #  //
-    //         /*setTempControlParam(THERMAL_REG_100C,
-    //                             THERMAL_SHUT_120C,
-    //                             DISABLE_VBUS_PULLDOWN,
-    //                             DISABLE_VAC1_PULLDOWN,
-    //                             DISABLE_VAC2_PULLDOWN,
-    //                             ACFET1_IDLE);*/
-    //         //  # JEITA algorithm reduces the charging current during cold and hot temp #  //
-    //         setNTCControl0Param(JEITA_VOVP_UNCHANGED,
-    //                             JEITA_IOCP_UNCHANGED,
-    //                             JEITA_IOCP_UNCHANGED);
-    //         //  # Cool Temp is set to 10C and Warm Temp is set to 40C #  //
-    //         setNTCControl1Param(TEMP_COOL_THRESHOLD_10C,
-    //                             TEMP_WARM_THRESHOLD_55C,
-    //                             TEMP_HOT_THRESHOLD_65C,
-    //                             TEMP_COLD_THRESHOLD_MINUS_10C,
-    //                             IGNORE_TEMP);
-    //         //  # Enable Watchdog and PowerGood Interrupts from Charger #  //
-    //         /*setChargerMask0(ENABLE_IINDPM_INT,
-    //                         ENABLE_VINDPM_INT,
-    //                         ENABLE_WD_INT,
-    //                         ENABLE_POORSRC_INT,
-    //                         ENABLE_PG_INT,
-    //                         ENABLE_AC2_PRESENT_INT,
-    //                         ENABLE_AC1_PRESENT_INT,
-    //                         ENABLE_VBUS_PRESENT_INT);
-    //         //  # Enable Charging, Vbus, Thermal Regulation, Bat Present Interrupts from Charger #  //
-    //         setChargerMask1(ENABLE_CHARGING_STAT_INT,
-    //                         ENABLE_ICO_STAT_INT,
-    //                         ENABLE_VBUS_STAT_INT,
-    //                         ENABLE_THERMAL_REG_INT,
-    //                         ENABLE_VBAT_PRESENT_INT,
-    //                         ENABLE_BC12_STAT_INT);
-    //         //  # Enable Cold, Cool, Warm, Hot Interrupts from Charger #  //
-    //         setChargerMask3(ENABLE_VBAT_LOW_OTG_INT,
-    //                         ENABLE_TS_COLD_INT,
-    //                         ENABLE_TS_COOL_INT,
-    //                         ENABLE_TS_WARM_INT,
-    //                         ENABLE_TS_HOT_INT);
-    //         //  # Enable IBAT, VBUS_OVP, VBAT_OVP, IBUS_OCP, IBAT_OCP Interrupts from Charger #  //
-    //         setChargerFaultMask0(ENABLE_IBAT_REG_INT,
-    //                              ENABLE_VBUS_OVP_INT,
-    //                              ENABLE_VBAT_OVP_INT,
-    //                              ENABLE_IBUS_OCP_INT,
-    //                              ENABLE_IBAT_OCP_INT,
-    //                              ENABLE_CONVERTER_OCP_INT,
-    //                              ENABLE_VAC2_OVP_INT,
-    //                              ENABLE_VAC1_OVP_INT);
-    //         //  # Enable VSYS_SHORT, VSYS_OVP, TSHUT Interrupts from Charger #  //
-    //         setChargerFaultMask1(ENABLE_VSYS_SHORT_INT,
-    //                              ENABLE_VSYS_OVP_INT,
-    //                              ENABLE_OTG_OVP_INT,
-    //                              ENABLE_OTG_UVP_INT,
-    //                              ENABLE_TSHUT_INT);*/
-    //         //  # Enable ADC, continuous mode, sampling rate 12bits, running average, new ADC conversion #  //
-    //         setAdcControlParam(ENABLE_CHARGER_ADC,
-    //                            CONTINUOUS_CONVERSION,
-    //                            RESOLUTION_12BIT,
-    //                            RUNNING_AVERAGE,
-    //                            START_USING_NEW_VALUE);
-    //         //  # Enable IBUS, IBAT, VBUS, VBAT, VSYS, TS, TDIE measurements #  //
-    //         setAdcEnable0stat(ENABLE_IBUS_ADC,
-    //                           ENABLE_IBAT_ADC,
-    //                           ENABLE_VBUS_ADC,
-    //                           ENABLE_VBAT_ADC,
-    //                           ENABLE_VSYS_ADC,
-    //                           ENABLE_BAT_TEMP_ADC,
-    //                           ENABLE_DIE_TEMP_ADC);
+    switch(charger) {
+        case(CHARGER_1):
+            i2c_port = CN28_B0_I2C;
+            charge_current_lim = (bmuConfig.pack1_currentLimit_Msb << 8) | bmuConfig.pack1_currentLimit_Lsb;
+            break;
+        case(CHARGER_2):
+            i2c_port = CN32_B1_I2C;
+            charge_current_lim = (bmuConfig.pack2_currentLimit_Msb << 8) | bmuConfig.pack2_currentLimit_Lsb;
+            break;
+        case(CHARGER_3):
+            i2c_port = CN42_B2_I2C;
+            charge_current_lim = (bmuConfig.pack3_currentLimit_Msb << 8) | bmuConfig.pack3_currentLimit_Lsb;
+            break;
+        default:
+            return 1;
+    }
 
-    //         //  # MCU initialize BQ25798 pins #  //
-    //         enableBatteryCharging(CHARGER_1, ENABLE_CHARGE);
-    //         selectShipMode(CHARGER_1, DISABLE_SHIP_MODE);
-    //         enableCurrentLimiter(CHARGER_1, ENABLE_CURRENT_LIMIT);
+    /* Settings of BQ25798 charger */
+    //  # Select I2C bus interface for BQ25798 #  //
+    //batChargerInterfaceInit(BQ25798_1);
+    //  # Set Vsys min as 12V  #  //
+    setMinVsys(i2c_port, 12000);
+    //  # Set VREG as 16.8V  #  //
+    setChargerOVP(i2c_port, 16800);
+    //  # Set charging current limit as configuration #  //
+    setChargerOCP(i2c_port, charge_current_lim);
+    //  # Set Vprechg to 71.4% of Vovp and Iprechg to 120 mA #  //
+    setPreChargeParam(i2c_port, VBAT_LOWVOLTAGE_3000MV, 120);
+    //  # Set Iterm to 80 mA and do not reset the charger #  //
+    setTerminationChargeParam(i2c_port, NOT_RESET_REGISTERS, NOT_RESET_CHG_EN, 80);
+    //
+    setChargerControl0Param(i2c_port, 1, 0, 1, 0, 0, 0, 1, 0);
+    //  # Set pack config to 4 cell in series #  //
+    setRechargeParam(i2c_port, PACK_4S, DEGLITCH_1024MS, RECHARGE_THRESHOLD_200MV);
+    //setChargerControl1Param(0x8F);
+    //  # Set Thermal Regulation to 100C and Thermal Shutdown 120C #  //
+    /*setTempControlParam(THERMAL_REG_100C,
+                        THERMAL_SHUT_120C,
+                        DISABLE_VBUS_PULLDOWN,
+                        DISABLE_VAC1_PULLDOWN,
+                        DISABLE_VAC2_PULLDOWN,
+                        ACFET1_IDLE);*/
+    //  # JEITA algorithm reduces the charging current during cold and hot temp #  //
+    setNTCControl0Param(i2c_port, JEITA_VOVP_UNCHANGED,
+                        JEITA_IOCP_UNCHANGED,
+                        JEITA_IOCP_UNCHANGED);
+    //  # Cool Temp is set to 10C and Warm Temp is set to 40C #  //
+    setNTCControl1Param(i2c_port, TEMP_COOL_THRESHOLD_10C,
+                        TEMP_WARM_THRESHOLD_55C,
+                        TEMP_HOT_THRESHOLD_65C,
+                        TEMP_COLD_THRESHOLD_MINUS_10C,
+                        IGNORE_TEMP);
+    //  # Enable Watchdog and PowerGood Interrupts from Charger #  //
+    /*setChargerMask0(ENABLE_IINDPM_INT,
+                    ENABLE_VINDPM_INT,
+                    ENABLE_WD_INT,
+                    ENABLE_POORSRC_INT,
+                    ENABLE_PG_INT,
+                    ENABLE_AC2_PRESENT_INT,
+                    ENABLE_AC1_PRESENT_INT,
+                    ENABLE_VBUS_PRESENT_INT);
+    //  # Enable Charging, Vbus, Thermal Regulation, Bat Present Interrupts from Charger #  //
+    setChargerMask1(ENABLE_CHARGING_STAT_INT,
+                    ENABLE_ICO_STAT_INT,
+                    ENABLE_VBUS_STAT_INT,
+                    ENABLE_THERMAL_REG_INT,
+                    ENABLE_VBAT_PRESENT_INT,
+                    ENABLE_BC12_STAT_INT);
+    //  # Enable Cold, Cool, Warm, Hot Interrupts from Charger #  //
+    setChargerMask3(ENABLE_VBAT_LOW_OTG_INT,
+                    ENABLE_TS_COLD_INT,
+                    ENABLE_TS_COOL_INT,
+                    ENABLE_TS_WARM_INT,
+                    ENABLE_TS_HOT_INT);
+    //  # Enable IBAT, VBUS_OVP, VBAT_OVP, IBUS_OCP, IBAT_OCP Interrupts from Charger #  //
+    setChargerFaultMask0(ENABLE_IBAT_REG_INT,
+                         ENABLE_VBUS_OVP_INT,
+                         ENABLE_VBAT_OVP_INT,
+                         ENABLE_IBUS_OCP_INT,
+                         ENABLE_IBAT_OCP_INT,
+                         ENABLE_CONVERTER_OCP_INT,
+                         ENABLE_VAC2_OVP_INT,
+                         ENABLE_VAC1_OVP_INT);
+    //  # Enable VSYS_SHORT, VSYS_OVP, TSHUT Interrupts from Charger #  //
+    setChargerFaultMask1(ENABLE_VSYS_SHORT_INT,
+                         ENABLE_VSYS_OVP_INT,
+                         ENABLE_OTG_OVP_INT,
+                         ENABLE_OTG_UVP_INT,
+                         ENABLE_TSHUT_INT);*/
+    //  # Enable ADC, continuous mode, sampling rate 12bits, running average, new ADC conversion #  //
+    setAdcControlParam(i2c_port, ENABLE_CHARGER_ADC,
+                       CONTINUOUS_CONVERSION,
+                       RESOLUTION_12BIT,
+                       RUNNING_AVERAGE,
+                       START_USING_NEW_VALUE);
+    //  # Enable IBUS, IBAT, VBUS, VBAT, VSYS, TS, TDIE measurements #  //
+    setAdcEnable0stat(i2c_port, ENABLE_IBUS_ADC,
+                      ENABLE_IBAT_ADC,
+                      ENABLE_VBUS_ADC,
+                      ENABLE_VBAT_ADC,
+                      ENABLE_VSYS_ADC,
+                      ENABLE_BAT_TEMP_ADC,
+                      ENABLE_DIE_TEMP_ADC);
 
-    //         //  # Enable charger interrupt #  //
-    //         // TBD
-    //         break;
-    //     default:
-    //         break;
-    // }
+    //  # MCU initialize BQ25798 pins #  //
+//    enableBatteryCharging(CHARGER_1, ENABLE_CHARGE);
+//    selectShipMode(CHARGER_1, DISABLE_SHIP_MODE);
+//    enableCurrentLimiter(CHARGER_1, ENABLE_CURRENT_LIMIT);
+
     return result;
 }
 

@@ -356,13 +356,14 @@ uint8_t relative_SOC[1] = {0};
 uint8_t* batteryRelativeSOC(i2c_BaseAddress_t bus) {
     I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, RELATIVE_SOC, sizeof(relative_SOC));
     CopyArray(ReceiveBuf, relative_SOC, 1);
+    ReceiveBuf[0] = 0;
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, relative_SOC[0]);
 #endif
 #ifdef ENABLE_PRINT
     hex2dec("pack_voltage",0,relative_SOC[0],"mA");
 #endif
-    vTaskDelay(50);
+//    vTaskDelay(50);
     return relative_SOC;
 }
 
@@ -652,6 +653,9 @@ uint8_t CycleCount[2] = {0, 0};
 uint8_t* batteryCycleCount(i2c_BaseAddress_t bus) {
     I2C_Master_ReadReg(bus, BQ40Z50_ADDRESS, CYCLE_COUNT, sizeof(CycleCount));
     CopyArray(ReceiveBuf, CycleCount, 2);
+    ReceiveBuf[0] = 0;
+    ReceiveBuf[1] = 0;
+
 #ifdef UART_transmitData
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, CycleCount[1]);
     EUSCI_A_UART_transmitData(EUSCI_A0_BASE, CycleCount[0]);
@@ -659,7 +663,7 @@ uint8_t* batteryCycleCount(i2c_BaseAddress_t bus) {
 #ifdef ENABLE_PRINT
     hex2dec("CycleCount",CycleCount[1],CycleCount[0],"");
 #endif
-    vTaskDelay(50);
+//    vTaskDelay(50);
     return CycleCount;
 }
 
