@@ -138,6 +138,7 @@ void set_log_level(const char* level) {
     }
 }
 
+#if DISPLAY_DEBUG_INFO == 1
 int printk(const char *fmt, ...)
 {
     int level = 6;  // default = KERN_INFO
@@ -174,6 +175,11 @@ int printk(const char *fmt, ...)
 
     return length;
 }
+#else
+int printk(const char *fmt, ...) {
+    return 0;
+}
+#endif
 
 /* Print string without format and ring buffer */
 int printk_raw(const char *fmt)

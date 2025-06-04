@@ -141,10 +141,11 @@ int main(void){
     #if DISPLAY_DEBUG_INFO == 1
         set_log_level(KERN_INFO);
         printk_raw(liscotech);
+
+        uartA1_tx = uart_dma_init(DMA1);
     #endif
 
     // test
-    uartA1_tx = uart_dma_init(DMA1);
     uartA3_tx = uart_dma_init(DMA3);
 
 //    if (uartA1_tx == NULL) {
@@ -195,12 +196,14 @@ int main(void){
     // #endif
 
     // Create the task to receive commands from PDU
+#if DISPLAY_DEBUG_INFO == 1
     xTaskCreate(taskConsole,
                 "taskConsole",
                 2*configMINIMAL_STACK_SIZE,
                 0,
                 tskIDLE_PRIORITY+3,
                 NULL);
+#endif
 
     xTaskCreate(taskCmdCheck,
                 "taskCheck",
