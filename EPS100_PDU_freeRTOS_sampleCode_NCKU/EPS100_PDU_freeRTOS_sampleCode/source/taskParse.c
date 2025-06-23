@@ -25,6 +25,8 @@
 #include "source/global.h"
 #include "liscoDriver/msp430_uart_dma.h"
 
+#define TIMEOUT_TICKS pdMS_TO_TICKS(200)
+
 // List of Variables
 // For the use of USCI_B1_ISR() and taskParse()
 QueueHandle_t i2cQueue;
@@ -38,6 +40,7 @@ extern uart_dma_tx_t *uartA1_rx;
 
 extern uint8_t RX_DMA_Buffer[BMU_ANAL_HK_BUFFER_SIZE];
 extern int DMA_channel;
+extern uint8_t receive_flag;
 
 // Record the received register address
 uint8_t ReceiveRegAddr_B1 = 0;
@@ -172,6 +175,8 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
     TransmitIndex_B1 = 0;
     RXByteCtr_B1 = 0;
     TXByteCtr_B1 = 0;
+
+    TickType_t start_tick;
 
     switch (cmd) {
         case (SW_RST):
@@ -318,6 +323,13 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             TXByteCtr_B1 = ANALOG_HK_PCKT_LEN + 2;
             if ( xSohSem != NULL) {
                 if ( xSemaphoreTake( xSohSem, ( TickType_t )2500 == pdTRUE)) {
+                    start_tick = xTaskGetTickCount();
+                    while (!(receive_flag & 0b1)){
+                        if ((xTaskGetTickCount() - start_tick) > TIMEOUT_TICKS) {
+                            receive_flag |= 1;
+                        };
+                    }
+                    receive_flag &= ~0b1;
                     CopyArray((uint8_t*)&analogHkDataPckt, TransmitBuffer1, ANALOG_HK_PCKT_LEN + 2);
                     xSemaphoreGive( xSohSem);
                 }
@@ -367,6 +379,13 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
 
             if ( xSohSem != NULL) {
                 if ( xSemaphoreTake( xSohSem, ( TickType_t )2500 == pdTRUE)) {
+                    start_tick = xTaskGetTickCount();
+                    while (!((receive_flag >> 1) & 0b1)) {
+                        if ((xTaskGetTickCount() - start_tick) > TIMEOUT_TICKS) {
+                            receive_flag |= 1 << 1;
+                        };
+                    }
+                    receive_flag &= ~0b10;
                     CopyArray((uint8_t*)&digitalHkDataPckt, TransmitBuffer1, DIGITAL_HK_PCKT_LEN + 2);
                     xSemaphoreGive( xSohSem);
                 }
@@ -422,6 +441,13 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
 
             if ( xSohSem != NULL) {
                 if ( xSemaphoreTake( xSohSem, ( TickType_t )2500 == pdTRUE)) {
+                    start_tick = xTaskGetTickCount();
+                    while (!((receive_flag >> 2) & 0b1)) {
+                        if ((xTaskGetTickCount() - start_tick) > TIMEOUT_TICKS) {
+                            receive_flag |= 1 << 2;
+                        };
+                    }
+                    receive_flag &= ~0b100;
                     CopyArray((uint8_t*)&pduConfig, TransmitBuffer1, CONFIG_DATA_PCKT_LEN + 2);
                     xSemaphoreGive( xSohSem);
                 }

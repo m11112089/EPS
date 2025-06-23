@@ -481,6 +481,7 @@ uint16_t adcToMiliVolts
 //*****************************************************************************
 // See adc.h for details of how to use this function.
 //*****************************************************************************
+#define CUTOFF 80
 uint16_t adcToMiliAmperes
 (
     uint8_t* adcData,
@@ -501,6 +502,7 @@ uint16_t adcToMiliAmperes
         value2 = (gain*(value2 - offset))/div;
     }
 
+    value2 = (value2 < CUTOFF) ? 0 : value2;
     return value2;
 }
 

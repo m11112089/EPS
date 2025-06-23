@@ -128,15 +128,15 @@ uint8_t set_battery_heater(uint8_t heater_ch, uint8_t heater_state)
 
 
     //Turn off auto controller
-    if (channel == PACK_1) {
-           bmuConfig.heaterConfig = (bmuConfig.heaterConfig & 0x3F) | (0x01 << 6);
-        } 
-        else if (channel == PACK_2) {
-            bmuConfig.heaterConfig = (bmuConfig.heaterConfig & 0xCF) | (0x01 << 4);
-        } 
-        else if (channel == PACK_3) {
-            bmuConfig.heaterConfig = (bmuConfig.heaterConfig & 0xF3) | (0x01 << 2);
-        }
+//    if (channel == PACK_1) {
+//           bmuConfig.heaterConfig = (bmuConfig.heaterConfig & 0x3F) | (0x01 << 6);
+//        }
+//        else if (channel == PACK_2) {
+//            bmuConfig.heaterConfig = (bmuConfig.heaterConfig & 0xCF) | (0x01 << 4);
+//        }
+//        else if (channel == PACK_3) {
+//            bmuConfig.heaterConfig = (bmuConfig.heaterConfig & 0xF3) | (0x01 << 2);
+//        }
     
     // Do the command
     enableBatHeater(channel, state);

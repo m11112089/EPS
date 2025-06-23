@@ -106,12 +106,12 @@ void resetCmd(void)
     // Prepare packet
     uint8_t rstCmdPckt[3] = {0x01, 0xA1, 0xA0};
 
+    // Record the last boot reason
+    digitalHkDataPckt.lastBootReason = 0b11000000; // software reset command code (1100_0000)
+
     // Send cmd to PCU board (via CN41) and to BMU board (via CN58)
     sendData(CN41_A2_UART, (uint8_t*)&rstCmdPckt, sizeof(rstCmdPckt));
     sendData(CN58_A1_UART, (uint8_t*)&rstCmdPckt, sizeof(rstCmdPckt));
-
-    // Record the last boot reason
-    digitalHkDataPckt.lastBootReason = 0b11000000; // software reset command code (1100_0000)
 
     // Wait for the command to be sent to complete
     wait_ms(10);
@@ -491,6 +491,8 @@ void setChargingConfig(const uint8_t *buffer_value)
 void initAnalogHkPckt(analogHkData_t* analogHk)
 {
     memset(analogHk, 0x00, sizeof(analogHkData_t));
+    analogHk->pcktLen = 155;
+    analogHk->cmdCode = 0xE0;
 }
 
 
@@ -521,6 +523,8 @@ void getAdcData(void)
 void initDigitalHkPckt(digitalHkData_t* digitalHk)
 {
     memset(digitalHk, 0x00, sizeof(digitalHkData_t));
+    digitalHk->pcktLen = 74;
+    digitalHk->cmdCode = 0xE1;
 }
 
 void getDigitalHkdata(void)

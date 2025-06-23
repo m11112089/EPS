@@ -53,6 +53,8 @@ int DMA_channel = 1;
 
 //TaskHandle_t xDMATaskHandle = NULL;
 
+uint8_t receive_flag = 0;
+
 // List of Functions
 void initBmuPacket(bmuPacket_t* bmuPacket) {
     memset(&bmuPacket, 0x00, sizeof(bmuPacket_t));
@@ -115,15 +117,18 @@ void bmuUartProcessingTask(void *pvParameters) {
                             case GET_ANALOG_ADC:
                                 memcpy(&analogHkDataPckt.pack1_voltage_Msb, &bmuPacketBuffer.data[1], 60);
                                 memcpy(&analogHkDataPckt.bmuPcbTemp_Msb, &bmuPacketBuffer.data[61], 2);
+                                receive_flag |= 1;
                                 break;
                             // Command 0xE1
                             case GET_DIGITAL_HK:
                                 memcpy(&digitalHkDataPckt.epsMode, &bmuPacketBuffer.data[1], 1);
                                 memcpy(&digitalHkDataPckt.pack1_soc, &bmuPacketBuffer.data[2], 33);
+                                receive_flag |= 1 << 1;
                                 break;
                             // Command 0xE2
                             case GET_EPS_CONFIG:
                                 memcpy(&pduConfig.chargerConfig, &bmuPacketBuffer.data[1], 12);
+                                receive_flag |= 1 << 2;
                                 break;
                             // Command 0xE2
                             case 0xF0:
