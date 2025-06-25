@@ -44,7 +44,7 @@
 #define MAX4137_GAIN            1
 #define MAX4137_DIV             1
 #define MAX4137_ISNS_OFFSET     0xC6
-#define MAX4137_ISNS_OFFSET_2   0xC9
+#define MAX4137_ISNS_OFFSET_2   0x153
 #define MAX4137_ISNS_OFFSET_3   0xCB
 
 

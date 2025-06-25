@@ -431,7 +431,7 @@ uint8_t* adc12Read
                                      ADC12_RESOLUTION,
                                      MAX4137_GAIN,
                                      MAX4137_DIV,
-                                     MAX4137_ISNS_OFFSET_2 );
+                                     MAX4137_ISNS_OFFSET_2);
             int16ToInt8(adc16, adc8);
             analogHkDataPckt.pack2Heater_current_Msb = adc8[0];
             analogHkDataPckt.pack2Heater_current_Lsb = adc8[1];
