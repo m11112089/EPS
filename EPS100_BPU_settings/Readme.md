@@ -79,15 +79,6 @@ into the field `Applied Pack Voltage`
 >The voltage 15V in the power supply is an approximate value. The rule of
 thumb is to larger than the voltage of the battery pack.
 
-
-
-
-⚠️**NOTE**
->The voltage 15V in the power supply is an approximate value. The rule of
-thumb is to larger than the voltage of the battery pack.
-
-
-
 # Phase 2
 
 Phase 2 is used to set up the BPU board with a completed learning cycle.
@@ -124,7 +115,8 @@ In this phase, SOC, SOH, and full battery monitoring functionality are available
 - [ ] check the DSG and CHG FETs (Bit Register >> Operation Status A (low) >> DSG and CHG bits)
 if not be set high, please using Command >> CHG_FET_TOGGLE and DSG_FET_TOGGLE to set them.
 
-> P.S. We do not yet understand why the gold.srec works well with new (green) battery packs but not with older (orange) ones.
+⚠️**NOTE**
+>  We do not yet understand why the gold.srec works well with new (green) battery packs but not with older (orange) ones.
 If you are using an old battery pack, please perform voltage and current calibration as described in Phase 1 → Setting and Calibration → Calibration.
 
 
