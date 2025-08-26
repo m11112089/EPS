@@ -27,11 +27,11 @@
 
 // *** DEFAULT_PWR_SRC_CONFIG *************************************************
 // [bit     7]  0 - CN4 enabled
-// [bit     6]  1 - CN3 disabled
+// [bit     6]  0 - CN3 enabled
 // [bit  5- 4] 00 - Self detection
 // [bit  3- 0] RSVD
 // ****************************************************************************
-#define DEFAULT_PWR_SRC_CONFIG   0x40
+#define DEFAULT_PWR_SRC_CONFIG   0x00
 
 // *** DEFAULT_CHARGING_CONFIG ************************************************
 // [bit     7]  0 - HW MPPTX enabled,     1 - disable SW MPPT  
