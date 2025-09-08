@@ -1,0 +1,133 @@
+[
+    {"command": "i2c_read 0x48 0xE3 5", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+
+
+    {"command": "i2c_write 0x48 0xE2 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE2 36", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+
+
+    {"command": "i2c_write 0x48 0xE1 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE1 76", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+
+
+    {"command": "i2c_write 0x48 0xE0 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE0 157", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+
+
+    {"command": "i2c_write 0x48 0xA1 0", "wait_for": "<ENTER>"},
+    {"command": "i2c_write 0x48 0xE1 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE1 76", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+
+
+    {"command": "i2c_write 0x48 0xB0 0", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE1 76", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+    {"command": "i2c_read 0x48 0xE0 157", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+
+
+    {"command": "buffer_write m 00800000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xC1 3", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_write m 40800000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xC1 3", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_write m 80800000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xC1 3", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_write m 00000000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xE0 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE0 157", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+    {"command": "i2c_write 0x48 0xE2 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE2 36", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+
+    {"command": "buffer_write m 80000000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xC1 3", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_write m 40000000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xC1 3", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_write m 00000000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xC1 3", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xE0 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE0 157", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+    {"command": "i2c_write 0x48 0xE2 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE2 36", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+
+
+    {"command": "buffer_write m 80000000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xC3 3", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_write m 40000000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xC3 3", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_write m 00000000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xC3 3", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xE0 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE0 157", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+    {"command": "i2c_write 0x48 0xE2 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE2 36", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+    
+    {"command": "buffer_write m 00800000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xC3 3", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_write m 40800000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xC3 3", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_write m 80800000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xC3 3", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_write m 00000000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xE0 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE0 157", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+    {"command": "i2c_write 0x48 0xE2 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE2 36", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+
+
+    {"command": "buffer_write m FFFF0000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xC4 2", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_write m 00000000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xE0 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE0 157", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+
+    {"command": "i2c_write 0x48 0xC4 2", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xE0 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE0 157", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+
+
+    {"command": "buffer_write m 02800000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xC5 3", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_write m 00000000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xE0 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE0 157", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+
+
+    {"command": "buffer_write m 02000000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xD0 1", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_write m 00000000", "wait_for": "E_SUCCESS"},
+
+
+    {"command": "buffer_write m 000A460B 72000000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xD1 5", "wait_for": "E_SUCCESS"},
+
+    {"command": "buffer_write m 00000000 012C012C 012C0000", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xD3 10", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xE2 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE2 36", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+    {"command": "i2c_write 0x48 0xA1 1", "wait_for": "<ENTER>"},
+    {"command": "i2c_write 0x48 0xE2 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE2 36", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"},
+
+    {"command": "i2c_write 0x48 0xB1 0", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_write 0x48 0xE2 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE2 36", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160 --silent", "wait_for": "<ENTER>"}
+  ]
