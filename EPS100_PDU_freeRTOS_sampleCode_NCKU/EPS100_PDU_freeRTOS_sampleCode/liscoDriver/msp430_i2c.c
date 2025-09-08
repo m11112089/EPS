@@ -109,15 +109,48 @@ static inline void i2c_hw_init(
     *hw->UCBxBRW = baudSetting;
     
     // Disable software reset, resume operation
-    *hw->UCBxCTLW0 &= ~UCSWRST;
+    // *hw->UCBxCTLW0 &= ~UCSWRST; // As a slave, it should be enabled after FreeRTOS scheduling is ready.
 
-    if (isMaster) {
-        // Enable NACK interrupt and timeout interrupt
-        *hw->UCBxIE |= UCNACKIE | UCCLTOIE;
-    } else {
-        // Enable RX interrupt and start condition nterrupt
-        *hw->UCBxIE |= UCRXIE | UCSTTIE;
+    // This block is no longer needed because the following setting is ignored 
+    // when UCSWRST = 1. Use i2c_set_interrupt() to set interrupts after i2c_enable().
+    // if (isMaster) {
+    //     // Enable NACK interrupt and timeout interrupt
+    //     *hw->UCBxIE |= UCNACKIE | UCCLTOIE;
+    // } else {
+    //     // Enable RX interrupt and start condition nterrupt
+    //     *hw->UCBxIE |= UCRXIE | UCSTTIE;
+    // }
+}
+
+
+inline void i2c_enable(
+    i2c_BaseAddress_t i2cBaseAddress
+)
+{
+    const i2c_hw_regs_t *hw = NULL;
+    switch (i2cBaseAddress) {
+        case B0_I2C: hw = &I2C_HW_B0; break;
+        case B1_I2C: hw = &I2C_HW_B1; break;
+        case B2_I2C: hw = &I2C_HW_B2; break;
+        default: return;
     }
+    // Disable software reset, resume operation
+    *hw->UCBxCTLW0 &= ~(UCSWRST);
+}
+
+inline void i2c_set_interrupt(
+    i2c_BaseAddress_t i2cBaseAddress,
+    uint16_t mask
+)
+{
+    const i2c_hw_regs_t *hw = NULL;
+    switch (i2cBaseAddress) {
+        case B0_I2C: hw = &I2C_HW_B0; break;
+        case B1_I2C: hw = &I2C_HW_B1; break;
+        case B2_I2C: hw = &I2C_HW_B2; break;
+        default: return;
+    }
+    *hw->UCBxIE |= mask;
 }
 
 
@@ -192,6 +225,8 @@ static inline void i2c_master_start(
 
     // Reset I2C bus
     i2c_hw_init(hw, 1, baud_setting); // 1 = Master mode
+    // Disable software reset, resume operation
+    *hw->UCBxCTLW0 &= ~(UCSWRST);
 }
 
 

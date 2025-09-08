@@ -43,7 +43,7 @@ __persistent keyword to be used.  See http://www.freertos.org/a00111.html#heap_4
 #define configAPPLICATION_ALLOCATED_HEAP		1 //4
 #define configUSE_PREEMPTION					1
 #define configMAX_PRIORITIES					( 5 )
-#define configCPU_CLOCK_HZ						( 8000000 )
+#define configCPU_CLOCK_HZ						( 16000000 )
 #define configTICK_RATE_HZ						( 1000 ) /* In this non-real time simulated environment the tick frequency has to be at least a multiple of the Win32 tick frequency, and therefore very slow. */
 #define configTOTAL_HEAP_SIZE					( 10000 )//2500 //( 14 * 1024 )
 #define configMAX_TASK_NAME_LEN					( 15 )
@@ -60,11 +60,13 @@ __persistent keyword to be used.  See http://www.freertos.org/a00111.html#heap_4
 #define configENABLE_BACKWARD_COMPATIBILITY		0
 #define configTASK_NOTIFICATION_ARRAY_ENTRIES   2
 
+
 /* Hook function related definitions. */
-#define configUSE_TICK_HOOK				1
-#define configUSE_IDLE_HOOK				1
-#define configUSE_MALLOC_FAILED_HOOK	1
-#define configCHECK_FOR_STACK_OVERFLOW	2
+#define configUSE_TICK_HOOK				        1
+#define configUSE_IDLE_HOOK				        1
+#define configUSE_MALLOC_FAILED_HOOK	        1
+#define configCHECK_FOR_STACK_OVERFLOW	        2
+#define configUSE_DAEMON_TASK_STARTUP_HOOK      1
 
 /* Software timer related definitions. */
 #define configUSE_TIMERS				1

@@ -107,6 +107,8 @@ void sysSetup( void )
 
     /* To on-board I2C device (ADC128D818) */
     i2c_init(ADC_B0_I2C, I2C_BAUDRATE_100KHZ, MASTER_MODE);
+    i2c_enable(ADC_B0_I2C);
+    i2c_set_interrupt(ADC_B0_I2C, UCNACKIE | UCCLTOIE);
 
     adc12Init();
 

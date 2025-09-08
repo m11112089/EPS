@@ -605,7 +605,7 @@ void I2C_Slave_TransactionDone(uint8_t cmd)
  * - USCI_I2C_UCBIT9IFG (30): Bit 9 received/transmitted (10-bit mode)
  * 
  * 
- * @author bensh
+ * @author wayne lee
  * @date 2024-04-02
  * 
  * ************************************************************************

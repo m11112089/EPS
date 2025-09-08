@@ -10,6 +10,7 @@
 // ****************************************************************************
 #include <freeRtosFunctions.h>
 #include "source/printk.h"
+#include "liscoDriver/msp430_i2c.h"
 
 // ****************************************************************************
 // List of Functions
@@ -119,6 +120,12 @@ void vConfigureTimerForRunTimeStats( void )
 
     /* Run the timer from the ACLK/8, continuous mode, interrupt enable. */
     //TA1CTL = TASSEL_1 | ID__8 | MC__CONTINUOUS | TAIE;
+}
+
+void vApplicationDaemonTaskStartupHook(void) {
+    // Enable I2C slave after all tasks are created`
+    i2c_enable(CN40_B1_I2C);
+    i2c_set_interrupt(CN40_B1_I2C, UCRXIE | UCSTTIE);
 }
 
 /*#pragma vector=TIMER1_A1_VECTOR

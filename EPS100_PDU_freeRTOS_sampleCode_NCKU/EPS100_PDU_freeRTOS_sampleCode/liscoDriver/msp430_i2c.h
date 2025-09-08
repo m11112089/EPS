@@ -239,6 +239,62 @@ I2C_Mode I2C_Master_ReadReg
 );
 
 
+/**
+ * *****************************************************************************
+ * @brief enable the target I2C interface.
+ * @author Wayne Lee
+ * @date 2025-09-08
+ * 
+ * *****************************************************************************
+ * 
+ * @param[in] i2cBaseAddress : three possible choices.
+ * 
+ * *****************************************************************************
+ */
+inline void i2c_enable(
+    i2c_BaseAddress_t i2cBaseAddress
+);
+
+
+/**
+ * *****************************************************************************
+ * @brief set the interrupt for the target I2C interface.
+ * @author Wayne Lee
+ * @date 2025-09-08
+ * 
+ * *****************************************************************************
+ * 
+ * @param[in] i2cBaseAddress : three possible choices.
+ * @param[in] mask : interrupt mask to be set.
+ * 
+ * Mask value is the logical OR of any of the following:
+ *        - \b EUSCI_B_I2C_NAK_INTERRUPT - Not-acknowledge interrupt
+ *        - \b EUSCI_B_I2C_ARBITRATIONLOST_INTERRUPT - Arbitration lost
+ *           interrupt
+ *        - \b EUSCI_B_I2C_STOP_INTERRUPT - STOP condition interrupt
+ *        - \b EUSCI_B_I2C_START_INTERRUPT - START condition interrupt
+ *        - \b EUSCI_B_I2C_TRANSMIT_INTERRUPT0 - Transmit interrupt0
+ *        - \b EUSCI_B_I2C_TRANSMIT_INTERRUPT1 - Transmit interrupt1
+ *        - \b EUSCI_B_I2C_TRANSMIT_INTERRUPT2 - Transmit interrupt2
+ *        - \b EUSCI_B_I2C_TRANSMIT_INTERRUPT3 - Transmit interrupt3
+ *        - \b EUSCI_B_I2C_RECEIVE_INTERRUPT0 - Receive interrupt0
+ *        - \b EUSCI_B_I2C_RECEIVE_INTERRUPT1 - Receive interrupt1
+ *        - \b EUSCI_B_I2C_RECEIVE_INTERRUPT2 - Receive interrupt2
+ *        - \b EUSCI_B_I2C_RECEIVE_INTERRUPT3 - Receive interrupt3
+ *        - \b EUSCI_B_I2C_BIT9_POSITION_INTERRUPT - Bit position 9 interrupt
+ *        - \b EUSCI_B_I2C_CLOCK_LOW_TIMEOUT_INTERRUPT - Clock low timeout
+ *           interrupt enable
+ *        - \b EUSCI_B_I2C_BYTE_COUNTER_INTERRUPT - Byte counter interrupt
+ *           enable
+ * 
+ * *****************************************************************************
+ */
+inline void i2c_set_interrupt(
+    i2c_BaseAddress_t i2cBaseAddress,
+    uint16_t mask
+);
+
+
 void CopyArray
 (
     uint8_t *source,
