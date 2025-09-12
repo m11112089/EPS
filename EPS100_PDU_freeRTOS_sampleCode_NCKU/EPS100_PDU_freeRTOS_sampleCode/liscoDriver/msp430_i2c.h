@@ -258,6 +258,23 @@ inline void i2c_enable(
 
 /**
  * *****************************************************************************
+ * @brief disable the target I2C interface.
+ * @author Wayne Lee
+ * @date 2025-09-08
+ * 
+ * *****************************************************************************
+ * 
+ * @param[in] i2cBaseAddress : three possible choices.
+ * 
+ * *****************************************************************************
+ */
+inline void i2c_disable(
+    i2c_BaseAddress_t i2cBaseAddress
+);
+
+
+/**
+ * *****************************************************************************
  * @brief set the interrupt for the target I2C interface.
  * @author Wayne Lee
  * @date 2025-09-08

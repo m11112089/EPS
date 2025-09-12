@@ -138,6 +138,21 @@ inline void i2c_enable(
     *hw->UCBxCTLW0 &= ~(UCSWRST);
 }
 
+inline void i2c_disable(
+    i2c_BaseAddress_t i2cBaseAddress
+)
+{
+    const i2c_hw_regs_t *hw = NULL;
+    switch (i2cBaseAddress) {
+        case B0_I2C: hw = &I2C_HW_B0; break;
+        case B1_I2C: hw = &I2C_HW_B1; break;
+        case B2_I2C: hw = &I2C_HW_B2; break;
+        default: return;
+    }
+    // Disable software reset, resume operation
+    *hw->UCBxCTLW0 |= UCSWRST;
+}
+
 inline void i2c_set_interrupt(
     i2c_BaseAddress_t i2cBaseAddress,
     uint16_t mask

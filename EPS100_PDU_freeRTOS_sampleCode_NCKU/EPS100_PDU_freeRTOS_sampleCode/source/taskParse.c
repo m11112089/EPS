@@ -183,10 +183,11 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             #if DISPLAY_DEBUG_INFO == 1
                 printk("Command 0xA1 received.\n");
             #endif
-            SlaveMode_B1 = IDLE_MODE;
-            RXByteCtr_B1 = 0x00;            
-            UCB1IE &= ~(UCTXIE);            // Disable TX interrupt
-            UCB1IE |= UCRXIE;               // Enable RX interrupt
+            i2c_disable(B1_I2C);
+            // SlaveMode_B1 = IDLE_MODE;
+            // RXByteCtr_B1 = 0x00;            
+            // UCB1IE &= ~(UCTXIE);            // Disable TX interrupt
+            // UCB1IE |= UCRXIE;               // Enable RX interrupt
             // Do the software reset
             resetCmd();
             break;
