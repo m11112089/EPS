@@ -70,9 +70,15 @@ void taskSoh(void *pvParameters)
             count_notification = 0;
 
             // Check solar panels are working or not
+            uint8_t input_threshold = 0;
             adc12Read(SPX_VSNS, voltage);
+            input_threshold |= (voltage[0] > 0x1D); // 7424 mV
+            adc12Read(SPY_VSNS, voltage);
+            input_threshold |= (voltage[0] > 0x1D); // 7424 mV
+            adc12Read(SPZ_VSNS, voltage);
+            input_threshold |= (voltage[0] > 0x1D); // 7424 mV
 
-            if ( voltage[0] >= 0x08 ) { // larger than 2048 mV
+            if ( input_threshold ) { // larger than 2048 mV
                 if (!(soh_status.status & 0x80)) {
                     soh_status.status |= 0x80;
                     sendData(A3_uart,(uint8_t *) &soh_status, 8);
