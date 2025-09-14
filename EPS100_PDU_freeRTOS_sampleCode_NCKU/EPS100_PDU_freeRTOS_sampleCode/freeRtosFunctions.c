@@ -11,6 +11,7 @@
 #include <freeRtosFunctions.h>
 #include "source/printk.h"
 #include "liscoDriver/msp430_i2c.h"
+#include "error_logger.h"
 
 // ****************************************************************************
 // List of Functions
@@ -123,9 +124,12 @@ void vConfigureTimerForRunTimeStats( void )
 }
 
 void vApplicationDaemonTaskStartupHook(void) {
-    // Enable I2C slave after all tasks are created`
+    // Enable I2C slave after all tasks are created
     i2c_enable(CN40_B1_I2C);
     i2c_set_interrupt(CN40_B1_I2C, UCRXIE | UCSTTIE);
+
+    // Optionally, print the error log at startup for debugging
+    print_error_log();
 }
 
 /*#pragma vector=TIMER1_A1_VECTOR

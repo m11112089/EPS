@@ -22,6 +22,14 @@
 #include "source/printk.h"
 #include "source/taskConsole.h"
 
+// Priority of task //
+#define TASK_PRIORITY_HIGHEST      (configMAX_PRIORITIES - 1)
+#define TASK_PRIORITY_HIGH         (configMAX_PRIORITIES - 2)
+#define TASK_PRIORITY_MEDIUM       (configMAX_PRIORITIES - 3)
+#define TASK_PRIORITY_LOW          (tskIDLE_PRIORITY + 1)
+#define TASK_PRIORITY_LOWEST       (tskIDLE_PRIORITY)
+
+
 // xTaskSohNotify is defined in taskSoh.c
 extern TaskHandle_t xTaskSohNotify;
 extern uint8_t RX_DMA_Buffer1[8];
@@ -64,7 +72,6 @@ SemaphoreHandle_t xSohSem = NULL;
 // ****************************************************************************
 // List of Functions
 // ****************************************************************************
-void taskInit(void *param);
 
 void watchDog(void *pvParameters) {
     //Set initial state of Watchdog enable pin
@@ -97,6 +104,9 @@ int main( void )
     //  # Configure the hardware #  //
     sysSetup();
 
+    //  # Create Error Logger Task #  //
+    error_logger_init();
+
     //  # printk level #  //
     set_log_level(KERN_INFO);
 
@@ -106,9 +116,9 @@ int main( void )
 
     // debugging port
     uartA3_tx = uart_dma_init(DMA3);
-//    uartA1_rx = uart_dma_init(DMA1);
-//    enable_DMA(uartA1_rx);
-//    uart_dma_receive(uartA1_rx, RX_DMA_Buffer, 256);
+    // uartA1_rx = uart_dma_init(DMA1);
+    // enable_DMA(uartA1_rx);
+    // uart_dma_receive(uartA1_rx, RX_DMA_Buffer, 256);
 
 
     //  # Cross-Task communications variables #  //
@@ -121,7 +131,7 @@ int main( void )
                 "taskConsole",
                 2*configMINIMAL_STACK_SIZE,
                 0,
-                tskIDLE_PRIORITY+3,
+                TASK_PRIORITY_MEDIUM,
                 NULL);
 #endif
 
@@ -129,7 +139,7 @@ int main( void )
                 "watchDog",
                 configMINIMAL_STACK_SIZE,
                 0,
-                tskIDLE_PRIORITY+3,
+                TASK_PRIORITY_HIGHEST,
                 NULL);
 
     //  # Create Tasks #  //
@@ -137,7 +147,7 @@ int main( void )
                 "taskParse",
                 6*configMINIMAL_STACK_SIZE,
                 0,
-                tskIDLE_PRIORITY+3,
+                TASK_PRIORITY_HIGHEST,
                 NULL);
 
     //  # Create Tasks #  //
@@ -145,7 +155,7 @@ int main( void )
                 "taskSoh",
                 2*configMINIMAL_STACK_SIZE,
                 0,
-                tskIDLE_PRIORITY+3,
+                TASK_PRIORITY_HIGH,
                 &xTaskSohNotify);
 
 
@@ -155,46 +165,3 @@ int main( void )
 
 	return 0;
 }
-
-// ****************************************************************************
-// Task Init
-// @brief Peform system initialization
-// @param none
-// @return none
-// ****************************************************************************
-// void taskInit(void *param)
-// {
-//     //  # Print welcome message #  //
-//     printk(liscotech);
-
-//     //  # Cross-Task communications variables #  //
-//     xSohSem = xSemaphoreCreateBinary();
-//     xSemaphoreGive(xSohSem);
-
-//     //  # Create Tasks #  //
-//     /*xTaskCreate(taskCmdCheck,
-//                 "taskCheck",
-//                 configMINIMAL_STACK_SIZE,
-//                 0,
-//                 tskIDLE_PRIORITY+3,
-//                 NULL);*/
-
-//     //  # Create Tasks #  //
-//     xTaskCreate(taskSoh,
-//                 "taskSoh",
-//                 configMINIMAL_STACK_SIZE,
-//                 0,
-//                 tskIDLE_PRIORITY+3,
-//                 NULL);
-
-//     //  # Create Tasks #  //
-//     xTaskCreate(taskParse,
-//                 "taskParse",
-//                 2*configMINIMAL_STACK_SIZE,
-//                 0,
-//                 tskIDLE_PRIORITY+3,
-//                 NULL);
-
-//     //  # Delete itself #  //
-//     vTaskDelete(0);
-// }
