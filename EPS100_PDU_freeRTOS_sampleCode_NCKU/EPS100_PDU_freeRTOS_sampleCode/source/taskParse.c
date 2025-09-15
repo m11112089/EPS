@@ -24,6 +24,7 @@
 #include "source/taskPcu.h"
 #include "source/global.h"
 #include "liscoDriver/msp430_uart_dma.h"
+#include "util/error_logger.h"
 
 #define TIMEOUT_TICKS pdMS_TO_TICKS(200)
 
@@ -328,6 +329,7 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
                     while (!(receive_flag & 0b1)){
                         if ((xTaskGetTickCount() - start_tick) > TIMEOUT_TICKS) {
                             receive_flag |= 1;
+                            log_error(ERR_ADC_CONV_TIMEOUT, 0);
                         };
                     }
                     receive_flag &= ~0b1;
@@ -492,6 +494,16 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
             RXByteCtr_B1 = 0x01;
             UCB1IE &= ~UCTXIE;                       // Disable TX interrupt
             UCB1IE |= UCRXIE;                        // Enable RX interrupt
+            break;
+        case (ERROR_DUMP):
+            #if DISPLAY_DEBUG_INFO == 1
+                printk("Command 0xF2 received.\n");
+            #endif
+            SlaveMode_B1 = IDLE_MODE;
+            RXByteCtr_B1 = 0x00;
+            UCB1IE &= ~(UCTXIE);            // Disable TX interrupt
+            UCB1IE |= UCRXIE;               // Enable RX interrupt
+            print_error_log();
             break;
         default:
             SlaveMode_B1 = IDLE_MODE;

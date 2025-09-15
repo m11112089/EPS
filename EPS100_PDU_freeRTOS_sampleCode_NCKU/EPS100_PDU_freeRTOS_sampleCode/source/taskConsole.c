@@ -35,6 +35,9 @@ void taskConsole(void *pvParameters) {
     /* Get UART DMA TX instance */
     uart_dma_tx_t *tx = get_dma_instance(DMA3);
 
+    // Optionally, print the error log at startup for debugging
+    print_error_log();
+
     /* Main loop */
     while (1) {
         // Send printk data via UART + DMA

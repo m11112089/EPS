@@ -19,6 +19,7 @@
 #include "source/taskBmu.h"
 #include "liscoDriver/msp430_uart.h"
 #include "liscoDriver/msp430_uart_dma.h"
+#include "util/error_logger.h"
 
 // List of Variables
 // #pragma PERSISTENT( bmuByte )
@@ -78,14 +79,26 @@ void bmuUartProcessingTask(void *pvParameters) {
         if (xQueueReceive(xQueueBMU, &bmuByte, portMAX_DELAY) == pdPASS) {
             switch(bmuUartByteCtrl) {
                 case HEADER_1:
-                    if (bmuByte == 0x5A) bmuUartByteCtrl = HEADER_2;
+                    if (bmuByte == 0x5A) {
+                        bmuUartByteCtrl = HEADER_2;
+                    }
+                    else {
+                        log_error(ERR_UART_FRAMING, 0);
+                    } 
                     break;
                 case HEADER_2:
-                    bmuUartByteCtrl = (bmuByte == 0xA5) ? LENGTH_BYTE : HEADER_1;
+                    if (bmuByte == 0xA5) {
+                        bmuUartByteCtrl = LENGTH_BYTE;
+                    }
+                    else {
+                        bmuUartByteCtrl = HEADER_1;
+                        log_error(ERR_UART_FRAMING, 0);
+                    }
                     break;
                 case LENGTH_BYTE:
                     if (bmuByte > MAX_PAYLOAD_SIZE) {
                         bmuUartByteCtrl = HEADER_1;
+                        log_error(ERR_UART_MAX_PAYLOAD_EXCEEDED, bmuByte);
                     }
                     // Store the packet length to the packet buffer
                     bmuPacketBuffer.packetLen = bmuByte;
@@ -145,6 +158,8 @@ void bmuUartProcessingTask(void *pvParameters) {
                             default:
                                 break;
                         }
+                    } else {
+                        log_error(ERR_UART_CHECKSUM, 0);
                     }
                     // Clear indicators and counters
                     bmuUartDataIndex = 0;
@@ -155,6 +170,7 @@ void bmuUartProcessingTask(void *pvParameters) {
                     bmuUartByteCtrl = HEADER_1;
                     break;
                 default:
+                    log_error(ERR_UART_UNKNOWN, 0);
                     bmuUartByteCtrl = HEADER_1;
                     bmuUartDataIndex = 0;
                     bmuUartLenCtrl = 0;

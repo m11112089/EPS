@@ -127,9 +127,6 @@ void vApplicationDaemonTaskStartupHook(void) {
     // Enable I2C slave after all tasks are created
     i2c_enable(CN40_B1_I2C);
     i2c_set_interrupt(CN40_B1_I2C, UCRXIE | UCSTTIE);
-
-    // Optionally, print the error log at startup for debugging
-    print_error_log();
 }
 
 /*#pragma vector=TIMER1_A1_VECTOR

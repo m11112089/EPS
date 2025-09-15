@@ -22,8 +22,11 @@ const char* const g_error_string_map[ERR_MAX_CODE] = {
     [ERR_SYS_POWER_ON_RESET]        = "Sys. POR",
     [ERR_SYS_SW_RESET]              = "Sys. SWR",
     [ERR_SYS_EXT_WDT]               = "Sys. Ext. WDT",
+    [ERR_UART_UNKNOWN]              = "UART Unknown",
     [ERR_UART_TIMEOUT]              = "UART Timeout",
     [ERR_UART_FRAMING]              = "UART Framing",
+    [ERR_UART_MAX_PAYLOAD_EXCEEDED] = "UART Max Payload Exceeded",
+    [ERR_UART_CHECKSUM]             = "UART Wrong Checksum",
     [ERR_I2C_NACK]                  = "I2C NACK",
     [ERR_SPI_MODE_FAULT]            = "SPI Mode Fault",
     [ERR_ADC_CONV_TIMEOUT]          = "ADC Conversion Timeout",
@@ -58,6 +61,10 @@ static void prv_log_error_core(
 
 void error_logger_init(void)
 {
+    /* Reset counter before start logging  */
+    g_log_write_index = 0;
+    g_log_entry_count = 0;
+
     /* This function intends to be called before the scheduler starts, so no
        critical section is needed. Check the System Reset Interrupt Vector 
        register to find the cause of the last reset. */

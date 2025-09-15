@@ -31,8 +31,11 @@ typedef enum {
     ERR_SYS_EXT_WDT,        // Level 0: External watchdog reset
 
     /* --- Level 1: Communication Interface Errors --- */
+    ERR_UART_UNKNOWN,
     ERR_UART_TIMEOUT,
     ERR_UART_FRAMING,
+    ERR_UART_MAX_PAYLOAD_EXCEEDED,
+    ERR_UART_CHECKSUM,
     ERR_I2C_NACK,
     ERR_SPI_MODE_FAULT,
 
