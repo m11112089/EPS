@@ -84,6 +84,7 @@ typedef enum {
     GET_EPS_CONFIG_R =          0xEA, // for separation of write/read commands
     GET_EPS_VERSION_R =         0xEB, // for separation of write/read commands
     WD_CTRL =                   0xF1,
+    ERROR_DUMP =                0xF2,
 } cmdList_t;
 
 
