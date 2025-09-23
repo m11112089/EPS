@@ -87,6 +87,10 @@ uint8_t sendData
         sendData_buffer[index+2] = pcktdata[index];
         sendData_buffer[pcktLen+1] ^= pcktdata[index];
     }
+
+    while (uartA3_tx->dmaActive != 0) {
+        vTaskDelay(1);
+    }
     uart_dma_send(uartA3_tx, (uint8_t*)sendData_buffer, pcktLen+2);
     
     return 0;

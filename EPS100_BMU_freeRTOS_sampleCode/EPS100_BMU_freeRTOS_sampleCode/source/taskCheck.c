@@ -240,7 +240,6 @@ void USCI_A3_ISR(void)
         case USCI_NONE:
             break;
         case USCI_UART_UCRXIFG:
-            while(!(UCA3IFG & UCTXIFG));
             byte = UCA3RXBUF;
             xQueueSendFromISR( obcUartQueue, &byte, &xHigherPriorityTaskWoken );
             break;

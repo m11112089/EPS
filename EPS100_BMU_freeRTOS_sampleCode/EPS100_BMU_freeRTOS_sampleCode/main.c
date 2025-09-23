@@ -199,7 +199,7 @@ int main(void){
 #if DISPLAY_DEBUG_INFO == 1
     xTaskCreate(taskConsole,
                 "taskConsole",
-                2*configMINIMAL_STACK_SIZE,
+                4*configMINIMAL_STACK_SIZE,
                 0,
                 tskIDLE_PRIORITY+3,
                 NULL);
@@ -207,7 +207,7 @@ int main(void){
 
     xTaskCreate(taskCmdCheck,
                 "taskCheck",
-                2*configMINIMAL_STACK_SIZE,
+                4*configMINIMAL_STACK_SIZE,
                 0,
                 tskIDLE_PRIORITY+1,
                 NULL);
@@ -215,7 +215,7 @@ int main(void){
     // Create the task to do SOH routine
     xTaskCreate(taskSoh,
                 "taskSoh",
-                2*configMINIMAL_STACK_SIZE,
+                4*configMINIMAL_STACK_SIZE,
                 0,
                 tskIDLE_PRIORITY+2,
                 &xTaskSohNotify);

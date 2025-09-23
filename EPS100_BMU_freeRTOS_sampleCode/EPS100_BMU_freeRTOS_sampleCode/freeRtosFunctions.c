@@ -42,8 +42,11 @@ void vApplicationStackOverflowHook( TaskHandle_t pxTask, char *pcTaskName )
     configCHECK_FOR_STACK_OVERFLOW is defined to 1 or 2.  This hook
     function is called if a stack overflow is detected.
     See http://www.freertos.org/Stacks-and-stack-overflow-checking.html */
-    uart_send_str("Stack Overflow: ", 0);
-    uart_send_str(pcTaskName, 0);
+    uart_send_str("Stack Overflow\n ", 0);
+//    uart_send_str(pcTaskName, 0);
+
+    /* Reset system */
+    PMMCTL0 = PMMPW | PMMSWPOR;
 
     /* Force an assert. */
     configASSERT( ( volatile void * ) NULL );
@@ -131,3 +134,7 @@ __interrupt void v4RunTimeStatsTimerOverflow( void )
     __bic_SR_register_on_exit( SCG1 + SCG0 + OSCOFF + CPUOFF );
 }*/
 
+void vApplicationDaemonTaskStartupHook(void) {
+    // Enable I2C slave after all tasks are created
+    __enable_interrupt(); // Enable global interrupts
+}

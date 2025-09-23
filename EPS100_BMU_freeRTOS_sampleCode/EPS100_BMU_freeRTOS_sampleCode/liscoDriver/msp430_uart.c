@@ -178,7 +178,8 @@ void uart_init(uart_BaseAddress_t uartBase)
     // Enable RX interrupt
     HWREG16(hw->baseAddress + OFS_UCAxIE) |= UCRXIE;
 
-    __enable_interrupt();
+    // Remove and put it in vApplicationDaemonTaskStartupHook()
+    // __enable_interrupt();
 }
 
 

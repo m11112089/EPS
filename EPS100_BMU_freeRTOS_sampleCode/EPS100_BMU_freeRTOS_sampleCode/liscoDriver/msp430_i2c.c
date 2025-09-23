@@ -157,20 +157,21 @@ void bmu_i2c_init(
 // I2C master start a transaction
 static inline void i2c_master_start(
     const i2c_hw_regs_t* hw,
-    uint8_t dev_addr,
-    uint8_t baud_setting
+    uint8_t dev_addr
 ) {
     *hw->UCBxI2CSA = dev_addr;
     *hw->UCBxIFG &= ~(UCTXIFG + UCRXIFG);
     *hw->UCBxIE  &= ~UCRXIE;
     *hw->UCBxIE  |= UCTXIE;
     *hw->UCBxCTLW0 |= UCTR + UCTXSTT;
+
     // Wait for stop condition to be sent
     // This is a blocking wait, which may not be ideal for all applications
-    while (!(*hw->UCBxIFG & UCSTPIFG));
+    // while (!(*hw->UCBxIFG & UCSTPIFG)); // The blocking method is no longer used
 
     // Reset I2C bus
-    i2c_hw_init(hw, 1, baud_setting); // 1 = Master mode
+    // It is moved to every single transaction beginning
+    // i2c_hw_init(hw, 1, baud_setting); // 1 = Master mode
 }
 
 
@@ -182,12 +183,17 @@ I2C_Mode I2C_Master_WriteReg(
     uint8_t *reg_data,  // data to write
     uint8_t count       // number of bytes to write
 )
-{
-    // Initialize state machine
+{   
+    /* Make sure the bus is idle before starting a new transaction */
+    if (MasterMode != IDLE_MODE) {
+        return MasterMode; // Or an error code
+    }
+
+    /* Initialize state machine */
     MasterMode = TX_REG_ADDRESS_MODE;
     TransmitRegAddr = reg_addr;
 
-    // Copy register data to TransmitBuffer
+    /* Copy register data to TransmitBuffer */
     CopyArray(reg_data, TransmitBuf, count);
 
     TXByteCtr = count;
@@ -203,7 +209,11 @@ I2C_Mode I2C_Master_WriteReg(
         default: return IDLE_MODE;
     }
 
-    i2c_master_start(hw, dev_addr, 160);  // 16 MHz / 100kHz
+    /* In case of any potential i2c bus error, an initialization is placed here */
+    i2c_hw_init(hw, 1, 160); // 1 = Master mode
+    
+    /* Start the I2C master */
+    i2c_master_start(hw, dev_addr);  // 16 MHz / 100kHz
 
     return MasterMode;
 }
@@ -286,7 +296,12 @@ I2C_Mode I2C_Master_ReadReg(
         uint8_t reg_addr,
         uint8_t count
 )
-{
+{   
+    /* Make sure the bus is idle before starting a new transaction */
+    if (MasterMode != IDLE_MODE) {
+        return MasterMode; // Or an error code
+    }
+
     /* Initialize state machine */
     MasterMode = TX_REG_ADDRESS_MODE;
     TransmitRegAddr = reg_addr;
@@ -303,7 +318,11 @@ I2C_Mode I2C_Master_ReadReg(
         default: return IDLE_MODE;
     }
 
-    i2c_master_start(hw, dev_addr, 160);  // 16 MHz / 100kHz
+    /* In case of any potential i2c bus error, an initialization is placed here */
+    i2c_hw_init(hw, 1, 160); // 1 = Master mode
+
+    /* Start the I2C master */
+    i2c_master_start(hw, dev_addr);  // 16 MHz / 100kHz
 
     return MasterMode;
 }
