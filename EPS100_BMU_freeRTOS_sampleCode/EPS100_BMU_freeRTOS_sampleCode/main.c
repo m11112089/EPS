@@ -39,6 +39,7 @@
 #include "source/taskCheck.h"
 #include "source/taskSoh.h"
 #include "source/taskConsole.h"
+#include "source/taskI2cManager.h"
 #include "source/printk.h"
 #include "msp430_uart_dma.h"
 
@@ -204,6 +205,9 @@ int main(void){
                 tskIDLE_PRIORITY+3,
                 NULL);
 #endif
+
+    BaseType_t result = i2c_task_init();
+    configASSERT(result == pdPASS);
 
     xTaskCreate(taskCmdCheck,
                 "taskCheck",

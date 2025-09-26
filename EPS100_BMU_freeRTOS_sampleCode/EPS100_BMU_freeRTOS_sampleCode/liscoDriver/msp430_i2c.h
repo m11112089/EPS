@@ -19,6 +19,11 @@
 #define MSP430_I2C_H_
 
 
+// ISR selection (internal or external, default: external)
+// To use internal ISR, comment out the following line.
+#define I2C_EXTERNAL_ISR
+
+
 // List of Includes
 #include "source/global.h"
 
@@ -40,6 +45,27 @@ typedef enum TWI_PORT {
     /** BPU 3 (SMbus) and a BQ25798 (I2C) */
     CN42_B2_I2C = 2,
 } i2c_BaseAddress_t;
+
+
+/**
+ * *****************************************************************************
+ * @brief Enumerate the hardware register bundle of the i2c module
+ * @author Wayne Lee
+ * @date 2025-09-26
+ * 
+ * *****************************************************************************
+ */
+typedef struct {
+    volatile uint16_t* UCBxCTLW0;   // UCB0CTLW0, UCB1CTLW0, UCB2CTLW0
+    volatile uint16_t* UCBxCTLW1;   // UCB0CTLW1, UCB1CTLW1, UCB2CTLW1
+    volatile uint16_t* UCBxBRW;     // UCB0BRW, UCB1BRW, UCB2BRW
+    volatile uint16_t* UCBxIE;      // UCB0IE, UCB1IE, UCB2IE
+    volatile uint16_t* UCBxIFG;
+    volatile uint16_t* UCBxI2CSA;
+    volatile uint16_t* UCBxRXBUF;
+    volatile uint16_t* UCBxTXBUF;
+    volatile uint16_t* UCBxIV;
+} i2c_hw_regs_t;
 
 
 /**
@@ -109,6 +135,25 @@ typedef enum I2C_ModeEnum{
 
 
 /**
+ * *****************************************************************************
+ * @brief get the hardware register bundle of the target i2c bus
+ * @details This function returns the hardware register bundle of the specified
+ *  I2C bus.
+ * @author Wayne Lee
+ * @date 2025-09-26
+ * 
+ * *****************************************************************************
+ * 
+ * @param[in] bus : target i2c bus (CN28_B0_I2C, CN32_B1_I2C, CN42_B2_I2C).
+ * 
+ * @return pointer to the hardware register bundle of the specified I2C bus.
+ * 
+ * *****************************************************************************
+ */
+const i2c_hw_regs_t* get_i2c_hw_instance(i2c_BaseAddress_t bus);
+
+
+/**
  * ************************************************************************
  * @brief Initialize the target I2C interface.
  * @details This function initializes the target I2C interface. 
@@ -118,6 +163,7 @@ typedef enum I2C_ModeEnum{
  * 
  * ************************************************************************
  * 
+ * @param[in] hw : pointer to the hardware register bundle.
  * @param[in] i2cBaseAddress : three possible choices.
  * @param[in] i2cBaudrate : baudrate speed.
  * @param[in] i2cMode : Master/Slave Mode.
@@ -127,6 +173,7 @@ typedef enum I2C_ModeEnum{
  * ************************************************************************
  */
 void bmu_i2c_init(
+    const i2c_hw_regs_t* hw,
     i2c_BaseAddress_t i2cBaseAddress,
     i2c_Baudrate_t i2cBaudrate,
     i2c_Mode_t i2cMode

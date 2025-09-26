@@ -10,8 +10,10 @@
 //*****************************************************************************
 #include "source/adc.h"
 #include "source/global.h"
-#include "liscoDriver/msp430_uart.h";
-#include "liscoDriver/msp430_i2c.h";
+#include "liscoDriver/msp430_uart.h"
+#include "liscoDriver/msp430_i2c.h"
+#include "taskI2cManager.h"
+#include "bq40z50.h"
 
 //*****************************************************************************
 // List of Variables
@@ -206,8 +208,18 @@ resistanceTable_t RT_table[] =
 //*****************************************************************************
 // See adc.h for details of how to use this function.
 //*****************************************************************************
+extern SemaphoreHandle_t sem_e0;
 int getAllAdcData(void)
 {
+    if (sem_e0 == NULL)
+    {
+        // Return error code -1 if semaphore is not initialized
+        return -1;
+    }
+
+    volatile i2c_status_t s1_v, s1_v1, s1_v2, s1_v3, s1_v4, s1_i, s1_t;
+    volatile i2c_status_t s2_v, s2_v1, s2_v2, s2_v3, s2_v4, s2_i, s2_t;
+    volatile i2c_status_t s3_v, s3_v1, s3_v2, s3_v3, s3_v4, s3_i, s3_t;
     //uint8_t adcValue[2];
     //adc12Read(VREF_2V5_VSNS, adcValue);
     adc12Read(PCBA_TEMP, adcValue);
@@ -228,39 +240,141 @@ int getAllAdcData(void)
     adc12Read(HEATER_PACK3_VSNS, adcValue);
     adc12Read(HEATER_PACK3_ISNS, adcValue);
 
+    // Initialize 21 asynchronous transactions in one time and wait for completion
+    uint8_t pack1_voltage[2] = {0};
+    uint8_t pack2_voltage[2] = {0};
+    uint8_t pack3_voltage[2] = {0};
+    i2c_read_async(CN28_B0_I2C, BQ40Z50_ADDRESS, PACK_VOLTAGE, pack1_voltage, 
+        sizeof(pack1_voltage), sem_e0, &s1_v
+    );
+    i2c_read_async(CN32_B1_I2C, BQ40Z50_ADDRESS, PACK_VOLTAGE, pack2_voltage, 
+        sizeof(pack2_voltage), sem_e0, &s2_v
+    );
+    i2c_read_async(CN42_B2_I2C, BQ40Z50_ADDRESS, PACK_VOLTAGE, pack3_voltage, 
+        sizeof(pack3_voltage), sem_e0, &s3_v
+    );
+
+
+    uint8_t pack1Cell1_voltage[2] = {0};
+    uint8_t pack2Cell1_voltage[2] = {0};
+    uint8_t pack3Cell1_voltage[2] = {0};
+    i2c_read_async(CN28_B0_I2C, BQ40Z50_ADDRESS, CELL_VOLTAGE1, pack1Cell1_voltage,
+        sizeof(pack1Cell1_voltage), sem_e0, &s1_v1
+    );
+    i2c_read_async(CN32_B1_I2C, BQ40Z50_ADDRESS, CELL_VOLTAGE1, pack2Cell1_voltage,
+        sizeof(pack2Cell1_voltage), sem_e0, &s2_v1
+    );
+    i2c_read_async(CN42_B2_I2C, BQ40Z50_ADDRESS, CELL_VOLTAGE1, pack3Cell1_voltage,
+        sizeof(pack3Cell1_voltage), sem_e0, &s3_v1
+    );
+
+
+    uint8_t pack1Cell2_voltage[2] = {0};
+    uint8_t pack2Cell2_voltage[2] = {0};
+    uint8_t pack3Cell2_voltage[2] = {0};
+    i2c_read_async(CN28_B0_I2C, BQ40Z50_ADDRESS, CELL_VOLTAGE2, pack1Cell2_voltage,
+        sizeof(pack1Cell2_voltage), sem_e0, &s1_v2
+    );
+    i2c_read_async(CN32_B1_I2C, BQ40Z50_ADDRESS, CELL_VOLTAGE2, pack2Cell2_voltage,
+        sizeof(pack2Cell2_voltage), sem_e0, &s2_v2
+    );
+    i2c_read_async(CN42_B2_I2C, BQ40Z50_ADDRESS, CELL_VOLTAGE2, pack3Cell2_voltage,
+        sizeof(pack3Cell2_voltage), sem_e0, &s3_v2
+    );
+
+
+    uint8_t pack1Cell3_voltage[2] = {0};
+    uint8_t pack2Cell3_voltage[2] = {0};
+    uint8_t pack3Cell3_voltage[2] = {0};
+    i2c_read_async(CN28_B0_I2C, BQ40Z50_ADDRESS, CELL_VOLTAGE3, pack1Cell3_voltage,
+        sizeof(pack1Cell3_voltage), sem_e0, &s1_v3
+    );
+    i2c_read_async(CN32_B1_I2C, BQ40Z50_ADDRESS, CELL_VOLTAGE3, pack2Cell3_voltage,
+        sizeof(pack2Cell3_voltage), sem_e0, &s2_v3
+    );
+    i2c_read_async(CN42_B2_I2C, BQ40Z50_ADDRESS, CELL_VOLTAGE3, pack3Cell3_voltage,
+        sizeof(pack3Cell3_voltage), sem_e0, &s3_v3
+    );
+
+
+    uint8_t pack1Cell4_voltage[2] = {0};
+    uint8_t pack2Cell4_voltage[2] = {0};
+    uint8_t pack3Cell4_voltage[2] = {0};
+    i2c_read_async(CN28_B0_I2C, BQ40Z50_ADDRESS, CELL_VOLTAGE4, pack1Cell4_voltage,
+        sizeof(pack1Cell4_voltage), sem_e0, &s1_v4
+    );
+    i2c_read_async(CN32_B1_I2C, BQ40Z50_ADDRESS, CELL_VOLTAGE4, pack2Cell4_voltage,
+        sizeof(pack2Cell4_voltage), sem_e0, &s2_v4
+    );
+    i2c_read_async(CN42_B2_I2C, BQ40Z50_ADDRESS, CELL_VOLTAGE4, pack3Cell4_voltage,
+        sizeof(pack3Cell4_voltage), sem_e0, &s3_v4
+    );
+
+
+    uint8_t pack1_current[2] = {0};
+    uint8_t pack2_current[2] = {0};
+    uint8_t pack3_current[2] = {0};
+    i2c_read_async(CN28_B0_I2C, BQ40Z50_ADDRESS, CURRENT, pack1_current,
+        sizeof(pack1_current), sem_e0, &s1_i
+    );
+    i2c_read_async(CN32_B1_I2C, BQ40Z50_ADDRESS, CURRENT, pack2_current,
+        sizeof(pack2_current), sem_e0, &s2_i
+    );
+    i2c_read_async(CN42_B2_I2C, BQ40Z50_ADDRESS, CURRENT, pack3_current,
+        sizeof(pack3_current), sem_e0, &s3_i
+    );
+
+    uint8_t pack1Temp[17] = {0};
+    uint8_t pack2Temp[17] = {0};
+    uint8_t pack3Temp[17] = {0};
+    i2c_read_async(CN28_B0_I2C, BQ40Z50_ADDRESS, DA_STATUS2, pack1Temp,
+        sizeof(pack1Temp), sem_e0, &s1_t
+    );
+    i2c_read_async(CN32_B1_I2C, BQ40Z50_ADDRESS, DA_STATUS2, pack2Temp,
+        sizeof(pack2Temp), sem_e0, &s2_t
+    );
+    i2c_read_async(CN42_B2_I2C, BQ40Z50_ADDRESS, DA_STATUS2, pack3Temp,
+        sizeof(pack3Temp), sem_e0, &s3_t
+    );
+
+    // Wait for all asynchronous transactions to complete (21 semaphores)
+    size_t i;
+    for (i = 0; i < 21; i++) 
+        xSemaphoreTake(sem_e0, portMAX_DELAY);
+
     // BPU1 package voltage
-    uint8_t *pack1_voltage = NULL;
-    pack1_voltage = batteryPackVoltage(CN28_B0_I2C);
+    // uint8_t *pack1_voltage = NULL;
+    // pack1_voltage = batteryPackVoltage(CN28_B0_I2C);
     analogHkDataPckt.pack1_voltage_Msb = pack1_voltage[1];
     analogHkDataPckt.pack1_voltage_Lsb = pack1_voltage[0];
     // BPU1 cell1 voltage
-    uint8_t *pack1Cell1_voltage = NULL;
-    pack1Cell1_voltage = batteryCell1Voltage(CN28_B0_I2C);
+    // uint8_t *pack1Cell1_voltage = NULL;
+    // pack1Cell1_voltage = batteryCell1Voltage(CN28_B0_I2C);
     analogHkDataPckt.pack1Cell1_voltage_Msb = pack1Cell1_voltage[1];
     analogHkDataPckt.pack1Cell1_voltage_Lsb = pack1Cell1_voltage[0];
     // BPU1 cell2 voltage
-    uint8_t *pack1Cell2_voltage = NULL;
-    pack1Cell2_voltage = batteryCell2Voltage(CN28_B0_I2C);
+    // uint8_t *pack1Cell2_voltage = NULL;
+    // pack1Cell2_voltage = batteryCell2Voltage(CN28_B0_I2C);
     analogHkDataPckt.pack1Cell2_voltage_Msb = pack1Cell2_voltage[1];
     analogHkDataPckt.pack1Cell2_voltage_Lsb = pack1Cell2_voltage[0];
     // BPU1 cell3 voltage
-    uint8_t *pack1Cell3_voltage = NULL;
-    pack1Cell3_voltage = batteryCell3Voltage(CN28_B0_I2C);
+    // uint8_t *pack1Cell3_voltage = NULL;
+    // pack1Cell3_voltage = batteryCell3Voltage(CN28_B0_I2C);
     analogHkDataPckt.pack1Cell3_voltage_Msb = pack1Cell3_voltage[1];
     analogHkDataPckt.pack1Cell3_voltage_Lsb = pack1Cell3_voltage[0];
     // BPU1 cell4 voltage
-    uint8_t *pack1Cell4_voltage = NULL;
-    pack1Cell4_voltage = batteryCell4Voltage(CN28_B0_I2C);
+    // uint8_t *pack1Cell4_voltage = NULL;
+    // pack1Cell4_voltage = batteryCell4Voltage(CN28_B0_I2C);
     analogHkDataPckt.pack1Cell4_voltage_Msb = pack1Cell4_voltage[1];
     analogHkDataPckt.pack1Cell4_voltage_Lsb = pack1Cell4_voltage[0];
     // BPU1 package current
-    uint8_t *pack1_current = NULL;
-    pack1_current = batteryPackCurrent(CN28_B0_I2C);
+    // uint8_t *pack1_current = NULL;
+    // pack1_current = batteryPackCurrent(CN28_B0_I2C);
     analogHkDataPckt.pack1_current_Msb = pack1_current[1];
     analogHkDataPckt.pack1_current_Lsb = pack1_current[0];
     // BPU1 package temperature
-    uint8_t *pack1Temp = NULL;
-    pack1Temp = batteryDAStatus2(CN28_B0_I2C);
+    // uint8_t *pack1Temp = NULL;
+    // pack1Temp = batteryDAStatus2(CN28_B0_I2C);
     analogHkDataPckt.pack1Temp1_Msb = pack1Temp[4];
     analogHkDataPckt.pack1Temp1_Lsb = pack1Temp[3];
     analogHkDataPckt.pack1Temp2_Msb = pack1Temp[8];
@@ -268,38 +382,38 @@ int getAllAdcData(void)
 
 
     // BPU2 package voltage
-    uint8_t *pack2_voltage = NULL;
-    pack2_voltage = batteryPackVoltage(CN32_B1_I2C);
+    // uint8_t *pack2_voltage = NULL;
+    // pack2_voltage = batteryPackVoltage(CN32_B1_I2C);
     analogHkDataPckt.pack2_voltage_Msb = pack2_voltage[1];
     analogHkDataPckt.pack2_voltage_Lsb = pack2_voltage[0];
     // BPU2 cell1 voltage
-    uint8_t *pack2Cell1_voltage = NULL;
-    pack2Cell1_voltage = batteryCell1Voltage(CN32_B1_I2C);
+    // uint8_t *pack2Cell1_voltage = NULL;
+    // pack2Cell1_voltage = batteryCell1Voltage(CN32_B1_I2C);
     analogHkDataPckt.pack2Cell1_voltage_Msb = pack2Cell1_voltage[1];
     analogHkDataPckt.pack2Cell1_voltage_Lsb = pack2Cell1_voltage[0];
     // BPU2 cell2 voltage
-    uint8_t *pack2Cell2_voltage = NULL;
-    pack2Cell2_voltage = batteryCell2Voltage(CN32_B1_I2C);
+    // uint8_t *pack2Cell2_voltage = NULL;
+    // pack2Cell2_voltage = batteryCell2Voltage(CN32_B1_I2C);
     analogHkDataPckt.pack2Cell2_voltage_Msb = pack2Cell2_voltage[1];
     analogHkDataPckt.pack2Cell2_voltage_Lsb = pack2Cell2_voltage[0];
     // BPU2 cell3 voltage
-    uint8_t *pack2Cell3_voltage = NULL;
-    pack2Cell3_voltage = batteryCell3Voltage(CN32_B1_I2C);
+    // uint8_t *pack2Cell3_voltage = NULL;
+    // pack2Cell3_voltage = batteryCell3Voltage(CN32_B1_I2C);
     analogHkDataPckt.pack2Cell3_voltage_Msb = pack2Cell3_voltage[1];
     analogHkDataPckt.pack2Cell3_voltage_Lsb = pack2Cell3_voltage[0];
     // BPU2 cell4 voltage
-    uint8_t *pack2Cell4_voltage = NULL;
-    pack2Cell4_voltage = batteryCell4Voltage(CN32_B1_I2C);
+    // uint8_t *pack2Cell4_voltage = NULL;
+    // pack2Cell4_voltage = batteryCell4Voltage(CN32_B1_I2C);
     analogHkDataPckt.pack2Cell4_voltage_Msb = pack2Cell4_voltage[1];
     analogHkDataPckt.pack2Cell4_voltage_Lsb = pack2Cell4_voltage[0];
     // BPU2 package current
-    uint8_t *pack2_current = NULL;
-    pack2_current = batteryPackCurrent(CN32_B1_I2C);
+    // uint8_t *pack2_current = NULL;
+    // pack2_current = batteryPackCurrent(CN32_B1_I2C);
     analogHkDataPckt.pack2_current_Msb = pack2_current[1];
     analogHkDataPckt.pack2_current_Lsb = pack2_current[0];
     // BPU2 package temperature
-    uint8_t *pack2Temp = NULL;
-    pack2Temp = batteryDAStatus2(CN32_B1_I2C);
+    // uint8_t *pack2Temp = NULL;
+    // pack2Temp = batteryDAStatus2(CN32_B1_I2C);
     analogHkDataPckt.pack2Temp1_Msb = pack2Temp[4];
     analogHkDataPckt.pack2Temp1_Lsb = pack2Temp[3];
     analogHkDataPckt.pack2Temp2_Msb = pack2Temp[8];
@@ -307,38 +421,38 @@ int getAllAdcData(void)
 
 
     // BPU3 package voltage
-    uint8_t *pack3_voltage = NULL;
-    pack3_voltage = batteryPackVoltage(CN42_B2_I2C);
+    // uint8_t *pack3_voltage = NULL;
+    // pack3_voltage = batteryPackVoltage(CN42_B2_I2C);
     analogHkDataPckt.pack3_voltage_Msb = pack3_voltage[1];
     analogHkDataPckt.pack3_voltage_Lsb = pack3_voltage[0];
     // BPU3 cell1 voltage
-    uint8_t *pack3Cell1_voltage = NULL;
-    pack3Cell1_voltage = batteryCell1Voltage(CN42_B2_I2C);
+    // uint8_t *pack3Cell1_voltage = NULL;
+    // pack3Cell1_voltage = batteryCell1Voltage(CN42_B2_I2C);
     analogHkDataPckt.pack3Cell1_voltage_Msb = pack3Cell1_voltage[1];
     analogHkDataPckt.pack3Cell1_voltage_Lsb = pack3Cell1_voltage[0];
     // BPU3 cell2 voltage
-    uint8_t *pack3Cell2_voltage = NULL;
-    pack3Cell2_voltage = batteryCell2Voltage(CN42_B2_I2C);
+    // uint8_t *pack3Cell2_voltage = NULL;
+    // pack3Cell2_voltage = batteryCell2Voltage(CN42_B2_I2C);
     analogHkDataPckt.pack3Cell2_voltage_Msb = pack3Cell2_voltage[1];
     analogHkDataPckt.pack3Cell2_voltage_Lsb = pack3Cell2_voltage[0];
     // BPU3 cell3 voltage
-    uint8_t *pack3Cell3_voltage = NULL;
-    pack3Cell3_voltage = batteryCell3Voltage(CN42_B2_I2C);
+    // uint8_t *pack3Cell3_voltage = NULL;
+    // pack3Cell3_voltage = batteryCell3Voltage(CN42_B2_I2C);
     analogHkDataPckt.pack3Cell3_voltage_Msb = pack3Cell3_voltage[1];
     analogHkDataPckt.pack3Cell3_voltage_Lsb = pack3Cell3_voltage[0];
     // BPU3 cell4 voltage
-    uint8_t *pack3Cell4_voltage = NULL;
-    pack3Cell4_voltage = batteryCell4Voltage(CN42_B2_I2C);
+    // uint8_t *pack3Cell4_voltage = NULL;
+    // pack3Cell4_voltage = batteryCell4Voltage(CN42_B2_I2C);
     analogHkDataPckt.pack3Cell4_voltage_Msb = pack3Cell4_voltage[1];
     analogHkDataPckt.pack3Cell4_voltage_Lsb = pack3Cell4_voltage[0];
     // BPU3 package current
-    uint8_t *pack3_current = NULL;
-    pack3_current = batteryPackCurrent(CN42_B2_I2C);
+    // uint8_t *pack3_current = NULL;
+    // pack3_current = batteryPackCurrent(CN42_B2_I2C);
     analogHkDataPckt.pack3_current_Msb = pack3_current[1];
     analogHkDataPckt.pack3_current_Lsb = pack3_current[0];
     // BPU3 package temperature
-    uint8_t *pack3Temp = NULL;
-    pack3Temp = batteryDAStatus2(CN42_B2_I2C);
+    // uint8_t *pack3Temp = NULL;
+    // pack3Temp = batteryDAStatus2(CN42_B2_I2C);
     analogHkDataPckt.pack3Temp1_Msb = pack3Temp[4];
     analogHkDataPckt.pack3Temp1_Lsb = pack3Temp[3];
     analogHkDataPckt.pack3Temp2_Msb = pack3Temp[8];

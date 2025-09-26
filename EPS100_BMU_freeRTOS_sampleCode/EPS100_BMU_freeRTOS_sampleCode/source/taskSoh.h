@@ -22,6 +22,8 @@
 #include "source/global.h"
 #include "source/batHeater.h"
 #include "liscoDriver/msp430_timer.h"
+#include "liscoDriver/bq25798/bq25798.h"
+#include "liscoDriver/bq40z50/bq40z50.h"
 
 /**
  * ************************************************************************

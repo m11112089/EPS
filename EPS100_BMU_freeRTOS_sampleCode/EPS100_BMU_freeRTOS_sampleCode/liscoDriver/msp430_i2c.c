@@ -35,15 +35,6 @@ uint8_t TXByteCtr = 0;
 uint8_t TransmitIndex = 0;
 uint8_t rx_val = 0;
 
-// typedef of EUSCI_BX instance (register bundle, for i2c peripheral)
-typedef struct {
-    volatile uint16_t* UCBxCTLW0;   // UCB0CTLW0, UCB1CTLW0, UCB2CTLW0
-    volatile uint16_t* UCBxCTLW1;   // UCB0CTLW1, UCB1CTLW1, UCB2CTLW1
-    volatile uint16_t* UCBxBRW;     // UCB0BRW, UCB1BRW, UCB2BRW
-    volatile uint16_t* UCBxIE;      // UCB0IE, UCB1IE, UCB2IE
-    volatile uint16_t* UCBxIFG;
-    volatile uint16_t* UCBxI2CSA;
-} i2c_hw_regs_t;
 
 // EUSCI_Bx instance (register bundle, for i2c peripheral)
 static const i2c_hw_regs_t I2C_HW_B0 = {
@@ -52,7 +43,10 @@ static const i2c_hw_regs_t I2C_HW_B0 = {
         .UCBxBRW   = &UCB0BRW,
         .UCBxIE    = &UCB0IE,
         .UCBxIFG   = &UCB0IFG,
-        .UCBxI2CSA = &UCB0I2CSA
+        .UCBxI2CSA = &UCB0I2CSA,
+        .UCBxRXBUF = &UCB0RXBUF, 
+        .UCBxTXBUF = &UCB0TXBUF, 
+        .UCBxIV = &UCB0IV
 };
 
 static const i2c_hw_regs_t I2C_HW_B1 = {
@@ -61,7 +55,10 @@ static const i2c_hw_regs_t I2C_HW_B1 = {
         .UCBxBRW   = &UCB1BRW,
         .UCBxIE    = &UCB1IE,
         .UCBxIFG   = &UCB1IFG,
-        .UCBxI2CSA = &UCB1I2CSA
+        .UCBxI2CSA = &UCB1I2CSA,
+        .UCBxRXBUF = &UCB1RXBUF,
+        .UCBxTXBUF = &UCB1TXBUF,
+        .UCBxIV = &UCB1IV
 };
 
 static const i2c_hw_regs_t I2C_HW_B2 = {
@@ -70,8 +67,22 @@ static const i2c_hw_regs_t I2C_HW_B2 = {
         .UCBxBRW   = &UCB2BRW,
         .UCBxIE    = &UCB2IE,
         .UCBxIFG   = &UCB2IFG,
-        .UCBxI2CSA = &UCB2I2CSA
+        .UCBxI2CSA = &UCB2I2CSA,
+        .UCBxRXBUF = &UCB2RXBUF,
+        .UCBxTXBUF = &UCB2TXBUF,
+        .UCBxIV = &UCB2IV
 };
+
+
+// Get i2c hardware instance based on the bus enum
+const i2c_hw_regs_t* get_i2c_hw_instance(i2c_BaseAddress_t bus) {
+    switch (bus) {
+        case CN28_B0_I2C: return &I2C_HW_B0;
+        case CN32_B1_I2C: return &I2C_HW_B1;
+        case CN42_B2_I2C: return &I2C_HW_B2;
+        default: return NULL; // Invalid bus
+    }
+}
 
 
 // I2C hardware initialization function
@@ -96,18 +107,20 @@ static inline void i2c_hw_init(
     // Disable software reset, resume operation
     *hw->UCBxCTLW0 &= ~UCSWRST;
     // Enable NACK interrupt and timeout interrupt
+#ifndef I2C_EXTERNAL_ISR
+    // Interrupts will be enabled transactionally in taskI2cManager.c
     *hw->UCBxIE |= UCNACKIE | UCCLTOIE;
+#endif
 }
 
 
 void bmu_i2c_init(
+    const i2c_hw_regs_t* hw,
     i2c_BaseAddress_t i2cBaseAddress,
     i2c_Baudrate_t i2cBaudrate,
     i2c_Mode_t i2cMode
 )
 {   
-    const i2c_hw_regs_t* hw = NULL;
-    
     uint16_t baudSetting;
     switch (i2cBaudrate) {
         case I2C_BAUDRATE_100KHZ:
@@ -343,6 +356,7 @@ void CopyArray
 }
 
 // ISR handlers template for I2C communication
+#ifndef I2C_EXTERNAL_ISR
 #pragma FUNC_ALWAYS_INLINE(i2c_common_isr_handler)
 static inline void i2c_common_isr_handler(
     volatile uint16_t* IV,
@@ -461,3 +475,4 @@ void __attribute__ ((interrupt(USCI_B2_VECTOR))) USCI_B2_ISR(void)
         &UCB2RXBUF, &UCB2TXBUF
     );
 }
+#endif

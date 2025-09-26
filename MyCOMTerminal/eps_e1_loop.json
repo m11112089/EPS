@@ -1,0 +1,6 @@
+[
+    {"command": "i2c_write 0x48 0xE1 1", "wait_for": "E_SUCCESS"},
+    {"command": "i2c_read 0x48 0xE1 76", "wait_for": "E_SUCCESS"},
+    {"command": "buffer_read m 160", "wait_for": "<NO_WAIT>"},
+    {"command": "macro eps_e1_loop", "wait_for": "<NO_WAIT>"}
+  ]

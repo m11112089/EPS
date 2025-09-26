@@ -60,8 +60,8 @@ uint8_t enableBatHeater
 uint8_t heaterController
 (
     uint8_t batPack,
-    uint8_t batTemp1[2],
-    uint8_t batTemp2[2]
+    uint16_t TS1_temp,
+    uint16_t TS3_temp
 );
 
 //*****************************************************************************

@@ -10,6 +10,7 @@
 // ****************************************************************************
 #include <freeRtosFunctions.h>
 #include "source/printk.h"
+#include "liscoDriver/bq25798/bq25798.h"
 
 // ****************************************************************************
 // List of Functions
@@ -135,6 +136,14 @@ __interrupt void v4RunTimeStatsTimerOverflow( void )
 }*/
 
 void vApplicationDaemonTaskStartupHook(void) {
+    // Beware of stack overflow if you add too much to this function !!
+    // Initialize peripherals used by tasks
+    obcUartQueue = xQueueCreate(128, sizeof(uint8_t));
+    uart_init(CN45_A3_UART); // PDU <--> BMU
+
     // Enable I2C slave after all tasks are created
     __enable_interrupt(); // Enable global interrupts
+
+    // Initialize Battery Charger
+    batChargerInit();
 }

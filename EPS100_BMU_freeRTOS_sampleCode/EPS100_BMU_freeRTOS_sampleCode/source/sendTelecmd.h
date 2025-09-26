@@ -22,6 +22,7 @@
 #include <timers.h>
 #include "source/printk.h"
 #include "liscoDriver/msp430_uart_dma.h"
+#include "taskI2cManager.h"
 
 //*****************************************************************************
 // DEFINITIONS

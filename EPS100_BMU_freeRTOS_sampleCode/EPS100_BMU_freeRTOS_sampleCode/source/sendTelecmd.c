@@ -441,6 +441,7 @@ void initDigitalHkPckt(digitalHkData_t* digitalHk)
 // ****************************************************************************
 // See sendTelecmd.h for details of how to use this function.
 // ****************************************************************************
+extern SemaphoreHandle_t sem_e1;
 uint8_t getDigitalHkdata
 (
     void
@@ -450,23 +451,52 @@ uint8_t getDigitalHkdata
     digitalHkDataPckt.pcktLen = DIGITAL_HK_PCKT_LEN;
     digitalHkDataPckt.cmdCode = GET_DIGITAL_HK;
 
-    /** TODO: Implement the other battery package */
-    digitalHkDataPckt.pack1_soc = *batteryRelativeSOC(CN28_B0_I2C);
-    digitalHkDataPckt.pack2_soc = *batteryRelativeSOC(CN32_B1_I2C);
-    digitalHkDataPckt.pack3_soc = *batteryRelativeSOC(CN42_B2_I2C);
+    volatile i2c_status_t s1_soc, s1_cycle;
+    volatile i2c_status_t s2_soc, s2_cycle;
+    volatile i2c_status_t s3_soc, s3_cycle;
 
-    uint8_t *nCycle_pack1 = NULL;
-    nCycle_pack1 = batteryCycleCount(CN28_B0_I2C);
+    i2c_read_async(CN28_B0_I2C, BQ40Z50_ADDRESS, RELATIVE_SOC, &digitalHkDataPckt.pack1_soc, 
+        sizeof(digitalHkDataPckt.pack1_soc), sem_e1, &s1_soc
+    );
+    i2c_read_async(CN32_B1_I2C, BQ40Z50_ADDRESS, RELATIVE_SOC, &digitalHkDataPckt.pack2_soc, 
+        sizeof(digitalHkDataPckt.pack2_soc), sem_e1, &s2_soc
+    );
+    i2c_read_async(CN42_B2_I2C, BQ40Z50_ADDRESS, RELATIVE_SOC, &digitalHkDataPckt.pack3_soc, 
+        sizeof(digitalHkDataPckt.pack3_soc), sem_e1, &s3_soc
+    );
+
+    uint8_t nCycle_pack1[2] = {0};
+    uint8_t nCycle_pack2[2] = {0};
+    uint8_t nCycle_pack3[2] = {0};
+    i2c_read_async(CN28_B0_I2C, BQ40Z50_ADDRESS, CYCLE_COUNT, nCycle_pack1, 
+        sizeof(nCycle_pack1), sem_e1, &s1_cycle);
+    i2c_read_async(CN32_B1_I2C, BQ40Z50_ADDRESS, CYCLE_COUNT, nCycle_pack2, 
+        sizeof(nCycle_pack2), sem_e1, &s2_cycle);
+    i2c_read_async(CN42_B2_I2C, BQ40Z50_ADDRESS, CYCLE_COUNT, nCycle_pack3, 
+        sizeof(nCycle_pack3), sem_e1, &s3_cycle);
+
+    size_t i;
+    for (i = 0; i < 6; i++) 
+    {
+        xSemaphoreTake(sem_e1, portMAX_DELAY);
+    }
+
+    // digitalHkDataPckt.pack1_soc = *batteryRelativeSOC(CN28_B0_I2C);
+    // digitalHkDataPckt.pack2_soc = *batteryRelativeSOC(CN32_B1_I2C);
+    // digitalHkDataPckt.pack3_soc = *batteryRelativeSOC(CN42_B2_I2C);
+
+    // uint8_t *nCycle_pack1 = NULL;
+    // nCycle_pack1 = batteryCycleCount(CN28_B0_I2C);
     digitalHkDataPckt.pack1_nCycles_Lsb = nCycle_pack1[0];
     digitalHkDataPckt.pack1_nCycles_Msb = nCycle_pack1[1];
 
-    uint8_t *nCycle_pack2 = NULL;
-    nCycle_pack2 = batteryCycleCount(CN32_B1_I2C);
+    // uint8_t *nCycle_pack2 = NULL;
+    // nCycle_pack2 = batteryCycleCount(CN32_B1_I2C);
     digitalHkDataPckt.pack2_nCycles_Lsb = nCycle_pack2[0];
     digitalHkDataPckt.pack2_nCycles_Msb = nCycle_pack2[1];
 
-    uint8_t *nCycle_pack3 = NULL;
-    nCycle_pack3 = batteryCycleCount(CN42_B2_I2C);
+    // uint8_t *nCycle_pack3 = NULL;
+    // nCycle_pack3 = batteryCycleCount(CN42_B2_I2C);
     digitalHkDataPckt.pack3_nCycles_Lsb = nCycle_pack3[0];
     digitalHkDataPckt.pack3_nCycles_Msb = nCycle_pack3[1];
 

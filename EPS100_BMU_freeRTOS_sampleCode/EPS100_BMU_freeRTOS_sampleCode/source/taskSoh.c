@@ -40,6 +40,8 @@ soh_status_t soh_status = {
     .checksum = 0x00
 };
 
+SemaphoreHandle_t sem_soh = NULL;
+
 
 static inline void updateMinMax(uint16_t current, uint8_t* maxMsb, uint8_t* maxLsb, uint8_t* minMsb, uint8_t* minLsb) {
     uint16_t max = (*maxMsb << 8) | *maxLsb;
@@ -67,27 +69,40 @@ void taskSoh(void *pvParameters)
 
     // For testing purpose only
     // int iiii = 0;
+    sem_soh = xSemaphoreCreateCounting(3, 0);
+
+    volatile i2c_status_t statuses[3];
+    uint8_t pack1Temp[17] = {0};
+    uint8_t pack2Temp[17] = {0};
+    uint8_t pack3Temp[17] = {0};
+
+#if DISPLAY_DEBUG_INFO == 1
+    uint8_t chg_stat_b0, chg_stat_b1, chg_stat_b2;
+#endif
 
     while (1){
         // Wait for the notification from the timer ISR (about 1 Hz)
         count_notification += ulTaskNotifyTake(pdFALSE, portMAX_DELAY);
 
         // Update temperature for 0xE1 periodically (1 Hz)
-        uint8_t *pack1Temp = NULL;
-        pack1Temp = batteryDAStatus2(CN28_B0_I2C);
+        getAllBatteryDAStatus2(pack1Temp, pack2Temp, pack3Temp, statuses);
+
+        // uint8_t *pack1Temp = NULL;
+        // pack1Temp = batteryDAStatus2(CN28_B0_I2C);
         uint16_t pack1Temp1 = (pack1Temp[4] << 8) | pack1Temp[3];
         uint16_t pack1Temp2 = (pack1Temp[8] << 8) | pack1Temp[7];
 
-        uint8_t *pack2Temp = NULL;
-        pack2Temp = batteryDAStatus2(CN32_B1_I2C);
+        // uint8_t *pack2Temp = NULL;
+        // pack2Temp = batteryDAStatus2(CN32_B1_I2C);
         uint16_t pack2Temp1 = (pack2Temp[4] << 8) | pack2Temp[3];
         uint16_t pack2Temp2 = (pack2Temp[8] << 8) | pack2Temp[7];
 
-        uint8_t *pack3Temp = NULL;
-        pack3Temp = batteryDAStatus2(CN42_B2_I2C);
+        // uint8_t *pack3Temp = NULL;
+        // pack3Temp = batteryDAStatus2(CN42_B2_I2C);
         uint16_t pack3Temp1 = (pack3Temp[4] << 8) | pack3Temp[3];
         uint16_t pack3Temp2 = (pack3Temp[8] << 8) | pack3Temp[7];
 
+        // Update history min/max temperature
         updateMinMax(pack1Temp1,
                      &digitalHkDataPckt.pack1_maxTemp1_Msb, &digitalHkDataPckt.pack1_maxTemp1_Lsb,
                      &digitalHkDataPckt.pack1_minTemp1_Msb, &digitalHkDataPckt.pack1_minTemp1_Lsb);
@@ -109,6 +124,31 @@ void taskSoh(void *pvParameters)
                      &digitalHkDataPckt.pack3_maxTemp2_Msb, &digitalHkDataPckt.pack3_maxTemp2_Lsb,
                      &digitalHkDataPckt.pack3_minTemp2_Msb, &digitalHkDataPckt.pack3_minTemp2_Lsb);
 
+        // Check if the heater needs to be turned on/off (when controller is enabled)
+        // For PACK_1
+        if (((bmuConfig.heaterConfig >> 6) & 0x03) == 0x00){
+            heaterController(PACK_1, pack1Temp1, pack1Temp2);
+            #if DISPLAY_DEBUG_INFO == 1
+                // printk(KERN_DEBUG "P1 control open\n");
+            #endif       
+
+        }
+        // For PACK_2
+        if (((bmuConfig.heaterConfig >> 4) & 0x03) == 0x00){
+
+            heaterController(PACK_2, pack2Temp1, pack2Temp2);
+            #if DISPLAY_DEBUG_INFO == 1
+                // printk(KERN_DEBUG "P2 control open\n");
+            #endif
+        }
+        // For PACK_3
+        if (((bmuConfig.heaterConfig >> 2 ) & 0x03) == 0x00){
+            heaterController(PACK_3, pack3Temp1, pack3Temp2);
+
+            #if DISPLAY_DEBUG_INFO == 1
+                // printk(KERN_DEBUG "P3 control open\n");
+            #endif
+        }
 
         // Check if the notification count is equal to the time interval
         if (count_notification >= soh_interval) {
@@ -116,27 +156,31 @@ void taskSoh(void *pvParameters)
             count_notification = 0;
 
             // Reset BQ25798 timer to keep the it in host mode
-            setChargerControl1Param(CN28_B0_I2C);
-            setChargerControl1Param(CN32_B1_I2C);
-            setChargerControl1Param(CN42_B2_I2C);
+            setAllChargersControl1Param(statuses);
+            
+            // Read all three chargers OCP value
+#if DISPLAY_DEBUG_INFO == 1
+            uint8_t ocp_data_b0[2];
+            uint8_t ocp_data_b1[2];
+            uint8_t ocp_data_b2[2];
+            getAllChargersOCP(ocp_data_b0, ocp_data_b1, ocp_data_b2, statuses);
+#endif
 
-            getChargerOCP(CN28_B0_I2C);
-            getChargerOCP(CN32_B1_I2C);
-            getChargerOCP(CN42_B2_I2C);
 
             // Check the SOH status to determine whether to enable or disable chargers
-            if ((soh_status.status >> 7) == 0x1) {
-                batChargerInit(CHARGER_1);
-                batChargerInit(CHARGER_2);
-                batChargerInit(CHARGER_3);
+            if ((soh_status.status >> 7) == 0x1) 
+            {
+                batChargerInit();
 
 //                setChargerControl0Param(CN28_B0_I2C,1,0,1,0,0,0,1,0);
 //                setChargerControl0Param(CN32_B1_I2C,1,0,1,0,0,0,1,0);
 //                setChargerControl0Param(CN42_B2_I2C,1,0,1,0,0,0,1,0);
 
-                getChargerChargingStat(CN28_B0_I2C);
-                getChargerChargingStat(CN32_B1_I2C);
-                getChargerChargingStat(CN42_B2_I2C);
+                /* TODO: Change the following function to async operation */
+#if DISPLAY_DEBUG_INFO == 1
+                getAllChargersChargingStat(&chg_stat_b0, &chg_stat_b1, &chg_stat_b2, statuses);
+#endif
+
                 // enableCN21(ENABLE_INPUT_CN21); /* No longer used in hardware V1*/
 
 //                uint16_t last_ilim_p1 = ((bmuConfig.pack1_currentLimit_Msb << 8) | bmuConfig.pack1_currentLimit_Lsb);
@@ -147,53 +191,33 @@ void taskSoh(void *pvParameters)
 //                setChargerOCP(CN32_B1_I2C, last_ilim_p2);
 //                setChargerOCP(CN42_B2_I2C, last_ilim_p3);
 
-                getChargerFlag0(CN28_B0_I2C);
-                getChargerFlag0(CN32_B1_I2C);
-                getChargerFlag0(CN42_B2_I2C);
+                // getChargerFlag0(CN28_B0_I2C);
+                // getChargerFlag0(CN32_B1_I2C);
+                // getChargerFlag0(CN42_B2_I2C);
 
 
-                #if DISPLAY_DEBUG_INFO == 1
-                    printk(KERN_DEBUG "enable BQ25798\n");
-                #endif
-            } else {
-                setChargerControl0Param(CN28_B0_I2C,1,0,1,0,0,1,1,0);
-                setChargerControl0Param(CN32_B1_I2C,1,0,1,0,0,1,1,0);
-                setChargerControl0Param(CN42_B2_I2C,1,0,1,0,0,1,1,0);
+#if DISPLAY_DEBUG_INFO == 1
+                printk(KERN_DEBUG "enable BQ25798\n");
+#endif
+            } 
+            else 
+            {   
+                // Disable all chargers
+                setAllChargersControl0Param(0b10100110, statuses);
+                // setChargerControl0Param(CN28_B0_I2C,1,0,1,0,0,1,1,0);
+                // setChargerControl0Param(CN32_B1_I2C,1,0,1,0,0,1,1,0);
+                // setChargerControl0Param(CN42_B2_I2C,1,0,1,0,0,1,1,0);
 
-                getChargerChargingStat(CN28_B0_I2C);
-                getChargerChargingStat(CN32_B1_I2C);
-                getChargerChargingStat(CN42_B2_I2C);
+#if DISPLAY_DEBUG_INFO == 1
+                getAllChargersChargingStat(&chg_stat_b0, &chg_stat_b1, &chg_stat_b2, statuses);
+#endif
                 // enableCN21(DISABLE_INPUT_CN21); /* No longer used in hardware V1*/
                 #if DISPLAY_DEBUG_INFO == 1
                     printk(KERN_DEBUG "disable BQ25798\n");
                 #endif
             }
-
-            // Testing block (on/off the pack 3 battery heater)
-            /* switch(iiii){
-            case 0:
-                iiii++;
-                enableBatHeater(PACK_3, TURN_ON_HEATER);
-                #if DISPLAY_DEBUG_INFO == 1
-                    printk("on\n");
-                #endif
-                break;
-            case 1:
-                iiii--;
-                enableBatHeater(PACK_3, TURN_OFF_HEATER);
-                #if DISPLAY_DEBUG_INFO == 1
-                    printk("off\n");
-                #endif
-                break;
-            } */
-
-            // Do the SOH routine here
-        //Check the battery temperature and turn on/off the heater controller
-            heaterSelfCheck();
-
         }
     }
-
     vTaskDelete(NULL);
 }
 

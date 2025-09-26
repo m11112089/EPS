@@ -59,6 +59,7 @@ __persistent keyword to be used.  See http://www.freertos.org/a00111.html#heap_4
 #define configNUM_THREAD_LOCAL_STORAGE_POINTERS	0
 #define configENABLE_BACKWARD_COMPATIBILITY		0
 #define configTASK_NOTIFICATION_ARRAY_ENTRIES   2
+#define configUSE_DAEMON_TASK_STARTUP_HOOK      1
 
 
 /* Hook function related definitions. */
@@ -74,7 +75,7 @@ __persistent keyword to be used.  See http://www.freertos.org/a00111.html#heap_4
 #define configTIMER_TASK_STACK_DEPTH	( configMINIMAL_STACK_SIZE )
 
 /* Event group related definitions. */
-#define configUSE_EVENT_GROUPS			0
+#define configUSE_EVENT_GROUPS			1
 
 /* Run time stats gathering definitions. */
 #define configGENERATE_RUN_TIME_STATS	1

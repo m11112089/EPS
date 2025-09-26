@@ -21,6 +21,7 @@
 #include "source/adc.h"
 #include "source/printk.h"
 #include "liscoDriver/bq25798/bq25798.h"
+#include "source/taskI2cManager.h"
 
 extern configData_t bmuConfig;
 
@@ -41,8 +42,8 @@ void sysSetup(void) {
     // Initialize the EPS mode to full mode
     digitalHkDataPckt.epsMode = FULL_MODE;
 
-    // Initialize UART
-    uart_init(CN45_A3_UART); // Settings of UART is moved to msp430_uart.c
+    // Initialize UART (move to vApplicationDaemonTaskStartupHook())
+    // uart_init(CN45_A3_UART); // Settings of UART is moved to msp430_uart.c
 
     // If the debug information is enabled, initialize the console port
     #if DISPLAY_DEBUG_INFO == 1
@@ -51,9 +52,10 @@ void sysSetup(void) {
 
     // Initialize SMBus (I2C) to communicate with the BPUs (up to 3)
     
-    bmu_i2c_init(CN28_B0_I2C, I2C_BAUDRATE_100KHZ, MASTER_MODE); // BPU1 -> CN28
-    bmu_i2c_init(CN32_B1_I2C, I2C_BAUDRATE_100KHZ, MASTER_MODE); // BPU2 -> CN32
-    bmu_i2c_init(CN42_B2_I2C, I2C_BAUDRATE_100KHZ, MASTER_MODE); // BPU3 -> CN42
+    i2c_init();
+    // bmu_i2c_init(CN28_B0_I2C, I2C_BAUDRATE_100KHZ, MASTER_MODE); // BPU1 -> CN28
+    // bmu_i2c_init(CN32_B1_I2C, I2C_BAUDRATE_100KHZ, MASTER_MODE); // BPU2 -> CN32
+    // bmu_i2c_init(CN42_B2_I2C, I2C_BAUDRATE_100KHZ, MASTER_MODE); // BPU3 -> CN42
 
     // Initialize ADC for all the channels
     adc12Init();
@@ -68,20 +70,11 @@ void sysSetup(void) {
     // batChargerInit(CHARGER_3);
 
     // Initialize the battery monitors
-    batMonitorInit(BAT_MONITOR_3);
+    // batMonitorInit(BAT_MONITOR_3); // Seems no actual use, so I comment it out.
 
-    
-    #if DISPLAY_DEBUG_INFO == 1
-        printk(KERN_DEBUG "ADC warm up twice.\n");
-    #endif
-
-    // Warm up the ADC twice
-    getAllAdcData();
-    getAllAdcData();
-
-    #if DISPLAY_DEBUG_INFO == 1
-        printk(KERN_DEBUG "success.\n");
-    #endif
+    /* I move the ADC acquisition to vApplicationDaemonTaskStartupHook() to ensure
+     * the taskI2cManager work properly after FreeRTOS scheduler is ready before
+     * reading the ADC values. */
 
     // Get previous setting
     uint8_t last_setting_charger = bmuConfig.chargerConfig;
@@ -136,9 +129,11 @@ void sysSetup(void) {
     // selectShipMode(CHARGER_2, ENABLE_SHIP_MODE);
     // selectShipMode(CHARGER_3, ENABLE_SHIP_MODE);
 
-    batChargerInit(CHARGER_1);
-    batChargerInit(CHARGER_2);
-    batChargerInit(CHARGER_3);
+    /* The initialization of battery charger is moved to taskI2cManager.c
+     * to ensure the I2C bus is ready before reading/writing the registers. */
+    // batChargerInit(CHARGER_1);
+    // batChargerInit(CHARGER_2);
+    // batChargerInit(CHARGER_3);
 
 
     // Disable the charger HIZ mode

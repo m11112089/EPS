@@ -18,6 +18,8 @@
 
 //  # FreeRTOS Queue Handler #  //
 QueueHandle_t obcUartQueue;
+SemaphoreHandle_t sem_e0 = NULL;
+SemaphoreHandle_t sem_e1 = NULL;
 
 //  # Variables stored in FRAM #  //
 //#pragma PERSISTENT( byte )
@@ -195,11 +197,14 @@ void initPacketBuffer(cmdPacket_t* packetBuffer) {
 // ****************************************************************************
 void taskCmdCheck(void *pvParameters)
 {
-    obcUartQueue = xQueueCreate(128, sizeof(uint8_t));
+    // obcUartQueue = xQueueCreate(128, sizeof(uint8_t));
     //configASSERT(obcUartQueue != NULL);
 
     //initPacketBuffer(&packetBuffer);
     memset(&packetBuffer, 0x00, sizeof(cmdPacket_t));
+
+    sem_e0 = xSemaphoreCreateCounting(21, 0);
+    sem_e1 = xSemaphoreCreateCounting(6, 0);
 
     obcUartByteCtrl = HEADER_1;
     obcUartLenCtrl = 0;
