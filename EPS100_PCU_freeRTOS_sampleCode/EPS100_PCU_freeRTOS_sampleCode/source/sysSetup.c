@@ -11,6 +11,7 @@
 #include <sysSetup.h>
 
 extern configData_t pcuConfig;
+extern uint8_t overflow;
 
 // ****************************************************************************
 // See sysSetup.h for details of how to use this function.
@@ -31,8 +32,11 @@ void sysSetup( void )
     setUnusedPins();
 
     // Test to cut the power to the PDU (Customized feature for NCKU)
-    powerOutputSwitch(CN4_TO_PDU, DISABLE_OUTPUT);
-    wait_ms(30);
+    if (overflow == 0) {
+        powerOutputSwitch(CN4_TO_PDU, DISABLE_OUTPUT);
+        wait_ms(30);
+    }
+
 
     //  # Enable MPPT channels # //
     /** The function is no longer used. The corresponding circuit is removed. */
@@ -127,12 +131,8 @@ void sysSetup( void )
     PM5CTL0 &= ~LOCKLPM5;
 
     //  # UART Initialization #  //
-    uartInit(CN48_A3_uart,
-             BAUDRATE_9600,
-             NO_PARITY,
-             ONE_STOP_BIT);
-
-    // uartInit(CN19_A1_uart,
+    // Move to vApplicationDaemonTaskStartupHook()
+    // uartInit(CN48_A3_uart,
     //          BAUDRATE_9600,
     //          NO_PARITY,
     //          ONE_STOP_BIT);
@@ -151,11 +151,11 @@ void sysSetup( void )
 
     //  # ADC Initialization #  //
     adc12Init();
-    adc128Init(adc128_0);
+
 
     // Warm up the ADCs
-    getAllAdcData();
-    getAllAdcData();
+    // getAllAdcData();
+    // getAllAdcData();
 }
 
 // ****************************************************************************

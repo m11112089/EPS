@@ -28,6 +28,7 @@ configData_t pcuConfig = {0x00,
                           DEFAULT_CHARGING_CONFIG};
 
 // for the use of delay actions
+#pragma PERSISTENT ( action_command )
 callbackfunction_t action_command[TIMER_BUFFER_SIZE];
 uint8_t free_action_command_index = 0;
 

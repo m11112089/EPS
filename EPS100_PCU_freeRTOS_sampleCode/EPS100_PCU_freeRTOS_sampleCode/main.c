@@ -100,15 +100,45 @@ void watchDog(void *pvParameters) {
     vTaskDelete(NULL);
 }
 
+TaskHandle_t xtaskCmdCheck = NULL;
+TaskHandle_t xtaskWDT = NULL;
+TaskHandle_t xtaskMon = NULL;
+
+
+#if DISPLAY_DEBUG_INFO == 1
+void vMonitorTask(void *pvParameters) {
+    for (;;) {
+        UBaseType_t cmd_watermark = uxTaskGetStackHighWaterMark(xtaskCmdCheck);
+        UBaseType_t soh_watermark = uxTaskGetStackHighWaterMark(xTaskSohNotify);
+        UBaseType_t wdt_watermark = uxTaskGetStackHighWaterMark(xtaskWDT);
+        UBaseType_t mon_watermark = uxTaskGetStackHighWaterMark(xtaskMon);
+        size_t freeHeap = xPortGetFreeHeapSize();
+        printk(KERN_NOTICE "free stack: %lu, %lu, %lu, %lu words, heap: %zu\n",
+               (unsigned long)cmd_watermark,
+               (unsigned long)soh_watermark,
+               (unsigned long)wdt_watermark,
+               (unsigned long)mon_watermark,
+               freeHeap >> 2
+               );
+
+        vTaskDelay(pdMS_TO_TICKS(2000));
+    }
+}
+#endif
+
 // ****************************************************************************
 // main function
 // ****************************************************************************
+// reset flag due to FreeRTOS application stack overflow
+#pragma PERSISTENT ( overflow )
+uint8_t overflow = 0;
+
 int main( void )
 {
     //  # Configure the hardware #  //
     sysSetup();
 
-    //  # Get all adc measurements #  //
+    set_log_level(KERN_DEBUG);
 
     //  # Print welcome message #  //
     printk_raw(liscotech);
@@ -116,25 +146,34 @@ int main( void )
     //  # Create Tasks #  //
     xTaskCreate(taskCmdCheck,
                 "taskCheck",
-                2*configMINIMAL_STACK_SIZE,
+                2048,
                 0,
-                tskIDLE_PRIORITY+1,
-                NULL);
+                tskIDLE_PRIORITY+2,
+                &xtaskCmdCheck);
 
     // Create the task to do SOH routine
     xTaskCreate(taskSoh,
                 "taskSoh",
-                2*configMINIMAL_STACK_SIZE,
+                2048,
                 0,
                 tskIDLE_PRIORITY+2,
                 &xTaskSohNotify);
 
     xTaskCreate(watchDog,
                 "watchDog",
-                configMINIMAL_STACK_SIZE,
+                512,
                 0,
                 tskIDLE_PRIORITY+3,
-                NULL);
+                &xtaskWDT);
+
+#if DISPLAY_DEBUG_INFO
+    xTaskCreate(vMonitorTask,
+                "monitor",
+                512,
+                0,
+                tskIDLE_PRIORITY+1,
+                &xtaskMon);
+#endif
 
 
     //  # Start Scheduler #  //
@@ -142,26 +181,3 @@ int main( void )
 
     return 0;
 }
-
-// ****************************************************************************
-// Task Init
-// @brief Peform system initialization
-// @param none
-// @return none
-// ****************************************************************************
-// void taskInit(void *param)
-// {
-//     //  # Print welcome message #  //
-//     printk(liscotech);
-
-//     //  # Create Tasks #  //
-//     xTaskCreate(taskCmdCheck,
-//                 "taskCheck",
-//                 configMINIMAL_STACK_SIZE,
-//                 0,
-//                 tskIDLE_PRIORITY+1,
-//                 NULL);
-
-//     //  # Delete itself #  //
-//     vTaskDelete(0);
-// }

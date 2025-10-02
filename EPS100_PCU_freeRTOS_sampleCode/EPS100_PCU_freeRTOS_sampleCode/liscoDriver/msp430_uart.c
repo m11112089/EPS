@@ -154,10 +154,10 @@ int uartInit
     //__enable_interrupt();
 
     EUSCI_A_UART_enable(baseAddress);
-    UCA3IE |= UCRXIE;
-    //UCA2IE |= UCRXIE;
-    //UCA1IE |= UCRXIE;
-    __enable_interrupt();
+
+    // Move to vApplicationDaemonTaskStartupHook()
+    // UCA3IE |= UCRXIE;
+    // __enable_interrupt();
 
     return SUCCESS;
 }

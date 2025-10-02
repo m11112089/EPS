@@ -11,6 +11,8 @@
 #include <freeRtosFunctions.h>
 #include "source/printk.h"
 #include "liscoDriver/msp430_uart.h"
+#include "source/adc.h"
+#include "liscoDriver/msp430_i2c.h"
 
 // ****************************************************************************
 // List of Functions
@@ -34,6 +36,7 @@ void vApplicationMallocFailedHook( void )
 // ****************************************************************************
 // See freeRtosFunctions.h for details of how to use this function.
 // ****************************************************************************
+extern uint8_t overflow;
 void vApplicationStackOverflowHook( TaskHandle_t pxTask, char *pcTaskName )
 {
     //( void ) pcTaskName;
@@ -43,8 +46,16 @@ void vApplicationStackOverflowHook( TaskHandle_t pxTask, char *pcTaskName )
     configCHECK_FOR_STACK_OVERFLOW is defined to 1 or 2.  This hook
     function is called if a stack overflow is detected.
     See http://www.freertos.org/Stacks-and-stack-overflow-checking.html */
-    uart_send_str("Stack Overflow: ");
-    uart_send_str(pcTaskName);
+    uart_send_str("Stack Overflow: rebooting\n ");
+    
+    // Set flag and reboot
+    overflow = 1;
+
+    // Disable interrupts
+    __disable_interrupt();
+
+    // Reboot (POR)
+    PMMCTL0 = PMMPW | PMMSWPOR;
 
     /* Force an assert. */
     configASSERT( ( volatile void * ) NULL );
@@ -132,3 +143,17 @@ __interrupt void v4RunTimeStatsTimerOverflow( void )
     __bic_SR_register_on_exit( SCG1 + SCG0 + OSCOFF + CPUOFF );
 }*/
 
+
+void vApplicationDaemonTaskStartupHook(void) {
+    // Initialize UART (PCU <--> PDU)
+    uartInit(CN48_A3_uart, BAUDRATE_9600, NO_PARITY, ONE_STOP_BIT);
+
+    // Enable interrupt
+    UCA3IE |= UCRXIE;
+    __enable_interrupt();
+
+    // Warm up the ADCs
+    adc128Init(adc128_0);
+    getAllAdcData();
+    getAllAdcData();
+}
