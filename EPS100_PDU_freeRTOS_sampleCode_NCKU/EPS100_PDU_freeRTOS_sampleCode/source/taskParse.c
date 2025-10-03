@@ -26,7 +26,7 @@
 #include "liscoDriver/msp430_uart_dma.h"
 #include "util/error_logger.h"
 
-#define TIMEOUT_TICKS pdMS_TO_TICKS(200)
+#define TIMEOUT_TICKS pdMS_TO_TICKS(30)
 
 // List of Variables
 // For the use of USCI_B1_ISR() and taskParse()
@@ -327,6 +327,7 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
                 if ( xSemaphoreTake( xSohSem, ( TickType_t )2500 == pdTRUE)) {
                     start_tick = xTaskGetTickCount();
                     while (!(receive_flag & 0b1)){
+                        vTaskDelay(pdMS_TO_TICKS(10));
                         if ((xTaskGetTickCount() - start_tick) > TIMEOUT_TICKS) {
                             receive_flag |= 1;
                             log_error(ERR_ADC_CONV_TIMEOUT, 0);
@@ -384,6 +385,7 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
                 if ( xSemaphoreTake( xSohSem, ( TickType_t )2500 == pdTRUE)) {
                     start_tick = xTaskGetTickCount();
                     while (!((receive_flag >> 1) & 0b1)) {
+                        vTaskDelay(pdMS_TO_TICKS(10));
                         if ((xTaskGetTickCount() - start_tick) > TIMEOUT_TICKS) {
                             receive_flag |= 1 << 1;
                         };
@@ -446,6 +448,7 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
                 if ( xSemaphoreTake( xSohSem, ( TickType_t )2500 == pdTRUE)) {
                     start_tick = xTaskGetTickCount();
                     while (!((receive_flag >> 2) & 0b1)) {
+                        vTaskDelay(pdMS_TO_TICKS(10));
                         if ((xTaskGetTickCount() - start_tick) > TIMEOUT_TICKS) {
                             receive_flag |= 1 << 2;
                         };
