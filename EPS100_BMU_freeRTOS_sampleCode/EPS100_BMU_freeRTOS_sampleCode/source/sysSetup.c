@@ -89,7 +89,6 @@ void sysSetup(void) {
             enableBatteryCharging(CHARGER_1, ENABLE_CHARGE);
             break;
         default:
-            enableBatteryCharging(CHARGER_1, ENABLE_CHARGE);
             break;
     }
 
@@ -102,7 +101,6 @@ void sysSetup(void) {
             enableBatteryCharging(CHARGER_2, ENABLE_CHARGE);
             break;
         default:
-            enableBatteryCharging(CHARGER_2, ENABLE_CHARGE);
             break;
     }
 
@@ -115,7 +113,6 @@ void sysSetup(void) {
             enableBatteryCharging(CHARGER_3, ENABLE_CHARGE);
             break;
         default:
-            enableBatteryCharging(CHARGER_3, ENABLE_CHARGE);
             break;
     }
 

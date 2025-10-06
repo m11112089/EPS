@@ -136,6 +136,8 @@ void setAllChargersControl0Param(
     volatile i2c_status_t* statuses
 );
 
+void setChargerControl0Param(uint8_t reg_data, uint8_t i2c_port, volatile i2c_status_t* status);
+
 void setAllChargersControl1Param(
     volatile i2c_status_t* statuses
 );

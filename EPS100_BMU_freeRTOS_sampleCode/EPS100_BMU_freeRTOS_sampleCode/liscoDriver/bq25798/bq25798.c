@@ -43,6 +43,11 @@ void setAllChargersControl0Param(uint8_t reg_data, volatile i2c_status_t* status
     );
 }
 
+void setChargerControl0Param(uint8_t reg_data, uint8_t i2c_port, volatile i2c_status_t* status)
+{   
+    i2c_write_async(i2c_port, BQ25798_ADDRESS, CHARGER_CTRL0, &reg_data, 1, NULL, status);
+}
+
 void setAllChargersControl1Param(volatile i2c_status_t* statuses)
 {
     /* [7-6] VBUS_BACKUP    : 0h = 40%, 1h = 60%, 2h = 80% (default), 3h = 100% (VINDPM)
