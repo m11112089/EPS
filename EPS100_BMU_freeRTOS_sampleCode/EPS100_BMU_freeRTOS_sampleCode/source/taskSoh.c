@@ -170,8 +170,10 @@ void taskSoh(void *pvParameters)
             // chargerConfig [3-2] = charger2 0b00: AUTO, 0b01: OFF, 0b10: ON
             // chargerConfig [1-0] = charger3 0b00: AUTO, 0b01: OFF, 0b10: ON
             // status [7] = solar panel voltage is applied (1) or not (0)
+
             if ((soh_status.status >> 7) && (((bmuConfig.chargerConfig >> 4) & 0b11) == 0b00))
             {
+                batChargerInit();
                 enableBatteryCharging(CHARGER_1, ENABLE_CHARGE);
                 // printk(KERN_DEBUG "solar panel voltage is applied, enable charger 1\n");
             }
@@ -183,6 +185,7 @@ void taskSoh(void *pvParameters)
 
             if (soh_status.status >> 7 && (((bmuConfig.chargerConfig >> 2) & 0b11) == 0b00))
             {
+                batChargerInit();
                 enableBatteryCharging(CHARGER_2, ENABLE_CHARGE);
                 // printk(KERN_DEBUG "solar panel voltage is applied, enable charger 2\n");
             }
@@ -194,6 +197,7 @@ void taskSoh(void *pvParameters)
 
             if (soh_status.status >> 7 && ((bmuConfig.chargerConfig & 0b11) == 0b00))
             {
+                batChargerInit();
                 enableBatteryCharging(CHARGER_3, ENABLE_CHARGE);
                 // printk(KERN_DEBUG "solar panel voltage is applied, enable charger 3\n");
             }
