@@ -233,6 +233,7 @@ uint8_t enableCN21(uint8_t state) {
 
 //*****************************************************************************
 // See bmu_bq25798.h for details of how to use this function.
+// TODO: combine with setAllChargersControl0Param()
 //*****************************************************************************
 uint8_t enableBatteryCharging
 (

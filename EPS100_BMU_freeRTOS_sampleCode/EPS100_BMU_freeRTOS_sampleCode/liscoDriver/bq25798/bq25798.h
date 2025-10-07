@@ -136,7 +136,13 @@ void setAllChargersControl0Param(
     volatile i2c_status_t* statuses
 );
 
-void setChargerControl0Param(uint8_t reg_data, uint8_t i2c_port, volatile i2c_status_t* status);
+// I don't know why the i2c_BaseAddress_t causes compile error here, so use uint8_t instead. 
+// or you can typedefine typedef enum TWI_PORT i2c_BaseAddress_t; in this file again.
+// TODO: conbine the enableBatteryCharging() and setChargerControl0Param() to reduce code size.
+void setChargerControl0Param(uint8_t reg_data, 
+    uint8_t i2c_port, 
+    volatile i2c_status_t* status
+);
 
 void setAllChargersControl1Param(
     volatile i2c_status_t* statuses
