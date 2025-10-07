@@ -173,34 +173,34 @@ void taskSoh(void *pvParameters)
             if ((soh_status.status >> 7) && (((bmuConfig.chargerConfig >> 4) & 0b11) == 0b00))
             {
                 enableBatteryCharging(CHARGER_1, ENABLE_CHARGE);
-                printk(KERN_DEBUG "solar panel voltage is applied, enable charger 1\n");
+                // printk(KERN_DEBUG "solar panel voltage is applied, enable charger 1\n");
             }
             else
             {
                 enableBatteryCharging(CHARGER_1, DISABLE_CHARGE);
-                printk(KERN_DEBUG "solar panel voltage is not applied, disable charger 1\n");
+                // printk(KERN_DEBUG "solar panel voltage is not applied, disable charger 1\n");
             }
 
             if (soh_status.status >> 7 && (((bmuConfig.chargerConfig >> 2) & 0b11) == 0b00))
             {
                 enableBatteryCharging(CHARGER_2, ENABLE_CHARGE);
-                printk(KERN_DEBUG "solar panel voltage is applied, enable charger 2\n");
+                // printk(KERN_DEBUG "solar panel voltage is applied, enable charger 2\n");
             }
             else
             {
                 enableBatteryCharging(CHARGER_2, DISABLE_CHARGE);
-                printk(KERN_DEBUG "solar panel voltage is not applied, disable charger 2\n");
+                // printk(KERN_DEBUG "solar panel voltage is not applied, disable charger 2\n");
             }
 
             if (soh_status.status >> 7 && ((bmuConfig.chargerConfig & 0b11) == 0b00))
             {
                 enableBatteryCharging(CHARGER_3, ENABLE_CHARGE);
-                printk(KERN_DEBUG "solar panel voltage is applied, enable charger 3\n");
+                // printk(KERN_DEBUG "solar panel voltage is applied, enable charger 3\n");
             }
             else
             {
                 enableBatteryCharging(CHARGER_3, DISABLE_CHARGE);
-                printk(KERN_DEBUG "solar panel voltage is not applied, disable charger 3\n");
+                // printk(KERN_DEBUG "solar panel voltage is not applied, disable charger 3\n");
             }
         }
     }

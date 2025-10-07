@@ -274,12 +274,12 @@ uint8_t enableBatteryCharging
         case ENABLE_CHARGE:
             GPIO_setOutputHighOnPin(gpio_port, gpio_pin);
             setChargerControl0Param(0b10100010, i2c_port, NULL);
-            printk(KERN_DEBUG "enable charger %d\n", charger);
+            // printk(KERN_DEBUG "enable charger %d\n", charger);
             break;
         case DISABLE_CHARGE:
             GPIO_setOutputLowOnPin(gpio_port, gpio_pin);
             setChargerControl0Param(0b10100110, i2c_port, NULL);
-            printk(KERN_DEBUG "disable charger %d\n", charger);
+            // printk(KERN_DEBUG "disable charger %d\n", charger);
             break;
         default:
             break;
