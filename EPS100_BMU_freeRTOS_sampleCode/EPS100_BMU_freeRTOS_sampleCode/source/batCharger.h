@@ -19,8 +19,8 @@
 // @brief This enumeration specifies the state of each output power channel.
 //*****************************************************************************
 typedef enum {
+    DISABLE_CHARGE = 0,
     ENABLE_CHARGE = 1,
-    DISABLE_CHARGE = 2,
 } enable_charge_status_t;
 
 //*****************************************************************************
@@ -93,18 +93,5 @@ uint8_t selectShipMode
 );
 
 uint8_t enableCN21(uint8_t state);
-
-//*****************************************************************************
-// EN/DIS Charging
-// @brief the host can manually disable battery charging.
-// @param [charger] The target battery charger.
-// @param [chargingState] Charging state.
-// @return [result] The initialization result.
-//*****************************************************************************
-uint8_t enableBatteryCharging
-(
-    uint8_t charger,
-    uint8_t chargingState
-);
 
 #endif /* BMU_BQ25798_H_ */

@@ -164,48 +164,28 @@ void taskSoh(void *pvParameters)
             uint8_t ocp_data_b1[2];
             uint8_t ocp_data_b2[2];
             getAllChargersOCP(ocp_data_b0, ocp_data_b1, ocp_data_b2, statuses);
-#endif
+            
+  #endif
             // Check the SOH status to determine whether to enable or disable chargers
             // chargerConfig [5-4] = charger1 0b00: AUTO, 0b01: OFF, 0b10: ON
             // chargerConfig [3-2] = charger2 0b00: AUTO, 0b01: OFF, 0b10: ON
             // chargerConfig [1-0] = charger3 0b00: AUTO, 0b01: OFF, 0b10: ON
             // status [7] = solar panel voltage is applied (1) or not (0)
-
-            if ((soh_status.status >> 7) && (((bmuConfig.chargerConfig >> 4) & 0b11) == 0b00))
-            {
+            uint8_t en_dis_data[3];
+            if (soh_status.status >> 7){
                 batChargerInit();
-                enableBatteryCharging(CHARGER_1, ENABLE_CHARGE);
-                // printk(KERN_DEBUG "solar panel voltage is applied, enable charger 1\n");
+                if (((bmuConfig.chargerConfig >> 4) & 0b11) == 0b00)en_dis_data[0] = ENABLE_CHARGE;
+                if (((bmuConfig.chargerConfig >> 2) & 0b11) == 0b00)en_dis_data[1] = ENABLE_CHARGE;
+                if ((bmuConfig.chargerConfig & 0b11) == 0b00)en_dis_data[2] = ENABLE_CHARGE;
             }
-            else
-            {
-                enableBatteryCharging(CHARGER_1, DISABLE_CHARGE);
-                // printk(KERN_DEBUG "solar panel voltage is not applied, disable charger 1\n");
+            else{
+                en_dis_data[0] = DISABLE_CHARGE;
+                en_dis_data[1] = DISABLE_CHARGE;
+                en_dis_data[2] = DISABLE_CHARGE;
             }
-
-            if (soh_status.status >> 7 && (((bmuConfig.chargerConfig >> 2) & 0b11) == 0b00))
-            {
-                batChargerInit();
-                enableBatteryCharging(CHARGER_2, ENABLE_CHARGE);
-                // printk(KERN_DEBUG "solar panel voltage is applied, enable charger 2\n");
-            }
-            else
-            {
-                enableBatteryCharging(CHARGER_2, DISABLE_CHARGE);
-                // printk(KERN_DEBUG "solar panel voltage is not applied, disable charger 2\n");
-            }
-
-            if (soh_status.status >> 7 && ((bmuConfig.chargerConfig & 0b11) == 0b00))
-            {
-                batChargerInit();
-                enableBatteryCharging(CHARGER_3, ENABLE_CHARGE);
-                // printk(KERN_DEBUG "solar panel voltage is applied, enable charger 3\n");
-            }
-            else
-            {
-                enableBatteryCharging(CHARGER_3, DISABLE_CHARGE);
-                // printk(KERN_DEBUG "solar panel voltage is not applied, disable charger 3\n");
-            }
+            setAllChargersEnDisableCharging_split(en_dis_data, statuses);
+            uint8_t control0param_b0, control0param_b1, control0param_b2;
+            getAllChargersControl0Param(&control0param_b0, &control0param_b1, &control0param_b2, statuses);
         }
     }
     vTaskDelete(NULL);

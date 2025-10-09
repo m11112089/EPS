@@ -43,9 +43,103 @@ void setAllChargersControl0Param(uint8_t reg_data, volatile i2c_status_t* status
     );
 }
 
-void setChargerControl0Param(uint8_t reg_data, uint8_t i2c_port, volatile i2c_status_t* status)
+void setAllChargersControl0Param_split(uint8_t *reg_data, volatile i2c_status_t* statuses)
 {   
-    i2c_write_async(i2c_port, BQ25798_ADDRESS, CHARGER_CTRL0, &reg_data, 1, NULL, status);
+    uint8_t *reg_data_ptr[3] = {&reg_data[0], &reg_data[1], &reg_data[2]};
+    // Wrap the common write operation into a single function
+    batch_write_i2c_buses(
+        BQ25798_ADDRESS, 
+        CHARGER_CTRL0, 
+        reg_data_ptr, 
+        1, 
+        statuses
+    );
+}
+
+void getAllChargersControl0Param(
+    uint8_t* data_b0, 
+    uint8_t* data_b1, 
+    uint8_t* data_b2, 
+    volatile i2c_status_t* statuses
+)
+{
+    batch_read_i2c_buses(
+        BQ25798_ADDRESS, 
+        CHARGER_CTRL0, 
+        data_b0, 
+        data_b1, 
+        data_b2, 
+        1,
+        statuses
+    );
+
+#ifdef DISPLAY_DEBUG_INFO == 1
+    uint16_t control0_param;
+    /*
+     * Range 50-5000mA
+     * Bit Step Size : 10mA, Fixed Offset : 50mA
+     */
+    control0_param = (data_b0[0] << 8) | data_b0[1];
+    printk(KERN_DEBUG "Charger 1 Control0 Parameter = %u\n", control0_param);
+    control0_param = (data_b1[0] << 8) | data_b1[1];
+    printk(KERN_DEBUG "Charger 2 Control0 Parameter = %u\n", control0_param);
+    control0_param = (data_b2[0] << 8) | data_b2[1];
+    printk(KERN_DEBUG "Charger 3 Control0 Parameter = %u\n", control0_param);
+#endif
+}
+
+void setAllChargersEnDisableCharging_split(
+    uint8_t *en_dis_data,
+    volatile i2c_status_t* statuses
+)
+{
+    uint8_t Control0Param[3] = {0};
+    uint8_t gpio_port;
+    uint8_t gpio_pin;
+    i2c_BaseAddress_t i2c_port;
+
+    gpio_port = GPIO_PORT_P3;
+    gpio_pin = GPIO_PIN4;
+    i2c_port = CN28_B0_I2C;
+    if(en_dis_data[0]) {
+        Control0Param[0] = 0b10100010;
+        GPIO_setAsOutputPin(gpio_port, gpio_pin);
+        GPIO_setOutputHighOnPin(gpio_port, gpio_pin);
+    }
+    else {
+        Control0Param[0] = 0b10100110;
+        GPIO_setAsOutputPin(gpio_port, gpio_pin);
+        GPIO_setOutputLowOnPin(gpio_port, gpio_pin);
+    }
+    
+    gpio_port = GPIO_PORT_P4;
+    gpio_pin = GPIO_PIN4;
+    i2c_port = CN32_B1_I2C;
+    if(en_dis_data[1]) {
+        Control0Param[1] = 0b10100010;
+        GPIO_setAsOutputPin(gpio_port, gpio_pin);
+        GPIO_setOutputHighOnPin(gpio_port, gpio_pin);
+    }
+    else {
+        Control0Param[1] = 0b10100110;
+        GPIO_setAsOutputPin(gpio_port, gpio_pin);
+        GPIO_setOutputLowOnPin(gpio_port, gpio_pin);
+    }
+
+    gpio_port = GPIO_PORT_P7;
+    gpio_pin = GPIO_PIN2;
+    i2c_port = CN42_B2_I2C;
+    if(en_dis_data[2]) {
+        Control0Param[2] = 0b10100010;
+        GPIO_setAsOutputPin(gpio_port, gpio_pin);
+        GPIO_setOutputHighOnPin(gpio_port, gpio_pin);
+    }
+    else {
+        Control0Param[2] = 0b10100110;
+        GPIO_setAsOutputPin(gpio_port, gpio_pin);
+        GPIO_setOutputLowOnPin(gpio_port, gpio_pin);
+    }
+    setAllChargersControl0Param_split(Control0Param, statuses);
 }
 
 void setAllChargersControl1Param(volatile i2c_status_t* statuses)
