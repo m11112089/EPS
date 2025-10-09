@@ -74,17 +74,30 @@ void getAllChargersControl0Param(
     );
 
 #ifdef DISPLAY_DEBUG_INFO == 1
-    uint16_t control0_param;
+    uint8_t control0_param;
     /*
      * Range 50-5000mA
      * Bit Step Size : 10mA, Fixed Offset : 50mA
      */
-    control0_param = (data_b0[0] << 8) | data_b0[1];
-    printk(KERN_DEBUG "Charger 1 Control0 Parameter = %u\n", control0_param);
-    control0_param = (data_b1[0] << 8) | data_b1[1];
-    printk(KERN_DEBUG "Charger 2 Control0 Parameter = %u\n", control0_param);
-    control0_param = (data_b2[0] << 8) | data_b2[1];
-    printk(KERN_DEBUG "Charger 3 Control0 Parameter = %u\n", control0_param);
+    control0_param = *data_b0;
+    printk("Charger 1 Control0 Param: 0x%02X", control0_param);
+    if (control0_param & 0b00000001) printk("[EN_BACKUP] ");
+    else printk("[DIS_BACKUP] ");
+    if (control0_param & 0b00000010) printk("EN_TERM ");
+    else printk("DIS_TERM ");
+    if (control0_param & 0b00000100) printk("EN_HIZ ");
+    else printk("DIS_HIZ ");
+    if (control0_param & 0b00001000) printk("FORCE_ICON ");
+    else printk("AUTO_ICOFF ");
+    if (control0_param & 0b00010000) printk("EN_ICON ");
+    else printk("DIS_ICON ");
+    if (control0_param & 0b00100000) printk("EN_CHG ");
+    else printk("DIS_CHG ");
+    if (control0_param & 0b01000000) printk("FORCE_IBATDIS ");
+    else printk("AUTO_IBATEN ");
+    if (control0_param & 0b10000000) printk("EN_AUTO_IBATDIS ");
+    else printk("DIS_AUTO_IBATDIS ");
+    printk("\n");
 #endif
 }
 

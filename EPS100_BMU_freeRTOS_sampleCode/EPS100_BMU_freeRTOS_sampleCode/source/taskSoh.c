@@ -171,18 +171,14 @@ void taskSoh(void *pvParameters)
             // chargerConfig [3-2] = charger2 0b00: AUTO, 0b01: OFF, 0b10: ON
             // chargerConfig [1-0] = charger3 0b00: AUTO, 0b01: OFF, 0b10: ON
             // status [7] = solar panel voltage is applied (1) or not (0)
-            uint8_t en_dis_data[3];
-            if (soh_status.status >> 7){
-                batChargerInit();
-                if (((bmuConfig.chargerConfig >> 4) & 0b11) == 0b00)en_dis_data[0] = ENABLE_CHARGE;
-                if (((bmuConfig.chargerConfig >> 2) & 0b11) == 0b00)en_dis_data[1] = ENABLE_CHARGE;
-                if ((bmuConfig.chargerConfig & 0b11) == 0b00)en_dis_data[2] = ENABLE_CHARGE;
-            }
-            else{
-                en_dis_data[0] = DISABLE_CHARGE;
-                en_dis_data[1] = DISABLE_CHARGE;
-                en_dis_data[2] = DISABLE_CHARGE;
-            }
+            batChargerInit();
+            uint8_t en_dis_data[3];                
+            if (soh_status.status >> 7 && ((bmuConfig.chargerConfig >> 4) & 0b11) == 0b00)en_dis_data[0] = ENABLE_CHARGE;
+            else en_dis_data[0] = DISABLE_CHARGE;
+            if (soh_status.status >> 7 && ((bmuConfig.chargerConfig >> 2) & 0b11) == 0b00)en_dis_data[1] = ENABLE_CHARGE;
+            else en_dis_data[1] = DISABLE_CHARGE;
+            if (soh_status.status >> 7 && (bmuConfig.chargerConfig & 0b11) == 0b00)en_dis_data[2] = ENABLE_CHARGE;
+            else en_dis_data[2] = DISABLE_CHARGE;
             setAllChargersEnDisableCharging_split(en_dis_data, statuses);
             uint8_t control0param_b0, control0param_b1, control0param_b2;
             getAllChargersControl0Param(&control0param_b0, &control0param_b1, &control0param_b2, statuses);
