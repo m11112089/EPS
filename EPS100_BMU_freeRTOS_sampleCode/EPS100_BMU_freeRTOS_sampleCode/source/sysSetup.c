@@ -78,64 +78,47 @@ void sysSetup(void) {
 
     // Get previous setting
     uint8_t last_setting_charger = bmuConfig.chargerConfig;
-    uint8_t en_dis_data[3] = {DISABLE_CHARGE, DISABLE_CHARGE, DISABLE_CHARGE};
-    volatile i2c_status_t statuses[3];
+    // uint8_t en_dis_data[3] = {DISABLE_CHARGE, DISABLE_CHARGE, DISABLE_CHARGE};
+    // volatile i2c_status_t statuses[3];
 
-    // Set the battery charger to on/off
-    switch ((bmuConfig.chargerConfig >> 4) & 0b11)
-    {
-        case (0b01) :
-            en_dis_data[0] = DISABLE_CHARGE;
-            break;
-        case (0b10) :
-            en_dis_data[0] = ENABLE_CHARGE;
-            break;
-    }
+    // // Set the battery charger to on/off
+    // switch ((bmuConfig.chargerConfig >> 4) & 0b11)
+    // {
+    //     case (0b01) :
+    //         en_dis_data[0] = DISABLE_CHARGE;
+    //         break;
+    //     case (0b10) :
+    //         en_dis_data[0] = ENABLE_CHARGE;
+    //         break;
+    //     default:
+    //         break;
+    // }
 
-    switch ((bmuConfig.chargerConfig >> 2) & 0b11)
-    {
-        case (0b01) :
-            en_dis_data[1] = DISABLE_CHARGE;
-            break;
-        case (0b10) :
-            en_dis_data[1] = ENABLE_CHARGE;
-            break;
-    }
+    // switch ((bmuConfig.chargerConfig >> 2) & 0b11)
+    // {
+    //     case (0b01) :
+    //         en_dis_data[1] = DISABLE_CHARGE;
+    //         break;
+    //     case (0b10) :
+    //         en_dis_data[1] = ENABLE_CHARGE;
+    //         break;
+    //     default:
+    //         break;
+    // }
 
-    switch ((bmuConfig.chargerConfig) & 0b11)
-    {
-        case (0b01) :
-            en_dis_data[2] = DISABLE_CHARGE;
-            break;
-        case (0b10) :
-            en_dis_data[2] = ENABLE_CHARGE;
-            break;
-    }
+    // switch ((bmuConfig.chargerConfig) & 0b11)
+    // {
+    //     case (0b01) :
+    //         en_dis_data[2] = DISABLE_CHARGE;
+    //         break;
+    //     case (0b10) :
+    //         en_dis_data[2] = ENABLE_CHARGE;
+    //         break;
+    //     default:
+    //         break;
+    // }
 
-    switch ((bmuConfig.chargerConfig >> 2) & 0b11)
-    {
-        case (0b01) :
-            en_dis_data[1] = DISABLE_CHARGE;
-            break;
-        case (0b10) :
-            en_dis_data[1] = ENABLE_CHARGE;
-            break;
-        default:
-            break;
-    }
-
-    switch ((bmuConfig.chargerConfig) & 0b11)
-    {
-        case (0b01) :
-            en_dis_data[2] = DISABLE_CHARGE;
-            break;
-        case (0b10) :
-            en_dis_data[2] = ENABLE_CHARGE;
-            break;
-        default:
-            break;
-    }
-    setAllChargersEnDisableCharging_split(en_dis_data, statuses);
+    // setAllChargersEnDisableCharging_split(en_dis_data, statuses);
 
     // enableBatteryCharging(CHARGER_1, DISABLE_CHARGE);
     // enableBatteryCharging(CHARGER_2, DISABLE_CHARGE);
