@@ -302,7 +302,7 @@ void setAllChargersRechargeParam(uint8_t reg_data, volatile i2c_status_t* status
     // Wrap the common write operation into a single function
     batch_write_i2c_buses(
         BQ25798_ADDRESS, 
-        TERMINATION_CTRL, 
+        RECHARGE_CTRL, 
         reg_data_ptr, 
         1, 
         statuses
