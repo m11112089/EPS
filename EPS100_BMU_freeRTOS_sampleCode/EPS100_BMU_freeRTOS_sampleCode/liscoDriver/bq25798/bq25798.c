@@ -43,6 +43,118 @@ void setAllChargersControl0Param(uint8_t reg_data, volatile i2c_status_t* status
     );
 }
 
+void setAllChargersControl0Param_split(uint8_t *reg_data, volatile i2c_status_t* statuses)
+{   
+    uint8_t *reg_data_ptr[3] = {&reg_data[0], &reg_data[1], &reg_data[2]};
+    // Wrap the common write operation into a single function
+    batch_write_i2c_buses(
+        BQ25798_ADDRESS, 
+        CHARGER_CTRL0, 
+        reg_data_ptr, 
+        1, 
+        statuses
+    );
+}
+
+void getAllChargersControl0Param(
+    uint8_t* data_b0, 
+    uint8_t* data_b1, 
+    uint8_t* data_b2, 
+    volatile i2c_status_t* statuses
+)
+{
+    batch_read_i2c_buses(
+        BQ25798_ADDRESS, 
+        CHARGER_CTRL0, 
+        data_b0, 
+        data_b1, 
+        data_b2, 
+        1,
+        statuses
+    );
+
+#ifdef DISPLAY_DEBUG_INFO == 1
+    uint8_t control0_param;
+    /*
+     * Range 50-5000mA
+     * Bit Step Size : 10mA, Fixed Offset : 50mA
+     */
+    control0_param = *data_b0;
+    printk("Charger 1 Control0 Param: 0x%02X", control0_param);
+    if (control0_param & 0b00000001) printk("[EN_BACKUP] ");
+    else printk("[DIS_BACKUP] ");
+    if (control0_param & 0b00000010) printk("EN_TERM ");
+    else printk("DIS_TERM ");
+    if (control0_param & 0b00000100) printk("EN_HIZ ");
+    else printk("DIS_HIZ ");
+    if (control0_param & 0b00001000) printk("FORCE_ICON ");
+    else printk("AUTO_ICOFF ");
+    if (control0_param & 0b00010000) printk("EN_ICON ");
+    else printk("DIS_ICON ");
+    if (control0_param & 0b00100000) printk("EN_CHG ");
+    else printk("DIS_CHG ");
+    if (control0_param & 0b01000000) printk("FORCE_IBATDIS ");
+    else printk("AUTO_IBATEN ");
+    if (control0_param & 0b10000000) printk("EN_AUTO_IBATDIS ");
+    else printk("DIS_AUTO_IBATDIS ");
+    printk("\n");
+#endif
+}
+
+void setAllChargersEnDisableCharging_split(
+    uint8_t *en_dis_data,
+    volatile i2c_status_t* statuses
+)
+{
+    uint8_t Control0Param[3] = {0};
+    uint8_t gpio_port;
+    uint8_t gpio_pin;
+    i2c_BaseAddress_t i2c_port;
+
+    gpio_port = GPIO_PORT_P3;
+    gpio_pin = GPIO_PIN4;
+    i2c_port = CN28_B0_I2C;
+    if(en_dis_data[0]) {
+        Control0Param[0] = 0b10100010;
+        GPIO_setAsOutputPin(gpio_port, gpio_pin);
+        GPIO_setOutputHighOnPin(gpio_port, gpio_pin);
+    }
+    else {
+        Control0Param[0] = 0b10100110;
+        GPIO_setAsOutputPin(gpio_port, gpio_pin);
+        GPIO_setOutputLowOnPin(gpio_port, gpio_pin);
+    }
+    
+    gpio_port = GPIO_PORT_P4;
+    gpio_pin = GPIO_PIN4;
+    i2c_port = CN32_B1_I2C;
+    if(en_dis_data[1]) {
+        Control0Param[1] = 0b10100010;
+        GPIO_setAsOutputPin(gpio_port, gpio_pin);
+        GPIO_setOutputHighOnPin(gpio_port, gpio_pin);
+    }
+    else {
+        Control0Param[1] = 0b10100110;
+        GPIO_setAsOutputPin(gpio_port, gpio_pin);
+        GPIO_setOutputLowOnPin(gpio_port, gpio_pin);
+    }
+
+    gpio_port = GPIO_PORT_P7;
+    gpio_pin = GPIO_PIN2;
+    i2c_port = CN42_B2_I2C;
+    if(en_dis_data[2]) {
+        Control0Param[2] = 0b10100010;
+        GPIO_setAsOutputPin(gpio_port, gpio_pin);
+        GPIO_setOutputHighOnPin(gpio_port, gpio_pin);
+    }
+    else {
+        Control0Param[2] = 0b10100110;
+        GPIO_setAsOutputPin(gpio_port, gpio_pin);
+        GPIO_setOutputLowOnPin(gpio_port, gpio_pin);
+    }
+    setAllChargersControl0Param_split(Control0Param, statuses);
+}
+
 void setAllChargersControl1Param(volatile i2c_status_t* statuses)
 {
     /* [7-6] VBUS_BACKUP    : 0h = 40%, 1h = 60%, 2h = 80% (default), 3h = 100% (VINDPM)
@@ -190,7 +302,7 @@ void setAllChargersRechargeParam(uint8_t reg_data, volatile i2c_status_t* status
     // Wrap the common write operation into a single function
     batch_write_i2c_buses(
         BQ25798_ADDRESS, 
-        TERMINATION_CTRL, 
+        RECHARGE_CTRL, 
         reg_data_ptr, 
         1, 
         statuses

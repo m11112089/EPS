@@ -164,58 +164,32 @@ void taskSoh(void *pvParameters)
             uint8_t ocp_data_b1[2];
             uint8_t ocp_data_b2[2];
             getAllChargersOCP(ocp_data_b0, ocp_data_b1, ocp_data_b2, statuses);
-#endif
-
-
+            
+  #endif
             // Check the SOH status to determine whether to enable or disable chargers
-            if ((soh_status.status >> 7) == 0x1) 
-            {
+            // chargerConfig [5-4] = charger1 0b00: AUTO, 0b01: OFF, 0b10: ON
+            // chargerConfig [3-2] = charger2 0b00: AUTO, 0b01: OFF, 0b10: ON
+            // chargerConfig [1-0] = charger3 0b00: AUTO, 0b01: OFF, 0b10: ON
+            // status [7] = solar panel voltage is applied (1) or not (0)
+            uint8_t en_dis_data[3];                
+            if (soh_status.status >> 7){
                 batChargerInit();
-
-//                setChargerControl0Param(CN28_B0_I2C,1,0,1,0,0,0,1,0);
-//                setChargerControl0Param(CN32_B1_I2C,1,0,1,0,0,0,1,0);
-//                setChargerControl0Param(CN42_B2_I2C,1,0,1,0,0,0,1,0);
-
-                /* TODO: Change the following function to async operation */
-#if DISPLAY_DEBUG_INFO == 1
-                getAllChargersChargingStat(&chg_stat_b0, &chg_stat_b1, &chg_stat_b2, statuses);
-#endif
-
-                // enableCN21(ENABLE_INPUT_CN21); /* No longer used in hardware V1*/
-
-//                uint16_t last_ilim_p1 = ((bmuConfig.pack1_currentLimit_Msb << 8) | bmuConfig.pack1_currentLimit_Lsb);
-//                uint16_t last_ilim_p2 = ((bmuConfig.pack2_currentLimit_Msb << 8) | bmuConfig.pack2_currentLimit_Lsb);
-//                uint16_t last_ilim_p3 = ((bmuConfig.pack3_currentLimit_Msb << 8) | bmuConfig.pack3_currentLimit_Lsb);
-//
-//                setChargerOCP(CN28_B0_I2C, last_ilim_p1);
-//                setChargerOCP(CN32_B1_I2C, last_ilim_p2);
-//                setChargerOCP(CN42_B2_I2C, last_ilim_p3);
-
-                // getChargerFlag0(CN28_B0_I2C);
-                // getChargerFlag0(CN32_B1_I2C);
-                // getChargerFlag0(CN42_B2_I2C);
-
-
-#if DISPLAY_DEBUG_INFO == 1
-                printk(KERN_DEBUG "enable BQ25798\n");
-#endif
-            } 
-            else 
-            {   
-                // Disable all chargers
-                setAllChargersControl0Param(0b10100110, statuses);
-                // setChargerControl0Param(CN28_B0_I2C,1,0,1,0,0,1,1,0);
-                // setChargerControl0Param(CN32_B1_I2C,1,0,1,0,0,1,1,0);
-                // setChargerControl0Param(CN42_B2_I2C,1,0,1,0,0,1,1,0);
-
-#if DISPLAY_DEBUG_INFO == 1
-                getAllChargersChargingStat(&chg_stat_b0, &chg_stat_b1, &chg_stat_b2, statuses);
-#endif
-                // enableCN21(DISABLE_INPUT_CN21); /* No longer used in hardware V1*/
-                #if DISPLAY_DEBUG_INFO == 1
-                    printk(KERN_DEBUG "disable BQ25798\n");
-                #endif
+                en_dis_data[0] = (((bmuConfig.chargerConfig >> 4) & 0b11) == 0b00 || 
+                                  ((bmuConfig.chargerConfig >> 4) & 0b11) == 0b10) 
+                                  ? ENABLE_CHARGE : DISABLE_CHARGE;    
+                en_dis_data[1] = (((bmuConfig.chargerConfig >> 2) & 0b11) == 0b00 || 
+                                  ((bmuConfig.chargerConfig >> 2) & 0b11) == 0b10) 
+                                  ? ENABLE_CHARGE : DISABLE_CHARGE;
+                en_dis_data[2] = (((bmuConfig.chargerConfig) & 0b11) == 0b00 || 
+                                  ((bmuConfig.chargerConfig) & 0b11) == 0b10) 
+                                  ? ENABLE_CHARGE : DISABLE_CHARGE;
             }
+            else{
+                en_dis_data[0] = DISABLE_CHARGE;
+                en_dis_data[1] = DISABLE_CHARGE;
+                en_dis_data[2] = DISABLE_CHARGE;
+            }
+            setAllChargersEnDisableCharging_split(en_dis_data, statuses);
         }
     }
     vTaskDelete(NULL);

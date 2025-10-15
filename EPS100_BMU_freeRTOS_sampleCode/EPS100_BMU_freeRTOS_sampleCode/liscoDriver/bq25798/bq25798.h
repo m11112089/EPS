@@ -136,6 +136,23 @@ void setAllChargersControl0Param(
     volatile i2c_status_t* statuses
 );
 
+void setAllChargersControl0Param_split(
+    uint8_t *reg_data, 
+    volatile i2c_status_t* statuses
+);
+
+void getAllChargersControl0Param(
+    uint8_t* data_b0, 
+    uint8_t* data_b1, 
+    uint8_t* data_b2, 
+    volatile i2c_status_t* statuses
+);
+
+void setAllChargersEnDisableCharging_split(
+    uint8_t *en_dis_data,
+    volatile i2c_status_t* statuses
+);
+
 void setAllChargersControl1Param(
     volatile i2c_status_t* statuses
 );

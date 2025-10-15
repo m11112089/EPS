@@ -15,7 +15,7 @@
 // [bit 3 - 2]  00 - CTRL enable charging#2 controller, 01 - DIS, 10 - EN, 11 - RSVD
 // [bit 1 - 0]  00 - CTRL enable charging#3 controller, 01 - DIS, 10 - EN, 11 - RSVD
 // ****************************************************************************
-#define DEFAULT_CHARGING_CONFIG   0x00
+#define DEFAULT_CHARGING_CONFIG   0x05
 
 // *** DEFAULT_PACK1_CHG_CURRENT_LIMIT ****************************************
 // Charging current limit of Charger#1.

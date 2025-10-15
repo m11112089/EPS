@@ -36,8 +36,8 @@ uint8_t batChargerInit(void)
     setAllChargersPreChargeParam(VBAT_LOWVOLTAGE_3000MV, 120, statuses);
     //  # Set Iterm to 80 mA and do not reset the charger #  //
     setAllChargersTerminationChargeParam(NOT_RESET_REGISTERS, NOT_RESET_CHG_EN, 80, statuses);
-    //  # Enable chargers #  //
-    setAllChargersControl0Param(0b10100010, statuses);
+    //  # Enable chargers #  move to enableBatteryCharging()//
+    // setAllChargersControl0Param(0b10100010, statuses);
     //  # Set pack config to 4 cell in series #  //
     setAllChargersRechargeParam(PACK_4S | DEGLITCH_1024MS | RECHARGE_THRESHOLD_200MV, statuses);
     //  # Set charging current limit as configuration #  //
@@ -229,50 +229,4 @@ uint8_t enableCN21(uint8_t state) {
         default:
             break;
     }
-}
-
-//*****************************************************************************
-// See bmu_bq25798.h for details of how to use this function.
-//*****************************************************************************
-uint8_t enableBatteryCharging
-(
-    uint8_t charger,
-    uint8_t chargingState
-)
-{
-    uint8_t gpio_port;
-    uint8_t gpio_pin;
-
-    switch(charger)
-    {
-        case CHARGER_1:
-            gpio_port = GPIO_PORT_P3;
-            gpio_pin = GPIO_PIN4;
-            break;
-        case CHARGER_2:
-            gpio_port = GPIO_PORT_P4;
-            gpio_pin = GPIO_PIN4;
-            break;
-        case CHARGER_3:
-            gpio_port = GPIO_PORT_P7;
-            gpio_pin = GPIO_PIN2;
-            break;
-        default:
-            break;
-    }
-
-    GPIO_setAsOutputPin(gpio_port, gpio_pin);
-
-    switch(chargingState)
-    {
-        case ENABLE_CHARGE:
-            GPIO_setOutputHighOnPin(gpio_port, gpio_pin);
-            break;
-        case DISABLE_CHARGE:
-            GPIO_setOutputLowOnPin(gpio_port, gpio_pin);
-            break;
-        default:
-            break;
-    }
-    return 0;
 }
