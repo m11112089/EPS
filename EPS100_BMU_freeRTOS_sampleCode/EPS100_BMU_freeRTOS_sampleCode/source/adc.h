@@ -96,6 +96,8 @@ int getAllAdcData
     void
 );
 
+void adc12ReadAll(void);
+
 //*****************************************************************************
 // Get the target  ADC measurement via adc12.
 //

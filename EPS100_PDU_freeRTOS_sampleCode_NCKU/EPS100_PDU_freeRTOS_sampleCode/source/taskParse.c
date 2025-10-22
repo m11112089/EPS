@@ -26,7 +26,8 @@
 #include "liscoDriver/msp430_uart_dma.h"
 #include "util/error_logger.h"
 
-#define TIMEOUT_TICKS pdMS_TO_TICKS(30)
+// It takes about 120 ms to get analog SOH after commanding 0xE0 
+#define TIMEOUT_TICKS pdMS_TO_TICKS(30) // retry 3 times to get receive_flag from bmuUartProcessingTask
 
 // List of Variables
 // For the use of USCI_B1_ISR() and taskParse()
@@ -74,7 +75,7 @@ void taskParse(void *pvParameters)
                 "bmuUartProcessingTask",
                 3*configMINIMAL_STACK_SIZE,
                 0,
-                tskIDLE_PRIORITY+3,
+                tskIDLE_PRIORITY+4,
                 NULL);
 
     // Create task
@@ -82,7 +83,7 @@ void taskParse(void *pvParameters)
                 "pcuUartProcessingTask",
                 3*configMINIMAL_STACK_SIZE,
                 0,
-                tskIDLE_PRIORITY+3,
+                tskIDLE_PRIORITY+4,
                 NULL);
 
     // Create the queue to receive the I2C data

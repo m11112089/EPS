@@ -222,6 +222,8 @@ int getAllAdcData(void)
     volatile i2c_status_t s3_v, s3_v1, s3_v2, s3_v3, s3_v4, s3_i, s3_t;
     //uint8_t adcValue[2];
     //adc12Read(VREF_2V5_VSNS, adcValue);
+    
+    // No longer used, replaced by adc12ReadAll()
     adc12Read(PCBA_TEMP, adcValue);
     //adc12Read(MCU_3V3_VSNS, adcValue);
     //adc12Read(MCU_3V3_ISNS, adcValue);
@@ -233,12 +235,16 @@ int getAllAdcData(void)
     //adc12Read(DELIVERED_POWER_PACK3_VSNS, adcValue);
     //adc12Read(DELIVERED_POWER_PACK3_ISNS, adcValue);
 
-    adc12Read(HEATER_PACK1_VSNS, adcValue);
-    adc12Read(HEATER_PACK1_ISNS, adcValue);
-    adc12Read(HEATER_PACK2_VSNS, adcValue);
-    adc12Read(HEATER_PACK2_ISNS, adcValue);
-    adc12Read(HEATER_PACK3_VSNS, adcValue);
-    adc12Read(HEATER_PACK3_ISNS, adcValue);
+    // No longer used, replaced by adc12ReadAll()
+    // adc12Read(HEATER_PACK1_VSNS, adcValue);
+    // adc12Read(HEATER_PACK1_ISNS, adcValue);
+    // adc12Read(HEATER_PACK2_VSNS, adcValue);
+    // adc12Read(HEATER_PACK2_ISNS, adcValue);
+    // adc12Read(HEATER_PACK3_VSNS, adcValue);
+    // adc12Read(HEATER_PACK3_ISNS, adcValue);
+
+    // Read all ADC channels from MSP430 ADC12
+    adc12ReadAll();
 
     // Initialize 21 asynchronous transactions in one time and wait for completion
     uint8_t pack1_voltage[2] = {0};
@@ -459,6 +465,70 @@ int getAllAdcData(void)
     analogHkDataPckt.pack3Temp2_Lsb = pack3Temp[7];
 
     return 0;
+}
+
+void adc12ReadAll(void)
+{
+    // start a sequence-of-channels conversion
+    ADC12CTL0 &= ~ADC12ENC;
+    ADC12CTL1 |= ADC12CONSEQ_1;
+    ADC12CTL0 |= ADC12SC | ADC12ENC;
+    while (ADC12CTL1 & ADC12BUSY); // wait for completion
+
+    uint8_t adc8[2];
+    uint16_t adc16;
+
+    adc16 = adcToMiliVolts_12bits_RT(int16ToInt8(ADC12MEM11, adc8), SYS_3V3, ADC12_RESOLUTION, RESISTOR_10_NK);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.bmuPcbTemp_Msb = adc8[0];
+    analogHkDataPckt.bmuPcbTemp_Lsb = adc8[1];
+
+    adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM5, adc8), VREF_5V, ADC12_RESOLUTION);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.pack1Heater_voltage_Msb = adc8[0];
+    analogHkDataPckt.pack1Heater_voltage_Lsb = adc8[1];
+
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM6, adc8),
+                             VREF_CUR,
+                             ADC12_RESOLUTION,
+                             MAX4137_GAIN,
+                             MAX4137_DIV,
+                             MAX4137_ISNS_OFFSET);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.pack1Heater_current_Msb = adc8[0];
+    analogHkDataPckt.pack1Heater_current_Lsb = adc8[1];
+
+    adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM7, adc8), VREF_5V, ADC12_RESOLUTION);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.pack2Heater_voltage_Msb = adc8[0];
+    analogHkDataPckt.pack2Heater_voltage_Lsb = adc8[1];
+
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM8, adc8),
+                             VREF_CUR,
+                             ADC12_RESOLUTION,
+                             MAX4137_GAIN,
+                             MAX4137_DIV,
+                             MAX4137_ISNS_OFFSET_2);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.pack2Heater_current_Msb = adc8[0];
+    analogHkDataPckt.pack2Heater_current_Lsb = adc8[1];
+
+    adc16 = adcToMiliVolts(int16ToInt8(ADC12MEM9, adc8), VREF_5V, ADC12_RESOLUTION);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.pack3Heater_voltage_Msb = adc8[0];
+    analogHkDataPckt.pack3Heater_voltage_Lsb = adc8[1];
+
+    adc16 = adcToMiliAmperes(int16ToInt8(ADC12MEM10, adc8),
+                             VREF_CUR,
+                             ADC12_RESOLUTION,
+                             MAX4137_GAIN,
+                             MAX4137_DIV,
+                             MAX4137_ISNS_OFFSET_3);
+    int16ToInt8(adc16, adc8);
+    analogHkDataPckt.pack3Heater_current_Msb = adc8[0];
+    analogHkDataPckt.pack3Heater_current_Lsb = adc8[1];
+
+    ADC12CTL0 &= ~ADC12ENC;
 }
 
 //*****************************************************************************
