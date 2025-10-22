@@ -20,9 +20,52 @@
 #include "source/taskPcu.h"
 #include "source/taskBmu.h"
 
+// Raw data of SYSRSTIV
+#pragma PERSISTENT(last_reset_cause)
+unsigned int last_reset_cause = 0;
+extern uint8_t soft_reset_flag;
+static void capture_reset_cause(void) {
+    // SYSRSTIV will be cleared after reading
+    unsigned int v;
+    do {
+        v = SYSRSTIV;           // read reset cause
+        if (v != 0) last_reset_cause = v;  // keep last read value
+    } while (v != 0);
+
+    switch (last_reset_cause) {
+    case SYSRSTIV__BOR:    // Remove battery packs (Brown-Out Reset)
+        if (soft_reset_flag == 1) {
+            digitalHkDataPckt.lastBootReason = 0b11000000; // software reset
+            soft_reset_flag = 0; // clear the flag
+        } else {
+            digitalHkDataPckt.lastBootReason = 0b00000000; // unknown software POR
+        }
+        break;
+    case SYSRSTIV__PMMSWPOR:    // software Power-On Reset
+        if (soft_reset_flag == 1) {
+            digitalHkDataPckt.lastBootReason = 0b11000000; // software reset
+            soft_reset_flag = 0; // clear the flag
+        } else {
+            digitalHkDataPckt.lastBootReason = 0b00000000; // unknown software POR
+        }
+        break;
+    case SYSRSTIV__WDTIFG:  // Internal Watchdog Timeout
+        digitalHkDataPckt.lastBootReason = 0b01000000;
+        break;
+    case SYSRSTIV__RSTNMI: // External RST/NMI (external watchdog)
+        digitalHkDataPckt.lastBootReason = 0b10000000;
+        break;
+    default:
+        break;
+    }
+}
+
 
 void sysSetup( void )
 {
+    // Capture the reset cause at the very beginning
+    capture_reset_cause();
+
     //  # Stop Watchdog timer. #  //
     WDTCTL = WDTPW | WDTHOLD;
 

@@ -195,11 +195,11 @@ def parse_telemetry_packet(buf: bytearray) -> dict:
         # --- REASON offset = 5
         if read_uint8(buf, 5) == 0b00000000:
             result["REASON"] = "Unknown reset"
-        elif read_uint8(buf, 5) == 0x01:
+        elif read_uint8(buf, 5) == 0b01000000:
             result["REASON"] = "internal WDT Reset"
-        elif read_uint8(buf, 5) == 0x02:
+        elif read_uint8(buf, 5) == 0b10000000:
             result["REASON"] = "external WDT Reset"
-        elif read_uint8(buf, 5) == 0x03:
+        elif read_uint8(buf, 5) == 0b11000000:
             result["REASON"] = "Reset command"
         else:
             result["REASON"] = "Unknown"

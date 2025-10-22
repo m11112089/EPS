@@ -25,6 +25,8 @@
 #pragma PERSISTENT(restartCount)//For the restart count
 uint8_t restartCount = 0;
 
+#pragma PERSISTENT( soft_reset_flag )
+uint8_t soft_reset_flag = 0;
 
 #pragma PERSISTENT( analogHkDataPckt )
 analogHkData_t analogHkDataPckt = {0x00};
@@ -109,6 +111,9 @@ void resetCmd(void)
     // Record the last boot reason
     digitalHkDataPckt.lastBootReason = 0b11000000; // software reset command code (1100_0000)
 
+    // disable TCTM from OBC
+    i2c_disable(CN40_B1_I2C);
+
     // Send cmd to PCU board (via CN41) and to BMU board (via CN58)
     sendData(CN41_A2_UART, (uint8_t*)&rstCmdPckt, sizeof(rstCmdPckt));
     sendData(CN58_A1_UART, (uint8_t*)&rstCmdPckt, sizeof(rstCmdPckt));
@@ -119,8 +124,7 @@ void resetCmd(void)
     // Software reboot
     // PMM = Power Management Module
     // PMM Password | PMM Software Power-On Reset
-    PMMCTL0 = PMMPW | PMMSWPOR;
-    
+    // PMMCTL0 = PMMPW | PMMSWPOR; // No longer used since PCU will power off
 }
 
 void clearHkCmd(void)
