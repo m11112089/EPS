@@ -19,6 +19,8 @@
 // Define the includes
 #include "source/taskSoh.h"
 
+#define OBC_RESET_COUNTER 1677 // about 30 mins
+
 // SOH status packet
 #pragma PERSISTENT( soh_status )
 soh_status_t soh_status = {
@@ -45,6 +47,7 @@ uint8_t soh_interval = 5;
 
 
 extern configData_t pduConfig;
+extern uint16_t g_obc_reset_counter;
 
 // Task to handle the SOH routine
 void taskSoh(void *pvParameters)
@@ -55,9 +58,23 @@ void taskSoh(void *pvParameters)
     // Counter for the timer ISR notification
     uint8_t count_notification = 0;
 
+    // Counter for OBC reset
+    g_obc_reset_counter = 0;
+
     while (1){
         // Wait for the notification from the timer ISR (about 1 Hz)
         count_notification += ulTaskNotifyTake(pdFALSE, portMAX_DELAY);
+
+        // Increment the OBC reset counter
+        g_obc_reset_counter++;
+        if (g_obc_reset_counter >= OBC_RESET_COUNTER) {
+            // Reset the OBC reset counter
+            g_obc_reset_counter = 0;
+
+            // Trigger the OBC reset routine
+            printk(KERN_ALERT "Background: Trigger OBC reset routine...\n");  
+            resetCmd();          
+        }
 
         // Check if the notification count is equal to the time interval
         if (count_notification >= soh_interval) {

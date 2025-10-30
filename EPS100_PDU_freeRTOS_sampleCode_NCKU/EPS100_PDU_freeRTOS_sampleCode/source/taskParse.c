@@ -55,6 +55,8 @@ uint8_t TransmitBuffer1[MAX_BUFFER_SIZE] = {0};
 uint8_t TXByteCtr_B1 = 0;
 uint8_t TransmitIndex_B1 = 0;
 
+extern uint16_t g_obc_reset_counter;
+
 // List of Functions
 uint8_t computeTmChecksum(uint8_t* pcktData, uint8_t pcktLen)
 {
@@ -179,6 +181,9 @@ void I2C_Slave_ProcessCMD(uint8_t cmd)
     TXByteCtr_B1 = 0;
 
     TickType_t start_tick;
+
+    // Reset obc counter
+    g_obc_reset_counter = 0;
 
     switch (cmd) {
         case (SW_RST):
@@ -526,6 +531,8 @@ void CopyArray_B1(uint8_t *source, uint8_t *dest, uint8_t count)
 
 void I2C_Slave_TransactionDone(uint8_t cmd)
 {
+    // Reset obc counter
+    g_obc_reset_counter = 0;
     switch (cmd)
     {
         case (SW_RST):

@@ -33,7 +33,7 @@
 // xTaskSohNotify is defined in taskSoh.c
 extern TaskHandle_t xTaskSohNotify;
 extern uint8_t RX_DMA_Buffer1[8];
-
+uint16_t g_obc_reset_counter;
 // Printk (Console UART) instance
 uart_dma_tx_t *uartA3_tx = NULL;
 uart_dma_tx_t *uartA1_rx = NULL;
